@@ -1,0 +1,562 @@
+[
+  {
+    "topic": "Data Communication",
+    "q": "According to Shannon's Channel Capacity theorem (C = B × log₂(1 + SNR)), what does increasing the Signal-to-Noise Ratio (SNR) achieve for a noisy channel of fixed bandwidth B?",
+    "options": ["Decreases maximum theoretical bit rate", "Increases maximum error-free theoretical bit rate logarithmically", "Eliminates propagation delay completely", "Converts digital signals into coaxial cable"],
+    "answer": 1,
+    "explanation": "Shannon's formula sets the theoretical upper bound on data rate in bits/sec over a noisy channel; higher SNR raises capacity logarithmically."
+  },
+  {
+    "topic": "Data Communication",
+    "q": "How does Propagation Delay differ from Transmission Delay for a network link?",
+    "options": ["Propagation delay depends on packet size; transmission delay depends on cable distance", "Propagation delay is distance / signal speed; transmission delay is packet size (bits) / link bandwidth (bps)", "Both depend exclusively on router CPU speed", "They are identical metrics"],
+    "answer": 1,
+    "explanation": "Transmission delay (`L / R`) is the time to push all packet bits onto the wire; propagation delay (`d / s`) is the time for a bit to travel across the physical medium."
+  },
+  {
+    "topic": "Data Communication",
+    "q": "Which multiplexing technique assigns each user a dedicated frequency band simultaneously across a shared medium (e.g., radio/cable TV)?",
+    "options": ["Time-Division Multiplexing (TDM)", "Frequency-Division Multiplexing (FDM)", "Statistical Packet Switching", "Code-Division Drop"],
+    "answer": 1,
+    "explanation": "FDM partitions channel bandwidth into non-overlapping frequency channels; TDM gives users alternating time slots."
+  },
+  {
+    "topic": "Data Communication",
+    "q": "Why does Optical Fiber outperform twisted-pair copper cabling over long distances?",
+    "options": ["Copper carries light faster", "Fiber uses total internal reflection of light, offering massive bandwidth, ultra-low attenuation, and immunity to electromagnetic interference (EMI)", "Fiber requires zero repeaters across oceans", "Fiber is cheaper to splice with bare hands"],
+    "answer": 1,
+    "explanation": "Light pulses inside glass/plastic fibers suffer minimal signal loss and are immune to electrical noise and crosstalk."
+  },
+  {
+    "topic": "Data Communication",
+    "q": "What is the Nyquist bit-rate limit for a noiseless channel of bandwidth B Hz with L discrete signal levels?",
+    "options": ["B × log₂(L)", "2 × B × log₂(L)", "B / L", "2 × B × SNR"],
+    "answer": 1,
+    "explanation": "Nyquist's theorem gives maximum noiseless capacity as `2B log₂(L)` bits per second."
+  },
+  {
+    "topic": "Data Communication",
+    "q": "Which switching method establishes a dedicated physical/logical path with reserved bandwidth for the entire call duration before data flows?",
+    "options": ["Packet Switching", "Circuit Switching", "Datagram Forwarding", "Flooding"],
+    "answer": 1,
+    "explanation": "Circuit switching (classic PSTN telephony) reserves end-to-end resources upfront, whereas packet switching shares links statistically per packet."
+  },
+  {
+    "topic": "Data Communication",
+    "q": "What causes 'Attenuation' in data communication?",
+    "options": ["Packets arriving out of order", "Progressive loss of signal energy/strength as it travels through a transmission medium", "Two stations transmitting simultaneously", "Router buffer overflow"],
+    "answer": 1,
+    "explanation": "Attenuation weakens signal amplitude with distance, requiring repeaters or amplifiers on long spans."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "In the 7-layer OSI Reference Model, which layer is responsible for end-to-end process-to-process delivery, segmentation, and flow/error control (TCP/UDP)?",
+    "options": ["Network Layer (Layer 3)", "Transport Layer (Layer 4)", "Session Layer (Layer 5)", "Data Link Layer (Layer 2)"],
+    "answer": 1,
+    "explanation": "Layer 4 (Transport) provides host-process communication via ports (TCP/UDP), while Layer 3 routes packets host-to-host across networks."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "What is the correct ordering of the 4-layer TCP/IP (DoD) model from bottom to top?",
+    "options": ["Application -> Transport -> Internet -> Network Access", "Network Access (Link) -> Internet -> Transport -> Application", "Physical -> Session -> Network -> Application", "Data Link -> Presentation -> Transport -> Internet"],
+    "answer": 1,
+    "explanation": "TCP/IP maps OSI layers 1–2 into Network Access/Link, OSI 3 to Internet, OSI 4 to Transport, and OSI 5–7 into Application."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "What is Encapsulation as data travels down the protocol stack on a sending host?",
+    "options": ["Removing all headers at each layer", "Each lower layer wraps the upper layer's PDU with its own protocol header (and trailer at Link layer)", "Encrypting MAC addresses with DNS", "Splitting cables into pairs"],
+    "answer": 1,
+    "explanation": "Application data -> Transport segment -> Network packet -> Data Link frame -> Physical bits."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "Which network topology provides the highest fault tolerance against single-link failures (at the highest cabling cost of n(n-1)/2 links)?",
+    "options": ["Bus topology", "Full Mesh topology", "Single Ring topology", "Daisy Chain"],
+    "answer": 1,
+    "explanation": "In a full mesh, every node connects directly to every other node, surviving individual link or node failures gracefully."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "At which OSI layer does a standard Ethernet Switch operate when forwarding frames based on MAC address tables?",
+    "options": ["Layer 1 (Physical)", "Layer 2 (Data Link)", "Layer 3 (Network)", "Layer 7 (Application)"],
+    "answer": 1,
+    "explanation": "Layer 2 switches learn source MAC addresses per port and forward Ethernet frames selectively, breaking up collision domains."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "Which device separates BOTH collision domains AND broadcast domains by routing packets across distinct IP subnets?",
+    "options": ["Hub (Repeater)", "Unmanaged Layer 2 Switch", "Router (Layer 3)", "Twisted-pair Patch Panel"],
+    "answer": 2,
+    "explanation": "Hubs share one collision & broadcast domain; switches isolate collision domains per port but forward broadcasts; routers separate broadcast domains."
+  },
+  {
+    "topic": "Data Link Layer",
+    "q": "What is the primary purpose of the Address Resolution Protocol (ARP)?",
+    "options": ["Translating domain names (`example.com`) to IP addresses", "Resolving a known IPv4 address on the local subnet into its corresponding Layer 2 MAC address", "Assigning dynamic IP leases to laptops", "Routing packets between Autonomous Systems"],
+    "answer": 1,
+    "explanation": "Hosts broadcast an ARP Request ('Who has IP X?') and cache the reply mapping IP -> 48-bit MAC address."
+  },
+  {
+    "topic": "Data Link Layer",
+    "q": "How many bits long is a standard IEEE 802 MAC address, and how is it usually written?",
+    "options": ["32 bits in dotted decimal", "48 bits in 6 hexadecimal octets (e.g., `00:1A:2B:3C:4D:5E`)", "64 bits in binary", "128 bits in hex"],
+    "answer": 1,
+    "explanation": "MAC addresses are 48-bit hardware identifiers (24-bit OUI vendor prefix + 24-bit device NIC ID)."
+  },
+  {
+    "topic": "Data Link Layer",
+    "q": "Why does Ethernet use Cyclic Redundancy Check (CRC-32) in the Frame Check Sequence (FCS) trailer?",
+    "options": ["To encrypt frame payloads", "To reliably detect burst transmission bit errors so corrupted frames are discarded", "To compress video frames", "To assign VLAN tags"],
+    "answer": 1,
+    "explanation": "Polynomial CRC division detects single-bit and burst errors with extremely high mathematical reliability."
+  },
+  {
+    "topic": "Data Link Layer",
+    "q": "Why is CSMA/CD (Collision Detection) largely obsolete on modern full-duplex switched Ethernet?",
+    "options": ["Switches disable MAC addresses", "Full-duplex point-to-point links between host and switch port have separate TX/RX wire pairs and never experience wire collisions", "Modern cables run at 10 Hz", "IPv6 replaces Ethernet frames"],
+    "answer": 1,
+    "explanation": "CSMA/CD was needed on half-duplex shared coax/hubs; switched full-duplex Ethernet eliminates physical collisions."
+  },
+  {
+    "topic": "Data Link Layer",
+    "q": "What problem does the Spanning Tree Protocol (STP, IEEE 802.1D) prevent in redundant Layer 2 switched LANs?",
+    "options": ["IP address exhaustion", "Broadcast storms and MAC table instability caused by switching loops", "TCP congestion", "DNS spoofing"],
+    "answer": 1,
+    "explanation": "Because Layer 2 frames have no TTL field, a physical loop causes broadcasts to circulate endlessly until STP logically blocks redundant loop ports."
+  },
+  {
+    "topic": "Data Link Layer",
+    "q": "What does IEEE 802.1Q VLAN tagging enable on a switch?",
+    "options": ["Encrypting Wi-Fi passwords", "Logically segmenting a physical switch infrastructure into multiple isolated broadcast domains carried over trunk links", "Doubling Ethernet frame MTU to 64 KB", "Replacing routers completely on the internet"],
+    "answer": 1,
+    "explanation": "802.1Q inserts a 4-byte VLAN ID tag into Ethernet headers so separate departments share physical switch hardware while remaining logically isolated."
+  },
+  {
+    "topic": "Data Link Layer",
+    "q": "What is the standard maximum payload size (MTU) of a classic IEEE 802.3 Ethernet frame?",
+    "options": ["512 bytes", "1,500 bytes", "4,096 bytes", "65,535 bytes"],
+    "answer": 1,
+    "explanation": "Standard Ethernet carries up to 1,500 bytes of Layer 3 packet payload (plus headers/FCS)."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "In CIDR subnetting, how many usable host IPv4 addresses exist in a `/26` subnet (`255.255.255.192`)?",
+    "options": ["30", "62", "64", "126"],
+    "answer": 1,
+    "explanation": "32 - 26 = 6 host bits -> 2^6 = 64 total addresses minus 2 (network ID and broadcast) = 62 usable hosts."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "What is the CIDR prefix length corresponding to subnet mask `255.255.240.0`?",
+    "options": ["/18", "/20", "/22", "/24"],
+    "answer": 1,
+    "explanation": "255 (8) + 255 (8) + 240 (`11110000` = 4 bits) = 20 network bits (`/20`)."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "Which of the following IPv4 addresses belongs to an RFC 1918 Private address block (not routable on the public Internet)?",
+    "options": ["11.0.0.5", "172.20.14.9", "192.0.2.10", "172.32.0.1"],
+    "answer": 1,
+    "explanation": "RFC 1918 private blocks are `10.0.0.0/8`, `172.16.0.0/12` (`172.16.x.x` through `172.31.x.x`), and `192.168.0.0/16`."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "What happens when an IP packet's TTL (Time To Live) reaches 0 at an intermediate router?",
+    "options": ["The packet is delivered with double priority", "The router drops the packet and sends an ICMP Time Exceeded message back to the source", "The router resets TTL to 255", "The router converts IPv4 to IPv6"],
+    "answer": 1,
+    "explanation": "TTL prevents infinite routing loops; tools like `traceroute` intentionally increment TTL (1, 2, 3...) to discover each hop via ICMP Time Exceeded replies."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "How does NAT / PAT (Network Address Translation with Port overloading) allow thousands of office devices to share one public IPv4 address?",
+    "options": ["By assigning every PC a public IPv6 address only", "By rewriting private source IPs and source ports in outbound headers and tracking translations in a state table", "By broadcasting packets to all ISPs", "By disabling TCP ports"],
+    "answer": 1,
+    "explanation": "PAT maps `(privateIP:privatePort)` pairs to `(publicIP:uniquePort)` entries in the router's NAT table for return traffic."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "How do OSPF and BGP differ in Internet routing?",
+    "options": ["OSPF is an Interior Gateway Protocol (Link-State, Dijkstra) used within an Autonomous System; BGP is the Exterior Path-Vector protocol connecting Autonomous Systems across the Internet", "BGP runs only inside small home LANs", "OSPF is a Distance-Vector protocol limited to 15 hops", "BGP uses MAC addresses instead of IP prefixes"],
+    "answer": 0,
+    "explanation": "OSPF computes shortest intra-AS paths via Link-State flooding; BGP exchanges inter-AS reachability policies across ISPs and organizations."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "What is the bit length of an IPv6 address, and why did IPv6 eliminate NAT as a necessity?",
+    "options": ["64 bits; disables routers", "128 bits (~3.4 × 10^38 addresses), providing abundant globally unique addresses for every device", "48 bits; uses MAC addresses directly", "256 bits; encrypts every packet automatically"],
+    "answer": 1,
+    "explanation": "IPv6 expands addresses from 32 bits (4.3B) to 128 bits, eliminating IPv4 address exhaustion and simplifying header processing (no router fragmentation, fixed 40-byte header)."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "Which protocol and message type does the `ping` utility use to test reachability and round-trip latency?",
+    "options": ["TCP port 80 SYN", "ICMP Echo Request and Echo Reply", "ARP Broadcast", "UDP port 53"],
+    "answer": 1,
+    "explanation": "`ping` sends ICMP Echo Request packets and measures RTT from Echo Reply responses."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "What is the correct sequence of flags in a standard TCP 3-Way Handshake?",
+    "options": ["ACK -> SYN -> FIN", "SYN -> SYN-ACK -> ACK", "SYN -> ACK -> RST", "FIN -> ACK -> SYN"],
+    "answer": 1,
+    "explanation": "Client sends SYN (with ISN), server responds SYN-ACK (acknowledging client ISN+1 and sending server ISN), client sends ACK."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "Why does TCP use Sequence Numbers and Acknowledgment Numbers?",
+    "options": ["To compress images", "To detect lost segments, reorder out-of-order packets, and eliminate duplicates over an unreliable IP network", "To resolve domain names", "To encrypt payloads"],
+    "answer": 1,
+    "explanation": "Byte-stream sequence numbers guarantee ordered, reliable, duplicate-free delivery."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "What is the difference between TCP Flow Control and TCP Congestion Control?",
+    "options": ["Flow control protects the receiver's buffer (`rwnd`); Congestion control protects the intermediate network links/routers (`cwnd`)", "Congestion control uses UDP ports", "Flow control drops packets intentionally to speed up Wi-Fi", "They are the exact same mechanism"],
+    "answer": 0,
+    "explanation": "The sender caps unacknowledged bytes at `min(rwnd, cwnd)` so neither the receiver (`rwnd`) nor the network (`cwnd`) is overwhelmed."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "During TCP Congestion Control, how does the congestion window (`cwnd`) grow during Slow Start vs Congestion Avoidance?",
+    "options": ["Linearly in Slow Start, exponentially in Congestion Avoidance", "Exponentially (doubles per RTT) in Slow Start until `ssthresh`, then linearly (+1 MSS per RTT) in Congestion Avoidance", "Decreases by half on every ACK", "Remains fixed at 1 packet forever"],
+    "answer": 1,
+    "explanation": "Slow Start ramps exponentially per ACK until hitting `ssthresh` (or loss), then AIMD Congestion Avoidance probes linearly (+1 MSS/RTT)."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "Why do real-time voice/video calls, online multiplayer games, and DNS queries typically prefer UDP over TCP?",
+    "options": ["UDP guarantees zero packet loss", "UDP avoids handshake latency, head-of-line blocking, and retransmission stalls, prioritizing low jitter and timeliness", "UDP has a 64-byte header", "UDP automatically encrypts streams"],
+    "answer": 1,
+    "explanation": "For live audio/video or single-packet DNS lookups, waiting on TCP retransmissions hurts latency far more than tolerating an occasional lost frame."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "Which well-known TCP/UDP port numbers correspond respectively to HTTP, HTTPS, SSH, and DNS?",
+    "options": ["21, 22, 80, 443", "80, 443, 22, 53", "25, 110, 443, 8080", "53, 80, 443, 23"],
+    "answer": 1,
+    "explanation": "HTTP = 80, HTTPS = 443, SSH = 22, DNS = 53 (SMTP = 25, FTP = 20/21)."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "Why does the host initiating TCP connection teardown (`FIN`) wait in the `TIME_WAIT` state (2×MSL) before fully closing the socket?",
+    "options": ["To compress remaining log files", "To ensure the final ACK reaches the peer (retransmitting if peer re-sends FIN) and let stray delayed packets from the old connection expire in the network", "To keep the CPU busy", "To renew its DHCP lease"],
+    "answer": 1,
+    "explanation": "2×MSL (Maximum Segment Lifetime) prevents stale packets from corrupting a new connection reusing the same 4-tuple and ensures clean teardown."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "What is the exact 4-step message sequence (DORA) a client uses to obtain an IP configuration via DHCP?",
+    "options": ["Discover -> Offer -> Request -> Acknowledge", "Describe -> Open -> Read -> Accept", "Dial -> Obtain -> Route -> Assign", "DNS -> Open -> Reply -> ARP"],
+    "answer": 0,
+    "explanation": "Client broadcasts DHCP Discover -> Server replies Offer -> Client broadcasts Request -> Server confirms Acknowledge with lease IP, mask, gateway, and DNS."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "In DNS, what is the difference between a Recursive Resolver and an Authoritative Name Server?",
+    "options": ["A recursive resolver queries the DNS hierarchy (Root -> TLD -> Authoritative) and caches answers on behalf of clients; an authoritative server holds the official zone records for its domain", "Authoritative servers cache every website on earth", "Recursive resolvers only serve IPv6", "They are identical"],
+    "answer": 0,
+    "explanation": "Your ISP/8.8.8.8 acts as a recursive resolver walking the tree until the domain's authoritative nameserver returns the canonical A/AAAA/MX/TXT record."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "Which DNS record type maps a hostname to an IPv6 address, and which maps mail delivery for a domain?",
+    "options": ["A and CNAME", "AAAA and MX", "PTR and TXT", "NS and SRV"],
+    "answer": 1,
+    "explanation": "`A` maps to IPv4, `AAAA` maps to IPv6, `CNAME` aliases names, and `MX` specifies mail exchange servers."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "What major transport shift distinguishes HTTP/3 from HTTP/1.1 and HTTP/2?",
+    "options": ["HTTP/3 drops encryption", "HTTP/3 runs over QUIC (UDP-based) instead of TCP, eliminating TCP-level head-of-line blocking across multiplexed streams and enabling faster 0-RTT/1-RTT setup", "HTTP/3 only supports plain text files", "HTTP/3 uses port 21"],
+    "answer": 1,
+    "explanation": "HTTP/2 still suffered TCP head-of-line blocking when one packet dropped; HTTP/3 uses QUIC over UDP so packet loss only stalls the affected stream."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "Which application-layer protocol handles sending/relaying outbound email between mail servers, vs retrieving mail into a client inbox?",
+    "options": ["SMTP sends/relays; IMAP/POP3 retrieve", "IMAP sends; SMTP retrieves", "FTP sends; DNS retrieves", "SNMP sends; HTTP retrieves"],
+    "answer": 0,
+    "explanation": "SMTP (ports 25/587/465) pushes/relays email, while IMAP (143/993) or POP3 (110/995) fetches messages to the mail client."
+  },
+  {
+    "topic": "Wireless Networks",
+    "q": "Why does IEEE 802.11 Wi-Fi use CSMA/CA (Collision Avoidance) with RTS/CTS and ACKs instead of Ethernet's CSMA/CD?",
+    "options": ["Wi-Fi has infinite bandwidth", "Wireless radios cannot reliably listen for collisions while transmitting (half-duplex air) and suffer from the Hidden Terminal problem", "Wi-Fi does not use MAC addresses", "Wi-Fi runs over fiber optics"],
+    "answer": 1,
+    "explanation": "On wireless channels, strong local transmit power drowns out collision detection and two stations out of range of each other (Hidden Terminal) can collide at the AP, so CSMA/CA + ACKs + optional RTS/CTS avoid collisions."
+  },
+  {
+    "topic": "Wireless Networks",
+    "q": "In the 2.4 GHz Wi-Fi band, which three 20 MHz channels are completely non-overlapping in most regions?",
+    "options": ["1, 2, 3", "1, 6, 11", "2, 5, 8", "3, 7, 10"],
+    "answer": 1,
+    "explanation": "Channels 1, 6, and 11 are spaced 25 MHz apart, avoiding adjacent-channel interference."
+  },
+  {
+    "topic": "Wireless Networks",
+    "q": "How does 5 GHz / 6 GHz (Wi-Fi 6E) compare to 2.4 GHz Wi-Fi?",
+    "options": ["2.4 GHz is faster but shorter range", "5/6 GHz offers higher throughput and far more non-overlapping channels with less interference, but shorter range and weaker wall penetration", "5 GHz cannot carry TCP traffic", "They have identical range and speed"],
+    "answer": 1,
+    "explanation": "Higher frequencies carry wider channels and higher speeds but attenuate faster through walls and distance."
+  },
+  {
+    "topic": "Wireless Networks",
+    "q": "Which three key capability pillars define 5G cellular networks?",
+    "options": ["eMBB (Enhanced Mobile Broadband), URLLC (Ultra-Reliable Low-Latency Communications), and mMTC (Massive Machine-Type Communications)", "SMTP, POP3, and FTP", "Token Ring, FDDI, and ATM", "2G Voice, Dial-up, and Paging"],
+    "answer": 0,
+    "explanation": "5G targets multi-Gbps broadband (eMBB), <1–5 ms ultra-reliable control for autonomous/industrial apps (URLLC), and dense IoT (mMTC)."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "Compare IaaS, PaaS, and SaaS cloud service models by what the customer manages:",
+    "options": ["In SaaS the customer manages the OS; in IaaS the provider manages application code", "IaaS provides virtualized compute/network/storage (customer manages OS & app); PaaS manages OS/runtime so devs deploy code; SaaS delivers ready-to-use software over the web", "PaaS requires buying physical server racks", "IaaS cannot run Linux"],
+    "answer": 1,
+    "explanation": "IaaS (EC2/Compute Engine) -> PaaS (App Engine/Heroku/Vercel) -> SaaS (Gmail/Figma/Salesforce) shifts progressively more operational management to the provider."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "How do Containers (Docker) differ from Virtual Machines (VMs) in virtualization architecture?",
+    "options": ["Containers include a full separate guest OS kernel per instance", "VMs virtualize hardware and run a full guest OS per VM via a hypervisor; Containers share the host OS kernel using namespaces/cgroups, starting in milliseconds with minimal overhead", "VMs cannot run on Linux", "Containers require physical dual-boot"],
+    "answer": 1,
+    "explanation": "Sharing the host kernel makes containers lightweight and portable, while VMs offer stronger hardware-level kernel isolation."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "What is the role of Kubernetes in cloud-native infrastructure?",
+    "options": ["Compiling JavaScript into CSS", "Container orchestration: scheduling, scaling, self-healing, service discovery, and rolling deployments across a cluster of nodes", "Replacing TCP/IP with Bluetooth", "Managing local laptop BIOS settings"],
+    "answer": 1,
+    "explanation": "Kubernetes declaratively maintains desired container replica states, load-balances pods, auto-restarts failed containers, and performs zero-downtime rollouts."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "What is 'Horizontal Scaling' (Scaling Out) vs 'Vertical Scaling' (Scaling Up)?",
+    "options": ["Horizontal adds more machines/instances behind a load balancer; Vertical upgrades CPU/RAM on a single machine", "Vertical adds more servers; Horizontal buys a bigger monitor", "Horizontal only works for SQL databases", "They mean the same thing"],
+    "answer": 0,
+    "explanation": "Vertical scaling hits physical hardware ceilings and single points of failure; horizontal scaling adds commodity nodes for high availability and near-unlimited capacity."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "What is a 'Cold Start' in Serverless / FaaS (e.g., AWS Lambda, Cloud Functions)?",
+    "options": ["Rebooting a physical data center after winter", "Extra initialization latency when the cloud platform must spin up a new execution container and load runtime/dependencies for an idle function", "Running SQL queries without indexes", "Encrypting S3 buckets"],
+    "answer": 1,
+    "explanation": "Warm containers handle subsequent invocations in milliseconds, while cold starts incur container + runtime bootstrap delay."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "How does a Layer 7 (Application) Load Balancer differ from a Layer 4 (Transport) Load Balancer?",
+    "options": ["Layer 4 inspects URL paths and HTTP cookies", "Layer 4 routes solely by IP/TCP/UDP ports with minimal overhead; Layer 7 terminates TLS and routes intelligently by HTTP host, path (`/api` vs `/static`), headers, or cookies", "Layer 7 cannot use HTTPS", "Layer 4 rewrites HTML content"],
+    "answer": 1,
+    "explanation": "L4 load balancers forward packets fast at transport level; L7 ALBs understand HTTP semantics for path-based routing, canary splits, and WAF integration."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "What is the purpose of Multi-AZ (Availability Zone) vs Multi-Region cloud deployment?",
+    "options": ["Multi-AZ protects against single data-center power/rack outages with low-latency synchronous replication; Multi-Region protects against entire geographic disaster and lowers global user latency", "Availability Zones are located on different continents", "Multi-Region costs less and has zero latency", "Both mean putting two Docker containers on one laptop"],
+    "answer": 0,
+    "explanation": "AZs are isolated data centers within one metro region (<2ms RTT); Regions span distinct geographic areas."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "What is Infrastructure as Code (IaC) using tools like Terraform or CloudFormation?",
+    "options": ["Clicking manually through cloud web consoles", "Defining servers, VPCs, databases, and IAM policies in version-controlled declarative configuration files for reproducible automated provisioning", "Writing CSS inside Dockerfiles", "Replacing routers with bash scripts"],
+    "answer": 1,
+    "explanation": "IaC eliminates configuration drift, enables PR code reviews for infrastructure changes, and lets teams recreate identical environments reliably."
+  },
+  {
+    "topic": "Network Security (Networks Perspective)",
+    "q": "In the TLS 1.3 handshake, what does the server send to prove its domain identity to the client?",
+    "options": ["Its plaintext private key", "Its X.509 digital certificate chain signed by a trusted Certificate Authority (CA), plus a signature proving possession of the matching private key", "A plain MD5 hash of its IP address", "Its Wi-Fi passphrase"],
+    "answer": 1,
+    "explanation": "The client validates the CA chain and hostname against the certificate and verifies the server's `CertificateVerify` signature."
+  },
+  {
+    "topic": "Network Security (Networks Perspective)",
+    "q": "How does an IPSec VPN in Tunnel Mode protect packets crossing the public Internet?",
+    "options": ["Only changes the TCP port", "Encrypts and authenticates the ENTIRE original IP packet inside a new outer IP header (ESP) between VPN gateways", "Converts HTTPS to HTTP", "Disables routing tables"],
+    "answer": 1,
+    "explanation": "IPSec Tunnel Mode hides both original payload and internal source/destination IP headers inside an encrypted ESP tunnel."
+  },
+  {
+    "topic": "Network Security (Networks Perspective)",
+    "q": "What is BGP Hijacking?",
+    "options": ["Stealing a user's browser cookies", "An Autonomous System maliciously or accidentally announcing unauthorized IP prefixes it does not own, diverting global Internet traffic", "Cracking a WPA2 password", "Overloading a local switch with ARP"],
+    "answer": 1,
+    "explanation": "Because classic BGP trusts announcements, RPKI (Resource Public Key Infrastructure) Route Origin Validation cryptographically verifies which AS may announce a prefix."
+  },
+  {
+    "topic": "Network Security (Networks Perspective)",
+    "q": "What is a DNS Amplification DDoS attack?",
+    "options": ["Sending huge files via FTP", "Spoofing the victim's IP in small DNS `ANY`/DNSSEC queries to open resolvers, triggering much larger replies that flood the victim's bandwidth", "Encrypting DNS queries with DoH", "Running `ipconfig /flushdns`"],
+    "answer": 1,
+    "explanation": "Small 60-byte UDP queries with spoofed source IPs amplify into multi-kilobyte responses directed at the victim; mitigated via BCP 38 (source IP validation) and disabling open recursion."
+  },
+  {
+    "topic": "Network Security (Networks Perspective)",
+    "q": "How does Network Micro-Segmentation (e.g., Kubernetes NetworkPolicies / Cloud Security Groups) limit lateral movement after a breach?",
+    "options": ["By giving every pod unrestricted access to the database", "By enforcing default-deny east-west traffic rules so services can only talk to explicitly authorized peer services and ports", "By exposing SSH port 22 to `0.0.0.0/0`", "By removing all TLS certificates"],
+    "answer": 1,
+    "explanation": "Even if an attacker compromises a public frontend container, micro-segmentation blocks direct connections to internal billing or admin backends."
+  },
+  {
+    "topic": "Next Generation Networks",
+    "q": "What is the defining architectural separation in Software-Defined Networking (SDN)?",
+    "options": ["Separating the Control Plane (centralized programmable logic deciding routes) from the Data Plane (switches/routers forwarding packets at line rate)", "Removing IP addresses from the internet", "Putting a web browser inside every cable", "Replacing fiber with satellites only"],
+    "answer": 0,
+    "explanation": "SDN centralizes network intelligence in a software controller (communicating via APIs/OpenFlow) while switches execute fast match-action forwarding rules."
+  },
+  {
+    "topic": "Next Generation Networks",
+    "q": "What is Network Functions Virtualization (NFV)?",
+    "options": ["Running virtualized network appliances (firewalls, load balancers, routers, IDS) as software on standard x86 servers instead of proprietary hardware boxes", "Buying dedicated ASIC hardware for every feature", "Disabling virtualization in cloud providers", "Using copper hubs for 100 Gbps links"],
+    "answer": 0,
+    "explanation": "NFV replaces costly single-purpose hardware middleboxes with elastic Virtual Network Functions (VNFs/CNFs) deployed on commodity cloud servers."
+  },
+  {
+    "topic": "Next Generation Networks",
+    "q": "Why does Edge Computing complement centralized cloud data centers for IoT and autonomous systems?",
+    "options": ["Edge nodes have more RAM than hyperscale data centers", "Processing data physically close to sensors slashes round-trip latency, saves backhaul bandwidth, and preserves operation during WAN outages", "Edge computing disables encryption", "Cloud servers cannot run Python"],
+    "answer": 1,
+    "explanation": "Running inference and filtering at the network edge meets sub-10ms latency needs and avoids streaming raw terabytes of video to central clouds."
+  },
+  {
+    "topic": "Next Generation Networks",
+    "q": "Which lightweight publish/subscribe protocol is widely used for constrained IoT sensors over unreliable networks?",
+    "options": ["FTP", "MQTT", "SMTP", "Telnet"],
+    "answer": 1,
+    "explanation": "MQTT uses minimal 2-byte fixed headers, QoS levels (0/1/2), and broker pub/sub topics ideal for low-power IoT devices."
+  },
+  {
+    "topic": "Next Generation Networks",
+    "q": "What is 'Network Slicing' in 5G architectures?",
+    "options": ["Physically cutting fiber cables", "Partitioning a single shared physical 5G network into multiple isolated end-to-end virtual networks tailored to distinct SLA profiles (e.g., autonomous vehicles vs smart meters)", "Throttling all users to 2G speeds", "Turning off IPv6"],
+    "answer": 1,
+    "explanation": "Network slicing combines SDN and NFV to allocate guaranteed latency, bandwidth, and isolation per virtual slice over shared 5G infrastructure."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "What is the role of a Reverse Proxy (e.g., Nginx, Envoy, Cloudflare) sitting in front of backend application servers?",
+    "options": ["Acting on behalf of clients to bypass school firewalls", "Terminating TLS, caching static responses, load balancing, rate limiting, and shielding backend server IPs from direct internet exposure", "Assigning MAC addresses to laptops", "Replacing the database engine"],
+    "answer": 1,
+    "explanation": "A forward proxy represents clients to the internet; a reverse proxy sits in front of origin servers handling TLS, routing, caching, and protection."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "What does Longest Prefix Match mean when a router looks up destination IP `192.168.10.25` against routes `192.168.0.0/16` and `192.168.10.0/24`?",
+    "options": ["It picks the `/16` route because 16 is smaller", "It picks the `/24` route because more matching leading bits represent the most specific route", "It splits traffic 50/50 randomly", "It drops the packet"],
+    "answer": 1,
+    "explanation": "Routers always select the matching entry with the longest subnet mask prefix (`/24` > `/16`)."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "What is Path MTU Discovery (PMTUD) used for?",
+    "options": ["Measuring Wi-Fi signal bars", "Finding the smallest MTU along an end-to-end path (using the `DF` Don't Fragment bit + ICMP Fragmentation Needed) so senders avoid router fragmentation", "Counting router hops only", "Allocating DHCP pools"],
+    "answer": 1,
+    "explanation": "Sending packets sized to the path's bottleneck MTU avoids expensive fragmentation overhead (especially mandatory in IPv6 where routers never fragment)."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "In TCP, what triggers 'Fast Retransmit' without waiting for the full retransmission timeout (RTO) timer to expire?",
+    "options": ["Receiving 3 duplicate ACKs for the same sequence number", "Receiving a FIN packet", "Receiving an ICMP Echo Reply", "Idle connection for 1 second"],
+    "answer": 0,
+    "explanation": "Three duplicate ACKs signal that later segments arrived while one earlier segment was lost, prompting immediate retransmission."
+  },
+  {
+    "topic": "Data Link Layer",
+    "q": "What is the purpose of the Preamble and SFD (Start Frame Delimiter) at the start of an Ethernet physical transmission?",
+    "options": ["To store the IPv4 address", "To synchronize the receiver's clock (`10101010...`) and mark the exact byte boundary (`10101011`) where the Destination MAC begins", "To encrypt the payload", "To compute the checksum"],
+    "answer": 1,
+    "explanation": "The 7-byte alternating pattern locks bit timing and the 1-byte SFD signals frame start."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "What is the difference between a Unicast, Multicast, Broadcast, and Anycast transmission?",
+    "options": ["Unicast = 1-to-1; Broadcast = 1-to-all in subnet; Multicast = 1-to-subscribed group; Anycast = 1-to-nearest topological instance sharing an IP", "Anycast sends to every device on earth simultaneously", "IPv6 relies heavily on Broadcast", "Multicast only works on serial cables"],
+    "answer": 0,
+    "explanation": "CDNs and root DNS servers widely use Anycast so BGP routes users to the closest healthy PoP advertising the same IP."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "What happens when a browser makes an HTTPS request to `https://api.example.com` for the very first time (cold cache)?",
+    "options": ["HTTP -> DNS -> TCP -> TLS", "DNS lookup -> TCP 3-way handshake -> TLS handshake -> HTTP request/response", "TLS handshake -> ARP -> DNS -> TCP", "DHCP -> SMTP -> DNS -> HTTP"],
+    "answer": 1,
+    "explanation": "Resolve domain to IP (DNS), establish reliable stream (TCP), negotiate keys/identity (TLS), then send encrypted HTTP."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "What is 'Object Storage' (e.g., AWS S3, GCS) best suited for compared to Block Storage (EBS) or Relational Databases?",
+    "options": ["Low-latency random 4KB database page writes", "Virtually unlimited, durable storage of unstructured blobs (images, videos, backups, logs, static sites) accessed via HTTP APIs", "Running in-memory Redis caches", "Hosting OS swap partitions"],
+    "answer": 1,
+    "explanation": "Object storage scales to exabytes with 99.999999999% (11 nines) durability via immutable HTTP GET/PUT blobs."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "What is 'Serverless Auto-Scaling to Zero' vs 'Min-Instance / Provisioned Concurrency'?",
+    "options": ["Scaling to zero pays nothing when idle (with cold starts on traffic return); keeping warm min-instances eliminates cold starts at a baseline cost", "Scale to zero deletes the source code", "Provisioned concurrency turns off HTTPS", "Both disable load balancing"],
+    "answer": 0,
+    "explanation": "Choosing between scale-to-zero and warm instances trades idle cost savings against predictable tail latency."
+  },
+  {
+    "topic": "Network Security (Networks Perspective)",
+    "q": "What is the difference between Mutual TLS (mTLS) and standard one-way HTTPS TLS?",
+    "options": ["Standard TLS authenticates only the server; mTLS requires BOTH server and client to present and verify X.509 certificates, ideal for zero-trust service-to-service APIs", "mTLS disables encryption", "mTLS only works on port 80", "Standard TLS requires client hardware tokens"],
+    "answer": 0,
+    "explanation": "Service meshes (Istio/Linkerd) and B2B APIs use mTLS to cryptographically authenticate both caller and callee."
+  },
+  {
+    "topic": "Data Communication",
+    "q": "If a digital signal transmits 4 bits per symbol (16-QAM) at a baud (symbol) rate of 1,000 symbols/sec, what is the raw bit rate?",
+    "options": ["250 bps", "1,000 bps", "4,000 bps", "16,000 bps"],
+    "answer": 2,
+    "explanation": "Bit rate = Baud rate × bits per symbol = 1,000 × 4 = 4,000 bps."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "In IPv4 subnetting, you are assigned `192.168.1.0/24` and must split it into 4 equal subnets. What subnet mask and usable hosts per subnet do you get?",
+    "options": ["`/25`, 126 hosts", "`/26`, 62 hosts", "`/27`, 30 hosts", "`/28`, 14 hosts"],
+    "answer": 1,
+    "explanation": "Borrowing 2 bits from the host portion (`2^2 = 4` subnets) moves `/24` -> `/26`, giving 6 host bits (`2^6 - 2 = 62` usable hosts each)."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "In gRPC (widely used between cloud microservices), what serialization format and transport protocol does it use by default?",
+    "options": ["XML over HTTP/1.0", "Protocol Buffers (Protobuf) binary serialization over HTTP/2", "CSV over UDP", "HTML over SMTP"],
+    "answer": 1,
+    "explanation": "Protobuf + HTTP/2 gives gRPC compact payloads, strongly typed `.proto` contracts, and multiplexed bi-directional streaming."
+  },
+  {
+    "topic": "Wireless Networks",
+    "q": "What is 'MU-MIMO' and 'OFDMA' in modern Wi-Fi 6 (802.11ax)?",
+    "options": ["Techniques allowing an access point to serve multiple clients simultaneously across spatial streams and sub-channel resource units, cutting latency in dense environments", "Legacy 1997 2 Mbps modes", "Methods to disable Wi-Fi encryption", "Wired coax splitters"],
+    "answer": 0,
+    "explanation": "OFDMA partitions channel subcarriers among multiple users at once, while MU-MIMO transmits parallel spatial streams."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "What is a 'Service Mesh' (e.g., Istio, Linkerd) in microservices architectures?",
+    "options": ["A physical Ethernet cable bundle", "A dedicated infrastructure layer (often sidecar proxies) managing service-to-service mTLS, retries, circuit breaking, traffic splitting, and observability without modifying app code", "A CSS layout grid", "A SQL table join"],
+    "answer": 1,
+    "explanation": "Sidecar proxies intercept pod traffic to enforce mTLS, telemetry, and resilience policies uniformly across polyglot services."
+  },
+  {
+    "topic": "Next Generation Networks",
+    "q": "What is 'Zero-Touch Provisioning' (ZTP) in modern enterprise and SDN networks?",
+    "options": ["Requiring engineers to type CLI commands over serial console cables on every switch", "Automatically bootstrapping, configuring, and onboarding newly powered-on network devices via DHCP/controller templates without manual CLI intervention", "Turning off all network monitoring", "Disabling Wi-Fi passwords"],
+    "answer": 1,
+    "explanation": "ZTP pulls configs and firmware automatically on boot, cutting human error and deployment time across hundreds of switches."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "What does TCP Keepalive / Application Heartbeats detect on idle long-lived connections?",
+    "options": ["Half-open dead peers whose host crashed or whose NAT/firewall mapping silently expired without sending a `FIN`", "Slow CSS rendering", "Duplicate MAC addresses", "DNS TTL expiration"],
+    "answer": 0,
+    "explanation": "Periodic keepalive/heartbeat probes detect silently dropped connections so pools don't hang waiting on dead sockets."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "Why is 'Jitter' (packet delay variation) more damaging to VoIP and live gaming than a small constant latency?",
+    "options": ["Constant delay can be absorbed smoothly, whereas unpredictable arrival gaps cause audio dropouts/stutters unless mitigated by a jitter buffer", "Jitter increases cable voltage", "Jitter changes IP addresses", "VoIP requires 0% CPU"],
+    "answer": 0,
+    "explanation": "De-jitter playout buffers smooth arrival variance at the cost of a small bounded delay."
+  }
+]

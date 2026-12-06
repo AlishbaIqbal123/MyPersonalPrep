@@ -1,0 +1,282 @@
+[
+  {
+    "topic": "Frontend Frameworks & Libraries",
+    "q": "In React, why should every rendered list item have a stable, unique `key` prop rather than using the array index when items can be reordered or deleted?",
+    "options": ["Keys are required by the browser DOM specification", "React uses keys during reconciliation to match elements across renders and avoid state/DOM mismatches", "Array indexes cause JavaScript syntax errors in JSX", "Keys automatically persist state to localStorage"],
+    "answer": 1,
+    "explanation": "React's diffing algorithm identifies moved, inserted, or removed siblings by their `key`. Using array indexes on mutable lists can bind old component state to the wrong item."
+  },
+  {
+    "topic": "Frontend Frameworks & Libraries",
+    "q": "In Next.js App Router, what is the key difference between Server Components and Client Components (`'use client'`)?",
+    "options": ["Server Components cannot fetch data", "Server Components execute only on the server and ship zero component JS to the browser, whereas Client Components hydrate in the browser for interactivity", "Client Components cannot use React hooks", "Server Components run inside Web Workers on the client"],
+    "answer": 1,
+    "explanation": "React Server Components (RSC) render on the server without sending their JS bundle to the client, while Client Components (`'use client'`) enable browser APIs, `useState`, `useEffect`, and event handlers."
+  },
+  {
+    "topic": "Frontend Frameworks & Libraries",
+    "q": "What is the purpose of `useEffect`'s cleanup function in React?",
+    "options": ["To clear browser cookies on every render", "To unsubscribe from listeners, abort fetches, or clear timers before the effect re-runs or the component unmounts", "To convert state updates into synchronous DOM writes", "To compile TypeScript types at runtime"],
+    "answer": 1,
+    "explanation": "Returning a cleanup function from `useEffect` prevents memory leaks and stale callbacks by tearing down timers, WebSockets, or subscriptions on unmount or dependency change."
+  },
+  {
+    "topic": "Frontend Frameworks & Libraries",
+    "q": "Which Next.js rendering strategy generates HTML at build time and updates it in the background after a configurable revalidation interval?",
+    "options": ["Client-Side Rendering (CSR)", "Incremental Static Regeneration (ISR)", "Pure WebSocket Streaming", "No-Cache Dynamic SSR"],
+    "answer": 1,
+    "explanation": "ISR combines static speed with freshness by serving cached static HTML and regenerating pages in the background once the `revalidate` window expires."
+  },
+  {
+    "topic": "Frontend Frameworks & Libraries",
+    "q": "In React state management, why must state updates on objects or arrays be immutable (e.g., `[...items, newItem]`) rather than mutating in place (`items.push(...)`)?",
+    "options": ["JavaScript arrays do not have a push method in strict mode", "React compares state references with `Object.is`; mutating the same reference fails to trigger a re-render", "Immutable updates encrypt the state in memory", "Spread syntax compiles faster in CSS"],
+    "answer": 1,
+    "explanation": "React relies on shallow reference equality (`Object.is(prev, next)`) to detect state changes; mutating an existing array/object keeps the same reference so React skips re-rendering."
+  },
+  {
+    "topic": "CSS",
+    "q": "In CSS Flexbox, which property aligns flex items along the Cross Axis (perpendicular to `flex-direction`)?",
+    "options": ["justify-content", "align-items", "flex-wrap", "order"],
+    "answer": 1,
+    "explanation": "`justify-content` distributes items along the main axis, whereas `align-items` aligns them along the cross axis."
+  },
+  {
+    "topic": "CSS",
+    "q": "In CSS Grid, what does `grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))` accomplish?",
+    "options": ["Fixes the grid to always have 260 columns", "Creates a responsive multi-column grid that automatically wraps and stretches cards (min 260px) without media queries", "Hides overflow columns on mobile screens", "Forces all grid rows to 1px height"],
+    "answer": 1,
+    "explanation": "Combining `repeat(auto-fit, minmax(260px, 1fr))` automatically packs as many ≥260px columns as fit and distributes remaining space evenly."
+  },
+  {
+    "topic": "CSS",
+    "q": "Which CSS specificity rule wins when targeting the exact same element?",
+    "options": ["Element selector `p`", "Class selector `.card`", "ID selector `#hero`", "Universal selector `*`"],
+    "answer": 2,
+    "explanation": "Specificity hierarchy from lowest to highest among these is: universal `*` (0,0,0) < element `p` (0,0,1) < class `.card` (0,1,0) < ID `#hero` (1,0,0) < inline styles."
+  },
+  {
+    "topic": "CSS",
+    "q": "What is the main benefit of setting `box-sizing: border-box` globally in CSS?",
+    "options": ["It disables margins on all elements", "Declared `width` and `height` include padding and border instead of expanding the box outward", "It automatically centers every element", "It converts inline elements into grid containers"],
+    "answer": 1,
+    "explanation": "With `border-box`, adding padding or borders shrinks the inner content area rather than making the total rendered width exceed the specified `width`."
+  },
+  {
+    "topic": "JavaScript",
+    "q": "In the JavaScript Event Loop, which queue has higher priority after the current call stack clears?",
+    "options": ["Macrotask queue (`setTimeout`, `setInterval`)", "Microtask queue (`Promise.then`, `queueMicrotask`)", "Animation frame queue (`requestAnimationFrame`)", "Web Worker message queue"],
+    "answer": 1,
+    "explanation": "After each task finishes and the call stack empties, the JS runtime drains the entire microtask queue (resolved Promises) before picking the next macrotask (`setTimeout`)."
+  },
+  {
+    "topic": "JavaScript",
+    "q": "What is a JavaScript Closure?",
+    "options": ["A syntax error when braces are missing", "A function bundled with references to its surrounding lexical environment, remembering outer variables after the outer function returns", "A mechanism that closes all open HTTP sockets", "A built-in class for private static arrays"],
+    "answer": 1,
+    "explanation": "Closures allow inner functions to retain access to variables in their enclosing lexical scope even after the outer function has finished executing."
+  },
+  {
+    "topic": "JavaScript",
+    "q": "Which method creates a shallow copy of an array or transforms every element into a new array of the same length?",
+    "options": ["Array.prototype.forEach()", "Array.prototype.map()", "Array.prototype.splice()", "Array.prototype.sort()"],
+    "answer": 1,
+    "explanation": "`map()` returns a new array containing the results of calling a callback on every element without mutating the original array, whereas `forEach()` returns `undefined`."
+  },
+  {
+    "topic": "JavaScript",
+    "q": "What is the difference between `Promise.all()` and `Promise.allSettled()`?",
+    "options": ["`Promise.all` runs sequentially while `allSettled` runs in parallel", "`Promise.all` rejects immediately on the first rejection, while `allSettled` waits for all promises and reports each status", "`Promise.allSettled` cancels pending fetches automatically", "There is no difference"],
+    "answer": 1,
+    "explanation": "`Promise.all` short-circuits and rejects as soon as any promise fails; `Promise.allSettled` always resolves once every promise completes with `{status: 'fulfilled' | 'rejected'}`."
+  },
+  {
+    "topic": "Web APIs & Integration",
+    "q": "What makes an HTTP method 'Idempotent' in REST API design?",
+    "options": ["It always returns a 404 error", "Making the same identical request multiple times produces the same server state as making it once", "It can only send XML payloads", "It bypasses TLS encryption"],
+    "answer": 1,
+    "explanation": "GET, PUT, and DELETE are idempotent: repeating a PUT/DELETE leaves the resource in the same final state, whereas POST is generally non-idempotent (creates multiple resources)."
+  },
+  {
+    "topic": "Web APIs & Integration",
+    "q": "Which HTTP status code indicates that a client's request succeeded and created a new resource on the server?",
+    "options": ["200 OK", "201 Created", "204 No Content", "304 Not Modified"],
+    "answer": 1,
+    "explanation": "201 Created specifically signals that a request (typically POST) succeeded and resulted in one or more new resources being created, often accompanied by a `Location` header."
+  },
+  {
+    "topic": "Web APIs & Integration",
+    "q": "What problem does GraphQL primarily solve compared to fixed-endpoint REST APIs?",
+    "options": ["GraphQL eliminates the need for databases", "Clients can request the exact fields they need in a single query, avoiding over-fetching and under-fetching", "GraphQL runs natively without HTTP", "GraphQL automatically encrypts passwords on the client"],
+    "answer": 1,
+    "explanation": "GraphQL lets the client specify its response shape against a typed schema, preventing bloated payloads (over-fetching) and waterfall multi-endpoint roundtrips (under-fetching)."
+  },
+  {
+    "topic": "Web APIs & Integration",
+    "q": "When should you choose WebSockets over standard HTTP polling for a web feature?",
+    "options": ["For static blog articles that update once a week", "For low-latency bidirectional real-time communication like live chat, collaborative editing, or stock tickers", "For serving large static PNG images", "For SEO sitemaps"],
+    "answer": 1,
+    "explanation": "WebSockets keep a persistent full-duplex TCP connection open, enabling the server and client to push messages instantly without repeated HTTP header overhead."
+  },
+  {
+    "topic": "Web Security",
+    "q": "Why does a browser send an HTTP `OPTIONS` preflight request before certain cross-origin API calls?",
+    "options": ["To compress images before upload", "To verify via CORS headers whether the target server permits the non-simple cross-origin method, headers, or content type", "To renew the user's TLS certificate", "To downgrade HTTPS to HTTP"],
+    "answer": 1,
+    "explanation": "For cross-origin requests with custom headers (like `Authorization`), JSON `Content-Type`, or methods like PUT/DELETE, browsers send a CORS `OPTIONS` preflight to check `Access-Control-Allow-*` headers."
+  },
+  {
+    "topic": "Web Security",
+    "q": "Which combination of cookie attributes best protects a session token cookie from both XSS theft and CSRF attacks?",
+    "options": ["`HttpOnly; Secure; SameSite=Lax` (or `Strict`)", "`Public; Domain=*; Path=/`", "`Expires=Session; Max-Age=0`", "Storing the token in `localStorage` instead of cookies"],
+    "answer": 0,
+    "explanation": "`HttpOnly` blocks JS (`document.cookie`) from reading the cookie (mitigating XSS theft), `Secure` requires HTTPS, and `SameSite=Lax/Strict` blocks cross-site CSRF submissions."
+  },
+  {
+    "topic": "Web Security",
+    "q": "What is the primary purpose of a Content Security Policy (CSP) HTTP header?",
+    "options": ["To speed up CSS animations", "To restrict which origins can load scripts, styles, images, and frames, strongly mitigating Cross-Site Scripting (XSS)", "To compress HTML responses with Brotli", "To redirect 404 pages to the homepage"],
+    "answer": 1,
+    "explanation": "CSP declares allow-listed sources (e.g., `script-src 'self'`) and blocks inline scripts or unauthorized external domains, preventing injected malicious scripts from executing."
+  },
+  {
+    "topic": "Web Security",
+    "q": "What distinguishes Stored XSS from Reflected XSS?",
+    "options": ["Stored XSS is saved persistently in the server database and served to future victims, while Reflected XSS comes directly from the current request URL/parameters", "Reflected XSS only affects CSS files", "Stored XSS cannot steal cookies", "Reflected XSS requires physical access to the server"],
+    "answer": 0,
+    "explanation": "In Stored XSS, malicious payload persists (e.g., in a comment or profile) and executes for every viewer; in Reflected XSS, the payload is bounced back immediately in the HTTP response to a crafted link."
+  },
+  {
+    "topic": "Web Security",
+    "q": "In OAuth 2.0 + OIDC authentication for single-page or public web clients, why is PKCE (Proof Key for Code Exchange) recommended?",
+    "options": ["To replace HTTPS certificates", "To prevent authorization code interception attacks without embedding a static client secret in browser code", "To store passwords in plain text", "To bypass user consent screens"],
+    "answer": 1,
+    "explanation": "PKCE binds the authorization code to a dynamically generated cryptographic `code_verifier`/`code_challenge`, preventing stolen codes from being exchanged by an attacker."
+  },
+  {
+    "topic": "Web Performance & Optimization",
+    "q": "Which Google Core Web Vital measures how quickly the largest visible image or text block in the viewport finishes rendering?",
+    "options": ["CLS (Cumulative Layout Shift)", "LCP (Largest Contentful Paint)", "INP (Interaction to Next Paint)", "TTFB (Time to First Byte)"],
+    "answer": 1,
+    "explanation": "LCP tracks loading performance by measuring when the largest above-the-fold visual element renders (target <= 2.5s), whereas CLS measures visual stability and INP measures responsiveness."
+  },
+  {
+    "topic": "Web Performance & Optimization",
+    "q": "How do you prevent Cumulative Layout Shift (CLS) caused by images or async banners loading late?",
+    "options": ["Load all images inside `eval()`", "Specify explicit `width` and `height` (or CSS `aspect-ratio`) so the browser reserves layout space before the asset loads", "Disable browser caching", "Use larger uncompressed BMP files"],
+    "answer": 1,
+    "explanation": "Reserving exact aspect-ratio dimensions prevents surrounding text and buttons from jumping downward once an image finishes downloading."
+  },
+  {
+    "topic": "Web Performance & Optimization",
+    "q": "What is the purpose of Code Splitting (dynamic `import()`) in modern frontend bundles?",
+    "options": ["To combine every page and third-party library into one massive JS file", "To split JavaScript into smaller chunks loaded on demand, reducing initial page-load parse and execution time", "To convert CSS into inline SVGs", "To disable browser devtools"],
+    "answer": 1,
+    "explanation": "Dynamic imports allow routes and heavy widgets (e.g., charts, rich editors) to load lazily only when needed, shrinking initial bundle size and speeding up Time to Interactive."
+  },
+  {
+    "topic": "Web Performance & Optimization",
+    "q": "Which HTTP caching header tells browsers and CDNs that a fingerprinted static asset (e.g., `app.8f2a9c.js`) never changes and should be cached for a year without revalidation?",
+    "options": ["`Cache-Control: no-store`", "`Cache-Control: public, max-age=31536000, immutable`", "`Pragma: no-cache`", "`Cache-Control: max-age=0, must-revalidate`"],
+    "answer": 1,
+    "explanation": "Content-hashed filenames change whenever content changes, so `max-age=31536000, immutable` lets browsers skip conditional revalidation requests completely."
+  },
+  {
+    "topic": "Web Fundamentals",
+    "q": "What is the role of Semantic HTML tags such as `<main>`, `<nav>`, `<article>`, and `<button>`?",
+    "options": ["They make JavaScript execute twice as fast", "They convey structural meaning to screen readers, search engines, and browsers, improving accessibility and SEO", "They are required for CSS Grid to work", "They automatically connect to a SQL database"],
+    "answer": 1,
+    "explanation": "Semantic elements provide native keyboard behavior (`<button>` vs clickable `<div>`) and landmark roles for assistive technologies and crawlers."
+  },
+  {
+    "topic": "Web Fundamentals",
+    "q": "Which attribute ensures an interactive custom icon button with no visible text label is announced properly by screen readers?",
+    "options": ["`data-icon`", "`aria-label`", "`tabindex='-1'`", "`placeholder`"],
+    "answer": 1,
+    "explanation": "`aria-label` provides an accessible name for assistive technologies when no visible text label exists inside the control."
+  },
+  {
+    "topic": "Web Fundamentals",
+    "q": "What happens during the browser's Critical Rendering Path right before Layout (Reflow) and Paint?",
+    "options": ["The browser constructs the DOM and CSSOM trees and combines them into the Render Tree", "The server compiles TypeScript", "The database builds a B+ tree", "LocalStorage is cleared"],
+    "answer": 0,
+    "explanation": "The browser parses HTML into the DOM, parses CSS into the CSSOM, merges visible nodes into the Render Tree, then calculates geometry (Layout) and draws pixels (Paint)."
+  },
+  {
+    "topic": "Backend & Databases",
+    "q": "Why should CPU-heavy synchronous computations be avoided inside a single-threaded Node.js/Express request handler?",
+    "options": ["Node.js cannot execute arithmetic", "It blocks the Event Loop, stalling all other concurrent incoming requests until the computation finishes", "It automatically deletes environment variables", "It converts HTTP into FTP"],
+    "answer": 1,
+    "explanation": "Node.js runs JS on a single main event loop thread; blocking CPU tasks freeze concurrent I/O and should be offloaded to Worker Threads or background job queues."
+  },
+  {
+    "topic": "Backend & Databases",
+    "q": "What is the primary difference between Authentication and Authorization in a web backend?",
+    "options": ["Authentication verifies who the user is; Authorization verifies what actions or resources the user is permitted to access", "Authorization happens before login; Authentication happens after logout", "Authentication uses SQL while Authorization only uses CSS", "They are identical terms"],
+    "answer": 0,
+    "explanation": "Authentication (AuthN, e.g., verifying credentials/JWT) establishes identity; Authorization (AuthZ, e.g., RBAC/ownership checks) enforces permissions."
+  },
+  {
+    "topic": "Backend & Databases",
+    "q": "In JWT (JSON Web Token) authentication, which part of the token verifies that its payload has not been tampered with?",
+    "options": ["The Base64 header alone", "The cryptographic Signature computed over the header and payload using the secret/private key", "The browser's URL bar", "The `exp` claim alone"],
+    "answer": 1,
+    "explanation": "Note that JWT headers and payloads are Base64Url-encoded (readable by anyone), not encrypted; the Signature guarantees integrity and authenticity."
+  },
+  {
+    "topic": "Web Testing & Debugging",
+    "q": "What is the main focus of End-to-End (E2E) testing tools like Playwright or Cypress compared to unit tests?",
+    "options": ["Testing isolated pure utility functions without a DOM", "Simulating real user journeys in an actual browser across UI, API calls, routing, and persistence", "Checking TypeScript syntax only", "Measuring CPU clock frequency"],
+    "answer": 1,
+    "explanation": "E2E tests automate a real browser to click, fill forms, navigate, and assert end-to-end behavior across the full frontend-to-backend stack."
+  },
+  {
+    "topic": "Web Testing & Debugging",
+    "q": "In TypeScript, what is the key difference between `unknown` and `any`?",
+    "options": ["`unknown` disables all type checking; `any` is strict", "`unknown` requires type narrowing/checking before performing operations on the value, whereas `any` opts out of type safety completely", "`any` cannot be used in React props", "`unknown` only represents numbers"],
+    "answer": 1,
+    "explanation": "Both accept any value, but `unknown` is type-safe: TypeScript forces you to validate or narrow the type before accessing properties or calling methods."
+  },
+  {
+    "topic": "Deployment & Hosting",
+    "q": "What is the benefit of deploying static assets and edge-cached responses via a CDN (Content Delivery Network)?",
+    "options": ["It stores user passwords in plain text", "It serves cached content from geographically nearby edge nodes, reducing network latency and origin server load", "It replaces DNS resolution with MAC addresses", "It removes the need for HTML"],
+    "answer": 1,
+    "explanation": "CDNs cache content at distributed edge Points of Presence (PoPs) close to end users, cutting round-trip time and shielding origin servers from traffic spikes."
+  },
+  {
+    "topic": "Deployment & Hosting",
+    "q": "Why should secret API keys (like database passwords or Stripe secret keys) never carry a `NEXT_PUBLIC_` prefix in Next.js?",
+    "options": ["`NEXT_PUBLIC_` variables are deleted at build time", "`NEXT_PUBLIC_` variables are inlined into the client JavaScript bundle, exposing secrets to anyone inspecting browser source code", "`NEXT_PUBLIC_` variables only work in CSS files", "They cause 500 errors on localhost"],
+    "answer": 1,
+    "explanation": "Only non-sensitive public configuration should use `NEXT_PUBLIC_`; server secrets must stay in server-only environment variables accessed exclusively in server code."
+  },
+  {
+    "topic": "HTML",
+    "q": "What is the security risk of using `target='_blank'` on external links without `rel='noopener noreferrer'` (in older browsers) or why is `rel='noopener'` good practice?",
+    "options": ["It breaks CSS hover states", "It prevents the newly opened page from accessing `window.opener` to redirect the originating tab (reverse tabnabbing)", "It blocks HTTPS redirects", "It disables form submission"],
+    "answer": 1,
+    "explanation": "Setting `rel='noopener'` ensures the external tab cannot manipulate `window.opener.location` on the parent tab (modern browsers now imply `noopener`, though keeping it explicit is good practice)."
+  },
+  {
+    "topic": "JavaScript",
+    "q": "What does the Nullish Coalescing operator (`a ?? b`) do differently from logical OR (`a || b`)?",
+    "options": ["`??` falls back to `b` only when `a` is `null` or `undefined`, preserving valid falsy values like `0`, `''`, or `false`", "`??` treats `0` as missing and returns `b`", "`||` throws an error on strings", "They behave identically in all cases"],
+    "answer": 0,
+    "explanation": "`0 || 10` evaluates to `10` because `0` is falsy, whereas `0 ?? 10` evaluates to `0` because `0` is neither `null` nor `undefined`."
+  },
+  {
+    "topic": "Web Fundamentals",
+    "q": "How does HTTP/2 improve web page loading compared to HTTP/1.1?",
+    "options": ["It removes encryption entirely", "It supports multiplexing multiple concurrent streams over a single TCP connection, eliminating HTTP/1.1 head-of-line blocking", "It stores the entire website inside cookies", "It restricts responses to plain ASCII text"],
+    "answer": 1,
+    "explanation": "HTTP/2 multiplexes parallel request/response streams over one TCP connection and compresses headers (HPACK), avoiding HTTP/1.1's 6-connection-per-domain bottleneck."
+  },
+  {
+    "topic": "Web APIs & Integration",
+    "q": "In REST API design, what is the difference between `PUT` and `PATCH` when updating a resource?",
+    "options": ["`PUT` replaces the entire resource representation; `PATCH` applies a partial update to specific fields", "`PATCH` deletes the resource before recreating it; `PUT` is read-only", "`PUT` cannot accept JSON bodies", "`PATCH` is always cached by CDNs"],
+    "answer": 0,
+    "explanation": "`PUT` sends a complete replacement payload for the target resource, while `PATCH` sends only the fields or instructions describing the partial change."
+  }
+]

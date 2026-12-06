@@ -1,0 +1,142 @@
+[
+  {
+    "topic": "Computer Networks",
+    "q": "Which network scope covers a single office building or university campus (e.g., Ethernet & Wi-Fi inside one building)?",
+    "options": ["LAN (Local Area Network)", "WAN (Wide Area Network)", "MAN (Metropolitan Area Network)", "PAN (Personal Area Network)"],
+    "answer": 0,
+    "explanation": "A LAN interconnects devices within a limited local area like a home, office, or campus; WANs span cities/countries (the Internet)."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "How does a Network Switch differ fundamentally from a legacy Hub?",
+    "options": ["A hub broadcasts every incoming frame out all ports; a switch learns MAC addresses and forwards frames only to the target port", "A switch works only on Wi-Fi", "A hub assigns public IPv4 addresses", "A switch converts fiber into Bluetooth"],
+    "answer": 0,
+    "explanation": "Hubs operate at Layer 1 (dumb repeaters sharing one collision domain), while Layer 2 switches inspect destination MACs to send traffic selectively."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "What is the primary job of a Router?",
+    "options": ["Storing HTML web pages", "Forwarding IP packets between different networks/subnets (e.g., connecting your home LAN to your ISP)", "Displaying CSS styles", "Cooling down server CPUs"],
+    "answer": 1,
+    "explanation": "Routers operate at Layer 3 (Network), inspecting destination IP addresses and consulting routing tables to connect distinct subnets."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "What is the loopback IPv4 address used by a computer to refer to itself (`localhost`)?",
+    "options": ["192.168.1.1", "127.0.0.1", "8.8.8.8", "0.0.0.0"],
+    "answer": 1,
+    "explanation": "`127.0.0.1` (and the `127.0.0.0/8` range, `::1` in IPv6) routes packets directly back inside the host's own network stack without touching a NIC."
+  },
+  {
+    "topic": "Network Layer",
+    "q": "How many octets (bytes) and total bits make up a standard IPv4 address like `192.168.1.10`?",
+    "options": ["2 octets (16 bits)", "4 octets (32 bits)", "6 octets (48 bits)", "16 octets (128 bits)"],
+    "answer": 1,
+    "explanation": "Each of the 4 decimal numbers ranges 0–255 (8 bits), totaling 4 × 8 = 32 bits."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "What does DNS (Domain Name System) do when you type `hec.gov.pk` in your browser?",
+    "options": ["Encrypts your keyboard strokes", "Translates the human-readable domain name into its numeric IP address", "Compresses images on the page", "Installs browser extensions"],
+    "answer": 1,
+    "explanation": "DNS acts as the Internet's phonebook, resolving hostnames like `hec.gov.pk` into routable IPv4/IPv6 addresses."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "What is the main difference between HTTP and HTTPS?",
+    "options": ["HTTPS runs over TLS/SSL to encrypt data in transit and authenticate the server", "HTTP is only for mobile phones", "HTTPS deletes browser cookies", "HTTP uses port 443"],
+    "answer": 0,
+    "explanation": "HTTP sends data in plaintext (port 80); HTTPS wraps HTTP inside TLS encryption (port 443) so eavesdroppers cannot read or tamper with traffic."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "Which protocol automatically assigns an IP address, subnet mask, and default gateway to your laptop when you join Wi-Fi?",
+    "options": ["SMTP", "DHCP", "FTP", "SSH"],
+    "answer": 1,
+    "explanation": "Dynamic Host Configuration Protocol (DHCP) leases IP configurations automatically so users don't have to type static IPs manually."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "Compare TCP vs UDP in one sentence:",
+    "options": ["TCP is connection-oriented and reliable (guarantees ordered delivery); UDP is connectionless and fast with no delivery guarantees", "UDP is always slower than TCP", "TCP works only on Ethernet cables", "UDP requires a 3-way handshake"],
+    "answer": 0,
+    "explanation": "TCP ensures ordered, error-checked delivery (web/files/email), while UDP trades reliability for minimal latency (voice/video/gaming/DNS)."
+  },
+  {
+    "topic": "Transport Layer",
+    "q": "Which protocol and port is used for secure remote terminal login to a Linux cloud server?",
+    "options": ["Telnet (Port 23)", "SSH (Port 22)", "FTP (Port 21)", "HTTP (Port 80)"],
+    "answer": 1,
+    "explanation": "SSH (Secure Shell, port 22) encrypts remote terminal sessions and keys, replacing insecure plaintext Telnet."
+  },
+  {
+    "topic": "Data Communication",
+    "q": "What is the difference between Bandwidth and Latency?",
+    "options": ["Bandwidth is maximum data capacity per second (Mbps/Gbps); Latency is the delay (ms) for a packet to travel source to destination", "Latency is measured in Mbps", "Bandwidth is how long one ping takes", "They are identical"],
+    "answer": 0,
+    "explanation": "Think of a highway: bandwidth is the number of lanes (throughput capacity), while latency is the travel time from A to B."
+  },
+  {
+    "topic": "Data Communication",
+    "q": "In Half-Duplex vs Full-Duplex communication, which example represents Full-Duplex?",
+    "options": ["Walkie-talkie (one person speaks at a time)", "Telephone call or switched Ethernet (both sides send and receive simultaneously)", "Broadcast FM radio (one-way only)", "Newspaper printing"],
+    "answer": 1,
+    "explanation": "Simplex = one-way (radio); Half-Duplex = both ways, one at a time (walkie-talkie); Full-Duplex = both ways simultaneously."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "Using Gmail, Google Docs, or Canva directly in a browser is an example of which cloud service model?",
+    "options": ["IaaS (Infrastructure as a Service)", "PaaS (Platform as a Service)", "SaaS (Software as a Service)", "On-Premises Bare Metal"],
+    "answer": 2,
+    "explanation": "SaaS delivers complete ready-to-use applications over the internet without the user managing servers, OS, or runtime."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "Renting raw virtual servers, storage disks, and virtual networks (like AWS EC2 or Azure VMs) where you manage the OS is an example of:",
+    "options": ["IaaS (Infrastructure as a Service)", "SaaS (Software as a Service)", "FaaS only", "CDN"],
+    "answer": 0,
+    "explanation": "IaaS provides fundamental compute/storage/network building blocks while you administer the OS, middleware, and apps."
+  },
+  {
+    "topic": "Cloud Computing",
+    "q": "What does 'Elasticity' mean in cloud computing?",
+    "options": ["Physical cables stretching across rooms", "Automatically scaling compute resources up during traffic spikes and back down when demand drops", "Encrypting hard drives", "Converting SQL into CSV"],
+    "answer": 1,
+    "explanation": "Cloud elasticity matches provisioned capacity to live demand dynamically so you neither crash on peaks nor pay for idle servers."
+  },
+  {
+    "topic": "Data Link Layer",
+    "q": "How is a MAC address different from an IP address?",
+    "options": ["A MAC address is a permanent 48-bit physical NIC identifier used on a local link; an IP address is a logical 32/128-bit address that changes when you switch networks", "IP addresses are burned into hardware forever", "MAC addresses route across the global Internet", "They have the same 32-bit format"],
+    "answer": 0,
+    "explanation": "Your laptop keeps its hardware MAC address across cafes, while its IP address changes per network."
+  },
+  {
+    "topic": "Wireless Networks",
+    "q": "What does SSID stand for in Wi-Fi networking?",
+    "options": ["Secure Socket ID", "Service Set Identifier (the public/hidden name of a Wi-Fi network)", "System Subnet IP", "Serial Signal Device"],
+    "answer": 1,
+    "explanation": "The SSID is the human-readable wireless network name your phone/laptop displays when scanning Wi-Fi."
+  },
+  {
+    "topic": "Network Security (Networks Perspective)",
+    "q": "What does a VPN (Virtual Private Network) do when you use untrusted public cafe Wi-Fi?",
+    "options": ["Increases raw ISP fiber speed above plan limits", "Creates an encrypted tunnel between your device and a VPN server so local Wi-Fi eavesdroppers cannot read your traffic", "Deletes all browser history automatically", "Replaces RAM with SSD"],
+    "answer": 1,
+    "explanation": "VPNs encrypt packets from your device to the VPN endpoint, shielding traffic on untrusted local networks and masking your client IP."
+  },
+  {
+    "topic": "Computer Networks",
+    "q": "In a `Star` network topology (like modern home/office Ethernet connected to a central switch), what happens if ONE workstation cable breaks?",
+    "options": ["The entire network shuts down", "Only that single workstation loses connectivity; all other devices continue working normally", "All routers reset to factory defaults", "Broadcast storms double"],
+    "answer": 1,
+    "explanation": "Star topology isolates individual spoke failures, though the central switch itself is a single point of failure."
+  },
+  {
+    "topic": "Application Layer",
+    "q": "In a URL like `https://nsct.hec.gov.pk:443/syllabus?area=dsa`, what is `/syllabus` called?",
+    "options": ["Protocol / Scheme", "Domain / Hostname", "Path", "Query String"],
+    "answer": 2,
+    "explanation": "`https` = scheme, `nsct.hec.gov.pk` = host, `443` = port, `/syllabus` = path, `?area=dsa` = query string."
+  }
+]

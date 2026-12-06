@@ -1,0 +1,3245 @@
+{
+  "id": "db",
+  "name": "Database Systems",
+  "short": "Databases",
+  "phase": 1,
+  "weightage": 10,
+  "accent": "#AE6A54",
+  "softBg": "#F8EAE4",
+  "borderTint": "#E9CEC3",
+  "icon": "database",
+  "type": "mcq",
+  "desc": "Relational algebra, SQL & window functions, normalization, ACID/2PL/MVCC concurrency, ARIES recovery, B+ trees, NoSQL & OLAP.",
+  "mcqCount": 228,
+  "cardCount": 0,
+  "promptCount": 0,
+  "totalCount": 228,
+  "questions": [
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "What is wrong with this SQL query intended to find departments with average salary above 80,000?",
+      "options": [
+        "`GROUP BY` must come before `FROM`",
+        "Aggregate functions like `AVG(salary)` cannot be used in `WHERE`—use `HAVING AVG(salary) > 80000` after `GROUP BY`",
+        "`AVG` requires `DISTINCT`",
+        "Column `dept_id` cannot be selected"
+      ],
+      "answer": 1,
+      "explanation": "`WHERE` filters individual rows before grouping; `HAVING` filters grouped aggregates after `GROUP BY`.",
+      "code": {
+        "language": "sql",
+        "code": "SELECT dept_id, AVG(salary)\nFROM employees\nWHERE AVG(salary) > 80000\nGROUP BY dept_id;"
+      },
+      "n": 1,
+      "id": "db-1"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "Given table `students(id, score)` with rows `(1, 90), (2, NULL), (3, 70)`, what does this query return?",
+      "options": [
+        "3, 3",
+        "3, 2",
+        "2, 2",
+        "2, 3"
+      ],
+      "answer": 1,
+      "explanation": "`COUNT(*)` counts all 3 rows, whereas `COUNT(score)` ignores `NULL` values and returns `2`.",
+      "code": {
+        "language": "sql",
+        "code": "SELECT COUNT(*), COUNT(score) FROM students;"
+      },
+      "n": 2,
+      "id": "db-2"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "For salaries `[100, 100, 80]` in one department, what ranks does `DENSE_RANK()` assign?",
+      "options": [
+        "1, 1, 3",
+        "1, 2, 3",
+        "1, 1, 2",
+        "1, 2, 2"
+      ],
+      "answer": 2,
+      "explanation": "Tied top salaries both get `1`, and `DENSE_RANK()` assigns the next distinct value `2` without leaving a gap.",
+      "code": {
+        "language": "sql",
+        "code": "SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\nFROM emp;"
+      },
+      "n": 3,
+      "id": "db-3"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "Why does this `LEFT JOIN` query silently exclude customers who placed zero orders?",
+      "options": [
+        "`LEFT JOIN` always drops NULL rows",
+        "The `WHERE o.status = 'paid'` filter discards NULL-padded rows; move `o.status = 'paid'` into the `ON` clause",
+        "`o.id` cannot be selected",
+        "`customers` needs a `GROUP BY`"
+      ],
+      "answer": 1,
+      "explanation": "Unmatched left rows have `o.status = NULL`, so `WHERE o.status = 'paid'` filters them out unless placed inside `LEFT JOIN ... ON ... AND o.status = 'paid'`.",
+      "code": {
+        "language": "sql",
+        "code": "SELECT c.name, o.id\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nWHERE o.status = 'paid';"
+      },
+      "n": 4,
+      "id": "db-4"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "If table `A` has `4` rows and table `B` has `5` rows, how many rows does this query return?",
+      "options": [
+        "4",
+        "5",
+        "9",
+        "20"
+      ],
+      "answer": 3,
+      "explanation": "`CROSS JOIN` computes the Cartesian product: `4 × 5 = 20` rows.",
+      "code": {
+        "language": "sql",
+        "code": "SELECT * FROM A CROSS JOIN B;"
+      },
+      "n": 5,
+      "id": "db-5"
+    },
+    {
+      "topic": "Query Optimization",
+      "q": "With composite index `idx_orders(status, created_at)`, which query uses the index most effectively via the Leftmost Prefix Rule?",
+      "options": [
+        "`WHERE YEAR(created_at) = 2026`",
+        "`WHERE created_at >= '2026-01-01'`",
+        "`WHERE status = 'paid' AND created_at >= '2026-01-01'`",
+        "`WHERE status LIKE '%paid'`"
+      ],
+      "answer": 2,
+      "explanation": "Leading with exact equality on `status` followed by range on `created_at` matches the `(status, created_at)` leftmost B+ tree order cleanly.",
+      "code": {
+        "language": "sql",
+        "code": "CREATE INDEX idx_orders ON orders (status, created_at);"
+      },
+      "n": 6,
+      "id": "db-6"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Which SQL pattern safely prevents two simultaneous checkouts from overselling the last item (`stock = 1`)?",
+      "options": [
+        "Reading `stock` in JS first, then updating without `WHERE stock > 0`",
+        "Atomic conditional `UPDATE ... WHERE stock > 0` checking affected row count",
+        "Using `READ UNCOMMITTED` isolation",
+        "Disabling primary keys"
+      ],
+      "answer": 1,
+      "explanation": "Combining the `stock > 0` guard directly inside the atomic `UPDATE` lets the database lock the row and reject the second request (`0` rows updated).",
+      "code": {
+        "language": "sql",
+        "code": "UPDATE inventory\nSET stock = stock - 1\nWHERE product_id = 42 AND stock > 0\nRETURNING stock;"
+      },
+      "n": 7,
+      "id": "db-7"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "If `sub_t` contains values `(1, 2, NULL)`, what does `WHERE id NOT IN (SELECT val FROM sub_t)` return?",
+      "options": [
+        "All rows except 1 and 2",
+        "0 rows (empty set!), because `id != NULL` evaluates to UNKNOWN",
+        "Only rows where id is NULL",
+        "A syntax error"
+      ],
+      "answer": 1,
+      "explanation": "`x NOT IN (1, 2, NULL)` expands to `x != 1 AND x != 2 AND x != NULL`, which is never TRUE (`UNKNOWN`), returning zero rows! Prefer `NOT EXISTS`.",
+      "code": {
+        "language": "sql",
+        "code": "SELECT id FROM users WHERE id NOT IN (SELECT val FROM sub_t);"
+      },
+      "n": 8,
+      "id": "db-8"
+    },
+    {
+      "topic": "Introduction to Database Systems",
+      "q": "A database is best defined as:",
+      "options": [
+        "A collection of isolated files",
+        "A collection of interrelated data",
+        "A programming system",
+        "A storage device"
+      ],
+      "answer": 1,
+      "explanation": "A database is an organised collection of interrelated data that can be accessed, managed and updated efficiently.",
+      "n": 9,
+      "id": "db-9"
+    },
+    {
+      "topic": "Introduction to Database Systems",
+      "q": "DBMS stands for:",
+      "options": [
+        "Data Base Machine Service",
+        "Data Business Management System",
+        "Data Base Management System",
+        "None"
+      ],
+      "answer": 2,
+      "explanation": "DBMS stands for Data Base Management System, the software that creates, manages and controls access to a database.",
+      "n": 10,
+      "id": "db-10"
+    },
+    {
+      "topic": "Introduction to Database Systems",
+      "q": "Which is NOT an advantage of DBMS?",
+      "options": [
+        "Data redundancy control",
+        "Improved data sharing",
+        "High redundancy",
+        "Improved security"
+      ],
+      "answer": 2,
+      "explanation": "DBMS reduces redundancy; high redundancy is a disadvantage of file systems, not an advantage of a DBMS.",
+      "n": 11,
+      "id": "db-11"
+    },
+    {
+      "topic": "Introduction to Database Systems",
+      "q": "The person responsible for database management is:",
+      "options": [
+        "System Analyst",
+        "Database Administrator",
+        "End User",
+        "Programmer"
+      ],
+      "answer": 1,
+      "explanation": "The Database Administrator (DBA) is the person responsible for defining, managing and securing the database.",
+      "n": 12,
+      "id": "db-12"
+    },
+    {
+      "topic": "Introduction to Database Systems",
+      "q": "Data Independence means:",
+      "options": [
+        "Data is independent of hardware",
+        "Application programs independent of data structure",
+        "Query independent of SQL",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Data independence means application programs do not depend on the physical or logical structure of the data, so changes do not break programs.",
+      "n": 13,
+      "id": "db-13"
+    },
+    {
+      "topic": "Introduction to Database Systems",
+      "q": "Which user interacts with DBMS using DML?",
+      "options": [
+        "End users",
+        "Application programmers",
+        "DBA",
+        "Admin"
+      ],
+      "answer": 1,
+      "explanation": "Application programmers use DML (Data Manipulation Language) commands to query and update data from within their programs.",
+      "n": 14,
+      "id": "db-14"
+    },
+    {
+      "topic": "Introduction to Database Systems",
+      "q": "Which of the following is NOT a DBMS function?",
+      "options": [
+        "Query processing",
+        "Data recovery",
+        "Backup handling",
+        "Compiling source code"
+      ],
+      "answer": 3,
+      "explanation": "Compiling source code is the job of a compiler; DBMS functions are data definition, manipulation, storage and security, not compilation.",
+      "n": 15,
+      "id": "db-15"
+    },
+    {
+      "topic": "Introduction to Database Systems",
+      "q": "Metadata refers to:",
+      "options": [
+        "User data",
+        "Data about data",
+        "Backup data",
+        "Volatile data"
+      ],
+      "answer": 1,
+      "explanation": "Metadata is data about data: the schema, definitions, constraints and descriptions stored in the data dictionary.",
+      "n": 16,
+      "id": "db-16"
+    },
+    {
+      "topic": "Introduction to Database Systems",
+      "q": "Main goal of DBMS is to:",
+      "options": [
+        "Increase redundancy",
+        "Control data redundancy",
+        "Harm data consistency",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "The main goal of a DBMS is to control redundancy (and inconsistency) by centralising shared data.",
+      "n": 17,
+      "id": "db-17"
+    },
+    {
+      "topic": "Introduction to Database Systems",
+      "q": "A snapshot of a database at a particular time is called:",
+      "options": [
+        "Schema",
+        "Instance",
+        "Table",
+        "Entity"
+      ],
+      "answer": 1,
+      "explanation": "An instance is the actual data stored in the database at a particular moment in time (a snapshot).",
+      "n": 18,
+      "id": "db-18"
+    },
+    {
+      "topic": "Database System Architecture",
+      "q": "The architecture with three levels is known as:",
+      "options": [
+        "Hierarchical Architecture",
+        "Three-tier Architecture",
+        "ANSI/SPARC Architecture",
+        "Flat Architecture"
+      ],
+      "answer": 2,
+      "explanation": "The three-level architecture of external, conceptual and internal schemas is the ANSI/SPARC architecture.",
+      "n": 19,
+      "id": "db-19"
+    },
+    {
+      "topic": "Database System Architecture",
+      "q": "The External Level describes:",
+      "options": [
+        "Physical storage of data",
+        "How users view data",
+        "How DBMS stores metadata",
+        "Network-level architecture"
+      ],
+      "answer": 1,
+      "explanation": "The external (view) level describes how individual users/groups see the data, hiding the rest of the database.",
+      "n": 20,
+      "id": "db-20"
+    },
+    {
+      "topic": "Database System Architecture",
+      "q": "Which level describes how data is stored internally?",
+      "options": [
+        "External",
+        "Internal",
+        "Conceptual",
+        "Logical"
+      ],
+      "answer": 1,
+      "explanation": "The internal (physical) level describes how data is actually stored, including storage structures and access paths.",
+      "n": 21,
+      "id": "db-21"
+    },
+    {
+      "topic": "Database System Architecture",
+      "q": "Conceptual Level deals with:",
+      "options": [
+        "Storage details",
+        "User views",
+        "Entire logical structure",
+        "Operating system instructions"
+      ],
+      "answer": 2,
+      "explanation": "The conceptual level describes the entire logical structure of the database for the whole organisation.",
+      "n": 22,
+      "id": "db-22"
+    },
+    {
+      "topic": "Database System Architecture",
+      "q": "Mapping between conceptual and internal levels is called:",
+      "options": [
+        "External mapping",
+        "Conceptual mapping",
+        "Logical–physical mapping",
+        "Data indexing"
+      ],
+      "answer": 2,
+      "explanation": "Mapping the conceptual schema to the internal schema is the logical-physical (logical-internal) mapping.",
+      "n": 23,
+      "id": "db-23"
+    },
+    {
+      "topic": "Database System Architecture",
+      "q": "Which architecture reduces redundancy and increases security?",
+      "options": [
+        "File processing system",
+        "Flat system",
+        "DBMS three-level architecture",
+        "Network architecture"
+      ],
+      "answer": 2,
+      "explanation": "The DBMS three-level architecture increases security and reduces redundancy by separating user views and centralising the conceptual schema.",
+      "n": 24,
+      "id": "db-24"
+    },
+    {
+      "topic": "Database System Architecture",
+      "q": "Physical data independence is between:",
+      "options": [
+        "External and conceptual levels",
+        "Conceptual and internal levels",
+        "User level and OS",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Physical data independence is achieved by the mapping between the conceptual and internal levels, so storage changes do not affect the logical schema.",
+      "n": 25,
+      "id": "db-25"
+    },
+    {
+      "topic": "Database System Architecture",
+      "q": "External schemas represent:",
+      "options": [
+        "Different user views",
+        "Global database view",
+        "Storage mechanism",
+        "Indexing structure"
+      ],
+      "answer": 0,
+      "explanation": "External schemas (views) represent different user views of the same underlying data.",
+      "n": 26,
+      "id": "db-26"
+    },
+    {
+      "topic": "Database System Architecture",
+      "q": "Internal schema describes:",
+      "options": [
+        "Data constraints",
+        "User interfaces",
+        "Data storage and access paths",
+        "Entity relationships"
+      ],
+      "answer": 2,
+      "explanation": "The internal schema describes data storage, file organisation and access paths.",
+      "n": 27,
+      "id": "db-27"
+    },
+    {
+      "topic": "Database System Architecture",
+      "q": "ANSI/SPARC architecture was developed to:",
+      "options": [
+        "Increase hardware dependency",
+        "Simplify coding",
+        "Separate user views from physical storage",
+        "Remove database schemas"
+      ],
+      "answer": 2,
+      "explanation": "The ANSI/SPARC architecture separates user views from physical storage to provide data independence.",
+      "n": 28,
+      "id": "db-28"
+    },
+    {
+      "topic": "Data Models",
+      "q": "Which of the following is NOT a type of data model?",
+      "options": [
+        "Relational model",
+        "Network model",
+        "Hierarchical model",
+        "HTML model"
+      ],
+      "answer": 3,
+      "explanation": "HTML is a markup language, not a database data model; data models include relational, hierarchical, network and object models.",
+      "n": 29,
+      "id": "db-29"
+    },
+    {
+      "topic": "Data Models",
+      "q": "Which data model uses parent–child relationships?",
+      "options": [
+        "Network model",
+        "Relational model",
+        "Hierarchical model",
+        "Object model"
+      ],
+      "answer": 2,
+      "explanation": "The hierarchical model organises data as a tree of parent-child (one-to-many) relationships.",
+      "n": 30,
+      "id": "db-30"
+    },
+    {
+      "topic": "Data Models",
+      "q": "In which model are data stored in tables?",
+      "options": [
+        "Relational",
+        "Object-oriented",
+        "Network",
+        "Hierarchical"
+      ],
+      "answer": 0,
+      "explanation": "In the relational model data is stored in relations (tables) of rows and columns.",
+      "n": 31,
+      "id": "db-31"
+    },
+    {
+      "topic": "Data Models",
+      "q": "Which model represents data as collection of records?",
+      "options": [
+        "Relational",
+        "Record-based",
+        "Object-based",
+        "XML-based"
+      ],
+      "answer": 1,
+      "explanation": "Record-based models represent data as fixed-format records (relational, network, hierarchical).",
+      "n": 32,
+      "id": "db-32"
+    },
+    {
+      "topic": "Data Models",
+      "q": "ER model describes data in terms of:",
+      "options": [
+        "Entities and relationships",
+        "Tables",
+        "Objects and classes",
+        "Hierarchies"
+      ],
+      "answer": 0,
+      "explanation": "The ER model describes data through entities, their attributes and the relationships between entities.",
+      "n": 33,
+      "id": "db-33"
+    },
+    {
+      "topic": "Data Models",
+      "q": "Which model allows many-to-many relationships directly?",
+      "options": [
+        "Hierarchical",
+        "Network",
+        "Relational",
+        "File system"
+      ],
+      "answer": 1,
+      "explanation": "A network dataset model supports many-to-many relationships directly via sets/pointers, unlike a strict hierarchy.",
+      "n": 34,
+      "id": "db-34"
+    },
+    {
+      "topic": "Data Models",
+      "q": "A tuple in the relational model is a:",
+      "options": [
+        "Column",
+        "Row",
+        "Table",
+        "Schema"
+      ],
+      "answer": 1,
+      "explanation": "A tuple is a row/record of a relation.",
+      "n": 35,
+      "id": "db-35"
+    },
+    {
+      "topic": "Data Models",
+      "q": "Attributes describe the:",
+      "options": [
+        "Characteristics of an entity",
+        "Relationship set",
+        "Database instance",
+        "File structure"
+      ],
+      "answer": 0,
+      "explanation": "Attributes describe the characteristics/properties of an entity (its columns).",
+      "n": 36,
+      "id": "db-36"
+    },
+    {
+      "topic": "Data Models",
+      "q": "A domain in relational model means:",
+      "options": [
+        "The range of values",
+        "The table name",
+        "DB location",
+        "Primary key"
+      ],
+      "answer": 0,
+      "explanation": "A domain is the pool/range of legal values that an attribute can take.",
+      "n": 37,
+      "id": "db-37"
+    },
+    {
+      "topic": "Data Models",
+      "q": "Record-based models do NOT include:",
+      "options": [
+        "Relational",
+        "Network",
+        "Hierarchical",
+        "ER model"
+      ],
+      "answer": 3,
+      "explanation": "The ER model is semantic/conceptual, not record-based; record-based models are relational, network and hierarchical.",
+      "n": 38,
+      "id": "db-38"
+    },
+    {
+      "topic": "Relational Database Concepts",
+      "q": "A relation in relational database is a:",
+      "options": [
+        "File",
+        "Table",
+        "Attribute",
+        "Diagram"
+      ],
+      "answer": 1,
+      "explanation": "A relation is a table of rows and columns.",
+      "n": 39,
+      "id": "db-39"
+    },
+    {
+      "topic": "Relational Database Concepts",
+      "q": "A column in a relation is called:",
+      "options": [
+        "Tuple",
+        "Attribute",
+        "Relation",
+        "Key"
+      ],
+      "answer": 1,
+      "explanation": "A column of a relation is an attribute (field).",
+      "n": 40,
+      "id": "db-40"
+    },
+    {
+      "topic": "Relational Database Concepts",
+      "q": "A row in a relation is called:",
+      "options": [
+        "Attribute",
+        "Tuple",
+        "Domain",
+        "File"
+      ],
+      "answer": 1,
+      "explanation": "A row of a relation is a tuple (record).",
+      "n": 41,
+      "id": "db-41"
+    },
+    {
+      "topic": "Relational Database Concepts",
+      "q": "Primary key must be:",
+      "options": [
+        "Unique and not null",
+        "Unique but null allowed",
+        "Non-unique",
+        "Optional"
+      ],
+      "answer": 0,
+      "explanation": "A primary key must be unique for every row and cannot be NULL.",
+      "n": 42,
+      "id": "db-42"
+    },
+    {
+      "topic": "Relational Database Concepts",
+      "q": "Foreign key is used to:",
+      "options": [
+        "Delete records",
+        "Link two relations",
+        "Create views",
+        "Rename tables"
+      ],
+      "answer": 1,
+      "explanation": "A foreign key references a primary key in another relation to link the two relations.",
+      "n": 43,
+      "id": "db-43"
+    },
+    {
+      "topic": "Relational Database Concepts",
+      "q": "A relation must have:",
+      "options": [
+        "Only one tuple",
+        "Unique tuples",
+        "Duplicate tuples",
+        "Only numeric attributes"
+      ],
+      "answer": 1,
+      "explanation": "A relation must have no duplicate tuples (rows are unique).",
+      "n": 44,
+      "id": "db-44"
+    },
+    {
+      "topic": "Relational Database Concepts",
+      "q": "Cardinality of a relation means:",
+      "options": [
+        "Number of columns",
+        "Number of rows",
+        "Data type",
+        "Domain"
+      ],
+      "answer": 1,
+      "explanation": "Cardinality of a relation is the number of tuples (rows) it contains.",
+      "n": 45,
+      "id": "db-45"
+    },
+    {
+      "topic": "Relational Database Concepts",
+      "q": "Degree of a relation means:",
+      "options": [
+        "Number of attributes",
+        "Number of keys",
+        "Number of rows",
+        "Number of tables"
+      ],
+      "answer": 0,
+      "explanation": "Degree of a relation is the number of attributes (columns) it contains.",
+      "n": 46,
+      "id": "db-46"
+    },
+    {
+      "topic": "Relational Database Concepts",
+      "q": "Candidate key is:",
+      "options": [
+        "A super key with no extra attribute",
+        "A key that is always foreign",
+        "A duplicate key",
+        "A null key"
+      ],
+      "answer": 0,
+      "explanation": "A candidate key is a minimal super key: it uniquely identifies rows and has no redundant attribute.",
+      "n": 47,
+      "id": "db-47"
+    },
+    {
+      "topic": "Relational Database Concepts",
+      "q": "Referential integrity ensures:",
+      "options": [
+        "Foreign key values must match primary key values",
+        "Unique values only",
+        "Data redundancy",
+        "Data duplication"
+      ],
+      "answer": 0,
+      "explanation": "Referential integrity requires every foreign-key value to match an existing primary-key value (or be NULL).",
+      "n": 48,
+      "id": "db-48"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "Relational Algebra is a:",
+      "options": [
+        "Non-procedural query language",
+        "Procedural query language",
+        "Functional language",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Relational algebra is a procedural query language: it specifies the operations and order to retrieve data.",
+      "n": 49,
+      "id": "db-49"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "The SELECT operation in Relational Algebra is used to:",
+      "options": [
+        "Choose columns",
+        "Choose rows",
+        "Join tables",
+        "Delete tables"
+      ],
+      "answer": 1,
+      "explanation": "The SELECT (sigma) operation chooses rows that satisfy a condition.",
+      "n": 50,
+      "id": "db-50"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "The PROJECT operation selects:",
+      "options": [
+        "Rows",
+        "Columns",
+        "Relations",
+        "Keys"
+      ],
+      "answer": 1,
+      "explanation": "The PROJECT (pi) operation selects a subset of columns and removes duplicates.",
+      "n": 51,
+      "id": "db-51"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "Which symbol represents JOIN?",
+      "options": [
+        "×",
+        "⋈",
+        "∪",
+        "–"
+      ],
+      "answer": 1,
+      "explanation": "The JOIN symbol is the bowtie (join) symbol, combining related tuples from two relations.",
+      "n": 52,
+      "id": "db-52"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "Union is allowed only when relations are:",
+      "options": [
+        "Union-compatible",
+        "Key-compatible",
+        "Index-compatible",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Union requires union-compatible relations: same number of attributes and compatible domains.",
+      "n": 53,
+      "id": "db-53"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "Cartesian Product results in:",
+      "options": [
+        "Only unique tuples",
+        "All combinations of tuples",
+        "Only matching tuples",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "The Cartesian product pairs every tuple of one relation with every tuple of the other.",
+      "n": 54,
+      "id": "db-54"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "Relational Calculus is a:",
+      "options": [
+        "Procedural language",
+        "Non-procedural language",
+        "Hardware language",
+        "Application language"
+      ],
+      "answer": 1,
+      "explanation": "Relational calculus is a non-procedural (declarative) language: it states what to retrieve, not how.",
+      "n": 55,
+      "id": "db-55"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "Tuple Relational Calculus uses:",
+      "options": [
+        "Tuples",
+        "Domains",
+        "SQL",
+        "Keys"
+      ],
+      "answer": 0,
+      "explanation": "Tuple relational calculus uses tuple variables to describe the desired result.",
+      "n": 56,
+      "id": "db-56"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "Domain Relational Calculus uses:",
+      "options": [
+        "Attributes and domains",
+        "Tuples",
+        "SQL views",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Domain relational calculus uses individual attributes/domain variables rather than whole tuples.",
+      "n": 57,
+      "id": "db-57"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "σ operation in relational algebra denotes:",
+      "options": [
+        "Projection",
+        "Selection",
+        "Join",
+        "Rename"
+      ],
+      "answer": 1,
+      "explanation": "Sigma denotes the selection operation in relational algebra.",
+      "n": 58,
+      "id": "db-58"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "SQL stands for:",
+      "options": [
+        "Simple Query Language",
+        "Structured Query Language",
+        "Standard Query Listing",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "SQL stands for Structured Query Language.",
+      "n": 59,
+      "id": "db-59"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "Which command is used to retrieve data?",
+      "options": [
+        "INSERT",
+        "SELECT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "answer": 1,
+      "explanation": "The SELECT statement retrieves data from tables.",
+      "n": 60,
+      "id": "db-60"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "DDL command among the following is:",
+      "options": [
+        "SELECT",
+        "INSERT",
+        "CREATE",
+        "UPDATE"
+      ],
+      "answer": 2,
+      "explanation": "CREATE is a DDL command: it defines new database objects such as tables.",
+      "n": 61,
+      "id": "db-61"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "Which clause filters rows in SQL?",
+      "options": [
+        "FROM",
+        "WHERE",
+        "GROUP BY",
+        "HAVING"
+      ],
+      "answer": 1,
+      "explanation": "The WHERE clause filters which rows are returned.",
+      "n": 62,
+      "id": "db-62"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "To sort results, SQL uses:",
+      "options": [
+        "SORT BY",
+        "ORDER BY",
+        "GROUP BY",
+        "FILTER BY"
+      ],
+      "answer": 1,
+      "explanation": "ORDER BY sorts the query results by one or more columns.",
+      "n": 63,
+      "id": "db-63"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "LIKE operator is used for:",
+      "options": [
+        "Exact match",
+        "Pattern matching",
+        "Sorting",
+        "Joining"
+      ],
+      "answer": 1,
+      "explanation": "LIKE performs pattern matching with wildcards such as % and _.",
+      "n": 64,
+      "id": "db-64"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "Which operator is used to combine rows of two queries?",
+      "options": [
+        "JOIN",
+        "UNION",
+        "INTERSECT",
+        "MINUS"
+      ],
+      "answer": 1,
+      "explanation": "UNION combines the row sets of two compatible queries and removes duplicates.",
+      "n": 65,
+      "id": "db-65"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "Primary Key constraint ensures:",
+      "options": [
+        "NULL values",
+        "Unique and NOT NULL",
+        "Duplicate allowed",
+        "Only character values"
+      ],
+      "answer": 1,
+      "explanation": "A primary-key constraint enforces uniqueness and NOT NULL for the key column(s).",
+      "n": 66,
+      "id": "db-66"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "To remove a table permanently:",
+      "options": [
+        "DELETE",
+        "DROP",
+        "TRUNCATE",
+        "REMOVE"
+      ],
+      "answer": 1,
+      "explanation": "DROP removes a table and its data permanently from the database.",
+      "n": 67,
+      "id": "db-67"
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "COUNT(*) is used to:",
+      "options": [
+        "Count columns",
+        "Count rows",
+        "Multiply values",
+        "Add values"
+      ],
+      "answer": 1,
+      "explanation": "COUNT(*) counts the number of rows in a result set.",
+      "n": 68,
+      "id": "db-68"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "A VIEW in SQL is a:",
+      "options": [
+        "Physical table",
+        "Virtual table",
+        "Key",
+        "Function"
+      ],
+      "answer": 1,
+      "explanation": "A view is a virtual table defined by a stored query; it holds no data of its own.",
+      "n": 69,
+      "id": "db-69"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "The JOIN that returns only matching rows is:",
+      "options": [
+        "LEFT JOIN",
+        "FULL JOIN",
+        "INNER JOIN",
+        "RIGHT JOIN"
+      ],
+      "answer": 2,
+      "explanation": "INNER JOIN returns only the rows that have matching values in both tables.",
+      "n": 70,
+      "id": "db-70"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "Aggregate functions include:",
+      "options": [
+        "SUM, AVG, MAX",
+        "INSERT, UPDATE",
+        "JOIN, UNION",
+        "KEY, DOMAIN"
+      ],
+      "answer": 0,
+      "explanation": "SUM, AVG and MAX are aggregate functions that compute over groups of rows.",
+      "n": 71,
+      "id": "db-71"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "Subquery is also called:",
+      "options": [
+        "Child query",
+        "Nested query",
+        "Internal command",
+        "Macro"
+      ],
+      "answer": 1,
+      "explanation": "A subquery is a query nested inside another query.",
+      "n": 72,
+      "id": "db-72"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "DISTINCT keyword removes:",
+      "options": [
+        "Tables",
+        "Duplicate values",
+        "NULL values",
+        "Keys"
+      ],
+      "answer": 1,
+      "explanation": "DISTINCT eliminates duplicate rows/values from the result.",
+      "n": 73,
+      "id": "db-73"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "TRIGGER executes:",
+      "options": [
+        "Automatically on an event",
+        "Only manually",
+        "Only during server restart",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "A trigger is a procedural block that fires automatically in response to an event (INSERT/UPDATE/DELETE).",
+      "n": 74,
+      "id": "db-74"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "To combine rows based on a related column:",
+      "options": [
+        "INSERT",
+        "JOIN",
+        "CREATE",
+        "GRANT"
+      ],
+      "answer": 1,
+      "explanation": "JOIN combines rows from tables based on a related column between them.",
+      "n": 75,
+      "id": "db-75"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "HAVING works with:",
+      "options": [
+        "WHERE",
+        "GROUP BY",
+        "DELETE",
+        "CREATE"
+      ],
+      "answer": 1,
+      "explanation": "HAVING filters groups produced by GROUP BY (it applies to aggregates).",
+      "n": 76,
+      "id": "db-76"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "Stored Procedure is:",
+      "options": [
+        "Stored image",
+        "Precompiled set of SQL statements",
+        "A table",
+        "A trigger"
+      ],
+      "answer": 1,
+      "explanation": "A stored procedure is a precompiled set of SQL statements stored on the server and executed on demand.",
+      "n": 77,
+      "id": "db-77"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "ALTER TABLE is used to:",
+      "options": [
+        "Insert data",
+        "Modify table structure",
+        "Delete rows",
+        "Backup table"
+      ],
+      "answer": 1,
+      "explanation": "ALTER TABLE changes a table's structure (add/drop/modify columns or constraints).",
+      "n": 78,
+      "id": "db-78"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "Database design starts with:",
+      "options": [
+        "SQL coding",
+        "ER model",
+        "HTML forms",
+        "Backup scripts"
+      ],
+      "answer": 1,
+      "explanation": "Database design begins with the ER (entity-relationship) model to capture requirements conceptually.",
+      "n": 79,
+      "id": "db-79"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "Normalization removes:",
+      "options": [
+        "Keys",
+        "Redundancy",
+        "Relations",
+        "Attributes"
+      ],
+      "answer": 1,
+      "explanation": "Normalization removes redundancy and the update anomalies that redundancy causes.",
+      "n": 80,
+      "id": "db-80"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "1NF requires:",
+      "options": [
+        "No multi-valued attributes",
+        "No foreign keys",
+        "No joins",
+        "No tables"
+      ],
+      "answer": 0,
+      "explanation": "First Normal Form (1NF) requires atomic values: no multi-valued or repeating attributes.",
+      "n": 81,
+      "id": "db-81"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "A functional dependency is represented as:",
+      "options": [
+        "A → B",
+        "A = B",
+        "A × B",
+        "A ∪ B"
+      ],
+      "answer": 0,
+      "explanation": "A functional dependency A -> B means the value of A determines the value of B.",
+      "n": 82,
+      "id": "db-82"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "2NF removes:",
+      "options": [
+        "Full dependency",
+        "Partial dependency",
+        "Transitive dependency",
+        "Redundancy only"
+      ],
+      "answer": 1,
+      "explanation": "Second Normal Form (2NF) removes partial dependencies of non-key attributes on part of a composite key.",
+      "n": 83,
+      "id": "db-83"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "3NF removes:",
+      "options": [
+        "Partial dependency",
+        "Transitive dependency",
+        "Duplicate rows",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Third Normal Form (3NF) removes transitive dependencies (non-key attributes depending on other non-key attributes).",
+      "n": 84,
+      "id": "db-84"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "Primary key uniquely identifies:",
+      "options": [
+        "Columns",
+        "Rows",
+        "Tables",
+        "Files"
+      ],
+      "answer": 1,
+      "explanation": "A primary key uniquely identifies each row in a table.",
+      "n": 85,
+      "id": "db-85"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "ER diagram consists of:",
+      "options": [
+        "Entities and relationships",
+        "Keys only",
+        "Forms only",
+        "Joins only"
+      ],
+      "answer": 0,
+      "explanation": "An ER diagram consists of entities and the relationships between them.",
+      "n": 86,
+      "id": "db-86"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "A composite key is:",
+      "options": [
+        "One attribute only",
+        "More than one attribute",
+        "Always foreign",
+        "Always NULL"
+      ],
+      "answer": 1,
+      "explanation": "A composite key is a key made up of more than one attribute.",
+      "n": 87,
+      "id": "db-87"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "BCNF is a stronger version of:",
+      "options": [
+        "1NF",
+        "2NF",
+        "3NF",
+        "4NF"
+      ],
+      "answer": 2,
+      "explanation": "BCNF (Boyce-Codd Normal Form) is a stronger version of 3NF: every determinant must be a candidate key.",
+      "n": 88,
+      "id": "db-88"
+    },
+    {
+      "topic": "Transaction Management",
+      "q": "A transaction is a:",
+      "options": [
+        "Single SQL statement",
+        "Sequence of operations that form a logical unit",
+        "Backup process",
+        "File operation"
+      ],
+      "answer": 1,
+      "explanation": "A transaction is a sequence of operations that forms a single logical unit of work.",
+      "n": 89,
+      "id": "db-89"
+    },
+    {
+      "topic": "Transaction Management",
+      "q": "The main goal of transaction management is:",
+      "options": [
+        "Increase redundancy",
+        "Ensure consistency",
+        "Improve hardware usage",
+        "Remove constraints"
+      ],
+      "answer": 1,
+      "explanation": "The main goal of transaction management is to preserve consistency (and integrity) despite failures and concurrency.",
+      "n": 90,
+      "id": "db-90"
+    },
+    {
+      "topic": "Transaction Management",
+      "q": "Which of the following is NOT a property of a transaction (ACID)?",
+      "options": [
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Diversity"
+      ],
+      "answer": 3,
+      "explanation": "Diversity is not one of the ACID properties; ACID is Atomicity, Consistency, Isolation, Durability.",
+      "n": 91,
+      "id": "db-91"
+    },
+    {
+      "topic": "Transaction Management",
+      "q": "Atomicity ensures:",
+      "options": [
+        "All or nothing execution",
+        "Logs are deleted",
+        "Data is sorted",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Atomicity guarantees all-or-nothing execution: either every operation succeeds or none take effect.",
+      "n": 92,
+      "id": "db-92"
+    },
+    {
+      "topic": "Transaction Management",
+      "q": "A transaction ends with:",
+      "options": [
+        "START",
+        "ROLLBACK",
+        "COMMIT",
+        "CLOSE"
+      ],
+      "answer": 2,
+      "explanation": "A transaction ends a successful unit of work with COMMIT (or is undone with ROLLBACK).",
+      "n": 93,
+      "id": "db-93"
+    },
+    {
+      "topic": "Transaction Management",
+      "q": "Rollback is used to:",
+      "options": [
+        "Save changes",
+        "Undo changes",
+        "Delete table",
+        "Remove logs"
+      ],
+      "answer": 1,
+      "explanation": "Rollback undoes the changes made by the current transaction.",
+      "n": 94,
+      "id": "db-94"
+    },
+    {
+      "topic": "Transaction Management",
+      "q": "A transaction is considered successful when:",
+      "options": [
+        "Data is saved to a file",
+        "COMMIT is issued",
+        "Log is removed",
+        "Backup is taken"
+      ],
+      "answer": 1,
+      "explanation": "A transaction is considered successful once it issues COMMIT and its changes are made durable.",
+      "n": 95,
+      "id": "db-95"
+    },
+    {
+      "topic": "Transaction Management",
+      "q": "Dirty read occurs when a transaction reads:",
+      "options": [
+        "Permanent data",
+        "Committed data",
+        "Uncommitted data",
+        "Deleted data"
+      ],
+      "answer": 2,
+      "explanation": "A dirty read occurs when one transaction reads data written by another transaction that has not yet committed.",
+      "n": 96,
+      "id": "db-96"
+    },
+    {
+      "topic": "Transaction Management",
+      "q": "Serial execution of transactions means:",
+      "options": [
+        "Transactions run one by one",
+        "All run at same time",
+        "Only write operations run",
+        "Only read operations run"
+      ],
+      "answer": 0,
+      "explanation": "Serial execution runs transactions one at a time, with no interleaving.",
+      "n": 97,
+      "id": "db-97"
+    },
+    {
+      "topic": "Transaction Management",
+      "q": "Transaction failure leads to:",
+      "options": [
+        "Data corruption",
+        "Rollback",
+        "Shutdown",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "A transaction failure requires rollback to undo its partial effects.",
+      "n": 98,
+      "id": "db-98"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Concurrency control manages:",
+      "options": [
+        "Multiple transactions at the same time",
+        "File names",
+        "Backup operations",
+        "Hardware resources"
+      ],
+      "answer": 0,
+      "explanation": "Concurrency control manages multiple transactions executing at the same time without interfering.",
+      "n": 99,
+      "id": "db-99"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "The main problem without concurrency control is:",
+      "options": [
+        "Faster queries",
+        "Data inconsistency",
+        "Extra memory",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Without concurrency control, concurrent transactions can produce inconsistent data.",
+      "n": 100,
+      "id": "db-100"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Lost Update problem occurs when:",
+      "options": [
+        "Update is deleted",
+        "Two transactions overwrite each other",
+        "Update is ignored",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "The lost update problem occurs when two transactions read and overwrite the same data, so one update is lost.",
+      "n": 101,
+      "id": "db-101"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Which protocol ensures serializability?",
+      "options": [
+        "Two-phase locking",
+        "Deadlock detection",
+        "Backup control",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Two-phase locking (growing and shrinking phases) guarantees conflict serializability.",
+      "n": 102,
+      "id": "db-102"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Lock is used to:",
+      "options": [
+        "Stop database",
+        "Control access to data",
+        "Remove duplication",
+        "Change schema"
+      ],
+      "answer": 1,
+      "explanation": "A lock controls access to a data item so only authorised transactions use it.",
+      "n": 103,
+      "id": "db-103"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Shared lock allows:",
+      "options": [
+        "Read only",
+        "Write only",
+        "Read and write",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "A shared (read) lock allows only reading; multiple transactions may hold shared locks.",
+      "n": 104,
+      "id": "db-104"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Exclusive lock allows:",
+      "options": [
+        "Read",
+        "Write",
+        "Both read and write",
+        "None"
+      ],
+      "answer": 2,
+      "explanation": "An exclusive (write) lock allows both reading and writing and excludes all other locks.",
+      "n": 105,
+      "id": "db-105"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Deadlock occurs when:",
+      "options": [
+        "Two transactions wait for each other",
+        "One finishes early",
+        "Data is deleted",
+        "System restarts"
+      ],
+      "answer": 0,
+      "explanation": "Deadlock occurs when two or more transactions each hold a resource and wait for one held by the other.",
+      "n": 106,
+      "id": "db-106"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Starvation means a transaction:",
+      "options": [
+        "Commits early",
+        "Never gets a chance to execute",
+        "Is always rolling back",
+        "Opens too many locks"
+      ],
+      "answer": 1,
+      "explanation": "Starvation means a transaction waits indefinitely because it is never granted the resource it needs.",
+      "n": 107,
+      "id": "db-107"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Timestamp ordering protocol is based on:",
+      "options": [
+        "Keys",
+        "Time values",
+        "Logs",
+        "Index"
+      ],
+      "answer": 1,
+      "explanation": "Timestamp ordering assigns each transaction a timestamp and orders conflicting operations by those time values.",
+      "n": 108,
+      "id": "db-108"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "Recovery in DBMS deals with:",
+      "options": [
+        "Creating views",
+        "Restoring database after failure",
+        "Sorting data",
+        "Backup hardware"
+      ],
+      "answer": 1,
+      "explanation": "Recovery in a DBMS restores the database to a consistent state after a failure.",
+      "n": 109,
+      "id": "db-109"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "A system crash is a type of:",
+      "options": [
+        "Logical error",
+        "Physical failure",
+        "Software cleanup",
+        "User error"
+      ],
+      "answer": 1,
+      "explanation": "A system crash (power loss, hardware failure) is a physical (media/system) failure.",
+      "n": 110,
+      "id": "db-110"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "Log file stores:",
+      "options": [
+        "System time",
+        "All transaction updates",
+        "Temporary files",
+        "Usernames"
+      ],
+      "answer": 1,
+      "explanation": "The log file records every transaction update (before/after values) so changes can be undone or redone.",
+      "n": 111,
+      "id": "db-111"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "After failure, UNDO is applied to:",
+      "options": [
+        "Committed transactions",
+        "Uncommitted transactions",
+        "All transactions",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "UNDO is applied to uncommitted transactions to remove their partial effects after a crash.",
+      "n": 112,
+      "id": "db-112"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "REDO is applied to:",
+      "options": [
+        "Committed transactions",
+        "Uncommitted transactions",
+        "Cancelled transactions",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "REDO is applied to committed transactions to re-apply their changes that may not have reached disk.",
+      "n": 113,
+      "id": "db-113"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "Checkpoint helps to:",
+      "options": [
+        "Increase redundancy",
+        "Reduce recovery time",
+        "Delete logs",
+        "Lock tables"
+      ],
+      "answer": 1,
+      "explanation": "A checkpoint records a consistent state so recovery only needs to process transactions after it, reducing recovery time.",
+      "n": 114,
+      "id": "db-114"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "Recovery manager works with:",
+      "options": [
+        "Query processor",
+        "Transaction manager",
+        "OS scheduler",
+        "ER designer"
+      ],
+      "answer": 1,
+      "explanation": "The recovery manager works closely with the transaction manager to restore consistency.",
+      "n": 115,
+      "id": "db-115"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "Shadow paging avoids:",
+      "options": [
+        "Logging",
+        "Writes",
+        "Schema design",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Shadow paging keeps two page tables (current and shadow) and switches atomically, avoiding a log for recovery.",
+      "n": 116,
+      "id": "db-116"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "Atomicity is ensured through:",
+      "options": [
+        "Logging",
+        "Storage",
+        "Keys",
+        "Triggers"
+      ],
+      "answer": 0,
+      "explanation": "Atomicity is ensured through logging (and undo) so partial transactions can be rolled back.",
+      "n": 117,
+      "id": "db-117"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "A transaction failure requires:",
+      "options": [
+        "Redo only",
+        "Undo only",
+        "Undo/Redo operations",
+        "None"
+      ],
+      "answer": 2,
+      "explanation": "Recovery from a transaction failure uses UNDO/REDO operations based on the log.",
+      "n": 118,
+      "id": "db-118"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "Index is used to:",
+      "options": [
+        "Reduce table size",
+        "Speed up searching",
+        "Remove duplicates",
+        "Create views"
+      ],
+      "answer": 1,
+      "explanation": "An index is an auxiliary structure that speeds up searching for rows by a key value.",
+      "n": 119,
+      "id": "db-119"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "Primary index is built on:",
+      "options": [
+        "Random attribute",
+        "Primary key",
+        "Foreign key",
+        "Composite key only"
+      ],
+      "answer": 1,
+      "explanation": "A primary index is built on the primary key (ordered file on the key).",
+      "n": 120,
+      "id": "db-120"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "Secondary index is created on:",
+      "options": [
+        "Non-key attribute",
+        "Primary key",
+        "Only numeric values",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "A secondary index is built on a non-key attribute to speed up searches on that attribute.",
+      "n": 121,
+      "id": "db-121"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "B+ Tree is commonly used for indexing because:",
+      "options": [
+        "Slow searching",
+        "Fast and balanced",
+        "Only stores keys",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "B+ trees are balanced and keep all data at the leaves with linked leaves, giving fast search and sequential access.",
+      "n": 122,
+      "id": "db-122"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "Hashing is used for:",
+      "options": [
+        "Sorting",
+        "Direct access",
+        "Backup",
+        "Join"
+      ],
+      "answer": 1,
+      "explanation": "Hashing provides direct access: a hash function computes the bucket address for a key.",
+      "n": 123,
+      "id": "db-123"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "Dense index stores:",
+      "options": [
+        "Entry for every record",
+        "Entry for every block",
+        "Only keys",
+        "Only pointers"
+      ],
+      "answer": 0,
+      "explanation": "A dense index has an index entry for every record in the file.",
+      "n": 124,
+      "id": "db-124"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "Sparse index stores:",
+      "options": [
+        "Entry for each record",
+        "Entry for selected records",
+        "No entries",
+        "Keys only"
+      ],
+      "answer": 1,
+      "explanation": "A sparse index has entries for only some records (e.g. one per block), which is smaller but coarser.",
+      "n": 125,
+      "id": "db-125"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "File organization refers to:",
+      "options": [
+        "How data is stored in memory",
+        "How files are arranged on disk",
+        "Sorting of SQL queries",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "File organisation refers to how records are physically arranged and stored on disk.",
+      "n": 126,
+      "id": "db-126"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "Sequential file organization arranges records:",
+      "options": [
+        "Randomly",
+        "In sorted order",
+        "In reversed order",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Sequential file organisation stores records in sorted order by a key field.",
+      "n": 127,
+      "id": "db-127"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "Clustered index stores:",
+      "options": [
+        "Data and index in separate files",
+        "Data in the same order as index",
+        "Data in random order",
+        "Index without data"
+      ],
+      "answer": 1,
+      "explanation": "A clustered index stores the data records in the same order as the index, so one index ordering serves the table.",
+      "n": 128,
+      "id": "db-128"
+    },
+    {
+      "topic": "Query Processing & Optimization",
+      "q": "Query processing refers to:",
+      "options": [
+        "Storage of data",
+        "Translating and executing SQL queries",
+        "Designing ER diagrams",
+        "Creating triggers"
+      ],
+      "answer": 1,
+      "explanation": "Query processing translates, optimises and executes SQL queries against the stored data.",
+      "n": 129,
+      "id": "db-129"
+    },
+    {
+      "topic": "Query Processing & Optimization",
+      "q": "The first step in query processing is:",
+      "options": [
+        "Query execution",
+        "Query optimization",
+        "Parsing the query",
+        "Indexing"
+      ],
+      "answer": 2,
+      "explanation": "The first step of query processing is parsing and validating the query into an internal representation.",
+      "n": 130,
+      "id": "db-130"
+    },
+    {
+      "topic": "Query Processing & Optimization",
+      "q": "Query optimizer chooses the:",
+      "options": [
+        "Slowest plan",
+        "Most costly plan",
+        "Best/optimal plan",
+        "Random plan"
+      ],
+      "answer": 2,
+      "explanation": "The query optimizer chooses the best (lowest-cost) execution plan among alternatives.",
+      "n": 131,
+      "id": "db-131"
+    },
+    {
+      "topic": "Query Processing & Optimization",
+      "q": "Cost-based optimization uses:",
+      "options": [
+        "Random values",
+        "Statistics",
+        "Triggers",
+        "Keys"
+      ],
+      "answer": 1,
+      "explanation": "Cost-based optimisation estimates plan costs using statistics such as cardinality, selectivity and index availability.",
+      "n": 132,
+      "id": "db-132"
+    },
+    {
+      "topic": "Query Processing & Optimization",
+      "q": "A query tree is a:",
+      "options": [
+        "Graphical representation of a query",
+        "Table",
+        "Report",
+        "Key"
+      ],
+      "answer": 0,
+      "explanation": "A query tree (query plan tree) is a graphical representation of the relational operations in a query.",
+      "n": 133,
+      "id": "db-133"
+    },
+    {
+      "topic": "Query Processing & Optimization",
+      "q": "Heuristic optimization applies:",
+      "options": [
+        "Algebra",
+        "Transformation rules",
+        "Sorting",
+        "Hashing only"
+      ],
+      "answer": 1,
+      "explanation": "Heuristic optimisation applies transformation rules (e.g. push selections down) to improve a query plan.",
+      "n": 134,
+      "id": "db-134"
+    },
+    {
+      "topic": "Query Processing & Optimization",
+      "q": "Execution plan is generated by:",
+      "options": [
+        "Storage manager",
+        "Query optimizer",
+        "DBA",
+        "Application"
+      ],
+      "answer": 1,
+      "explanation": "The execution plan is generated by the query optimizer and then executed by the engine.",
+      "n": 135,
+      "id": "db-135"
+    },
+    {
+      "topic": "Query Processing & Optimization",
+      "q": "The main goal of query optimization is to:",
+      "options": [
+        "Slow down execution",
+        "Reduce query cost",
+        "Increase file size",
+        "Remove constraints"
+      ],
+      "answer": 1,
+      "explanation": "The main goal of query optimisation is to reduce the cost (time/resources) of executing a query.",
+      "n": 136,
+      "id": "db-136"
+    },
+    {
+      "topic": "Query Processing & Optimization",
+      "q": "Selectivity refers to:",
+      "options": [
+        "Number of tables",
+        "Fraction of rows satisfying a condition",
+        "Query size",
+        "Storage size"
+      ],
+      "answer": 1,
+      "explanation": "Selectivity is the fraction of rows that satisfy a condition; high selectivity means few rows match.",
+      "n": 137,
+      "id": "db-137"
+    },
+    {
+      "topic": "Query Processing & Optimization",
+      "q": "Which operation is most expensive?",
+      "options": [
+        "Projection",
+        "Selection",
+        "Join",
+        "Rename"
+      ],
+      "answer": 2,
+      "explanation": "Join is typically the most expensive operation because it compares/combines large sets of rows.",
+      "n": 138,
+      "id": "db-138"
+    },
+    {
+      "topic": "Database Security",
+      "q": "Database security protects:",
+      "options": [
+        "Hardware only",
+        "Data from unauthorized access",
+        "Screens and UI",
+        "Only admin panel"
+      ],
+      "answer": 1,
+      "explanation": "Database security protects data from unauthorised access, modification and destruction.",
+      "n": 139,
+      "id": "db-139"
+    },
+    {
+      "topic": "Database Security",
+      "q": "Authentication verifies:",
+      "options": [
+        "Rights",
+        "Identity",
+        "Files",
+        "Keys"
+      ],
+      "answer": 1,
+      "explanation": "Authentication verifies the identity of a user (who you are).",
+      "n": 140,
+      "id": "db-140"
+    },
+    {
+      "topic": "Database Security",
+      "q": "Authorization ensures:",
+      "options": [
+        "Who is allowed to do what",
+        "User login only",
+        "Backup",
+        "Indexing"
+      ],
+      "answer": 0,
+      "explanation": "Authorization determines what an authenticated user is allowed to do (permissions/privileges).",
+      "n": 141,
+      "id": "db-141"
+    },
+    {
+      "topic": "Database Security",
+      "q": "SQL GRANT command provides:",
+      "options": [
+        "Restrictions",
+        "Permissions",
+        "Views",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "GRANT gives privileges (permissions) to users or roles.",
+      "n": 142,
+      "id": "db-142"
+    },
+    {
+      "topic": "Database Security",
+      "q": "SQL REVOKE command is used to:",
+      "options": [
+        "Add rights",
+        "Remove rights",
+        "Delete users",
+        "Backup data"
+      ],
+      "answer": 1,
+      "explanation": "REVOKE removes previously granted privileges from users or roles.",
+      "n": 143,
+      "id": "db-143"
+    },
+    {
+      "topic": "Database Security",
+      "q": "Encryption converts data into:",
+      "options": [
+        "Plain text",
+        "Unreadable form",
+        "SQL script",
+        "Report"
+      ],
+      "answer": 1,
+      "explanation": "Encryption converts data into an unreadable (ciphertext) form so only holders of the key can read it.",
+      "n": 144,
+      "id": "db-144"
+    },
+    {
+      "topic": "Database Security",
+      "q": "A firewall protects against:",
+      "options": [
+        "Physical theft",
+        "Network attacks",
+        "File removal",
+        "Schema changes"
+      ],
+      "answer": 1,
+      "explanation": "A firewall filters network traffic and protects against network-based attacks.",
+      "n": 145,
+      "id": "db-145"
+    },
+    {
+      "topic": "Database Security",
+      "q": "SQL injection is a type of:",
+      "options": [
+        "Hardware failure",
+        "Security attack",
+        "Backup error",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "SQL injection is a security attack that injects malicious SQL through unvalidated input.",
+      "n": 146,
+      "id": "db-146"
+    },
+    {
+      "topic": "Database Security",
+      "q": "Access control lists are used for:",
+      "options": [
+        "Query execution",
+        "User permissions",
+        "Creating keys",
+        "Joins"
+      ],
+      "answer": 1,
+      "explanation": "Access control lists specify which users/groups have which permissions on objects.",
+      "n": 147,
+      "id": "db-147"
+    },
+    {
+      "topic": "Database Security",
+      "q": "Data masking hides:",
+      "options": [
+        "Primary keys",
+        "Sensitive information",
+        "Indexes",
+        "Views"
+      ],
+      "answer": 1,
+      "explanation": "Data masking hides sensitive information by replacing it with fictitious but realistic values.",
+      "n": 148,
+      "id": "db-148"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "Distributed database is stored:",
+      "options": [
+        "In one location",
+        "At multiple sites",
+        "Only on cloud",
+        "Only on local system"
+      ],
+      "answer": 1,
+      "explanation": "A distributed database stores its data across multiple sites (computers) connected by a network.",
+      "n": 149,
+      "id": "db-149"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "Fragmentation is used to:",
+      "options": [
+        "Split database into pieces",
+        "Merge relations",
+        "Create logs",
+        "Delete tables"
+      ],
+      "answer": 0,
+      "explanation": "Fragmentation splits a database/table into pieces (fragments) that can be stored at different sites.",
+      "n": 150,
+      "id": "db-150"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "Replication stores:",
+      "options": [
+        "Only metadata",
+        "Copies of data at multiple sites",
+        "Keys only",
+        "Logs"
+      ],
+      "answer": 1,
+      "explanation": "Replication stores copies of the same data at multiple sites to improve availability and read performance.",
+      "n": 151,
+      "id": "db-151"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "Horizontal fragmentation divides table by:",
+      "options": [
+        "Columns",
+        "Rows",
+        "Keys",
+        "Files"
+      ],
+      "answer": 1,
+      "explanation": "Horizontal fragmentation divides a table by rows (each fragment holds a subset of tuples).",
+      "n": 152,
+      "id": "db-152"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "Vertical fragmentation divides table by:",
+      "options": [
+        "Rows",
+        "Columns",
+        "Keys",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Vertical fragmentation divides a table by columns (each fragment holds a subset of attributes).",
+      "n": 153,
+      "id": "db-153"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "Distributed DBMS ensures:",
+      "options": [
+        "More redundancy",
+        "Location transparency",
+        "Only manual access",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "A distributed DBMS provides location transparency so users need not know where data physically resides.",
+      "n": 154,
+      "id": "db-154"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "Two-phase commit protocol is used for:",
+      "options": [
+        "Query parsing",
+        "Distributed transaction management",
+        "Backup",
+        "Indexing"
+      ],
+      "answer": 1,
+      "explanation": "The two-phase commit protocol coordinates transactions across multiple sites so they all commit or all abort.",
+      "n": 155,
+      "id": "db-155"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "Homogeneous distributed databases use:",
+      "options": [
+        "Same DBMS at all sites",
+        "Different DBMS",
+        "Only SQL",
+        "Same hardware"
+      ],
+      "answer": 0,
+      "explanation": "Homogeneous distributed databases use the same DBMS/software at all sites.",
+      "n": 156,
+      "id": "db-156"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "Heterogeneous distributed databases use:",
+      "options": [
+        "Same DBMS",
+        "Different DBMS",
+        "Same OS",
+        "Same language"
+      ],
+      "answer": 1,
+      "explanation": "Heterogeneous distributed databases use different DBMSs (and schemas) at different sites.",
+      "n": 157,
+      "id": "db-157"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "Distributed database has major issue of:",
+      "options": [
+        "Speed",
+        "Failure handling and communication cost",
+        "High security",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Distributed databases mainly struggle with failure handling, communication cost and coordination across sites.",
+      "n": 158,
+      "id": "db-158"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "NoSQL stands for:",
+      "options": [
+        "Non-Structured Query Language",
+        "Not Only SQL",
+        "Network SQL",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "NoSQL stands for 'Not Only SQL', covering non-relational databases.",
+      "n": 159,
+      "id": "db-159"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "NoSQL databases are mainly:",
+      "options": [
+        "Relational",
+        "Non-relational",
+        "File-based",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "NoSQL databases are mainly non-relational, favouring flexible schemas and horizontal scaling.",
+      "n": 160,
+      "id": "db-160"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "Document-based NoSQL DB stores data in:",
+      "options": [
+        "Tables",
+        "JSON-like documents",
+        "Files only",
+        "Keys only"
+      ],
+      "answer": 1,
+      "explanation": "A document-based NoSQL database stores data as JSON-like documents (e.g. MongoDB).",
+      "n": 161,
+      "id": "db-161"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "Key-Value store NoSQL DB stores data as:",
+      "options": [
+        "Tables",
+        "Key-value pairs",
+        "Columns",
+        "Rows"
+      ],
+      "answer": 1,
+      "explanation": "A key-value store keeps data as simple key-value pairs (e.g. Redis).",
+      "n": 162,
+      "id": "db-162"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "Column-family NoSQL database is used by:",
+      "options": [
+        "MongoDB",
+        "Cassandra",
+        "MySQL",
+        "Oracle"
+      ],
+      "answer": 1,
+      "explanation": "Column-family stores such as Cassandra organise data into column families for wide, sparse tables.",
+      "n": 163,
+      "id": "db-163"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "NoSQL databases are best for:",
+      "options": [
+        "Highly structured data",
+        "Large-scale unstructured data",
+        "Only small data",
+        "Only numeric data"
+      ],
+      "answer": 1,
+      "explanation": "NoSQL databases are best suited to large-scale, unstructured or rapidly changing data.",
+      "n": 164,
+      "id": "db-164"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "MongoDB is a:",
+      "options": [
+        "Relational DBMS",
+        "Document-oriented NoSQL DB",
+        "Column-store",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "MongoDB is a document-oriented NoSQL database.",
+      "n": 165,
+      "id": "db-165"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "BASE model in NoSQL means:",
+      "options": [
+        "Basic SQL",
+        "Basically Available, Soft State, Eventual Consistency",
+        "Binary Access Storage Engine",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "BASE stands for Basically Available, Soft State, Eventual Consistency (the NoSQL counterpart of ACID).",
+      "n": 166,
+      "id": "db-166"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "NoSQL databases provide:",
+      "options": [
+        "Fixed schema",
+        "Flexible schema",
+        "No schema",
+        "Hardware schema"
+      ],
+      "answer": 1,
+      "explanation": "NoSQL databases provide a flexible (schema-less) schema that can evolve easily.",
+      "n": 167,
+      "id": "db-167"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "Graph database represents data in:",
+      "options": [
+        "Tables",
+        "Nodes and edges",
+        "JSON only",
+        "Spreadsheet"
+      ],
+      "answer": 1,
+      "explanation": "A graph database represents data as nodes and edges (relationships).",
+      "n": 168,
+      "id": "db-168"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "A data warehouse is a:",
+      "options": [
+        "Real-time database",
+        "Subject-oriented, integrated, time-variant, non-volatile collection of data",
+        "Backup storage",
+        "Temporary storage"
+      ],
+      "answer": 1,
+      "explanation": "A data warehouse is a subject-oriented, integrated, time-variant, non-volatile collection of data used for analysis.",
+      "n": 169,
+      "id": "db-169"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "Data mining is the process of:",
+      "options": [
+        "Storing raw data",
+        "Extracting patterns and knowledge from large datasets",
+        "Deleting unused data",
+        "Formatting reports"
+      ],
+      "answer": 1,
+      "explanation": "Data mining extracts hidden patterns and knowledge from large datasets.",
+      "n": 170,
+      "id": "db-170"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "ETL stands for:",
+      "options": [
+        "Enter, Test, Load",
+        "Extract, Transform, Load",
+        "Evaluate, Transfer, Log",
+        "Encrypt, Transfer, Load"
+      ],
+      "answer": 1,
+      "explanation": "ETL stands for Extract, Transform, Load: the process of moving data into a warehouse.",
+      "n": 171,
+      "id": "db-171"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "OLAP stands for:",
+      "options": [
+        "Online Analytical Processing",
+        "Offline Application Program",
+        "Online Access Program",
+        "Offline Analytical Processing"
+      ],
+      "answer": 0,
+      "explanation": "OLAP stands for Online Analytical Processing, supporting multidimensional analysis.",
+      "n": 172,
+      "id": "db-172"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "A data mart is a:",
+      "options": [
+        "Small hardware store",
+        "Subset of a data warehouse",
+        "Backup file",
+        "SQL view"
+      ],
+      "answer": 1,
+      "explanation": "A data mart is a smaller subset of a data warehouse focused on a particular department/subject.",
+      "n": 173,
+      "id": "db-173"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "Which of the following is NOT an OLAP operation?",
+      "options": [
+        "Roll-up",
+        "Drill-down",
+        "Slice",
+        "Insert"
+      ],
+      "answer": 3,
+      "explanation": "Insert is a transaction/operational operation, not an OLAP operation; OLAP operations are roll-up, drill-down, slice, dice and pivot.",
+      "n": 174,
+      "id": "db-174"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "Classification in data mining predicts:",
+      "options": [
+        "Continuous values",
+        "Categorical/class labels",
+        "Errors",
+        "Hardware failures"
+      ],
+      "answer": 1,
+      "explanation": "Classification predicts discrete categorical/class labels from labelled training data.",
+      "n": 175,
+      "id": "db-175"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "Clustering in data mining groups:",
+      "options": [
+        "Tables",
+        "Similar data objects",
+        "Only numeric values",
+        "Backup logs"
+      ],
+      "answer": 1,
+      "explanation": "Clustering groups similar data objects together without predefined labels.",
+      "n": 176,
+      "id": "db-176"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "Data cube is used in:",
+      "options": [
+        "OLTP",
+        "OLAP",
+        "Logging",
+        "Transactions"
+      ],
+      "answer": 1,
+      "explanation": "A data cube is a multidimensional structure used for OLAP analysis.",
+      "n": 177,
+      "id": "db-177"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "Data cleaning focuses on:",
+      "options": [
+        "Removing errors and inconsistencies",
+        "Designing schemas",
+        "Query optimization",
+        "Backup storage"
+      ],
+      "answer": 0,
+      "explanation": "Data cleaning removes errors, inconsistencies and noise from data to improve quality.",
+      "n": 178,
+      "id": "db-178"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "Which relational algebra operation selects a subset of rows (tuples) from a relation that satisfy a given predicate?",
+      "options": [
+        "Projection (π)",
+        "Selection (σ)",
+        "Cartesian Product (×)",
+        "Natural Join (⋈)"
+      ],
+      "answer": 1,
+      "explanation": "The Selection operator (σ_condition(R)) filters tuples horizontally, returning only rows that satisfy the boolean predicate, whereas Projection (π) filters columns vertically.",
+      "n": 179,
+      "id": "db-179"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "In relational algebra, what does the Projection operator π_A,B(R) automatically do in strict set-based relational theory?",
+      "options": [
+        "Sorts tuples lexicographically",
+        "Removes duplicate tuples from the result",
+        "Fills NULL values with defaults",
+        "Creates a foreign key index"
+      ],
+      "answer": 1,
+      "explanation": "Because pure relational algebra operates on sets rather than bags, Projection (π) eliminates duplicate rows from the resulting relation (unlike SQL SELECT without DISTINCT).",
+      "n": 180,
+      "id": "db-180"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "Which relational algebra operator is best suited for answering queries like 'Find students who have enrolled in ALL courses offered by the CS department'?",
+      "options": [
+        "Difference (−)",
+        "Division (÷)",
+        "Intersection (∩)",
+        "Theta Join (⋈_θ)"
+      ],
+      "answer": 1,
+      "explanation": "Relational Division (R ÷ S) finds tuples in R that are associated with every tuple in S, making it the canonical operator for universal quantification ('for all') queries.",
+      "n": 181,
+      "id": "db-181"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "What is the key difference between Tuple Relational Calculus (TRC) and Domain Relational Calculus (DRC)?",
+      "options": [
+        "TRC is procedural while DRC is declarative",
+        "TRC variables range over entire tuples, whereas DRC variables range over single attribute domains",
+        "DRC supports joins while TRC does not",
+        "TRC cannot express negation"
+      ],
+      "answer": 1,
+      "explanation": "Both TRC and DRC are non-procedural (declarative) languages with equivalent expressive power; TRC binds variables to whole tuples {t | P(t)}, while DRC binds variables to individual column domain values.",
+      "n": 182,
+      "id": "db-182"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "If relation R has 5 attributes and 10 tuples, and relation S has 3 attributes and 4 tuples with no common attribute names, what is the degree and cardinality of R × S?",
+      "options": [
+        "Degree 8, Cardinality 14",
+        "Degree 15, Cardinality 40",
+        "Degree 8, Cardinality 40",
+        "Degree 2, Cardinality 6"
+      ],
+      "answer": 2,
+      "explanation": "The Cartesian product R × S adds the degrees (5 + 3 = 8 attributes) and multiplies the cardinalities (10 × 4 = 40 tuples).",
+      "n": 183,
+      "id": "db-183"
+    },
+    {
+      "topic": "Relational Algebra & Calculus",
+      "q": "Which SQL clause is equivalent to the relational algebra Selection (σ) applied after grouping and aggregation?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "DISTINCT"
+      ],
+      "answer": 1,
+      "explanation": "WHERE filters individual rows before GROUP BY, whereas HAVING filters grouped rows after aggregate functions (COUNT, SUM, AVG) have been computed.",
+      "n": 184,
+      "id": "db-184"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "In SQL, what is the primary difference between RANK() and DENSE_RANK() window functions when two rows tie for 2nd place?",
+      "options": [
+        "RANK() skips 3 and assigns 4 next; DENSE_RANK() assigns 3 next",
+        "DENSE_RANK() skips 3 and assigns 4 next; RANK() assigns 3 next",
+        "RANK() requires ORDER BY while DENSE_RANK() does not",
+        "DENSE_RANK() ignores PARTITION BY clauses"
+      ],
+      "answer": 0,
+      "explanation": "RANK() leaves gaps in the ranking sequence after ties (1, 2, 2, 4), whereas DENSE_RANK() assigns consecutive integers without gaps (1, 2, 2, 3).",
+      "n": 185,
+      "id": "db-185"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "Which SQL construct allows you to define a temporary named result set that can reference itself recursively, useful for traversing hierarchical org charts or trees?",
+      "options": [
+        "Materialized View",
+        "Recursive Common Table Expression (WITH RECURSIVE)",
+        "Correlated Subquery",
+        "Check Constraint"
+      ],
+      "answer": 1,
+      "explanation": "A Recursive CTE (WITH RECURSIVE) combines an anchor query with a recursive member joined via UNION ALL to traverse hierarchical or graph structures.",
+      "n": 186,
+      "id": "db-186"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "How does a SQL window function (e.g., SUM(salary) OVER (PARTITION BY dept)) differ from a standard GROUP BY aggregation?",
+      "options": [
+        "Window functions collapse rows into one row per group",
+        "Window functions compute aggregates across related rows while preserving each individual row in the output",
+        "Window functions can only be used inside DELETE statements",
+        "Window functions automatically create a temporary table on disk"
+      ],
+      "answer": 1,
+      "explanation": "Unlike GROUP BY, which collapses rows per group, window functions compute values across a window frame while retaining every row's identity and columns.",
+      "n": 187,
+      "id": "db-187"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "In SQL, what happens when you create an INSTEAD OF trigger on a non-updatable view?",
+      "options": [
+        "The database rejects the trigger creation",
+        "The trigger executes custom DML logic in place of the attempted INSERT/UPDATE/DELETE on the view",
+        "The view is converted into a physical base table",
+        "All indexes on underlying tables are dropped"
+      ],
+      "answer": 1,
+      "explanation": "INSTEAD OF triggers override the default DML action on a view (often involving multiple joined base tables), allowing custom inserts or updates to the underlying tables.",
+      "n": 188,
+      "id": "db-188"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "Which set operator in SQL retains duplicate rows across two compatible query result sets?",
+      "options": [
+        "UNION",
+        "INTERSECT",
+        "UNION ALL",
+        "EXCEPT"
+      ],
+      "answer": 2,
+      "explanation": "UNION, INTERSECT, and EXCEPT eliminate duplicates by default, whereas UNION ALL concatenates both result sets directly without deduplication (making it faster).",
+      "n": 189,
+      "id": "db-189"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "What is the key advantage of a Materialized View over a standard SQL View?",
+      "options": [
+        "A materialized view always reflects real-time changes with zero refresh cost",
+        "A materialized view physically stores precomputed query results on disk for fast reads",
+        "A standard view cannot contain JOINs",
+        "A materialized view enforces foreign key constraints automatically"
+      ],
+      "answer": 1,
+      "explanation": "Standard views are virtual and re-run their underlying query on each access, whereas materialized views cache the computed result physically and must be refreshed periodically or on commit.",
+      "n": 190,
+      "id": "db-190"
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "In a correlated subquery, how often is the inner query conceptually evaluated?",
+      "options": [
+        "Exactly once before the outer query starts",
+        "Once for each candidate row processed by the outer query",
+        "Only when the outer query returns zero rows",
+        "Only during index creation"
+      ],
+      "answer": 1,
+      "explanation": "A correlated subquery references columns from the outer query, so it depends on the current outer row and is logically evaluated per outer row (unless decorrelated by the optimizer).",
+      "n": 191,
+      "id": "db-191"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Which concurrency anomaly occurs when Transaction T1 reads a row, Transaction T2 modifies and commits that row, and T1 reads the same row again seeing a different value?",
+      "options": [
+        "Dirty Read",
+        "Non-Repeatable Read",
+        "Phantom Read",
+        "Lost Update"
+      ],
+      "answer": 1,
+      "explanation": "A Non-Repeatable Read happens when reading the same row twice within a transaction yields different values because another committed transaction updated or deleted it in between.",
+      "n": 192,
+      "id": "db-192"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "What distinguishes a Phantom Read from a Non-Repeatable Read?",
+      "options": [
+        "Phantom reads happen only on uncommitted data",
+        "Phantom reads occur when a repeated range query returns new rows inserted (or removed) by another committed transaction",
+        "Phantom reads can be prevented by READ UNCOMMITTED",
+        "Phantom reads only occur in NoSQL databases"
+      ],
+      "answer": 1,
+      "explanation": "Non-repeatable reads affect an existing row that was updated, whereas phantom reads occur when a WHERE range condition returns a different set of rows because another transaction inserted or deleted matching rows.",
+      "n": 193,
+      "id": "db-193"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Under Strict Two-Phase Locking (Strict 2PL), when does a transaction release its exclusive (X) locks?",
+      "options": [
+        "Immediately after updating the tuple",
+        "As soon as the growing phase ends, before commit",
+        "Only after the transaction commits or aborts",
+        "Whenever another transaction requests a shared lock"
+      ],
+      "answer": 2,
+      "explanation": "Strict 2PL holds all exclusive locks until commit or abort, guaranteeing both conflict serializability and cascadeless schedules (preventing dirty reads and cascading aborts).",
+      "n": 194,
+      "id": "db-194"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "In Multi-Version Concurrency Control (MVCC), why do read-only queries rarely block write transactions?",
+      "options": [
+        "MVCC disables all locks globally",
+        "Readers access a consistent historical snapshot of tuples matching their transaction timestamp/ID while writers create new versions",
+        "Writers overwrite data in place without logging",
+        "MVCC executes all transactions strictly serially on one thread"
+      ],
+      "answer": 1,
+      "explanation": "MVCC maintains multiple physical versions of modified tuples tagged with transaction IDs, allowing readers to read a consistent snapshot without acquiring locks that block concurrent writers.",
+      "n": 195,
+      "id": "db-195"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "In a wait-for graph used for deadlock detection, what indicates that a deadlock currently exists?",
+      "options": [
+        "A disconnected node",
+        "A directed cycle among waiting transactions",
+        "A node with an out-degree of zero",
+        "More than two shared locks on the same item"
+      ],
+      "answer": 1,
+      "explanation": "Each edge Ti -> Tj means Ti is waiting for a lock held by Tj. A directed cycle in the wait-for graph proves circular waiting and therefore a deadlock.",
+      "n": 196,
+      "id": "db-196"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Which SQL isolation level guarantees protection against dirty reads and non-repeatable reads, while still potentially allowing phantom reads in classic lock-based definitions?",
+      "options": [
+        "READ UNCOMMITTED",
+        "READ COMMITTED",
+        "REPEATABLE READ",
+        "SERIALIZABLE"
+      ],
+      "answer": 2,
+      "explanation": "In the SQL-92 standard, REPEATABLE READ prevents dirty reads and non-repeatable reads, though phantom reads remain theoretically possible unless SERIALIZABLE (or range/gap locks) is used.",
+      "n": 197,
+      "id": "db-197"
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "In Timestamp-Ordering concurrency control, what happens if a transaction with an older timestamp attempts to write an item that was already read by a younger transaction?",
+      "options": [
+        "The write succeeds and overwrites the value",
+        "The older transaction is aborted and restarted with a new timestamp",
+        "Both transactions commit simultaneously",
+        "The younger transaction's read is converted into a write"
+      ],
+      "answer": 1,
+      "explanation": "In basic timestamp ordering, if TS(T) < W-TS(X) or TS(T) < R-TS(X), executing the write would violate the timestamp order, so T is rolled back and assigned a newer timestamp.",
+      "n": 198,
+      "id": "db-198"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "What does the Write-Ahead Logging (WAL) protocol mandate before a modified dirty buffer page can be flushed to disk?",
+      "options": [
+        "The entire database must be locked in exclusive mode",
+        "All log records pertaining to the modification must first be flushed to stable storage",
+        "A full checkpoint must be completed",
+        "All active read transactions must abort"
+      ],
+      "answer": 1,
+      "explanation": "WAL requires log records describing a change to reach non-volatile disk before the modified data page itself is written to disk, ensuring UNDO information exists if a crash happens.",
+      "n": 199,
+      "id": "db-199"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "In the ARIES crash recovery algorithm, what are the three phases executed in order after a system failure?",
+      "options": [
+        "Redo, Undo, Checkpoint",
+        "Analysis, Redo, Undo",
+        "Undo, Analysis, Redo",
+        "Commit, Flush, Rollback"
+      ],
+      "answer": 1,
+      "explanation": "ARIES runs: (1) Analysis (scan forward from last checkpoint to identify dirty pages and active transactions), (2) Redo (repeat history to restore pre-crash state), and (3) Undo (roll back uncommitted loser transactions).",
+      "n": 200,
+      "id": "db-200"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "Why does a database recovery manager write a Compensation Log Record (CLR) during the Undo phase?",
+      "options": [
+        "To compress older log files",
+        "To record each undo action so it does not have to be undone again if another crash occurs during recovery",
+        "To grant extra buffer pool memory to queries",
+        "To convert deferred updates into immediate updates"
+      ],
+      "answer": 1,
+      "explanation": "CLRs make the Undo phase idempotent across repeated crashes during recovery by recording UndoNextLSN pointers that skip already-undone operations.",
+      "n": 201,
+      "id": "db-201"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "Under a STEAL and NO-FORCE buffer management policy (used by most modern RDBMSs), what recovery operations are required after a crash?",
+      "options": [
+        "Neither UNDO nor REDO",
+        "REDO only",
+        "UNDO only",
+        "Both UNDO and REDO"
+      ],
+      "answer": 3,
+      "explanation": "STEAL allows dirty pages from uncommitted transactions to be written to disk (requiring UNDO), while NO-FORCE allows transactions to commit without flushing all dirty pages immediately (requiring REDO).",
+      "n": 202,
+      "id": "db-202"
+    },
+    {
+      "topic": "Recovery Management",
+      "q": "What is the primary purpose of periodic Checkpoints in database recovery?",
+      "options": [
+        "To eliminate the need for transaction logs completely",
+        "To limit how far back in the log the recovery manager must scan after a crash",
+        "To automatically normalize tables to BCNF",
+        "To convert B+ trees into hash indexes"
+      ],
+      "answer": 1,
+      "explanation": "Checkpointing records active transactions and dirty pages in the log so recovery does not need to replay the entire log from the beginning of time.",
+      "n": 203,
+      "id": "db-203"
+    },
+    {
+      "topic": "Query Optimization",
+      "q": "Which relational algebra equivalence rule is most effective at reducing intermediate result sizes early in query optimization?",
+      "options": [
+        "Pushing Selections (σ) and Projections (π) down below Joins",
+        "Expanding Cartesian products before filtering",
+        "Sorting all tables before applying projections",
+        "Replacing indexes with sequential scans"
+      ],
+      "answer": 0,
+      "explanation": "Predicate pushdown (pushing σ below joins) and projection pushdown discard unneeded rows and columns before expensive join operations execute.",
+      "n": 204,
+      "id": "db-204"
+    },
+    {
+      "topic": "Query Optimization",
+      "q": "When joining two very large unsorted tables on an equality condition with no suitable indexes, which join algorithm is typically most efficient in terms of I/O?",
+      "options": [
+        "Simple Nested-Loop Join",
+        "Hash Join",
+        "Cross Join",
+        "Cartesian Product followed by Selection"
+      ],
+      "answer": 1,
+      "explanation": "Hash Join partitions both relations using a hash function on the join key in O(M + N) I/Os, outperforming O(M × N) nested-loop joins on large unindexed equality joins.",
+      "n": 205,
+      "id": "db-205"
+    },
+    {
+      "topic": "Query Optimization",
+      "q": "What does a query optimizer use Histograms in database statistics for?",
+      "options": [
+        "Encrypting stored columns",
+        "Estimating the selectivity and cardinality of skewed attribute distributions",
+        "Compressing transaction logs",
+        "Detecting deadlocks across partitions"
+      ],
+      "answer": 1,
+      "explanation": "Histograms summarize value frequency distributions so the cost-based optimizer can accurately estimate how many rows a predicate like 'age > 60' will return, avoiding bad plan choices on skewed data.",
+      "n": 206,
+      "id": "db-206"
+    },
+    {
+      "topic": "Query Optimization",
+      "q": "What is an 'Index-Only Scan' (Covering Index) in relational databases?",
+      "options": [
+        "Scanning a table without reading any indexes",
+        "Answering a query directly from the index entries without fetching rows from the base table heap",
+        "Building a B+ tree on every column simultaneously",
+        "Using a full-text index for wildcard searches"
+      ],
+      "answer": 1,
+      "explanation": "When an index contains all columns referenced in SELECT, WHERE, and JOIN, the engine reads only the smaller index pages and skips random heap page lookups.",
+      "n": 207,
+      "id": "db-207"
+    },
+    {
+      "topic": "Query Optimization",
+      "q": "Why might a B+ tree index on column `created_at` NOT be used by a query with `WHERE YEAR(created_at) = 2026`?",
+      "options": [
+        "B+ trees cannot index dates",
+        "Wrapping an indexed column in a function makes the predicate non-sargable, preventing direct index range lookup",
+        "YEAR() always triggers a deadlock",
+        "Indexes only work with OR conditions"
+      ],
+      "answer": 1,
+      "explanation": "Non-sargable expressions like YEAR(col) force the engine to evaluate the function on every row unless rewritten as a range (`created_at >= '2026-01-01' AND created_at < '2027-01-01'`) or backed by a functional index.",
+      "n": 208,
+      "id": "db-208"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "In a B+ tree index, where are all data pointers (or record values in a clustered index) stored?",
+      "options": [
+        "Equally across root and internal nodes",
+        "Exclusively in the leaf nodes, which are linked sequentially",
+        "Only in the root node",
+        "In an external hash bucket"
+      ],
+      "answer": 1,
+      "explanation": "B+ trees keep only routing keys in internal nodes and place all actual record pointers in doubly-linked leaf nodes, enabling higher fan-out and fast range scans.",
+      "n": 209,
+      "id": "db-209"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "How many Clustered Indexes can a single relational table physically have?",
+      "options": [
+        "Unlimited",
+        "At most one, because it defines the physical sort order of the table's rows",
+        "Exactly two (primary and foreign)",
+        "None in InnoDB or SQL Server"
+      ],
+      "answer": 1,
+      "explanation": "A clustered index dictates the physical storage order of table rows on disk, so a table can only be physically ordered in one way (at most one clustered index), whereas it can have many non-clustered indexes.",
+      "n": 210,
+      "id": "db-210"
+    },
+    {
+      "topic": "Indexing & File Organization",
+      "q": "Which indexing technique is ideal for queries involving low-cardinality columns (such as Gender or Boolean flags) in analytical read-heavy warehouses?",
+      "options": [
+        "Bitmap Index",
+        "Extendible Hash Index",
+        "R-Tree Index",
+        "Full-Text Inverted Index"
+      ],
+      "answer": 0,
+      "explanation": "Bitmap indexes represent each distinct value as a bit vector and support ultra-fast bitwise AND/OR operations on low-cardinality attributes in OLAP workloads.",
+      "n": 211,
+      "id": "db-211"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "According to Eric Brewer's CAP Theorem, during a network partition (P), a distributed data store must choose between which two guarantees?",
+      "options": [
+        "Availability and Durability",
+        "Consistency and Availability",
+        "Atomicity and Isolation",
+        "Latency and Throughput"
+      ],
+      "answer": 1,
+      "explanation": "Since network partitions (P) are inevitable in distributed systems, a system must trade off strict Consistency (linearizability) against Availability (every non-failing node responds) when a partition occurs.",
+      "n": 212,
+      "id": "db-212"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "What is the role of the Two-Phase Commit (2PC) protocol in distributed databases?",
+      "options": [
+        "Load-balancing read queries across replicas",
+        "Ensuring atomic commit or abort of a distributed transaction across multiple participating nodes",
+        "Sharding a table by range",
+        "Encrypting replication traffic"
+      ],
+      "answer": 1,
+      "explanation": "2PC uses a Prepare (voting) phase and a Commit/Abort phase led by a coordinator so all participating nodes either commit together or roll back together.",
+      "n": 213,
+      "id": "db-213"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "What is the difference between Horizontal Partitioning (Sharding) and Vertical Partitioning?",
+      "options": [
+        "Horizontal splits rows across shards; vertical splits columns across partitions",
+        "Horizontal splits columns; vertical splits rows",
+        "Horizontal only works in memory; vertical only works on SSDs",
+        "Vertical partitioning replicates the entire database identically"
+      ],
+      "answer": 0,
+      "explanation": "Horizontal sharding distributes subsets of rows (tuples) across multiple database nodes, while vertical partitioning separates columns (e.g., hot metadata vs. large BLOBs) into different tables or nodes.",
+      "n": 214,
+      "id": "db-214"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "In leader-follower (master-slave) asynchronous replication, what risk occurs if the leader crashes immediately after acknowledging a write to the client?",
+      "options": [
+        "Deadlock across all followers",
+        "Replication lag may cause recently committed writes to be lost if an out-of-date follower is promoted",
+        "Schema drift between SQL and NoSQL",
+        "All indexes become unclustered"
+      ],
+      "answer": 1,
+      "explanation": "With asynchronous replication, the leader returns success before followers confirm receipt of the log, so a sudden leader crash before replication completes can lose recent writes.",
+      "n": 215,
+      "id": "db-215"
+    },
+    {
+      "topic": "Distributed Databases",
+      "q": "In Dynamo-style quorum replication with N replicas, write quorum W, and read quorum R, what condition ensures strong read-your-writes overlap?",
+      "options": [
+        "W + R > N",
+        "W × R < N",
+        "W = R = 1",
+        "N − W > R"
+      ],
+      "answer": 0,
+      "explanation": "When W + R > N, the read set of R replicas and write set of W replicas are guaranteed by the pigeonhole principle to share at least one node containing the latest version.",
+      "n": 216,
+      "id": "db-216"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "Which category of NoSQL database is MongoDB, storing flexible JSON/BSON structures with nested fields and arrays?",
+      "options": [
+        "Key-Value Store",
+        "Document Store",
+        "Wide-Column Store",
+        "Graph Database"
+      ],
+      "answer": 1,
+      "explanation": "MongoDB is a Document-oriented NoSQL database that stores self-describing BSON documents grouped into collections.",
+      "n": 217,
+      "id": "db-217"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "Which NoSQL database category is optimized for traversing complex multi-hop relationships such as social networks, fraud rings, and recommendation engines?",
+      "options": [
+        "Graph Database (e.g., Neo4j)",
+        "Column-Family Store (e.g., Cassandra)",
+        "Document Store (e.g., CouchDB)",
+        "Time-Series Store"
+      ],
+      "answer": 0,
+      "explanation": "Graph databases represent entities as nodes and relationships as first-class edges with index-free adjacency, making multi-hop traversals O(1) per hop instead of expensive SQL joins.",
+      "n": 218,
+      "id": "db-218"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "What does the BASE acronym stand for in eventually consistent NoSQL architectures?",
+      "options": [
+        "Basic Availability, Soft state, Eventual consistency",
+        "Binary Access, Synchronous Execution",
+        "Balanced Architecture, Scalable Endpoints",
+        "Buffered Atomicity, Serialized Entities"
+      ],
+      "answer": 0,
+      "explanation": "BASE contrasts with ACID by favoring high availability and partition tolerance: Basic Availability, Soft state (state may change over time without input), and Eventual consistency.",
+      "n": 219,
+      "id": "db-219"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "Why is Redis commonly deployed alongside relational databases in high-traffic web applications?",
+      "options": [
+        "To enforce multi-table foreign key constraints",
+        "As an ultra-fast in-memory key-value cache, session store, and rate limiter",
+        "To store multi-terabyte archival cold backups on tape",
+        "To run complex OLAP star-schema joins"
+      ],
+      "answer": 1,
+      "explanation": "Redis keeps data structures in RAM for sub-millisecond reads/writes, making it ideal for caching hot query results, user sessions, pub/sub messaging, and distributed rate limiting.",
+      "n": 220,
+      "id": "db-220"
+    },
+    {
+      "topic": "NoSQL & Modern Databases",
+      "q": "What makes a Wide-Column Store like Apache Cassandra well suited for massive time-series and IoT write workloads?",
+      "options": [
+        "It requires strict multi-row ACID locks on every insert",
+        "It uses append-only LSM-trees and masterless peer-to-peer partitioning for high write throughput",
+        "It stores all data in a single normalized CSV file",
+        "It only runs on single-node embedded hardware"
+      ],
+      "answer": 1,
+      "explanation": "Cassandra's Log-Structured Merge-tree (LSM) storage converts random writes into fast sequential appends, and its masterless ring scales linearly across nodes.",
+      "n": 221,
+      "id": "db-221"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "What is the primary distinction between OLTP (Online Transaction Processing) and OLAP (Online Analytical Processing) systems?",
+      "options": [
+        "OLTP handles high-volume short read/write transactions; OLAP handles complex historical analytical aggregations",
+        "OLAP is strictly normalized to 5NF while OLTP is unnormalized",
+        "OLTP uses star schemas while OLAP avoids indexes",
+        "OLAP only stores data from the current minute"
+      ],
+      "answer": 0,
+      "explanation": "OLTP systems power day-to-day operational transactions with normalized schemas, while OLAP warehouses aggregate historical data across denormalized multidimensional schemas.",
+      "n": 222,
+      "id": "db-222"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "In a Star Schema for a data warehouse, what are the two main types of tables?",
+      "options": [
+        "Parent tables and Junction tables",
+        "Fact table (quantitative metrics) and Dimension tables (descriptive context)",
+        "Master tables and Log tables",
+        "Heap tables and Hash tables"
+      ],
+      "answer": 1,
+      "explanation": "A Star Schema places a central Fact table (containing measurable events like sales_amount and foreign keys) surrounded by denormalized Dimension tables (time, product, store, customer).",
+      "n": 223,
+      "id": "db-223"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "How does a Snowflake Schema differ from a Star Schema?",
+      "options": [
+        "Snowflake schemas normalize dimension tables into sub-dimensions to reduce redundancy",
+        "Snowflake schemas eliminate the fact table completely",
+        "Star schemas require 5NF normalization",
+        "Snowflake schemas only store unstructured images"
+      ],
+      "answer": 0,
+      "explanation": "A Snowflake Schema normalizes dimension hierarchies (e.g., Product -> Category -> Department) into linked tables, saving space at the cost of extra joins compared to a flat Star Schema.",
+      "n": 224,
+      "id": "db-224"
+    },
+    {
+      "topic": "Data Warehousing & Data Mining",
+      "q": "In OLAP multidimensional analysis, what does the 'Drill-Down' operation do?",
+      "options": [
+        "Aggregates data from daily to yearly totals",
+        "Navigates from summary data to finer-grained detail (e.g., Quarter -> Month -> Day)",
+        "Deletes null records from a fact table",
+        "Rotates the axes of a data cube"
+      ],
+      "answer": 1,
+      "explanation": "Drill-down increases detail by moving down a dimension hierarchy (opposite of Roll-up), whereas Slice/Dice filter subsets and Pivot rotates cube axes.",
+      "n": 225,
+      "id": "db-225"
+    },
+    {
+      "topic": "Database Security",
+      "q": "What is the single most effective defense against SQL Injection (SQLi) attacks in application code?",
+      "options": [
+        "Blacklisting the word SELECT using client-side JavaScript",
+        "Using Parameterized Queries (Prepared Statements) that separate SQL code from user-supplied data",
+        "Hiding database error messages only",
+        "Changing table names to random strings"
+      ],
+      "answer": 1,
+      "explanation": "Parameterized queries bind user input strictly as literal data parameters rather than executable SQL syntax, preventing injected quotes or keywords from altering query structure.",
+      "n": 226,
+      "id": "db-226"
+    },
+    {
+      "topic": "Database Security",
+      "q": "In SQL Access Control (DCL), which statement grants a user permission to execute SELECT on a table AND pass that privilege on to other users?",
+      "options": [
+        "GRANT SELECT ON orders TO ali;",
+        "GRANT SELECT ON orders TO ali WITH GRANT OPTION;",
+        "REVOKE SELECT ON orders FROM ali;",
+        "ALTER USER ali GRANT ALL;"
+      ],
+      "answer": 1,
+      "explanation": "Adding WITH GRANT OPTION allows the recipient (`ali`) to delegate that specific privilege to other database users.",
+      "n": 227,
+      "id": "db-227"
+    },
+    {
+      "topic": "Database Design & Normalization",
+      "q": "Which normal form eliminates Multi-Valued Dependencies (MVDs) where two independent multi-valued attributes are stored in the same table?",
+      "options": [
+        "Second Normal Form (2NF)",
+        "Third Normal Form (3NF)",
+        "Boyce-Codd Normal Form (BCNF)",
+        "Fourth Normal Form (4NF)"
+      ],
+      "answer": 3,
+      "explanation": "4NF requires a relation to be in BCNF and contain no non-trivial multi-valued dependencies (X ↠ Y) unless X is a superkey.",
+      "n": 228,
+      "id": "db-228"
+    }
+  ],
+  "cards": [],
+  "prompts": []
+}

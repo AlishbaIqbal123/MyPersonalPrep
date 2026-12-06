@@ -1,0 +1,340 @@
+{
+  "prog": [
+    {
+      "topic": "Memory Management Concepts",
+      "q": "What does the following C pointer snippet print?",
+      "code": {
+        "language": "c",
+        "code": "int x = 10;\nint *p = &x;\n*p = *p + 5;\nprintf(\"%d %d\", x, *p);"
+      },
+      "options": ["10 15", "15 15", "10 10", "Compile error"],
+      "answer": 1,
+      "explanation": "`p` stores the memory address of `x`, so `*p = *p + 5` modifies `x` directly in place—making both `x` and `*p` equal `15`."
+    },
+    {
+      "topic": "Arrays & Collections",
+      "q": "What is the output of this Python slicing and comprehension snippet?",
+      "code": {
+        "language": "python",
+        "code": "nums = [1, 2, 3, 4, 5]\nres = [x * 2 for x in nums[1:4] if x % 2 == 1]\nprint(res)"
+      },
+      "options": ["[2, 6, 10]", "[6]", "[4, 8]", "[2, 6]"],
+      "answer": 1,
+      "explanation": "`nums[1:4]` slices `[2, 3, 4]`. Filtering `x % 2 == 1` keeps only `3`, and `3 * 2` gives `[6]`."
+    },
+    {
+      "topic": "Functions / Methods",
+      "q": "What does this Python snippet print?",
+      "code": {
+        "language": "python",
+        "code": "def f(val, lst=[]):\n    lst.append(val)\n    return lst\n\na = f(1)\nb = f(2)\nprint(b)"
+      },
+      "options": ["[2]", "[1, 2]", "[1]", "TypeError"],
+      "answer": 1,
+      "explanation": "Default mutable list `lst=[]` is evaluated once when `def f` runs, so both `f(1)` and `f(2)` append to the exact same list, printing `[1, 2]`."
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "What does this C++ polymorphic snippet output?",
+      "code": {
+        "language": "cpp",
+        "code": "struct Base {\n    virtual void show() { std::cout << \"Base\"; }\n};\nstruct Derived : Base {\n    void show() override { std::cout << \"Derived\"; }\n};\nBase* ptr = new Derived();\nptr->show();"
+      },
+      "options": ["Base", "Derived", "BaseDerived", "Compile error"],
+      "answer": 1,
+      "explanation": "Because `show()` is marked `virtual`, C++ uses dynamic dispatch (vtable) at runtime based on the pointed object (`Derived`), printing `Derived`."
+    },
+    {
+      "topic": "Strings & Text Processing",
+      "q": "What does this Java string comparison print?",
+      "code": {
+        "language": "java",
+        "code": "String a = new String(\"HEC\");\nString b = new String(\"HEC\");\nSystem.out.println((a == b) + \" \" + a.equals(b));"
+      },
+      "options": ["true true", "false true", "true false", "false false"],
+      "answer": 1,
+      "explanation": "`new String(...)` creates two distinct objects on the heap, so `a == b` (reference equality) is `false`, while `a.equals(b)` (content equality) is `true`."
+    },
+    {
+      "topic": "Control Structures",
+      "q": "Trace the output of this C loop with post-increment:",
+      "code": {
+        "language": "c",
+        "code": "int x = 3, sum = 0;\nwhile (x > 0) {\n    sum += x--;\n}\nprintf(\"%d\", sum);"
+      },
+      "options": ["3", "5", "6", "Infinite loop"],
+      "answer": 2,
+      "explanation": "Postfix `x--` adds `3`, then `2`, then `1` before stopping at `x = 0`: `3 + 2 + 1 = 6`."
+    },
+    {
+      "topic": "Exception & Error Handling",
+      "q": "What does this Python `try / except / else / finally` block print?",
+      "code": {
+        "language": "python",
+        "code": "try:\n    x = 10 // 2\nexcept ZeroDivisionError:\n    print(\"E\", end=\"\")\nelse:\n    print(\"S\", end=\"\")\nfinally:\n    print(\"F\", end=\"\")"
+      },
+      "options": ["F", "SF", "ESF", "EF"],
+      "answer": 1,
+      "explanation": "`10 // 2` succeeds without raising an exception, so `else` (`S`) runs, followed always by `finally` (`F`), printing `SF`."
+    },
+    {
+      "topic": "Functions / Methods",
+      "q": "What does this recursive function return for `mystery(4)`?",
+      "code": {
+        "language": "python",
+        "code": "def mystery(n):\n    if n == 0:\n        return 0\n    return n + mystery(n - 1)"
+      },
+      "options": ["4", "6", "10", "24"],
+      "answer": 2,
+      "explanation": "Sums `4 + 3 + 2 + 1 + 0 = 10`."
+    },
+    {
+      "topic": "Operators & Expressions",
+      "q": "What is the output of this C++ bitwise expression?",
+      "code": {
+        "language": "cpp",
+        "code": "int a = 6;  // 0110\nint b = 3;  // 0011\nstd::cout << (a & b) << \" \" << (a ^ b);"
+      },
+      "options": ["2 5", "7 5", "2 7", "6 3"],
+      "answer": 0,
+      "explanation": "`0110 & 0011 = 0010` (`2`), and `0110 ^ 0011 = 0101` (`5`)."
+    },
+    {
+      "topic": "Data Types & Variables",
+      "q": "In Python, what does this identity vs equality check print?",
+      "code": {
+        "language": "python",
+        "code": "a = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)"
+      },
+      "options": ["True True", "True False", "False True", "False False"],
+      "answer": 1,
+      "explanation": "`a` and `b` have equal contents (`a == b` is `True`), yet they are two distinct list objects in memory (`a is b` is `False`)."
+    }
+  ],
+  "db": [
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "What is wrong with this SQL query intended to find departments with average salary above 80,000?",
+      "code": {
+        "language": "sql",
+        "code": "SELECT dept_id, AVG(salary)\nFROM employees\nWHERE AVG(salary) > 80000\nGROUP BY dept_id;"
+      },
+      "options": ["`GROUP BY` must come before `FROM`", "Aggregate functions like `AVG(salary)` cannot be used in `WHERE`—use `HAVING AVG(salary) > 80000` after `GROUP BY`", "`AVG` requires `DISTINCT`", "Column `dept_id` cannot be selected"],
+      "answer": 1,
+      "explanation": "`WHERE` filters individual rows before grouping; `HAVING` filters grouped aggregates after `GROUP BY`."
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "Given table `students(id, score)` with rows `(1, 90), (2, NULL), (3, 70)`, what does this query return?",
+      "code": {
+        "language": "sql",
+        "code": "SELECT COUNT(*), COUNT(score) FROM students;"
+      },
+      "options": ["3, 3", "3, 2", "2, 2", "2, 3"],
+      "answer": 1,
+      "explanation": "`COUNT(*)` counts all 3 rows, whereas `COUNT(score)` ignores `NULL` values and returns `2`."
+    },
+    {
+      "topic": "Advanced SQL",
+      "q": "For salaries `[100, 100, 80]` in one department, what ranks does `DENSE_RANK()` assign?",
+      "code": {
+        "language": "sql",
+        "code": "SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\nFROM emp;"
+      },
+      "options": ["1, 1, 3", "1, 2, 3", "1, 1, 2", "1, 2, 2"],
+      "answer": 2,
+      "explanation": "Tied top salaries both get `1`, and `DENSE_RANK()` assigns the next distinct value `2` without leaving a gap."
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "Why does this `LEFT JOIN` query silently exclude customers who placed zero orders?",
+      "code": {
+        "language": "sql",
+        "code": "SELECT c.name, o.id\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nWHERE o.status = 'paid';"
+      },
+      "options": ["`LEFT JOIN` always drops NULL rows", "The `WHERE o.status = 'paid'` filter discards NULL-padded rows; move `o.status = 'paid'` into the `ON` clause", "`o.id` cannot be selected", "`customers` needs a `GROUP BY`"],
+      "answer": 1,
+      "explanation": "Unmatched left rows have `o.status = NULL`, so `WHERE o.status = 'paid'` filters them out unless placed inside `LEFT JOIN ... ON ... AND o.status = 'paid'`."
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "If table `A` has `4` rows and table `B` has `5` rows, how many rows does this query return?",
+      "code": {
+        "language": "sql",
+        "code": "SELECT * FROM A CROSS JOIN B;"
+      },
+      "options": ["4", "5", "9", "20"],
+      "answer": 3,
+      "explanation": "`CROSS JOIN` computes the Cartesian product: `4 × 5 = 20` rows."
+    },
+    {
+      "topic": "Query Optimization",
+      "q": "With composite index `idx_orders(status, created_at)`, which query uses the index most effectively via the Leftmost Prefix Rule?",
+      "code": {
+        "language": "sql",
+        "code": "CREATE INDEX idx_orders ON orders (status, created_at);"
+      },
+      "options": ["`WHERE YEAR(created_at) = 2026`", "`WHERE created_at >= '2026-01-01'`", "`WHERE status = 'paid' AND created_at >= '2026-01-01'`", "`WHERE status LIKE '%paid'`"],
+      "answer": 2,
+      "explanation": "Leading with exact equality on `status` followed by range on `created_at` matches the `(status, created_at)` leftmost B+ tree order cleanly."
+    },
+    {
+      "topic": "Concurrency Control",
+      "q": "Which SQL pattern safely prevents two simultaneous checkouts from overselling the last item (`stock = 1`)?",
+      "code": {
+        "language": "sql",
+        "code": "UPDATE inventory\nSET stock = stock - 1\nWHERE product_id = 42 AND stock > 0\nRETURNING stock;"
+      },
+      "options": ["Reading `stock` in JS first, then updating without `WHERE stock > 0`", "Atomic conditional `UPDATE ... WHERE stock > 0` checking affected row count", "Using `READ UNCOMMITTED` isolation", "Disabling primary keys"],
+      "answer": 1,
+      "explanation": "Combining the `stock > 0` guard directly inside the atomic `UPDATE` lets the database lock the row and reject the second request (`0` rows updated)."
+    },
+    {
+      "topic": "Structured Query Language (SQL)",
+      "q": "If `sub_t` contains values `(1, 2, NULL)`, what does `WHERE id NOT IN (SELECT val FROM sub_t)` return?",
+      "code": {
+        "language": "sql",
+        "code": "SELECT id FROM users WHERE id NOT IN (SELECT val FROM sub_t);"
+      },
+      "options": ["All rows except 1 and 2", "0 rows (empty set!), because `id != NULL` evaluates to UNKNOWN", "Only rows where id is NULL", "A syntax error"],
+      "answer": 1,
+      "explanation": "`x NOT IN (1, 2, NULL)` expands to `x != 1 AND x != 2 AND x != NULL`, which is never TRUE (`UNKNOWN`), returning zero rows! Prefer `NOT EXISTS`."
+    }
+  ],
+  "web": [
+    {
+      "topic": "JavaScript",
+      "q": "What is the exact console output order of this JavaScript Event Loop snippet?",
+      "code": {
+        "language": "javascript",
+        "code": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');"
+      },
+      "options": ["1, 2, 3, 4", "1, 4, 2, 3", "1, 4, 3, 2", "3, 1, 4, 2"],
+      "answer": 2,
+      "explanation": "Sync logs `1` and `4` run first, then the Microtask queue (`Promise.then` -> `3`) drains completely before the Macrotask (`setTimeout` -> `2`)."
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What does this JavaScript snippet log when comparing `||` vs `??`?",
+      "code": {
+        "language": "javascript",
+        "code": "const count = 0;\nconsole.log(count || 10, count ?? 10);"
+      },
+      "options": ["0 0", "10 0", "0 10", "10 10"],
+      "answer": 1,
+      "explanation": "`0` is falsy so `0 || 10` returns `10`, whereas `??` only falls back on `null`/`undefined` so `0 ?? 10` preserves `0`."
+    },
+    {
+      "topic": "Frontend Frameworks & Libraries",
+      "q": "In this React component, clicking the button once calls `setN(n + 1)` twice. What will `n` display after the click?",
+      "code": {
+        "language": "tsx",
+        "code": "const [n, setN] = useState(0);\nconst onClick = () => {\n  setN(n + 1);\n  setN(n + 1);\n};"
+      },
+      "options": ["0", "1", "2", "Throws an error"],
+      "answer": 1,
+      "explanation": "Both calls read the same render's snapshot `n = 0`, setting `1`. Use functional updaters `setN(prev => prev + 1)` to increment twice to `2`."
+    },
+    {
+      "topic": "CSS",
+      "q": "If a card has this CSS, what is its total rendered outer width?",
+      "code": {
+        "language": "css",
+        "code": ".card {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #EADBD0;\n}"
+      },
+      "options": ["300px", "322px", "340px", "344px"],
+      "answer": 0,
+      "explanation": "`box-sizing: border-box` includes `padding` and `border` inside the declared `width`, keeping total rendered width at exactly `300px`."
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What does this closure snippet print?",
+      "code": {
+        "language": "javascript",
+        "code": "for (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 10);\n}"
+      },
+      "options": ["3 3 3", "0 1 2", "0 0 0", "undefined"],
+      "answer": 1,
+      "explanation": "Because `let` is block-scoped, each loop iteration creates a fresh `i` binding captured by its arrow closure, logging `0 1 2` (unlike `var`, which logs `3 3 3`)."
+    },
+    {
+      "topic": "Web Security",
+      "q": "What security vulnerability exists in this React/DOM snippet if `comment` comes from a user?",
+      "code": {
+        "language": "javascript",
+        "code": "document.getElementById('box').innerHTML = userComment;"
+      },
+      "options": ["SQL Injection", "Cross-Site Scripting (XSS) — use `.textContent` or sanitize HTML", "CSRF", "Integer overflow"],
+      "answer": 1,
+      "explanation": "Assigning raw user strings to `innerHTML` executes injected `<img onerror=...>` or `<script>` payloads; use `.textContent` (or React JSX auto-escaping)."
+    }
+  ],
+  "dsa": [
+    {
+      "topic": "Complexity Analysis",
+      "q": "What is the exact time complexity of this nested loop snippet?",
+      "code": {
+        "language": "cpp",
+        "code": "for (int i = 1; i <= n; i *= 2) {\n    for (int j = 0; j < n; j++) {\n        sum++;\n    }\n}"
+      },
+      "options": ["O(n)", "O(log n)", "O(n log n)", "O(n²)"],
+      "answer": 2,
+      "explanation": "The outer loop runs `log₂(n)` times (`i` doubles each step) and the inner loop runs `n` times per outer step -> `O(n log n)`."
+    },
+    {
+      "topic": "Linear Data Structures",
+      "q": "After executing these Stack operations, what value is popped last?",
+      "code": {
+        "language": "python",
+        "code": "s = []\ns.append(10); s.append(20); s.pop()\ns.append(30); s.append(40)\nprint(s.pop())"
+      },
+      "options": ["10", "20", "30", "40"],
+      "answer": 3,
+      "explanation": "After popping `20`, `s` is `[10, 30, 40]`, so `s.pop()` removes and prints the LIFO top `40`."
+    },
+    {
+      "topic": "Searching",
+      "q": "Why does this Binary Search mid calculation beat `(low + high) / 2` in C++/Java?",
+      "code": {
+        "language": "cpp",
+        "code": "int mid = low + (high - low) / 2;"
+      },
+      "options": ["It avoids signed 32-bit integer overflow when `low + high > INT_MAX`", "It searches unsorted arrays", "It reduces complexity from O(log n) to O(1)", "It skips checking the middle element"],
+      "answer": 0,
+      "explanation": "Computing `(high - low) / 2` first stays within `int` range even when `low` and `high` are both near `2^31 - 1`."
+    },
+    {
+      "topic": "Hashing",
+      "q": "What does this O(n) Two-Sum Python snippet return for `nums = [2, 7, 11, 15], target = 9`?",
+      "code": {
+        "language": "python",
+        "code": "seen = {}\nfor i, x in enumerate([2, 7, 11, 15]):\n    if (9 - x) in seen:\n        print([seen[9 - x], i])\n        break\n    seen[x] = i"
+      },
+      "options": ["[2, 7]", "[0, 1]", "[1, 0]", "[1, 2]"],
+      "answer": 1,
+      "explanation": "At `i = 0`, `seen[2] = 0`. At `i = 1`, `9 - 7 = 2` is found in `seen`, printing `[seen[2], 1] = [0, 1]`."
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What algorithmic technique does this code implement, and what is its time complexity?",
+      "code": {
+        "language": "python",
+        "code": "def max_subarray_sum(nums):\n    cur = best = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best"
+      },
+      "options": ["Kadane's Algorithm (Dynamic Programming) in O(n) time, O(1) space", "MergeSort in O(n log n)", "Brute-force pairs in O(n²)", "Binary Search in O(log n)"],
+      "answer": 0,
+      "explanation": "Kadane's Algorithm decides in a single linear pass whether to extend the current subarray or start fresh at `x`, running in O(n) time and O(1) space."
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What traversal order of a Binary Search Tree does this recursive function produce (yielding sorted ascending output)?",
+      "code": {
+        "language": "python",
+        "code": "def visit(node):\n    if not node: return\n    visit(node.left)\n    print(node.val)\n    visit(node.right)"
+      },
+      "options": ["Pre-order", "In-order", "Post-order", "Level-order (BFS)"],
+      "answer": 1,
+      "explanation": "Left -> Root -> Right is In-order traversal, which always visits BST keys in ascending sorted order."
+    }
+  ]
+}

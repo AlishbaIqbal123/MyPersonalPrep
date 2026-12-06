@@ -1,0 +1,1046 @@
+{
+  "companyStories": [
+    {
+      "id": "cs-discord",
+      "company": "Discord",
+      "title": "How Discord Scaled to Trillions of Chat Messages (Cassandra → ScyllaDB + Rust)",
+      "domain": "Databases & Latency",
+      "accent": "#966B75",
+      "softBg": "#F6EAEC",
+      "borderTint": "#E6CFD4",
+      "problem": "Discord's chat history grew past trillions of messages on Apache Cassandra, triggering unpredictable Java Garbage Collection (GC) pauses, p99 read latency spikes (40–125ms+), and hot-partition storms whenever massive servers spiked.",
+      "whyNaiveFailed": "Simply adding more Cassandra nodes didn't stop stop-the-world JVM GC pauses or cascading retries against hot channel buckets.",
+      "solutionSteps": [
+        "Migrated storage from JVM-based Cassandra to ScyllaDB (a C++ shard-per-core drop-in replacement) with zero JVM garbage collection pauses.",
+        "Built intermediate Data Services in Rust to coalesce identical concurrent read requests ('request coalescing') so a single hot channel only hits ScyllaDB once.",
+        "Validated clusters before cutover using 'Shadow Clusters' replaying live production traffic reads and writes safely."
+      ],
+      "impact": "p99 read latency dropped from 40–125ms down to ~15ms, write latency dropped from 5–70ms to ~5ms, and cluster node count shrank from 177 Cassandra nodes to 72 ScyllaDB nodes.",
+      "interviewTakeaway": "When JVM GC pauses hurt tail latency, examine runtime/architecture fit—and always protect hot DB keys with request coalescing (singleflight) in front of storage.",
+      "tags": [
+        "ScyllaDB",
+        "Rust",
+        "Request Coalescing",
+        "Tail Latency"
+      ]
+    },
+    {
+      "id": "cs-pinterest",
+      "company": "Pinterest",
+      "title": "Why Pinterest Replaced Complex NoSQL With Sharded MySQL & 64-bit IDs",
+      "domain": "Databases & Sharding",
+      "accent": "#B37272",
+      "softBg": "#F9ECEA",
+      "borderTint": "#EBD1CD",
+      "problem": "During hyper-growth, Pinterest's mix of NoSQL stores struggled with relational user-to-board-to-pin queries, cross-node consistency bugs, and read-replica lag.",
+      "whyNaiveFailed": "Running exotic distributed databases added operational crashes, while simple MySQL read replicas introduced stale-read race conditions.",
+      "solutionSteps": [
+        "Consolidated onto boring, battle-tested MySQL shards—intentionally forbidding distributed cross-shard joins and distributed transactions.",
+        "Encoded a custom 64-bit primary key (`shard_id | type | local_id`) into every Pin, Board, and User ID.",
+        "Collocated all of a user's boards and pins on the same shard via their ID so profile loads hit a single MySQL shard."
+      ],
+      "impact": "Scaled cleanly to billions of Pins and boards with simple predictable operations, zero cross-shard joins, and easy horizontal shard addition.",
+      "interviewTakeaway": "Embed shard routing inside 64-bit IDs (or shard by tenant/user) to avoid cross-shard joins, and prefer mature boring tech you understand deeply.",
+      "tags": [
+        "MySQL",
+        "Sharding",
+        "64-bit IDs",
+        "Simplicity"
+      ]
+    },
+    {
+      "id": "cs-stripe",
+      "company": "Stripe",
+      "title": "How Stripe Prevents Double-Charges on Retries With Idempotency Keys",
+      "domain": "Payments & Reliability",
+      "accent": "#9E6B43",
+      "softBg": "#F8ECE0",
+      "borderTint": "#E8D1BC",
+      "problem": "If a mobile app sends `POST /charges` and the network drops before receiving the response, the client doesn't know if the card was charged—retrying blindly risks charging twice!",
+      "whyNaiveFailed": "Timeouts happen after the server commits yet before the TCP response reaches the client; client-side retries alone cannot distinguish 'never reached' from 'succeeded but reply lost'.",
+      "solutionSteps": [
+        "Require a client-generated UUID `Idempotency-Key` header per payment intent.",
+        "Track key lifecycle atomically in storage (`in_flight` lock -> `completed` with saved status code, headers, and JSON body).",
+        "On duplicate retry with the same key and matching payload hash, skip execution and replay the exact saved HTTP response; reject mismatched payloads with an error."
+      ],
+      "impact": "Made payment APIs safe under automatic mobile/webhook retries across flaky global networks without duplicate charges.",
+      "interviewTakeaway": "In any financial, booking, or webhook-receiving API, pair at-least-once network retries with atomic server-side Idempotency Keys.",
+      "tags": [
+        "Idempotency",
+        "Payments",
+        "API Design",
+        "Transactions"
+      ]
+    },
+    {
+      "id": "cs-figma",
+      "company": "Figma",
+      "title": "Real-Time Browser Multiplayer Without Heavy CRDT Overhead",
+      "domain": "Real-Time Collaboration",
+      "accent": "#AE6A54",
+      "softBg": "#F8EAE4",
+      "borderTint": "#E9CEC3",
+      "problem": "Figma needed dozens of designers to edit the same 2D canvas simultaneously in browsers at 60fps without desyncs, frozen UIs, or locking.",
+      "whyNaiveFailed": "Classic Operational Transformation (OT) for complex nested 2D trees is notoriously hard to keep bug-free, and pure peer-to-peer CRDTs carry heavy state metadata.",
+      "solutionSteps": [
+        "Assigned a single authoritative multiplayer server instance per active open document to serialize incoming edits cleanly.",
+        "Modeled the document as a flat map of object IDs and applied granular per-property Last-Writer-Wins (LWW) ordering based on server arrival.",
+        "Applied Optimistic Local Updates immediately in the browser and used Fractional Indexing to keep sibling layer order consistent without global locks."
+      ],
+      "impact": "Delivered sub-100ms multiplayer sync across complex vector files directly in browser tabs.",
+      "interviewTakeaway": "Having a single coordinator per active document room dramatically simplifies conflict resolution compared to decentralized P2P CRDTs.",
+      "tags": [
+        "Multiplayer",
+        "WebSockets",
+        "LWW",
+        "Fractional Indexing"
+      ]
+    },
+    {
+      "id": "cs-netflix",
+      "company": "Netflix",
+      "title": "Control Plane vs Data Plane Isolation & Chaos Engineering",
+      "domain": "Resilience & Cloud",
+      "accent": "#8E5158",
+      "softBg": "#F5E6E8",
+      "borderTint": "#E3C7CB",
+      "problem": "As Netflix migrated from physical data centers to AWS cloud microservices, a single failing dependency or AWS Availability Zone outage could take down video playback worldwide.",
+      "whyNaiveFailed": "Tight synchronous coupling meant a slow recommendation engine could exhaust thread pools and break the Play button.",
+      "solutionSteps": [
+        "Decoupled the Control Plane (login, browse, billing on AWS) from the Data Plane (video bytes streamed via Open Connect CDN boxes placed directly inside ISPs).",
+        "Added Circuit Breakers (Hystrix patterns), timeouts, and graceful fallbacks (e.g., cached popular rows if personalized recommendations fail).",
+        "Built Chaos Monkey / Chaos Engineering to randomly terminate production instances during business hours so resilience is continuously proven."
+      ],
+      "impact": "Active streams stay alive even during regional control-plane hiccups, and services survive individual zone or microservice failures gracefully.",
+      "interviewTakeaway": "Always separate Control Plane from Data Plane, bound every network call with timeouts/circuit breakers, and test failure modes proactively.",
+      "tags": [
+        "Resilience",
+        "Chaos Engineering",
+        "CDN",
+        "Circuit Breaker"
+      ]
+    },
+    {
+      "id": "cs-uber",
+      "company": "Uber",
+      "title": "Matching Millions of Moving Drivers & Riders With H3 Spatial Indexing",
+      "domain": "Geospatial & Streaming",
+      "accent": "#7D6456",
+      "softBg": "#F3EAE4",
+      "borderTint": "#E0D0C5",
+      "problem": "Querying continuous `(lat, lng)` GPS pings from millions of moving cars against nearby riders in real time overwhelmed traditional SQL geospatial queries.",
+      "whyNaiveFailed": "Running trigonometry distance scans across millions of moving rows every 4 seconds saturates database CPUs.",
+      "solutionSteps": [
+        "Created and open-sourced H3, a hierarchical hexagonal grid covering the Earth so coordinates map to discrete 64-bit integer cell IDs.",
+        "Compared hexagonal cells (equal distance from center to all 6 neighbors—unlike squares where diagonals distort) for O(1) bucket lookups of nearby drivers.",
+        "Moved real-time location ingestion onto high-throughput event streams (Kafka/Flink) and organized services into Domain-Oriented Microservices (DOMA)."
+      ],
+      "impact": "Transformed continuous geo-radius searches into fast integer-key lookups at global city scale.",
+      "interviewTakeaway": "Convert expensive continuous 2D spatial queries into discrete grid/geohash/H3 cell keys for O(1) in-memory matching.",
+      "tags": [
+        "Geospatial",
+        "H3",
+        "Kafka",
+        "DOMA"
+      ]
+    },
+    {
+      "id": "cs-slack",
+      "company": "Slack",
+      "title": "Surviving Workspace Boot Storms With Vitess Sharding & Incremental Boot",
+      "domain": "Scale & Thundering Herd",
+      "accent": "#8A6E53",
+      "softBg": "#F5EDE4",
+      "borderTint": "#E3D4C2",
+      "problem": "When thousands of employees at a large company opened laptops at 9:00 AM (or reconnected after a blip), Slack suffered massive DB connection exhaustion and 'boot storms'.",
+      "whyNaiveFailed": "Single monolithic MySQL clusters choked on write contention, and clients downloading full workspace history at startup multiplied load.",
+      "solutionSteps": [
+        "Migrated MySQL onto Vitess, sharding data cleanly by workspace/team ID and pooling connections.",
+        "Redesigned client startup into Incremental Boot—loading minimal unread counts and active channel headers first, then lazy-loading older channels on demand.",
+        "Isolated worker pools with bounded queues, circuit breakers, and exponential backoff with jitter on reconnects."
+      ],
+      "impact": "Eliminated cascading morning reconnect outages across enterprise workspaces with tens of thousands of members.",
+      "interviewTakeaway": "Never fetch full workspace state on initial page load—lazy-load incrementally and add random jitter to client reconnects.",
+      "tags": [
+        "Vitess",
+        "MySQL",
+        "Thundering Herd",
+        "Jitter"
+      ]
+    },
+    {
+      "id": "cs-cloudflare",
+      "company": "Cloudflare",
+      "title": "Autonomous Edge Nodes & 'Fail Small' Staged Rollouts",
+      "domain": "Global Edge & Reliability",
+      "accent": "#A07855",
+      "softBg": "#F7EFE5",
+      "borderTint": "#E7D6C2",
+      "problem": "Operating a global reverse proxy in 300+ cities means a single bad config push or central control-plane database bug could black-hole millions of websites at once.",
+      "whyNaiveFailed": "Pushing global config rules simultaneously to every PoP without canary blast-radius limits turned minor typos into worldwide outages.",
+      "solutionSteps": [
+        "Kept edge PoPs autonomous so regional nodes continue serving cached and proxied traffic even if central control planes disconnect.",
+        "Enforced 'Fail Small' progressive deployment rings (internal dogfood -> tiny canary PoPs -> regional waves -> global) with automatic health-based halt.",
+        "Replaced unbounded regex/memory rules with statically verified config schemas before distribution."
+      ],
+      "impact": "Contained bad configuration pushes to small canary cohorts before impacting global internet traffic.",
+      "interviewTakeaway": "Global config changes are just as dangerous as code deploys—always roll out configs progressively with automated blast-radius gates.",
+      "tags": [
+        "Edge",
+        "Canary Rollout",
+        "Blast Radius",
+        "SRE"
+      ]
+    },
+    {
+      "id": "cs-shopify",
+      "company": "Shopify",
+      "title": "Handling 100x Black Friday Flash-Sale Spikes With Podding & Queue Backpressure",
+      "domain": "E-Commerce & Isolation",
+      "accent": "#6A7E66",
+      "softBg": "#EEF2EB",
+      "borderTint": "#D3DEC9",
+      "problem": "When a celebrity merchant launches a viral flash drop, checkout traffic explodes 100x in seconds—threatening to starve thousands of other innocent merchants on the same platform.",
+      "whyNaiveFailed": "Shared monolithic databases and thread pools allow one viral store to create noisy-neighbor outages for everyone else.",
+      "solutionSteps": [
+        "Partitioned merchants into isolated 'Pods' (each Pod is a self-contained slice of databases + Redis + workers) so a spike only touches one Pod.",
+        "Added Checkout Queueing / Virtual Waiting Rooms with Shedding & Backpressure so databases run at steady peak throughput rather than thrashing.",
+        "Moved non-critical tasks (receipt emails, analytics, webhooks) onto prioritized async job queues."
+      ],
+      "impact": "Processed tens of thousands of checkouts per minute smoothly during Black Friday Cyber Monday without cross-tenant meltdowns.",
+      "interviewTakeaway": "Multi-tenant SaaS platforms survive viral spikes via Cellular/Pod isolation (Bulkhead pattern) and queue-based checkout throttling.",
+      "tags": [
+        "Bulkhead",
+        "Podding",
+        "Flash Sales",
+        "Queues"
+      ]
+    },
+    {
+      "id": "cs-meta-memcache",
+      "company": "Meta (Facebook)",
+      "title": "Stopping Cache Stampedes & Stale Reads Using Memcache Leases & Gutter Pools",
+      "domain": "Caching at Scale",
+      "accent": "#9A5E42",
+      "softBg": "#F7E9E0",
+      "borderTint": "#E6CCB9",
+      "problem": "At billions of reads/sec, deleting/expiring a hot key caused thousands of web servers to slam the MySQL database simultaneously (Thundering Herd), and out-of-order updates left stale cache values.",
+      "whyNaiveFailed": "Standard cache-aside (`get -> miss -> query DB -> set`) has no coordination when 1,000 requests miss the exact same key in the same millisecond.",
+      "solutionSteps": [
+        "Introduced Memcache **Leases**: on a cache miss, Memcache hands a 64-bit lease token to the first caller only; other callers wait briefly or read a slightly stale value.",
+        "Invalidated stale leases automatically if a write occurred while the DB read was in flight, eliminating out-of-order stale cache writes.",
+        "Added dedicated standby **Gutter** cache servers to absorb traffic temporarily if a primary cache node died, protecting the DB."
+      ],
+      "impact": "Slashed database spike traffic during hot-key expirations and cache node failures across Facebook's read tier.",
+      "interviewTakeaway": "Know the exact three cache failure modes—Thundering Herd (Stampede), Cache Penetration, and Node Failure—and how Leases/Singleflight solve them.",
+      "tags": [
+        "Memcached",
+        "Caching",
+        "Leases",
+        "Thundering Herd"
+      ]
+    },
+    {
+      "id": "cs-instagram",
+      "company": "Instagram",
+      "title": "Generating Billions of Sortable Sharded Photo IDs Without a Central Bottleneck",
+      "domain": "Distributed IDs",
+      "accent": "#B37272",
+      "softBg": "#F9ECEA",
+      "borderTint": "#EBD1CD",
+      "problem": "After sharding PostgreSQL across thousands of logical schemas, Instagram needed unique, time-sortable primary keys for photos without calling a single central auto-increment counter.",
+      "whyNaiveFailed": "Random 128-bit UUIDv4 bloats B+ tree indexes and fragments disk pages randomly on inserts; a single central DB sequence creates a single point of failure.",
+      "solutionSteps": [
+        "Adopted a 64-bit Snowflake-inspired ID layout inside PostgreSQL PL/pgSQL functions: 41 bits timestamp + 13 bits logical shard ID + 10 bits per-millisecond sequence.",
+        "Kept IDs roughly time-ordered so B+ tree inserts append cleanly at the right edge of indexes (fast sequential cache hits).",
+        "Embedded the logical shard ID inside the photo ID so any service immediately knows which shard holds a photo."
+      ],
+      "impact": "Generated ~1,024 unique time-ordered IDs per millisecond *per logical shard* with zero cross-datacenter coordination.",
+      "interviewTakeaway": "Explain why 64-bit time-ordered IDs (Snowflake / UUIDv7) beat random UUIDv4 for B+ tree index locality.",
+      "tags": [
+        "Snowflake IDs",
+        "PostgreSQL",
+        "B+ Trees",
+        "Sharding"
+      ]
+    },
+    {
+      "id": "cs-pak-firms",
+      "company": "Systems Ltd · Arbisoft · Folio3 · 10Pearls",
+      "title": "Fresh Graduate Hiring Stories: What Top Pakistani Tech Companies Actually Test",
+      "domain": "Fresh Grad Interviews",
+      "accent": "#6A7E66",
+      "softBg": "#EEF2EB",
+      "borderTint": "#D3DEC9",
+      "problem": "Many fresh CS/SE/IT graduates memorize framework buzzwords yet stumble in initial screening tests and technical rounds at leading software houses.",
+      "whyNaiveFailed": "Frameworks change every 2 years, so interviewers reject candidates who can't trace a simple loop, explain SQL JOINs, or defend their own Final Year Project (FYP).",
+      "solutionSteps": [
+        "Systems Ltd & 10Pearls start with MCQ/aptitude tests covering OOP pillars, SQL queries, basic C++/Java/JS logic, plus math/pattern brainteasers—followed by clear communication checks.",
+        "Arbisoft & Folio3 emphasize live logic & DSA problem solving (valid parentheses, arrays/strings, BST/Stacks, edge cases) and clean modular code.",
+        "Every panel drills deep on your FYP: expect 'Draw your DB schema', 'How did you handle auth/concurrency?', and verbal scenarios like processing a 100 GB log file on 4 GB RAM."
+      ],
+      "impact": "Graduates who combine rock-solid CS basics + clear 'think-out-loud' logic + genuine FYP ownership pass fresh-grad rounds consistently.",
+      "interviewTakeaway": "Think out loud step-by-step, verify edge cases (`null`, empty array, duplicates), and know every table and endpoint of your own FYP.",
+      "tags": [
+        "Pakistan Tech",
+        "Fresh Grad",
+        "OOP & SQL",
+        "FYP"
+      ]
+    }
+  ],
+  "researchPapers": [
+    {
+      "id": "paper-dynamo",
+      "title": "Dynamo: Amazon's Highly Available Key-Value Store",
+      "authorsYear": "DeCandia et al. · Amazon (SOSP 2007)",
+      "accent": "#9E6B43",
+      "softBg": "#F8ECE0",
+      "borderTint": "#E8D1BC",
+      "coreProblem": "Keeping Amazon's shopping cart 'always writable' even when entire servers or network links fail—rejecting checkout writes loses revenue immediately.",
+      "breakthroughIdea": "Chose Availability & Partition Tolerance (AP) over strict consistency: combined Consistent Hashing with Virtual Nodes, tunable Quorums (`W + R > N`), Hinted Handoff for temporary failures, Vector Clocks to track concurrent versions, and Merkle Trees for fast background anti-entropy sync.",
+      "realSystems": [
+        "Apache Cassandra",
+        "Riak",
+        "Amazon DynamoDB"
+      ],
+      "interviewSoundbite": "Availability is a business decision: shopping carts tolerate rare mergeable conflicts (eventual consistency) far better than rejecting 'Add to Cart'.",
+      "tags": [
+        "Consistent Hashing",
+        "Quorum",
+        "Eventual Consistency"
+      ]
+    },
+    {
+      "id": "paper-mapreduce",
+      "title": "MapReduce: Simplified Data Processing on Large Clusters",
+      "authorsYear": "Dean & Ghemawat · Google (OSDI 2004)",
+      "accent": "#7D6456",
+      "softBg": "#F3EAE4",
+      "borderTint": "#E0D0C5",
+      "coreProblem": "Processing petabytes of web crawl logs across thousands of failure-prone commodity machines without forcing every engineer to write custom socket/retry code.",
+      "breakthroughIdea": "Split computation into two pure functional primitives—`Map` (transform records into key-value pairs) and `Reduce` (aggregate values per key)—while the runtime handles data-locality scheduling, shuffling, and automatic re-execution when machines crash or lag ('straggler' backup tasks).",
+      "realSystems": [
+        "Apache Hadoop",
+        "Apache Spark (evolved in-memory)"
+      ],
+      "interviewSoundbite": "Send computation to where the data already sits on disk (data locality), and recover from worker crashes trivially by re-running deterministic tasks.",
+      "tags": [
+        "Big Data",
+        "Distributed Compute",
+        "Fault Tolerance"
+      ]
+    },
+    {
+      "id": "paper-bigtable",
+      "title": "Bigtable: A Distributed Storage System for Structured Data",
+      "authorsYear": "Chang et al. · Google (OSDI 2006)",
+      "accent": "#6A7E66",
+      "softBg": "#EEF2EB",
+      "borderTint": "#D3DEC9",
+      "coreProblem": "Storing petabytes of Google Search web-index tables and analytics across thousands of servers with fast sequential and random write throughput.",
+      "breakthroughIdea": "Organized data as a sparse, sorted multi-dimensional map `(row, column, timestamp) -> string` backed by Log-Structured Merge (LSM) trees: incoming writes append sequentially to a Commit Log + in-memory MemTable and flush as immutable SSTables, using Bloom Filters to skip non-existent key disk reads.",
+      "realSystems": [
+        "Apache HBase",
+        "Cassandra Storage Engine",
+        "RocksDB"
+      ],
+      "interviewSoundbite": "Sequential disk appends + immutable SSTables (LSM-trees) achieve far higher write throughput than in-place random B+ tree updates.",
+      "tags": [
+        "LSM-Tree",
+        "SSTables",
+        "Bloom Filter",
+        "Wide-Column"
+      ]
+    },
+    {
+      "id": "paper-spanner",
+      "title": "Spanner: Google's Globally-Distributed Database",
+      "authorsYear": "Corbett et al. · Google (OSDI 2012)",
+      "accent": "#8A6E53",
+      "softBg": "#F5EDE4",
+      "borderTint": "#E3D4C2",
+      "coreProblem": "Achieving BOTH global horizontal NoSQL scale AND strict ACID external consistency (serializable SQL transactions) across continents.",
+      "breakthroughIdea": "Built **TrueTime**, an API powered by GPS receivers and atomic clocks in every data center that bounds physical clock uncertainty (`[earliest, latest]`). By doing a brief 'commit wait' over the tiny uncertainty window (~few ms) atop Paxos-replicated shards, Spanner guarantees global transaction ordering without global lock stalls for reads.",
+      "realSystems": [
+        "Google Cloud Spanner",
+        "CockroachDB (HLC alternative)",
+        "YugabyteDB"
+      ],
+      "interviewSoundbite": "Spanner proved you can have global SQL ACID + scale if you bound physical clock skew (`TrueTime`) and wait out the tiny uncertainty interval.",
+      "tags": [
+        "NewSQL",
+        "TrueTime",
+        "External Consistency",
+        "Paxos"
+      ]
+    },
+    {
+      "id": "paper-memcache",
+      "title": "Scaling Memcache at Facebook",
+      "authorsYear": "Nishtala et al. · Meta (NSDI 2013)",
+      "accent": "#9A5E42",
+      "softBg": "#F7E9E0",
+      "borderTint": "#E6CCB9",
+      "coreProblem": "Scaling an in-memory look-aside cache across billions of requests/sec across multiple regions without stale cache race conditions or DB meltdowns.",
+      "breakthroughIdea": "Combined **Leases** (blocking thundering herds & stale overwrites), **Gutter pools** (absorbing failed cache-node traffic), **Mcrouter** request batching/pipelining over UDP/TCP, and regional invalidation pipelines so multi-region read replicas stay coherent.",
+      "realSystems": [
+        "Facebook/Meta Cache Tier",
+        "Mcrouter",
+        "Modern Redis/Memcached clusters"
+      ],
+      "interviewSoundbite": "Scaling a cache is really about preventing DB stampedes on misses, handling partial node loss via gutter pools, and keeping invalidation ordered.",
+      "tags": [
+        "Memcached",
+        "Leases",
+        "Multi-Region",
+        "Caching"
+      ]
+    },
+    {
+      "id": "paper-raft",
+      "title": "In Search of an Understandable Consensus Algorithm (Raft)",
+      "authorsYear": "Ongaro & Ousterhout · Stanford (USENIX ATC 2014)",
+      "accent": "#AE6A54",
+      "softBg": "#F8EAE4",
+      "borderTint": "#E9CEC3",
+      "coreProblem": "Paxos was famously hard to understand and implement bug-free in real distributed systems; teams needed a consensus algorithm engineers could reason about cleanly.",
+      "breakthroughIdea": "Decomposed consensus into three clear subproblems—**Leader Election** (using randomized election timeouts to avoid split votes), **Log Replication** (one strong leader appends entries to followers and commits once a majority acknowledges), and **Safety** (only nodes with up-to-date logs can win election).",
+      "realSystems": [
+        "etcd (Kubernetes brain)",
+        "HashiCorp Consul",
+        "TiKV / CockroachDB"
+      ],
+      "interviewSoundbite": "Raft powers Kubernetes (`etcd`): a single elected leader orders writes, commits on quorum majority, and randomized timers break election ties.",
+      "tags": [
+        "Consensus",
+        "Raft",
+        "etcd",
+        "Leader Election"
+      ]
+    },
+    {
+      "id": "paper-transformer",
+      "title": "Attention Is All You Need (The Transformer Architecture)",
+      "authorsYear": "Vaswani et al. · Google Brain (NeurIPS 2017)",
+      "accent": "#966B75",
+      "softBg": "#F6EAEC",
+      "borderTint": "#E6CFD4",
+      "coreProblem": "Sequential RNNs and LSTMs processed tokens one-by-one, preventing GPU parallelization during training and forgetting long-range context across paragraphs.",
+      "breakthroughIdea": "Replaced recurrence entirely with **Scaled Dot-Product Multi-Head Self-Attention** (`softmax(QK^T / sqrt(d_k))V`) plus Positional Encodings—allowing every token to attend to every other token simultaneously in O(1) sequential steps on parallel GPUs.",
+      "realSystems": [
+        "GPT / Claude / Gemini LLMs",
+        "BERT",
+        "Vision Transformers (ViT)"
+      ],
+      "interviewSoundbite": "Self-attention unlocked massive GPU parallelism and direct long-range context connections, launching the entire modern LLM era.",
+      "tags": [
+        "Transformers",
+        "Self-Attention",
+        "LLMs",
+        "Deep Learning"
+      ]
+    },
+    {
+      "id": "paper-log",
+      "title": "Kafka & The Log: What Every Software Engineer Should Know About Real-Time Data",
+      "authorsYear": "Kreps et al. · LinkedIn (NetDB 2011 / 2013)",
+      "accent": "#8E5158",
+      "softBg": "#F5E6E8",
+      "borderTint": "#E3C7CB",
+      "coreProblem": "Every team at LinkedIn was building fragile point-to-point integrations between microservices, databases, search indexes, and Hadoop analytics.",
+      "breakthroughIdea": "Modeled event transport as a **distributed, append-only commit log** (Kafka). Producers append sequentially to partitioned logs at disk-cache speed; independent consumer groups track their own offset pointers—allowing decoupling, massive throughput, and historical replay.",
+      "realSystems": [
+        "Apache Kafka",
+        "Redpanda",
+        "AWS Kinesis"
+      ],
+      "interviewSoundbite": "An append-only partitioned log lets multiple independent services (billing, analytics, search) consume and replay the exact same event stream at their own pace.",
+      "tags": [
+        "Kafka",
+        "Commit Log",
+        "Event Streaming",
+        "Decoupling"
+      ]
+    }
+  ],
+  "problemPlaybooks": [
+    {
+      "id": "pb-1",
+      "domain": "Scaling & DB",
+      "level": "Basic",
+      "problemPrompt": "Read-heavy product/profile pages are hitting 100% database CPU under traffic.",
+      "bottleneck": "Repeated identical `SELECT` queries saturating DB CPU and disk IOPS.",
+      "solutionPattern": "Cache-Aside (Redis / Memcached) + Read Replicas",
+      "howToBuild": [
+        "Check Redis first (`GET product:123`); return immediately on hit.",
+        "On miss, query DB, store JSON in Redis with a jittered TTL (e.g., 5m ± 30s), and return.",
+        "Add a Read Replica if cache misses or uncacheable filtered reads still load the primary DB."
+      ],
+      "tradeoffs": "Slightly stale data until TTL or explicit cache invalidation on updates; watch for Thundering Herds on hot keys.",
+      "tags": [
+        "Caching",
+        "Redis",
+        "Read Scaling"
+      ],
+      "codeExample": {
+        "language": "typescript",
+        "code": "async function getProduct(id: string) {\n  const cached = await redis.get(`prod:${id}`);\n  if (cached) return JSON.parse(cached);\n  const row = await db.query('SELECT * FROM products WHERE id = $1', [id]);\n  const ttl = 300 + Math.floor(Math.random() * 60); // jittered TTL\n  await redis.set(`prod:${id}`, JSON.stringify(row), 'EX', ttl);\n  return row;\n}",
+        "title": "Cache-Aside with Jittered TTL"
+      }
+    },
+    {
+      "id": "pb-2",
+      "domain": "Scaling & DB",
+      "level": "Interview Pro",
+      "problemPrompt": "A popular cached key expires and 5,000 concurrent requests slam the database at the exact same millisecond.",
+      "bottleneck": "Cache Stampede (Thundering Herd) causing DB overload.",
+      "solutionPattern": "Request Coalescing (Singleflight) + Jittered TTL",
+      "howToBuild": [
+        "Wrap cache-miss DB fetches in an in-process singleflight/mutex keyed by `cacheKey` so only 1 request queries the DB while 4,999 share that Promise/Future.",
+        "Add random jitter (`TTL + rand(0, 60s)`) so bulk keys don't expire simultaneously.",
+        "Optionally serve stale-while-revalidate for non-critical pages."
+      ],
+      "tradeoffs": "Adds small coordination logic; singleflight works per app server (combine with Redis lease/lock across servers).",
+      "tags": [
+        "Stampede",
+        "Singleflight",
+        "Caching"
+      ],
+      "codeExample": {
+        "language": "typescript",
+        "code": "const inflight = new Map<string, Promise<unknown>>();\nasync function singleflight<T>(key: string, loader: () => Promise<T>): Promise<T> {\n  if (inflight.has(key)) return inflight.get(key) as Promise<T>;\n  const p = loader().finally(() => inflight.delete(key));\n  inflight.set(key, p);\n  return p;\n}",
+        "title": "Request Coalescing (Singleflight)"
+      }
+    },
+    {
+      "id": "pb-3",
+      "domain": "Scaling & DB",
+      "level": "Intermediate",
+      "problemPrompt": "Single relational database runs out of write throughput and disk space.",
+      "bottleneck": "Write saturation & storage ceiling on a single primary node.",
+      "solutionPattern": "Horizontal Sharding + Consistent Hashing",
+      "howToBuild": [
+        "Pick a high-cardinality shard key matching your main access pattern (e.g., `user_id` or `tenant_id`).",
+        "Route queries via shard directory or consistent hashing / 64-bit embedded shard IDs.",
+        "Denormalize lookup tables or maintain separate search indexes so queries stay within 1 shard."
+      ],
+      "tradeoffs": "Cross-shard JOINs and multi-shard ACID transactions become hard/slow; shard only after exhausting indexing & vertical/read-replica tuning.",
+      "tags": [
+        "Sharding",
+        "Consistent Hashing",
+        "Databases"
+      ],
+      "codeExample": {
+        "language": "sql",
+        "code": "-- Colocate all user data on 1 shard using user_id % N (or 64-bit embedded shard ID)\n-- shard = fnv1a(user_id) % NUM_SHARDS\nSELECT * FROM user_pins WHERE user_id = $1 ORDER BY created_at DESC;",
+        "title": "Shard-Local Query Routing"
+      }
+    },
+    {
+      "id": "pb-4",
+      "domain": "Scaling & DB",
+      "level": "Basic",
+      "problemPrompt": "Users loading page 2,000 of a feed experience 5-second delays and duplicate items when new posts arrive.",
+      "bottleneck": "`OFFSET 40000 LIMIT 20` scans & discards 40k rows and shifts positions on inserts.",
+      "solutionPattern": "Cursor / Keyset Pagination",
+      "howToBuild": [
+        "Index `(created_at DESC, id DESC)`.",
+        "Pass the last seen `(created_at, id)` as an opaque base64 cursor token.",
+        "Query `WHERE (created_at, id) < (:ts, :id) ORDER BY created_at DESC, id DESC LIMIT 20`."
+      ],
+      "tradeoffs": "O(log N) instant seeking and zero drift, though users cannot jump directly to arbitrary page #47.",
+      "tags": [
+        "Pagination",
+        "SQL",
+        "Performance"
+      ],
+      "codeExample": {
+        "language": "sql",
+        "code": "SELECT id, title, created_at\nFROM feed_items\nWHERE (created_at, id) < ($1, $2)\nORDER BY created_at DESC, id DESC\nLIMIT 20;",
+        "title": "O(log N) Keyset Cursor Pagination"
+      }
+    },
+    {
+      "id": "pb-5",
+      "domain": "Scaling & DB",
+      "level": "Intermediate",
+      "problemPrompt": "Blog feed API runs 1 query for 50 posts, then 50 separate queries to fetch each post's author.",
+      "bottleneck": "Classic `N + 1` query round-trip explosion.",
+      "solutionPattern": "Eager Loading (`JOIN` / `IN` Batching) or DataLoader",
+      "howToBuild": [
+        "Collect all 50 `author_id`s from the posts list.",
+        "Execute ONE batched query `SELECT * FROM users WHERE id IN (...)` (or SQL `JOIN`).",
+        "In GraphQL resolvers, wrap lookups in request-scoped `DataLoader` batching."
+      ],
+      "tradeoffs": "Eager `JOIN`s on multiple 1-to-many children can cause Cartesian row bloat—separate `IN` batch queries often stay leaner.",
+      "tags": [
+        "N+1",
+        "ORM",
+        "SQL"
+      ],
+      "codeExample": {
+        "language": "typescript",
+        "code": "const posts = await db.query('SELECT * FROM posts LIMIT 50');\nconst authorIds = [...new Set(posts.map((p) => p.author_id))];\nconst authors = await db.query('SELECT * FROM users WHERE id = ANY($1)', [authorIds]);\nconst byId = Object.fromEntries(authors.map((a) => [a.id, a]));",
+        "title": "Batching N+1 into 2 Queries"
+      }
+    },
+    {
+      "id": "pb-6",
+      "domain": "Concurrency & Safety",
+      "level": "Basic",
+      "problemPrompt": "Two customers try to buy the last concert ticket / movie seat at the exact same millisecond.",
+      "bottleneck": "Check-then-Act race condition in app code causes double-booking.",
+      "solutionPattern": "Atomic Conditional Update or Pessimistic Row Lock",
+      "howToBuild": [
+        "Wrap reservation in a DB transaction.",
+        "Use `UPDATE seats SET user_id = $1 WHERE id = $2 AND user_id IS NULL RETURNING *` (or `SELECT ... FOR UPDATE`).",
+        "Also enforce a `UNIQUE(event_id, seat_no)` DB constraint as a hard safety net; return `409 Conflict` if 0 rows updated."
+      ],
+      "tradeoffs": "`SELECT FOR UPDATE` holds locks slightly longer under extreme contention; atomic conditional `UPDATE` minimizes lock hold time.",
+      "tags": [
+        "Race Condition",
+        "ACID",
+        "Booking"
+      ],
+      "codeExample": {
+        "language": "sql",
+        "code": "BEGIN;\nUPDATE seats SET reserved_by = $1\nWHERE event_id = $2 AND seat_no = $3 AND reserved_by IS NULL\nRETURNING id;\nCOMMIT; -- 0 rows returned => 409 Conflict",
+        "title": "Atomic Seat Reservation"
+      }
+    },
+    {
+      "id": "pb-7",
+      "domain": "Concurrency & Safety",
+      "level": "Intermediate",
+      "problemPrompt": "Network timeout during checkout causes client retry, risking double-charging the user's card.",
+      "bottleneck": "Non-idempotent `POST` mutation + ambiguous network timeout.",
+      "solutionPattern": "Idempotency-Key Header + Stored Response",
+      "howToBuild": [
+        "Client generates a unique UUID `Idempotency-Key` per checkout click and sends it on retries.",
+        "Server acquires an atomic lock/row for that key, executes payment once, and saves the response JSON.",
+        "Duplicate retries replay the cached response without charging again."
+      ],
+      "tradeoffs": "Requires storing keys with TTL (e.g., 24h) and validating payload hashes match on reuse.",
+      "tags": [
+        "Idempotency",
+        "Stripe Pattern",
+        "API"
+      ],
+      "codeExample": {
+        "language": "typescript",
+        "code": "const key = req.header('Idempotency-Key');\nconst hit = await db.findIdempotentResponse(key);\nif (hit) return res.status(hit.status).json(hit.body);\nconst charge = await runAtomicCharge(key, req.body);\nreturn res.status(201).json(charge);",
+        "title": "Idempotent Payment Endpoint"
+      }
+    },
+    {
+      "id": "pb-8",
+      "domain": "Concurrency & Safety",
+      "level": "Basic",
+      "problemPrompt": "API endpoint hangs for 45 seconds because sending confirmation emails & generating PDF invoices runs synchronously.",
+      "bottleneck": "Slow I/O blocking user HTTP request thread.",
+      "solutionPattern": "Async Background Queue + Worker Pool",
+      "howToBuild": [
+        "Commit the primary order row to the database immediately and return `202 Accepted` / `201 Created`.",
+        "Enqueue `{ orderId, type: 'send_invoice' }` onto a durable broker (BullMQ, SQS, RabbitMQ, Celery).",
+        "Workers process jobs asynchronously with exponential-backoff retries and a Dead-Letter Queue (DLQ) for failures."
+      ],
+      "tradeoffs": "Introduces eventual completion (notify UI via polling/WebSocket/email) and requires idempotent workers.",
+      "tags": [
+        "Queues",
+        "Async",
+        "Latency"
+      ],
+      "codeExample": {
+        "language": "typescript",
+        "code": "app.post('/orders', async (req, res) => {\n  const order = await db.createOrder(req.body);\n  await emailQueue.add('send-receipt', { orderId: order.id }, { attempts: 5, backoff: { type: 'exponential', delay: 2000 } });\n  return res.status(201).json(order);\n});",
+        "title": "Non-Blocking Queue Offload"
+      }
+    },
+    {
+      "id": "pb-9",
+      "domain": "Concurrency & Safety",
+      "level": "Interview Pro",
+      "problemPrompt": "Order saves to PostgreSQL, then publishing `OrderCreated` to Kafka crashes mid-way—leaving billing out of sync.",
+      "bottleneck": "Non-atomic Dual Write across Database and Message Broker.",
+      "solutionPattern": "Transactional Outbox Pattern",
+      "howToBuild": [
+        "Create an `outbox_events` table in the same PostgreSQL database.",
+        "Insert both the `orders` row and the `outbox_events` row inside ONE local ACID transaction.",
+        "A separate relay worker (or Debezium CDC) reads unpublished rows, pushes to Kafka, and marks them published."
+      ],
+      "tradeoffs": "Guarantees at-least-once event publishing without slow 2-Phase Commit (2PC); consumers must remain idempotent.",
+      "tags": [
+        "Outbox",
+        "Kafka",
+        "Distributed Systems"
+      ],
+      "codeExample": {
+        "language": "sql",
+        "code": "BEGIN;\nINSERT INTO orders (id, total_cents) VALUES ($1, $2);\nINSERT INTO outbox_events (id, topic, payload) VALUES ($3, 'orders.created', $4);\nCOMMIT;",
+        "title": "Transactional Outbox Atomic Insert"
+      }
+    },
+    {
+      "id": "pb-10",
+      "domain": "Concurrency & Safety",
+      "level": "Intermediate",
+      "problemPrompt": "One slow downstream payment/shipping microservice exhausts all upstream web server threads, taking down the whole site.",
+      "bottleneck": "Cascading failure from unbounded waiting & blind retries.",
+      "solutionPattern": "Timeouts + Circuit Breaker + Bulkheads + Jittered Backoff",
+      "howToBuild": [
+        "Set strict connect & read timeouts on every outbound HTTP/DB client.",
+        "Wrap calls in a Circuit Breaker (trips Open on >50% failure rate, failing fast with fallback).",
+        "Isolate thread/connection pools (Bulkheads) per dependency so one sick service doesn't starve healthy routes."
+      ],
+      "tradeoffs": "Needs careful threshold tuning so transient blips don't trip breakers unnecessarily.",
+      "tags": [
+        "Circuit Breaker",
+        "Resilience",
+        "Microservices"
+      ],
+      "codeExample": {
+        "language": "typescript",
+        "code": "const res = await fetch(paymentUrl, {\n  signal: AbortSignal.timeout(2500), // never hang threads forever\n});\nif (!res.ok) circuitBreaker.recordFailure();",
+        "title": "Timeout + Circuit Breaker Guard"
+      }
+    },
+    {
+      "id": "pb-11",
+      "domain": "Algorithms & Logic",
+      "level": "Basic",
+      "problemPrompt": "Find frequent error codes in a 100 GB server log file on a machine with only 4 GB RAM.",
+      "bottleneck": "Reading entire file into RAM causes immediate Out-of-Memory crash.",
+      "solutionPattern": "Streaming Line Reader + Hash Map + Size-K Min-Heap",
+      "howToBuild": [
+        "Open the file as a stream/generator reading one line (or 64 KB buffer) at a time.",
+        "Increment `counts[errorCode]` in an in-memory Hash Map (`O(unique_codes)` space).",
+        "Maintain a Min-Heap of size `K` (e.g., 5) to extract top-K errors without sorting everything."
+      ],
+      "tradeoffs": "If distinct keys themselves exceed RAM (e.g., 10B unique IPs), hash-partition keys into 100 disk bucket files first, then run Top-K per bucket.",
+      "tags": [
+        "Streaming",
+        "Top-K",
+        "Heap"
+      ],
+      "codeExample": {
+        "language": "python",
+        "code": "from collections import Counter\nimport heapq\n\ncounts = Counter()\nwith open('server_100gb.log') as f:\n    for line in f:\n        counts[line.split()[0]] += 1\ntop5 = heapq.nlargest(5, counts.items(), key=lambda kv: kv[1])",
+        "title": "Streaming Top-K in Bounded RAM"
+      }
+    },
+    {
+      "id": "pb-12",
+      "domain": "Algorithms & Logic",
+      "level": "Basic",
+      "problemPrompt": "Repeated `arr.includes()` or nested loops take 12 seconds to find matching pairs/duplicates across 200,000 records.",
+      "bottleneck": "Quadratic O(n²) linear lookups inside an outer loop.",
+      "solutionPattern": "Hash Set / Hash Map Indexing (O(n) Single Pass)",
+      "howToBuild": [
+        "Trade O(n) RAM for O(1) expected lookups by building a `Set` or `Map` in one pass.",
+        "For Two-Sum (`a + b == target`), check `if (seen.has(target - x))` while populating `seen`.",
+        "If memory is strictly O(1), sort in O(n log n) and scan with Two Pointers."
+      ],
+      "tradeoffs": "Uses O(n) extra memory for the hash table.",
+      "tags": [
+        "HashMap",
+        "Big-O",
+        "Optimization"
+      ],
+      "codeExample": {
+        "language": "python",
+        "code": "def two_sum(nums: list[int], target: int):\n    seen = {}\n    for i, x in enumerate(nums):\n        if (target - x) in seen:\n            return [seen[target - x], i]\n        seen[x] = i",
+        "title": "O(N) Single-Pass Hash Map"
+      }
+    },
+    {
+      "id": "pb-13",
+      "domain": "Algorithms & Logic",
+      "level": "Intermediate",
+      "problemPrompt": "Need O(1) `get` and `put` for an in-memory cache that automatically evicts the Least Recently Used item.",
+      "bottleneck": "Arrays shift in O(n) on promotion; Hash Maps alone have no recency ordering.",
+      "solutionPattern": "Hash Map + Doubly Linked List (LRU Cache)",
+      "howToBuild": [
+        "Store `key -> ListNode` in a Hash Map for O(1) access.",
+        "Keep nodes in a Doubly Linked List ordered MRU (head) -> LRU (tail).",
+        "On access/update, unlink and move node to head in O(1); on capacity overflow, pop tail and delete its key from the map."
+      ],
+      "tradeoffs": "Requires pointer discipline (or use Python `OrderedDict` / JS `Map` insertion order).",
+      "tags": [
+        "LRU Cache",
+        "Linked List",
+        "HashMap"
+      ],
+      "codeExample": {
+        "language": "python",
+        "code": "from collections import OrderedDict\ncache = OrderedDict()\n# get: cache.move_to_end(k)\n# put when full: cache.popitem(last=False)",
+        "title": "O(1) LRU Cache Core"
+      }
+    },
+    {
+      "id": "pb-14",
+      "domain": "Algorithms & Logic",
+      "level": "Basic",
+      "problemPrompt": "Autocomplete search bar needs instant prefix suggestions across 500,000 product names.",
+      "bottleneck": "`LIKE '%term%'` or scanning 500k strings on every keystroke is too slow.",
+      "solutionPattern": "Trie (Prefix Tree) or Inverted Edge-Ngram Index",
+      "howToBuild": [
+        "Insert words into a Trie storing top-K popular completions at each prefix node.",
+        "Walk down the typed prefix characters in O(L) (`L = query length`) regardless of dictionary size.",
+        "Combine with frontend debouncing (250ms) and `AbortController` to avoid wasted requests."
+      ],
+      "tradeoffs": "Tries consume noticeable RAM; in production, Elasticsearch / Redis sorted sets or prefix-indexed SQL `LIKE 'term%'` work cleanly.",
+      "tags": [
+        "Trie",
+        "Search",
+        "Autocomplete"
+      ],
+      "codeExample": {
+        "language": "python",
+        "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.top_words = []\n\ndef search_prefix(root, prefix):\n    node = root\n    for ch in prefix:\n        if ch not in node.children: return []\n        node = node.children[ch]\n    return node.top_words",
+        "title": "O(L) Trie Prefix Autocomplete"
+      }
+    },
+    {
+      "id": "pb-15",
+      "domain": "Frontend & UX",
+      "level": "Basic",
+      "problemPrompt": "Search input fires an API call on every keystroke, and slow earlier responses overwrite newer search results.",
+      "bottleneck": "Unthrottled requests + out-of-order async race condition.",
+      "solutionPattern": "Debounce + `AbortController` Cancellation",
+      "howToBuild": [
+        "Debounce typing by 250–300ms inside `useEffect` (clearing previous timer on cleanup).",
+        "Create a fresh `new AbortController()` per fetch and pass `{ signal: controller.signal }`.",
+        "Call `controller.abort()` inside `useEffect` cleanup so stale requests never call `setState`."
+      ],
+      "tradeoffs": "Slight 250ms delay before firing search—feels smooth while cutting API load by ~80%.",
+      "tags": [
+        "React",
+        "Debounce",
+        "AbortController"
+      ],
+      "codeExample": {
+        "language": "tsx",
+        "code": "useEffect(() => {\n  const ac = new AbortController();\n  const id = setTimeout(() => {\n    fetch(`/api/search?q=${q}`, { signal: ac.signal }).then(...);\n  }, 250);\n  return () => { clearTimeout(id); ac.abort(); };\n}, [q]);",
+        "title": "Debounce + AbortController"
+      }
+    },
+    {
+      "id": "pb-16",
+      "domain": "Frontend & UX",
+      "level": "Intermediate",
+      "problemPrompt": "Dashboard page lags and drops frames when rendering 10,000 table rows or chat messages.",
+      "bottleneck": "Too many live DOM nodes bloating Layout/Paint and React reconciliation.",
+      "solutionPattern": "Windowing / List Virtualization",
+      "howToBuild": [
+        "Use `@tanstack/react-virtual` or `react-window` inside a fixed-height scroll container.",
+        "Render ONLY the ~15–25 rows currently inside the viewport plus a tiny overscan buffer.",
+        "Keep typing responsive with `useDeferredValue` during client-side filtering."
+      ],
+      "tradeoffs": "Native browser `Ctrl+F` only searches mounted DOM rows unless paired with custom in-app search.",
+      "tags": [
+        "React",
+        "Virtualization",
+        "Performance"
+      ],
+      "codeExample": {
+        "language": "tsx",
+        "code": "const rowVirtualizer = useVirtualizer({\n  count: rows.length,\n  getScrollElement: () => parentRef.current,\n  estimateSize: () => 48,\n}); // mounts only ~20 visible rows instead of 10,000",
+        "title": "TanStack Virtual List"
+      }
+    },
+    {
+      "id": "pb-17",
+      "domain": "Frontend & UX",
+      "level": "Basic",
+      "problemPrompt": "Page elements jump downward when hero images or banners finish downloading (poor CLS score).",
+      "bottleneck": "Missing image dimensions before download forces layout reflow.",
+      "solutionPattern": "Explicit Aspect Ratio / Reserved Dimensions",
+      "howToBuild": [
+        "Always set `width` and `height` attributes (or CSS `aspect-ratio`) on images, videos, and skeleton cards.",
+        "Use `next/image` with `priority` on the above-the-fold LCP hero image.",
+        "Reserve fixed height for dynamic toast/banner containers instead of pushing body text."
+      ],
+      "tradeoffs": "Zero downsides—instantly eliminates visual layout jumps.",
+      "tags": [
+        "Core Web Vitals",
+        "CLS",
+        "CSS"
+      ],
+      "codeExample": {
+        "language": "tsx",
+        "code": "<img src=\"/hero.webp\" width={1200} height={675} className=\"aspect-video w-full\" alt=\"Hero\" />",
+        "title": "Zero-CLS Aspect Ratio Reservation"
+      }
+    },
+    {
+      "id": "pb-18",
+      "domain": "Security",
+      "level": "Basic",
+      "problemPrompt": "Users can view other customers' invoices simply by changing `?id=1042` to `?id=1043` in the URL.",
+      "bottleneck": "Broken Object Level Authorization (IDOR / BOLA) — missing ownership check.",
+      "solutionPattern": "Server-Side Tenant/Owner Scoping + Authorization Middleware",
+      "howToBuild": [
+        "Extract `user_id` / `org_id` strictly from the verified server session or JWT—never from request body/query.",
+        "Scope every data query: `WHERE id = $1 AND org_id = $2`.",
+        "Add automated integration tests asserting User A requesting User B's ID receives `403`/`404`."
+      ],
+      "tradeoffs": "Switching to UUIDs alone is NOT a fix—always enforce server ownership checks.",
+      "tags": [
+        "IDOR",
+        "OWASP",
+        "AuthZ"
+      ],
+      "codeExample": {
+        "language": "sql",
+        "code": "-- Extract org_id strictly from verified server JWT/session:\nSELECT * FROM invoices WHERE id = $1 AND org_id = $2;",
+        "title": "Tenant-Scoped Authorization Query"
+      }
+    },
+    {
+      "id": "pb-19",
+      "domain": "Security",
+      "level": "Intermediate",
+      "problemPrompt": "Authentication tokens stored in `localStorage` get stolen whenever an XSS bug runs third-party scripts.",
+      "bottleneck": "JavaScript can read `localStorage` freely.",
+      "solutionPattern": "`HttpOnly; Secure; SameSite=Lax` Cookies + CSP + Output Escaping",
+      "howToBuild": [
+        "Issue session/refresh tokens in `HttpOnly; Secure; SameSite=Lax` cookies so JS (`document.cookie`) cannot read them.",
+        "Never use `innerHTML` / unsanitized `dangerouslySetInnerHTML`; escape output and enforce a strict Content Security Policy (CSP).",
+        "Pair state-changing endpoints with CSRF protection."
+      ],
+      "tradeoffs": "Cross-domain cookie setups need careful CORS `credentials: 'include'` and `SameSite` alignment.",
+      "tags": [
+        "XSS",
+        "Cookies",
+        "CSP",
+        "Auth"
+      ],
+      "codeExample": {
+        "language": "http",
+        "code": "Set-Cookie: sid=opaque_random_token; HttpOnly; Secure; SameSite=Lax; Path=/\nContent-Security-Policy: default-src 'self'; script-src 'self';",
+        "title": "HttpOnly Cookie + CSP Headers"
+      }
+    },
+    {
+      "id": "pb-20",
+      "domain": "Security",
+      "level": "Intermediate",
+      "problemPrompt": "Backend webhook fetcher `fetch(req.body.url)` can be abused to scan internal ports or steal cloud IAM metadata.",
+      "bottleneck": "Server-Side Request Forgery (SSRF) trusts arbitrary user URLs.",
+      "solutionPattern": "Scheme Allow-list + Resolved-IP Private Range Block + IMDSv2",
+      "howToBuild": [
+        "Allow only `https:` URLs (and allow-list domains if possible).",
+        "Resolve DNS first and block loopback (`127.0.0.0/8`), RFC1918 private IPs (`10/8`, `172.16/12`, `192.168/16`), and cloud metadata (`169.254.169.254`).",
+        "Disable automatic HTTP redirects (or re-validate every redirect target) and enforce AWS IMDSv2."
+      ],
+      "tradeoffs": "Checking literal host strings like `'localhost'` is easily bypassed via `0x7f000001` or DNS rebinding—always check resolved IPs at socket connect time.",
+      "tags": [
+        "SSRF",
+        "Cloud Security",
+        "AppSec"
+      ],
+      "codeExample": {
+        "language": "python",
+        "code": "import ipaddress, socket\nfrom urllib.parse import urlparse\n\nip = ipaddress.ip_address(socket.gethostbyname(urlparse(url).hostname))\nif ip.is_private or ip.is_loopback or ip.is_link_local:\n    raise ValueError(\"Blocked internal/metadata IP (SSRF guard)\")",
+        "title": "SSRF Resolved-IP Block"
+      }
+    },
+    {
+      "id": "pb-21",
+      "domain": "AI & Data",
+      "level": "Basic",
+      "problemPrompt": "Fraud classifier gets 99.5% Accuracy in offline notebooks yet catches 0% of actual fraudsters in production.",
+      "bottleneck": "Severe class imbalance (0.5% fraud) makes Accuracy meaningless.",
+      "solutionPattern": "PR-AUC / Recall / Precision Metrics + Cost-Based Thresholding",
+      "howToBuild": [
+        "Evaluate using Precision, Recall, F1/F2, and Precision-Recall AUC instead of Accuracy.",
+        "Adjust `class_weight` / `scale_pos_weight` during training and tune probability decision thresholds based on fraud vs false-decline cost.",
+        "Inspect confusion matrix slices across transaction sizes and regions."
+      ],
+      "tradeoffs": "Raising Recall (catching more fraud) usually lowers Precision (more false-positive blocks)—tune with business stakeholders.",
+      "tags": [
+        "Class Imbalance",
+        "Metrics",
+        "Fraud"
+      ],
+      "codeExample": {
+        "language": "python",
+        "code": "from sklearn.metrics import average_precision_score\npr_auc = average_precision_score(y_test, probs)\ny_pred = (probs >= 0.18).astype(int) # cost-tuned threshold",
+        "title": "Imbalanced PR-AUC & Thresholding"
+      }
+    },
+    {
+      "id": "pb-22",
+      "domain": "AI & Data",
+      "level": "Intermediate",
+      "problemPrompt": "Company LLM chatbot invents fake policies ('hallucinations') when answering internal HR questions.",
+      "bottleneck": "Base LLM weights lack private/up-to-date company docs and guess fluently.",
+      "solutionPattern": "Hybrid RAG + Reranker + Grounded Citations",
+      "howToBuild": [
+        "Chunk internal docs cleanly with metadata (department, effective date, ACL access role).",
+        "Retrieve top-20 via Hybrid Search (dense embeddings + BM25 exact keywords), then Cross-Encoder Rerank to top-5.",
+        "Prompt the LLM to answer strictly from retrieved chunks with `[Doc ID]` citations or say 'Not found in policy'."
+      ],
+      "tradeoffs": "Adds ~150–400ms retrieval latency; requires continuous eval datasets measuring faithfulness and retrieval recall.",
+      "tags": [
+        "RAG",
+        "LLMs",
+        "Hallucinations"
+      ],
+      "codeExample": {
+        "language": "python",
+        "code": "chunks = hybrid_search(query, top_k=20)          # Dense + BM25\ntop_chunks = reranker.rerank(query, chunks)[:5]  # Cross-encoder\nanswer = llm.generate(system=\"Cite chunk IDs or say Not Found\", context=top_chunks, q=query)",
+        "title": "Hybrid RAG + Reranker"
+      }
+    },
+    {
+      "id": "pb-23",
+      "domain": "AI & Data",
+      "level": "Basic",
+      "problemPrompt": "ML model scores 96% in cross-validation yet drops to 61% the week it launches on real users.",
+      "bottleneck": "Data / Target Leakage during preprocessing or temporal future leakage.",
+      "solutionPattern": "Strict `Pipeline` Fold Isolation + Time-Based Splits",
+      "howToBuild": [
+        "Split Train/Test (chronologically for time-dependent data!) BEFORE any scaling, imputation, or target encoding.",
+        "Wrap all transformers inside `sklearn.pipeline.Pipeline` so `.fit()` runs exclusively on training folds.",
+        "Audit every feature by asking: 'Was this exact value known BEFORE the prediction moment?'"
+      ],
+      "tradeoffs": "Honest CV scores look slightly lower than leaky notebooks—yet match real production accuracy.",
+      "tags": [
+        "Data Leakage",
+        "ML Pipelines",
+        "Validation"
+      ],
+      "codeExample": {
+        "language": "python",
+        "code": "pipe = make_pipeline(StandardScaler(), LogisticRegression())\ncv_scores = cross_val_score(pipe, X_train, y_train, cv=5)",
+        "title": "Leak-Free Sklearn Pipeline"
+      }
+    },
+    {
+      "id": "pb-24",
+      "domain": "Scaling & DB",
+      "level": "Basic",
+      "problemPrompt": "Public login & OTP endpoints are being hammered by bots guessing passwords or draining SMS credits.",
+      "bottleneck": "Missing abuse throttling lets automated bots send unlimited requests.",
+      "solutionPattern": "Distributed Rate Limiting (Redis Token Bucket) + MFA",
+      "howToBuild": [
+        "Enforce per-IP AND per-account/email rate limits at the API Gateway using Redis atomic Lua counters (Token Bucket or Sliding Window).",
+        "Return `429 Too Many Requests` with `Retry-After` headers and add exponential cooldowns.",
+        "Require MFA / Passkeys and bot verification on suspicious velocity spikes."
+      ],
+      "tradeoffs": "Shared office/university NAT IPs can hit strict IP-only limits—combine IP + account + device signals.",
+      "tags": [
+        "Rate Limiting",
+        "Redis",
+        "Security"
+      ],
+      "codeExample": {
+        "language": "http",
+        "code": "HTTP/1.1 429 Too Many Requests\nRetry-After: 30\nX-RateLimit-Remaining: 0",
+        "title": "Rate-Limit Response Headers"
+      }
+    }
+  ]
+}

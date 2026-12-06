@@ -1,0 +1,422 @@
+[
+  {
+    "topic": "Programming Fundamentals",
+    "q": "What is the key difference between a Compiler and an Interpreter?",
+    "options": ["A compiler translates the entire source program into machine code/bytecode before execution, whereas an interpreter translates and executes statements line-by-line at runtime", "An interpreter always produces faster executables than a compiler", "A compiler cannot report syntax errors", "Python can only be compiled to C++"],
+    "answer": 0,
+    "explanation": "Compilers perform ahead-of-time translation to native code or bytecode; interpreters execute source/bytecode instructions directly on the fly."
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "q": "What does 'Statically Typed' mean in languages like C++ and Java compared to Python?",
+    "options": ["Variables cannot change value at runtime", "Variable types are checked at compile time rather than dynamically at runtime", "Code cannot use functions", "Memory cannot be allocated on the heap"],
+    "answer": 1,
+    "explanation": "In statically typed languages, type compatibility is verified during compilation, catching type mismatches before the program runs."
+  },
+  {
+    "topic": "Data Types & Variables",
+    "q": "In IEEE 754 floating-point arithmetic (e.g., `double` in C++/Java or `float` in Python), why does `0.1 + 0.2 == 0.3` often evaluate to `false`?",
+    "options": ["Because `+` has lower precedence than `==`", "Because binary floating-point cannot represent decimal fractions like 0.1 and 0.2 exactly, causing tiny rounding error", "Because `0.3` is treated as a string", "Because floating-point numbers ignore decimals"],
+    "answer": 1,
+    "explanation": "Decimal `0.1` and `0.2` are repeating fractions in base-2, so rounding to 53 bits of precision introduces ~`1e-17` error; financial math should use `Decimal` or integer cents."
+  },
+  {
+    "topic": "Data Types & Variables",
+    "q": "In C/C++, what is the result of integer division `7 / 2`?",
+    "options": ["3.5", "3", "4", "Compile error"],
+    "answer": 1,
+    "explanation": "When both operands are integers, C/C++ performs truncating integer division, discarding the fractional part (`.5`) and yielding `3`."
+  },
+  {
+    "topic": "Data Types & Variables",
+    "q": "In Python, which built-in collection type is immutable (cannot be modified in-place after creation)?",
+    "options": ["list", "dict", "set", "tuple"],
+    "answer": 3,
+    "explanation": "Tuples (and strings/frozensets) are immutable sequences in Python, whereas lists, dicts, and sets are mutable."
+  },
+  {
+    "topic": "Operators & Expressions",
+    "q": "What is 'Short-Circuit Evaluation' in boolean expressions like `ptr != NULL && ptr->value > 0`?",
+    "options": ["The compiler skips the entire `if` block", "If the left operand of `&&` is false (or `||` is true), the right operand is never evaluated", "Both sides run in separate threads", "Bitwise `&` runs instead of `&&`"],
+    "answer": 1,
+    "explanation": "Short-circuiting prevents unnecessary evaluation and safely guards dereferencing a null pointer or dividing by zero."
+  },
+  {
+    "topic": "Operators & Expressions",
+    "q": "In C/C++/Java, what is the difference between `++x` (prefix) and `x++` (postfix) inside an expression `y = x++`?",
+    "options": ["`y = ++x` assigns the old value; `y = x++` assigns the new value", "`y = x++` assigns the current value of `x` to `y` and then increments `x`; `y = ++x` increments `x` first", "Postfix `x++` increments by 2", "They are identical in assignments"],
+    "answer": 1,
+    "explanation": "Prefix `++x` increments and returns the incremented value; postfix `x++` yields the original value first, then increments `x`."
+  },
+  {
+    "topic": "Operators & Expressions",
+    "q": "What does the bitwise expression `(n & (n - 1)) == 0` check for a positive integer `n > 0`?",
+    "options": ["Whether `n` is odd", "Whether `n` is an exact power of 2", "Whether `n` is divisible by 3", "Whether `n` is prime"],
+    "answer": 1,
+    "explanation": "Powers of 2 have exactly one `1` bit; subtracting 1 flips that bit to `0` and all lower bits to `1`, so `n & (n - 1)` becomes `0`."
+  },
+  {
+    "topic": "Control Structures",
+    "q": "In a `switch` statement in C/C++/Java, what happens if you omit the `break;` statement at the end of a `case` block?",
+    "options": ["A syntax error occurs", "Execution 'falls through' into the next `case` block sequentially until a `break` or end of switch", "The loop restarts from case 0", "The program throws an exception"],
+    "answer": 1,
+    "explanation": "Without `break` (or `return`), control falls through into subsequent `case` statements even if their labels do not match."
+  },
+  {
+    "topic": "Control Structures",
+    "q": "How does a `do-while` loop differ from a standard `while` loop?",
+    "options": ["`do-while` checks the condition first and may run 0 times", "`do-while` executes the loop body at least once before evaluating the condition", "`do-while` cannot contain `continue`", "`do-while` only iterates over arrays"],
+    "answer": 1,
+    "explanation": "`do-while` is a post-test loop: its body always runs at least once before testing the continuation condition."
+  },
+  {
+    "topic": "Functions / Methods",
+    "q": "In C++, what is the difference between Pass-by-Value and Pass-by-Reference (`int& x`)?",
+    "options": ["Pass-by-reference copies the whole struct; pass-by-value aliases the original", "Pass-by-value copies the argument; pass-by-reference passes an alias to the caller's variable so changes affect the original", "Pass-by-reference cannot be used with integers", "Pass-by-value allocates variables on disk"],
+    "answer": 1,
+    "explanation": "Passing by reference (`&`) avoids copying large objects and lets the callee mutate the caller's variable directly (use `const T&` for read-only efficiency)."
+  },
+  {
+    "topic": "Functions / Methods",
+    "q": "In Python, why is using a mutable default argument like `def add_item(x, items=[]):` considered a classic bug?",
+    "options": ["Lists cannot be passed to functions", "Default arguments are evaluated once at function definition time, so the same list is shared across all calls", "Python deletes `items` after the first return", "It causes infinite recursion"],
+    "answer": 1,
+    "explanation": "Default values in Python are bound once when `def` executes; mutating `items=[]` persists across invocations. Use `items=None` and initialize `if items is None: items = []`."
+  },
+  {
+    "topic": "Functions / Methods",
+    "q": "What is required for a recursive function to terminate without causing a Stack Overflow?",
+    "options": ["At least two global variables", "A well-defined Base Case and recursive steps that strictly progress toward it", "A `while(true)` loop inside", "Static memory allocation"],
+    "answer": 1,
+    "explanation": "Without a reachable base case that stops recursion and smaller subproblems converging toward it, call frames exhaust the call stack."
+  },
+  {
+    "topic": "Input / Output Handling",
+    "q": "In Python, why should file handles be opened using a `with open(...) as f:` context manager?",
+    "options": ["It automatically encrypts the file", "It guarantees `f.close()` is called deterministically when exiting the block, even if an exception occurs", "It loads the entire hard drive into RAM", "It converts binary files into CSV"],
+    "answer": 1,
+    "explanation": "The `with` statement invokes `__exit__`, ensuring OS file descriptors are flushed and closed reliably without leaking handles."
+  },
+  {
+    "topic": "Input / Output Handling",
+    "q": "In C, why is `fgets()` preferred over the deprecated `gets()` function for reading strings from `stdin`?",
+    "options": ["`fgets()` automatically parses JSON", "`fgets()` enforces a maximum buffer length, preventing buffer overflow vulnerabilities", "`gets()` only reads integers", "`fgets()` works without `#include <stdio.h>`"],
+    "answer": 1,
+    "explanation": "`gets()` does no bounds checking and was removed in C11 due to buffer overflows; `fgets(buf, sizeof(buf), stdin)` caps input size safely."
+  },
+  {
+    "topic": "Strings & Text Processing",
+    "q": "In Java, why should `s1.equals(s2)` be used instead of `s1 == s2` to compare two `String` values?",
+    "options": ["`==` compares memory object references, whereas `.equals()` compares character contents", "`==` causes a compile error on Strings", "`.equals()` ignores case automatically", "`==` converts Strings to arrays"],
+    "answer": 0,
+    "explanation": "In Java, `==` checks reference identity (same object address), whereas `.equals()` checks lexicographical content equality."
+  },
+  {
+    "topic": "Strings & Text Processing",
+    "q": "Why is `StringBuilder` (Java) or `''.join(parts)` (Python) far more efficient than `s += chunk` inside a large loop?",
+    "options": ["Strings are immutable, so repeated `+` concatenation copies the growing string on every iteration in O(n²) total time", "`join()` runs on the GPU", "Strings cannot exceed 256 bytes with `+`", "`StringBuilder` skips UTF-8 encoding"],
+    "answer": 0,
+    "explanation": "Because strings in Java and Python are immutable, concatenating `n` times in a loop allocates O(n²) characters, whereas `StringBuilder`/`join()` runs in O(n) linear time."
+  },
+  {
+    "topic": "Arrays & Collections",
+    "q": "In Python, what is the average-case time complexity of checking membership `x in my_set` vs `x in my_list`?",
+    "options": ["O(1) for both", "O(1) average for a `set` (hash table) vs O(n) linear scan for a `list`", "O(log n) for `set` vs O(1) for `list`", "O(n²) for `set`"],
+    "answer": 1,
+    "explanation": "Python sets and dicts use open-addressing hash tables offering O(1) expected lookup, while lists perform an O(n) sequential scan."
+  },
+  {
+    "topic": "Arrays & Collections",
+    "q": "In Java, what is the key difference between `ArrayList` and `LinkedList`?",
+    "options": ["`ArrayList` uses a dynamic contiguous array with O(1) random index access; `LinkedList` uses doubly-linked nodes with O(n) index lookup", "`LinkedList` allows O(1) random access by index", "`ArrayList` has fixed capacity that never grows", "`LinkedList` cannot store Strings"],
+    "answer": 0,
+    "explanation": "`ArrayList` backs elements with a resizable array (O(1) `get(i)` and cache locality), whereas `LinkedList` stores pointers per node (O(n) `get(i)`)."
+  },
+  {
+    "topic": "Arrays & Collections",
+    "q": "In C++, what happens to a `std::vector`'s capacity when `push_back()` exceeds its current allocated buffer?",
+    "options": ["It throws an unrecoverable error", "It allocates a larger contiguous buffer (typically 1.5× or 2×), moves/copies elements, and invalidates old iterators/pointers", "It turns into a linked list automatically", "It overwrites element 0"],
+    "answer": 1,
+    "explanation": "Dynamic arrays double (or grow geometrically) on capacity exhaustion to preserve O(1) amortized `push_back()`, though reallocation invalidates existing element pointers."
+  },
+  {
+    "topic": "Object-Oriented Programming (OOP)",
+    "q": "What is the difference between Method Overloading and Method Overriding?",
+    "options": ["Overloading shares a name with different parameter lists (compile-time); overriding redefines a base class method in a subclass with the same signature (runtime)", "Overriding changes parameter types; overloading requires inheritance", "Both happen only in C", "Overloading is always dynamic dispatch"],
+    "answer": 0,
+    "explanation": "Overloading is static polymorphism (same class/scope, different parameter signature); overriding is dynamic polymorphism (subclass replaces superclass virtual method)."
+  },
+  {
+    "topic": "Object-Oriented Programming (OOP)",
+    "q": "In C++, why should a polymorphic base class declare its destructor as `virtual`?",
+    "options": ["To make objects immutable", "So deleting a derived object through a base class pointer invokes the derived destructor first, preventing resource leaks", "To disable inheritance", "To convert stack variables to heap variables"],
+    "answer": 1,
+    "explanation": "Without a `virtual` destructor, `delete basePtr` only calls `~Base()`, skipping `~Derived()` and leaking derived class resources (undefined behavior)."
+  },
+  {
+    "topic": "Object-Oriented Programming (OOP)",
+    "q": "In Python, what does the Method Resolution Order (MRO) C3 linearization determine?",
+    "options": ["How garbage collection sorts integers", "The exact order in which Python searches base classes when resolving methods in multiple inheritance (and `super()`)","How many threads a process spawns", "File import paths on disk"],
+    "answer": 1,
+    "explanation": "Python computes a deterministic C3 MRO (`Class.__mro__`) to resolve diamond multiple-inheritance hierarchies consistently."
+  },
+  {
+    "topic": "Object-Oriented Programming (OOP)",
+    "q": "When should Composition ('has-a') generally be preferred over Inheritance ('is-a')?",
+    "options": ["Never, inheritance is always cleaner", "When you want flexible runtime behavior assembly and loose coupling without fragile deep class hierarchies", "Only in procedural C", "When two classes share zero methods"],
+    "answer": 1,
+    "explanation": "'Favor composition over inheritance' avoids tight coupling to parent implementation details and lets objects swap composed components dynamically."
+  },
+  {
+    "topic": "Object-Oriented Programming (OOP)",
+    "q": "In Java, how does an `interface` differ from an `abstract class`?",
+    "options": ["A class can implement multiple interfaces, whereas it can extend only one abstract class", "Interfaces can never have any methods", "Abstract classes cannot have constructors", "Interfaces store instance mutable fields directly"],
+    "answer": 0,
+    "explanation": "Java supports single class inheritance (`extends` one abstract/concrete class) and multiple interface implementation (`implements`), with abstract classes able to hold instance state and constructors."
+  },
+  {
+    "topic": "Memory Management Concepts",
+    "q": "What is the key difference between Stack memory and Heap memory in C/C++?",
+    "options": ["Stack stores dynamic `new`/`malloc` objects; Heap stores local function parameters", "Stack manages automatic LIFO function frames fast and deterministically; Heap holds dynamically allocated memory with manual/RAII lifetime", "Heap memory is faster than CPU registers", "Stack memory persists after the program exits"],
+    "answer": 1,
+    "explanation": "Local variables live on the thread's LIFO call stack and vanish on function return; heap allocations survive across frames until freed (`delete`/`free`) or collected."
+  },
+  {
+    "topic": "Memory Management Concepts",
+    "q": "What is a 'Dangling Pointer' in C/C++?",
+    "options": ["A pointer initialized to `nullptr`", "A pointer that still holds the memory address of an object that has already been freed or gone out of scope", "A pointer to a `const` variable", "A pointer stored in a register"],
+    "answer": 1,
+    "explanation": "Dereferencing a dangling pointer causes undefined behavior (crashes or silent corruption); setting pointers to `nullptr` or using smart pointers prevents it."
+  },
+  {
+    "topic": "Memory Management Concepts",
+    "q": "In modern C++, what does RAII (`std::unique_ptr`, `std::lock_guard`) stand for and guarantee?",
+    "options": ["Random Access Immediate Indexing — speeds up arrays", "Resource Acquisition Is Initialization — ties resource lifetime to object scope so destructors automatically release resources even on exceptions", "Runtime Allocation In Java — garbage collection", "Recursive Automatic Inline Initialization"],
+    "answer": 1,
+    "explanation": "RAII acquires resources in constructors and releases them in destructors, eliminating memory/mutex/file leaks when leaving scope."
+  },
+  {
+    "topic": "Memory Management Concepts",
+    "q": "How does Python's automatic memory manager primarily reclaim unreferenced objects, and how does it handle reference cycles?",
+    "options": ["Manual `free()` calls", "Reference counting for immediate cleanup, supplemented by a generational cyclic garbage collector to break reference cycles", "Restarting the interpreter every 10 seconds", "Storing all objects on the C stack"],
+    "answer": 1,
+    "explanation": "CPython immediately frees objects whose reference count drops to zero, while its cyclic GC periodically detects and collects unreachable reference cycles."
+  },
+  {
+    "topic": "Memory Management Concepts",
+    "q": "In C++, what is the difference between `std::unique_ptr` and `std::shared_ptr`?",
+    "options": ["`unique_ptr` enforces sole ownership (move-only, zero overhead), while `shared_ptr` uses atomic reference counting for shared ownership", "`shared_ptr` cannot point to classes", "`unique_ptr` leaks memory on return", "Both copy the pointed object on assignment"],
+    "answer": 0,
+    "explanation": "`std::unique_ptr` has a single exclusive owner; `std::shared_ptr` shares ownership via a thread-safe control block reference count (paired with `weak_ptr` to break cycles)."
+  },
+  {
+    "topic": "Exception & Error Handling",
+    "q": "In Java, what is the difference between Checked Exceptions (e.g., `IOException`) and Unchecked Exceptions (e.g., `NullPointerException`)?",
+    "options": ["Checked exceptions must be declared with `throws` or caught at compile time; unchecked (`RuntimeException`) do not require explicit compile-time handling", "Unchecked exceptions cannot be caught with `try-catch`", "Checked exceptions only happen in Python", "Unchecked exceptions are syntax errors"],
+    "answer": 0,
+    "explanation": "Java's compiler enforces handling or declaring checked exceptions, whereas `RuntimeException` and `Error` subclasses are unchecked."
+  },
+  {
+    "topic": "Exception & Error Handling",
+    "q": "In Python `try / except / else / finally`, when does the `else` block execute?",
+    "options": ["Only when an exception was raised", "Only when the `try` block completes with NO exception raised", "Always, regardless of exceptions", "Never in Python 3"],
+    "answer": 1,
+    "explanation": "`else` runs strictly if `try` succeeded without raising an exception (keeping non-risky post-try code clean), while `finally` always runs."
+  },
+  {
+    "topic": "Exception & Error Handling",
+    "q": "Why is catching bare `except:` (Python) or `catch (Exception e) {}` silently without logging or rethrowing considered an anti-pattern?",
+    "options": ["It makes the program run faster", "It swallows unexpected bugs, keyboard interrupts, and failure signals, making root causes invisible", "It corrupts RAM immediately", "It converts checked exceptions into integers"],
+    "answer": 1,
+    "explanation": "Silent broad catches mask programming errors and hide failures; always catch specific exception types and log or handle/rethrow appropriately."
+  },
+  {
+    "topic": "Modules, Packages & Libraries",
+    "q": "In Python, why is `if __name__ == '__main__':` placed around top-level script execution code?",
+    "options": ["It speeds up math operations", "It ensures the block runs only when the file is executed directly as a script, not when imported as a module", "It creates a virtual environment automatically", "It exports private variables"],
+    "answer": 1,
+    "explanation": "When Python imports a file, `__name__` is set to the module name; when run directly, `__name__` equals `'__main__'`."
+  },
+  {
+    "topic": "Modules, Packages & Libraries",
+    "q": "In C/C++, what is the purpose of header include guards (`#ifndef MY_HEADER_H` / `#pragma once`)?",
+    "options": ["To encrypt header files", "To prevent a header file from being included multiple times in the same translation unit, avoiding redefinition errors", "To speed up runtime disk reads", "To link external DLLs"],
+    "answer": 1,
+    "explanation": "Include guards ensure declarations/definitions in a header are processed at most once per `.cpp` compilation unit."
+  },
+  {
+    "topic": "Modules, Packages & Libraries",
+    "q": "Why do Python developers use virtual environments (`venv` / `uv`) per project?",
+    "options": ["To run Python without a CPU", "To isolate project-specific package dependencies and versions from global system Python and other projects", "To compile Python into C#", "To disable garbage collection"],
+    "answer": 1,
+    "explanation": "Virtual environments prevent dependency version conflicts across projects on the same machine."
+  },
+  {
+    "topic": "Advanced Programming Concepts",
+    "q": "In Python, what makes a Generator (`yield`) memory-efficient for processing a 10-million-line log file?",
+    "options": ["It compresses strings using ZIP", "It computes and yields one item lazily on demand rather than materializing the entire 10M-element list in RAM", "It skips every second line", "It runs inside the kernel"],
+    "answer": 1,
+    "explanation": "Generators maintain suspended frame state and produce values lazily (`O(1)` memory) instead of allocating an entire list upfront."
+  },
+  {
+    "topic": "Advanced Programming Concepts",
+    "q": "What is a Python Decorator (`@my_decorator`)?",
+    "options": ["A CSS styling rule", "A higher-order function that wraps another function or class to extend or modify its behavior without altering its source", "A multi-line comment", "A compiler optimization flag"],
+    "answer": 1,
+    "explanation": "Decorators (`@dec` -> `fn = dec(fn)`) wrap callables cleanly for cross-cutting concerns like logging, caching (`@lru_cache`), timing, and auth checks."
+  },
+  {
+    "topic": "Advanced Programming Concepts",
+    "q": "In Java 8+, what does `stream.filter(...).map(...).collect(...)` exemplify?",
+    "options": ["Manual pointer arithmetic", "Functional-style lazy pipeline processing over collections using lambda expressions", "Inline assembly", "Database schema migration"],
+    "answer": 1,
+    "explanation": "Java Streams support declarative, lazily evaluated intermediate operations (`filter`, `map`) triggered by a terminal operation (`collect`, `reduce`)."
+  },
+  {
+    "topic": "Advanced Programming Concepts",
+    "q": "In C++, what is the purpose of Templates (`template <typename T>`)?",
+    "options": ["To create HTML web pages", "To write type-independent generic functions and classes resolved at compile time with zero runtime virtual-dispatch overhead", "To catch runtime null pointers", "To parse XML files"],
+    "answer": 1,
+    "explanation": "C++ templates enable compile-time generic programming (like `std::vector<T>` and `std::sort`) specialized for each concrete type."
+  },
+  {
+    "topic": "Concurrency & Parallelism",
+    "q": "What is the key difference between Concurrency and Parallelism?",
+    "options": ["Concurrency is dealing with multiple tasks overlapping in structure (e.g., task switching/async); Parallelism is executing multiple tasks simultaneously across multiple CPU cores", "Parallelism works only on single-core CPUs", "Concurrency means running tasks strictly one after another with zero overlap", "They are exact synonyms"],
+    "answer": 0,
+    "explanation": "Concurrency is about structuring interleaved progress (even on 1 core); parallelism is simultaneous physical execution across multiple hardware cores."
+  },
+  {
+    "topic": "Concurrency & Parallelism",
+    "q": "In CPython, why does CPU-bound multi-threading (`threading`) fail to speed up pure Python computation across multiple cores, and what is the standard alternative?",
+    "options": ["Python has no threads", "The Global Interpreter Lock (GIL) allows only one thread to execute Python bytecode at a time; use `multiprocessing` for CPU-bound parallelism", "Threads cannot share memory", "CPU cores ignore Python"],
+    "answer": 1,
+    "explanation": "Because the CPython GIL serializes bytecode execution, CPU-bound workloads benefit from `multiprocessing` (separate processes/GILs) or C extensions, while `threading`/`asyncio` excels at I/O-bound tasks."
+  },
+  {
+    "topic": "Concurrency & Parallelism",
+    "q": "What is a 'Race Condition' in multithreaded programming?",
+    "options": ["A benchmark measuring CPU clock speed", "A bug where program correctness depends on the unpredictable timing/interleaving of threads accessing shared mutable state without synchronization", "When two threads finish at the exact same millisecond cleanly", "A fast sorting algorithm"],
+    "answer": 1,
+    "explanation": "Unsynchronized concurrent reads/writes (like two threads doing `count++`) lose updates depending on thread scheduling; protect critical sections with mutexes or atomics."
+  },
+  {
+    "topic": "Concurrency & Parallelism",
+    "q": "When is `asyncio` (single-threaded cooperative multitasking with `async`/`await`) ideal?",
+    "options": ["For heavy matrix multiplication", "For high-concurrency I/O-bound workloads like thousands of network requests, DB queries, or WebSockets", "For video encoding in pure Python", "For single-line arithmetic scripts"],
+    "answer": 1,
+    "explanation": "Tasks yield control at `await` while waiting on slow network/disk I/O, letting one event loop juggle thousands of concurrent connections with minimal memory overhead."
+  },
+  {
+    "topic": "Debugging, Testing & Optimization",
+    "q": "What is the difference between a Unit Test and an Integration Test?",
+    "options": ["Unit tests verify an isolated function/class (often mocking dependencies); Integration tests verify multiple real modules/services working together", "Integration tests never touch databases or APIs", "Unit tests require deploying to production first", "There is no difference"],
+    "answer": 0,
+    "explanation": "Unit tests isolate a single unit quickly via mocks/stubs, while integration tests catch contract mismatches between real collaborating components."
+  },
+  {
+    "topic": "Debugging, Testing & Optimization",
+    "q": "Which tool helps identify which exact functions consume the most CPU time or heap allocations in a slow program?",
+    "options": ["A Profiler (e.g., `cProfile`, `perf`, Chrome DevTools Profiler)", "A syntax highlighter", "A Git merge commit", "A DNS resolver"],
+    "answer": 0,
+    "explanation": "Profiling measures actual runtime CPU hotspots and memory allocations so you optimize bottlenecks guided by data rather than guessing."
+  },
+  {
+    "topic": "Debugging, Testing & Optimization",
+    "q": "In C/C++, what tool detects memory leaks, invalid heap reads/writes, and use-after-free bugs during testing?",
+    "options": ["AddressSanitizer (ASan) or Valgrind", "Prettier", "ESLint", "Zip"],
+    "answer": 0,
+    "explanation": "AddressSanitizer (`-fsanitize=address`) and Valgrind instrument memory accesses to pinpoint buffer overflows, leaks, and use-after-free bugs."
+  },
+  {
+    "topic": "Software Development Practices",
+    "q": "What does the 'Single Responsibility Principle' (the S in SOLID) state?",
+    "options": ["Every program must have only one file", "A class or module should have one cohesive responsibility and one reason to change", "Only one developer should edit a repository", "Every function must contain a single line of code"],
+    "answer": 1,
+    "explanation": "Separating unrelated concerns (e.g., tax calculation vs PDF formatting vs DB persistence) makes code easier to test, maintain, and evolve safely."
+  },
+  {
+    "topic": "Software Development Practices",
+    "q": "What does the DRY principle stand for in software engineering?",
+    "options": ["Debug Repeatedly Yearly", "Don't Repeat Yourself — avoid duplicating non-trivial business logic across multiple places", "Deploy Releases Yesterday", "Data Requires YAML"],
+    "answer": 1,
+    "explanation": "Extracting shared logic into a single authoritative helper or module ensures fixes and rule changes happen in one place without drift."
+  },
+  {
+    "topic": "Software Development Practices",
+    "q": "In Git, what is the practical difference between `git merge` and `git rebase`?",
+    "options": ["`merge` preserves branching history with a merge commit; `rebase` replays commits onto a new base tip creating a linear history", "`rebase` deletes all remote branches", "`merge` only works on single files", "They produce identical commit hashes"],
+    "answer": 0,
+    "explanation": "`git merge` keeps full branch topology via a merge commit; `git rebase` rewrites feature commits on top of the target branch for a clean linear history (never rebase shared public history)."
+  },
+  {
+    "topic": "Arrays & Collections",
+    "q": "In Python, what does `[x * x for x in nums if x % 2 == 0]` produce?",
+    "options": ["A dictionary of odd numbers", "A list comprehension containing squares of all even numbers in `nums`", "A syntax error", "A set of booleans"],
+    "answer": 1,
+    "explanation": "List comprehensions filter elements (`if x % 2 == 0`) and transform each matching item (`x * x`) concisely in one expression."
+  },
+  {
+    "topic": "Object-Oriented Programming (OOP)",
+    "q": "In C++, what is the 'Rule of Three / Five'?",
+    "options": ["Classes must have 3 or 5 methods", "If a class manually manages a resource and defines a custom destructor, copy constructor, or copy assignment (plus move operations), it should define all of them", "Loops should never nest more than 3 levels", "Files must be split into 5 headers"],
+    "answer": 1,
+    "explanation": "Custom resource-owning classes need matching destructor, copy/move constructors, and copy/move assignment operators to prevent double-free or shallow-copy bugs (or prefer Rule of Zero with smart pointers)."
+  },
+  {
+    "topic": "Data Types & Variables",
+    "q": "What is 'Integer Overflow' in fixed-width languages like C/C++/Java?",
+    "options": ["Dividing by zero", "When an arithmetic result exceeds the maximum representable value for an integer type (e.g., 32-bit `int`), wrapping around or causing undefined behavior for signed types in C/C++", "Converting float to double", "Running out of disk space"],
+    "answer": 1,
+    "explanation": "Fixed-width types have finite bit ranges (e.g., signed 32-bit max `2,147,483,647`); exceeding them wraps in Java/unsigned C++ and is UB for signed C++."
+  },
+  {
+    "topic": "Functions / Methods",
+    "q": "What is a 'Pure Function' in programming?",
+    "options": ["A function with no parameters", "A function whose output depends solely on its input arguments and produces no observable side effects", "A function marked `virtual = 0`", "A function that prints directly to console"],
+    "answer": 1,
+    "explanation": "Pure functions are deterministic and side-effect-free (no mutating globals, no I/O), making them trivial to test, cache, and parallelize."
+  },
+  {
+    "topic": "Concurrency & Parallelism",
+    "q": "What is the purpose of a `volatile` keyword in Java vs C/C++?",
+    "options": ["Both guarantee atomic `x++` increments across threads", "In Java, `volatile` guarantees cross-thread memory visibility and ordering; in C/C++, `volatile` prevents compiler caching of memory-mapped I/O reads/writes (not thread atomicity)", "It compresses variables in memory", "It locks the entire CPU"],
+    "answer": 1,
+    "explanation": "In Java, `volatile` establishes happens-before visibility (though `x++` still needs `AtomicInteger`); in C/C++, use `std::atomic` for threads, not `volatile`."
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "q": "In Python, what is the difference between `is` and `==`?",
+    "options": ["`is` checks object identity (`id(a) == id(b)`); `==` checks value equality (`a.__eq__(b)`)", "`==` checks memory address; `is` checks value", "They are interchangeable for large strings and lists", "`is` only works on numbers"],
+    "answer": 0,
+    "explanation": "Use `is None` for singleton identity checks, and `==` when comparing values such as strings, numbers, or lists."
+  },
+  {
+    "topic": "Debugging, Testing & Optimization",
+    "q": "What is a 'Boundary (Edge) Case' when testing a function `binary_search(arr, target)`?",
+    "options": ["A normal element in the middle of a 10-item array", "Empty array `[]`, single-element array, target at first/last index, target missing, or duplicate targets", "Only testing with sorted 100-item arrays", "Testing with valid syntax only"],
+    "answer": 1,
+    "explanation": "Most off-by-one bugs hide at boundaries (empty input, size 1, index `0`, index `n-1`, and absent values)."
+  },
+  {
+    "topic": "Strings & Text Processing",
+    "q": "In Python and Java, what does UTF-8 encoding solve compared to 7-bit ASCII?",
+    "options": ["It limits text to English letters", "It encodes the entire Unicode character set (Urdu, Arabic, emojis, symbols) backwards-compatibly with ASCII using 1–4 bytes per code point", "It encrypts text with AES", "It removes whitespace automatically"],
+    "answer": 1,
+    "explanation": "UTF-8 represents every Unicode character globally while keeping ASCII bytes (`0x00–0x7F`) identical in 1 byte."
+  },
+  {
+    "topic": "Control Structures",
+    "q": "What causes an 'Off-by-One Error' (OBOE) in `for (int i = 0; i <= arr.length; i++)`?",
+    "options": ["Starting at `i = 0`", "Using `<=` instead of `<` on a 0-indexed array of length `N`, accessing out-of-bounds index `N`", "Incrementing `i++`", "Using `int` instead of `long`"],
+    "answer": 1,
+    "explanation": "Valid indexes for a 0-indexed array of size `N` are `0` through `N - 1`; looping up to `<= N` accesses one element past the end."
+  },
+  {
+    "topic": "Software Development Practices",
+    "q": "What is 'Dependency Injection' (DI)?",
+    "options": ["Hardcoding `new MySQLDatabase()` inside every service class", "Passing a component's dependencies from the outside (e.g., constructor/interface) rather than constructing them internally, improving testability and decoupling", "Installing npm packages globally", "Embedding SQL inside HTML"],
+    "answer": 1,
+    "explanation": "DI decouples components from concrete implementations so tests can inject lightweight fakes/mocks and production can swap providers cleanly."
+  }
+]

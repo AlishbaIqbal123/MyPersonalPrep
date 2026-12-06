@@ -1,0 +1,3774 @@
+{
+  "id": "dsa",
+  "name": "Data Structures & Algorithms",
+  "short": "DSA",
+  "phase": 1,
+  "weightage": 10,
+  "accent": "#6A7E66",
+  "softBg": "#EEF2EB",
+  "borderTint": "#D3DEC9",
+  "icon": "git-branch",
+  "type": "mcq",
+  "desc": "Complexity analysis, linear & non-linear structures, trees, heaps, graphs, searching, sorting, and hashing.",
+  "mcqCount": 266,
+  "cardCount": 0,
+  "promptCount": 0,
+  "totalCount": 266,
+  "questions": [
+    {
+      "topic": "Complexity Analysis",
+      "q": "What is the exact time complexity of this nested loop snippet?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(n log n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "The outer loop runs `log₂(n)` times (`i` doubles each step) and the inner loop runs `n` times per outer step -> `O(n log n)`.",
+      "code": {
+        "language": "cpp",
+        "code": "for (int i = 1; i <= n; i *= 2) {\n    for (int j = 0; j < n; j++) {\n        sum++;\n    }\n}"
+      },
+      "n": 1,
+      "id": "dsa-1"
+    },
+    {
+      "topic": "Linear Data Structures",
+      "q": "After executing these Stack operations, what value is popped last?",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "answer": 3,
+      "explanation": "After popping `20`, `s` is `[10, 30, 40]`, so `s.pop()` removes and prints the LIFO top `40`.",
+      "code": {
+        "language": "python",
+        "code": "s = []\ns.append(10); s.append(20); s.pop()\ns.append(30); s.append(40)\nprint(s.pop())"
+      },
+      "n": 2,
+      "id": "dsa-2"
+    },
+    {
+      "topic": "Searching",
+      "q": "Why does this Binary Search mid calculation beat `(low + high) / 2` in C++/Java?",
+      "options": [
+        "It avoids signed 32-bit integer overflow when `low + high > INT_MAX`",
+        "It searches unsorted arrays",
+        "It reduces complexity from O(log n) to O(1)",
+        "It skips checking the middle element"
+      ],
+      "answer": 0,
+      "explanation": "Computing `(high - low) / 2` first stays within `int` range even when `low` and `high` are both near `2^31 - 1`.",
+      "code": {
+        "language": "cpp",
+        "code": "int mid = low + (high - low) / 2;"
+      },
+      "n": 3,
+      "id": "dsa-3"
+    },
+    {
+      "topic": "Hashing",
+      "q": "What does this O(n) Two-Sum Python snippet return for `nums = [2, 7, 11, 15], target = 9`?",
+      "options": [
+        "[2, 7]",
+        "[0, 1]",
+        "[1, 0]",
+        "[1, 2]"
+      ],
+      "answer": 1,
+      "explanation": "At `i = 0`, `seen[2] = 0`. At `i = 1`, `9 - 7 = 2` is found in `seen`, printing `[seen[2], 1] = [0, 1]`.",
+      "code": {
+        "language": "python",
+        "code": "seen = {}\nfor i, x in enumerate([2, 7, 11, 15]):\n    if (9 - x) in seen:\n        print([seen[9 - x], i])\n        break\n    seen[x] = i"
+      },
+      "n": 4,
+      "id": "dsa-4"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What algorithmic technique does this code implement, and what is its time complexity?",
+      "options": [
+        "Kadane's Algorithm (Dynamic Programming) in O(n) time, O(1) space",
+        "MergeSort in O(n log n)",
+        "Brute-force pairs in O(n²)",
+        "Binary Search in O(log n)"
+      ],
+      "answer": 0,
+      "explanation": "Kadane's Algorithm decides in a single linear pass whether to extend the current subarray or start fresh at `x`, running in O(n) time and O(1) space.",
+      "code": {
+        "language": "python",
+        "code": "def max_subarray_sum(nums):\n    cur = best = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best"
+      },
+      "n": 5,
+      "id": "dsa-5"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What traversal order of a Binary Search Tree does this recursive function produce (yielding sorted ascending output)?",
+      "options": [
+        "Pre-order",
+        "In-order",
+        "Post-order",
+        "Level-order (BFS)"
+      ],
+      "answer": 1,
+      "explanation": "Left -> Root -> Right is In-order traversal, which always visits BST keys in ascending sorted order.",
+      "code": {
+        "language": "python",
+        "code": "def visit(node):\n    if not node: return\n    visit(node.left)\n    print(node.val)\n    visit(node.right)"
+      },
+      "n": 6,
+      "id": "dsa-6"
+    },
+    {
+      "topic": "Linear Data Structures",
+      "q": "What is the time complexity of accessing an element in an array by index?",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(logn)",
+        "O(n2)"
+      ],
+      "answer": 0,
+      "explanation": "Array elements are stored contiguously, so the address of index i is computed directly (base + i*size); access is O(1).",
+      "n": 7,
+      "id": "dsa-7"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Which notation provides the strict upper bound of an algorithm?",
+      "options": [
+        "Ω (Big Omega)",
+        "Θ (Big Theta)",
+        "O (Big O)",
+        "α (Alpha)"
+      ],
+      "answer": 2,
+      "explanation": "Big-O gives the asymptotic upper bound (worst-case growth) of an algorithm, while Omega is the lower bound and Theta a tight bound.",
+      "n": 8,
+      "id": "dsa-8"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "Space complexity is defined as:",
+      "options": [
+        "The amount of time taken to run code",
+        "Maximum memory used during execution",
+        "The size of the executable file",
+        "The number of lines of code"
+      ],
+      "answer": 1,
+      "explanation": "Space complexity is the maximum amount of memory an algorithm needs during execution, as a function of input size.",
+      "n": 9,
+      "id": "dsa-9"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "If an algorithm has a complexity of O(nlogn), it is faster than:",
+      "options": [
+        "O(n)",
+        "O(logn)",
+        "O(n2)",
+        "O(1)"
+      ],
+      "answer": 2,
+      "explanation": "O(n log n) grows slower than O(n^2), so an n log n algorithm is faster than a quadratic one for large n.",
+      "n": 10,
+      "id": "dsa-10"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "Amortized analysis is used for:",
+      "options": [
+        "Worst-case of a single operation",
+        "Average performance over a sequence",
+        "Hardware speed testing",
+        "Best-case analysis only"
+      ],
+      "answer": 1,
+      "explanation": "Amortized analysis averages the cost of an operation over a sequence of operations (e.g. occasional expensive resizes of a dynamic array).",
+      "n": 11,
+      "id": "dsa-11"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Which data structure follows the LIFO principle?",
+      "options": [
+        "Queue",
+        "Linked List",
+        "Stack",
+        "Tree"
+      ],
+      "answer": 2,
+      "explanation": "A stack is Last-In-First-Out: the most recently pushed element is the first popped.",
+      "n": 12,
+      "id": "dsa-12"
+    },
+    {
+      "topic": "Linear Data Structures",
+      "q": "In a Queue, insertion is performed at the:",
+      "options": [
+        "Front",
+        "Rear",
+        "Top",
+        "Center"
+      ],
+      "answer": 1,
+      "explanation": "A queue is First-In-First-Out; new elements are inserted at the rear and removed from the front.",
+      "n": 13,
+      "id": "dsa-13"
+    },
+    {
+      "topic": "Linear Data Structures",
+      "q": "What is the complexity to insert at the beginning of a Linked List?",
+      "options": [
+        "O(n)",
+        "O(1)",
+        "O(logn)",
+        "O(n2)"
+      ],
+      "answer": 1,
+      "explanation": "Inserting at the head of a linked list only changes a couple of pointers, so it is O(1) regardless of length.",
+      "n": 14,
+      "id": "dsa-14"
+    },
+    {
+      "topic": "Linear Data Structures",
+      "q": "Which structure is used to convert Infix to Postfix?",
+      "options": [
+        "Queue",
+        "Stack",
+        "Tree",
+        "Hash Table"
+      ],
+      "answer": 1,
+      "explanation": "A stack holds operators and operands while converting infix to postfix (shunting-yard algorithm).",
+      "n": 15,
+      "id": "dsa-15"
+    },
+    {
+      "topic": "Linear Data Structures",
+      "q": "A Deque allows:",
+      "options": [
+        "Insertion at one end only",
+        "Insertion/Deletion at both ends",
+        "Random access only",
+        "LIFO only"
+      ],
+      "answer": 1,
+      "explanation": "A deque (double-ended queue) supports insertion and deletion at both the front and the rear.",
+      "n": 16,
+      "id": "dsa-16"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "A binary tree where every node has 0 or 2 children is:",
+      "options": [
+        "Full Binary Tree",
+        "Perfect Binary Tree",
+        "Balanced Tree",
+        "Degenerate Tree"
+      ],
+      "answer": 0,
+      "explanation": "A full (proper) binary tree has every node with either 0 or 2 children, never exactly one.",
+      "n": 17,
+      "id": "dsa-17"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "In a BST, the right child is always:",
+      "options": [
+        "Smaller than node",
+        "Greater than node",
+        "Equal to node",
+        "Random"
+      ],
+      "answer": 1,
+      "explanation": "In a Binary Search Tree all keys in the right subtree are greater than the node's key (left subtree smaller).",
+      "n": 18,
+      "id": "dsa-18"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Which traversal produces sorted order in a BST?",
+      "options": [
+        "Pre-order",
+        "Post-order",
+        "In-order",
+        "Level-order"
+      ],
+      "answer": 2,
+      "explanation": "An in-order traversal of a BST visits nodes in ascending key order, producing a sorted sequence.",
+      "n": 19,
+      "id": "dsa-19"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What is the height of an AVL tree with n nodes?",
+      "options": [
+        "O(n)",
+        "O(logn)",
+        "O(n2)",
+        "O(1)"
+      ],
+      "answer": 1,
+      "explanation": "An AVL tree keeps itself balanced, so its height is O(log n) and search/insert/delete are O(log n).",
+      "n": 20,
+      "id": "dsa-20"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "A Heap is a specialized type of:",
+      "options": [
+        "Linked List",
+        "Complete Binary Tree",
+        "Stack",
+        "Graph"
+      ],
+      "answer": 1,
+      "explanation": "A heap is a complete binary tree that satisfies the heap-order property (parent >= or <= children).",
+      "n": 21,
+      "id": "dsa-21"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "In a Max-Heap, the root is:",
+      "options": [
+        "Smallest element",
+        "Largest element",
+        "Middle element",
+        "NULL"
+      ],
+      "answer": 1,
+      "explanation": "In a max-heap the largest element is at the root, so the maximum can be read in O(1).",
+      "n": 22,
+      "id": "dsa-22"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "B+ Trees are ideal for database indexing because:",
+      "options": [
+        "They are binary",
+        "Leaves are linked for sequential access",
+        "They are smaller than AVL trees",
+        "They use stacks"
+      ],
+      "answer": 1,
+      "explanation": "B+ tree leaves are linked in order, which makes range/sequential scans efficient for database indexes.",
+      "n": 23,
+      "id": "dsa-23"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "A Red-Black Tree is a:",
+      "options": [
+        "Self-balancing BST",
+        "Min-Heap",
+        "Directed Graph",
+        "Linear structure"
+      ],
+      "answer": 0,
+      "explanation": "A red-black tree is a self-balancing binary search tree that keeps operations O(log n) via colouring rules.",
+      "n": 24,
+      "id": "dsa-24"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "All leaf nodes in a B-Tree must be at:",
+      "options": [
+        "Different levels",
+        "The same level",
+        "The root level",
+        "Random levels"
+      ],
+      "answer": 1,
+      "explanation": "All leaves of a B-tree are kept at the same depth, keeping the tree balanced for disk access.",
+      "n": 25,
+      "id": "dsa-25"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "A Huffman Tree is used for:",
+      "options": [
+        "Data Compression",
+        "Sorting",
+        "Searching",
+        "Encryption"
+      ],
+      "answer": 0,
+      "explanation": "A Huffman tree is built from character frequencies to produce prefix-free variable-length codes for compression.",
+      "n": 26,
+      "id": "dsa-26"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Which search requires sorted data?",
+      "options": [
+        "Linear Search",
+        "Binary Search",
+        "DFS",
+        "BFS"
+      ],
+      "answer": 1,
+      "explanation": "Binary search works by repeatedly halving a sorted range, so the data must be sorted.",
+      "n": 27,
+      "id": "dsa-27"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Worst-case complexity of QuickSort is:",
+      "options": [
+        "O(nlogn)",
+        "O(n2)",
+        "O(n)",
+        "O(1)"
+      ],
+      "answer": 1,
+      "explanation": "QuickSort's worst case is O(n^2) when the pivot is always the smallest or largest (already-sorted input with bad pivot choice).",
+      "n": 28,
+      "id": "dsa-28"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Which algorithm is stable?",
+      "options": [
+        "QuickSort",
+        "MergeSort",
+        "Selection Sort",
+        "HeapSort"
+      ],
+      "answer": 1,
+      "explanation": "MergeSort is stable: equal elements keep their relative order because merging takes from the left run on ties.",
+      "n": 29,
+      "id": "dsa-29"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Insertion sort is O(n) when:",
+      "options": [
+        "Data is random",
+        "Data is reversed",
+        "Data is nearly sorted",
+        "Array is empty"
+      ],
+      "answer": 2,
+      "explanation": "Insertion sort performs one comparison per element and no shifting when the data is already nearly sorted, giving O(n) best case.",
+      "n": 30,
+      "id": "dsa-30"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Merge Sort uses which design?",
+      "options": [
+        "Greedy",
+        "Divide and Conquer",
+        "Dynamic Programming",
+        "Backtracking"
+      ],
+      "answer": 1,
+      "explanation": "Merge sort divides the array, sorts the halves recursively and merges them, which is the divide-and-conquer paradigm.",
+      "n": 31,
+      "id": "dsa-31"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Number of swaps in Selection Sort is:",
+      "options": [
+        "O(n2)",
+        "O(n)",
+        "O(1)",
+        "O(logn)"
+      ],
+      "answer": 1,
+      "explanation": "Selection sort performs exactly one swap per pass, i.e. O(n) swaps total (though O(n^2) comparisons).",
+      "n": 32,
+      "id": "dsa-32"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Radix sort is based on:",
+      "options": [
+        "Comparisons",
+        "Digits/Buckets",
+        "Pointers",
+        "Trees"
+      ],
+      "answer": 1,
+      "explanation": "Radix sort distributes keys into buckets by each digit/position (least- or most-significant digit first).",
+      "n": 33,
+      "id": "dsa-33"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Time complexity of HeapSort is:",
+      "options": [
+        "O(n)",
+        "O(n2)",
+        "O(nlogn)",
+        "O(2n)"
+      ],
+      "answer": 2,
+      "explanation": "HeapSort builds a heap and repeatedly extracts the root, giving O(n log n) in all cases.",
+      "n": 34,
+      "id": "dsa-34"
+    },
+    {
+      "topic": "Searching",
+      "q": "Binary search uses how many comparisons (worst-case)?",
+      "options": [
+        "n",
+        "logn",
+        "n2",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "Binary search halves the search space each step, so the worst case is about log2(n) comparisons.",
+      "n": 35,
+      "id": "dsa-35"
+    },
+    {
+      "topic": "Sorting",
+      "q": "External sorting is used when:",
+      "options": [
+        "Array fits in RAM",
+        "Data is too large for RAM",
+        "Data is already sorted",
+        "Speed is not important"
+      ],
+      "answer": 1,
+      "explanation": "External sorting is used when the data is too large to fit in main memory and must be sorted using disk.",
+      "n": 36,
+      "id": "dsa-36"
+    },
+    {
+      "topic": "Hashing",
+      "q": "A collision in hashing is:",
+      "options": [
+        "Two keys, same hash value",
+        "Hash table is empty",
+        "Program crashes",
+        "Index is negative"
+      ],
+      "answer": 0,
+      "explanation": "A collision occurs when two different keys hash to the same table index.",
+      "n": 37,
+      "id": "dsa-37"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Chaining uses which structure for collisions?",
+      "options": [
+        "Stack",
+        "Linked List",
+        "Array",
+        "Binary Tree"
+      ],
+      "answer": 1,
+      "explanation": "Separate chaining stores colliding entries in a linked list attached to each bucket.",
+      "n": 38,
+      "id": "dsa-38"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Linear probing formula is:",
+      "options": [
+        "(h(k)+i) (mod m)",
+        "(h(k)+i2) (mod m)",
+        "h(k)×i",
+        "i/m"
+      ],
+      "answer": 0,
+      "explanation": "Linear probing resolves collisions by checking slots (h(k)+i) mod m for i = 0,1,2,... until an empty slot is found.",
+      "n": 39,
+      "id": "dsa-39"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Quadratic probing reduces:",
+      "options": [
+        "Primary clustering",
+        "Secondary clustering",
+        "Collision count",
+        "Hash table size"
+      ],
+      "answer": 0,
+      "explanation": "Quadratic probing uses (h(k)+i^2) mod m, which spreads out probes and reduces primary clustering.",
+      "n": 40,
+      "id": "dsa-40"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Load factor is:",
+      "options": [
+        "n/m",
+        "m/n",
+        "n+m",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "The load factor is the number of stored keys n divided by the table size m; it measures how full the table is.",
+      "n": 41,
+      "id": "dsa-41"
+    },
+    {
+      "topic": "Hashing",
+      "q": "Double hashing uses how many functions?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "Double hashing uses a second hash function to compute the step size, so it uses two hash functions.",
+      "n": 42,
+      "id": "dsa-42"
+    },
+    {
+      "topic": "Searching",
+      "q": "Search complexity in a good hash table (avg):",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(logn)",
+        "O(n2)"
+      ],
+      "answer": 0,
+      "explanation": "In a well-sized hash table with a good hash function, average search/insert/delete is O(1).",
+      "n": 43,
+      "id": "dsa-43"
+    },
+    {
+      "topic": "Hashing",
+      "q": "Rehashing occurs when:",
+      "options": [
+        "Every insertion",
+        "Load factor exceeded",
+        "Collision happens",
+        "Key is deleted"
+      ],
+      "answer": 1,
+      "explanation": "Rehashing (growing and reinserting) is triggered when the load factor exceeds a threshold.",
+      "n": 44,
+      "id": "dsa-44"
+    },
+    {
+      "topic": "Hashing",
+      "q": "Which hashing technique avoids pointers?",
+      "options": [
+        "Chaining",
+        "Open Addressing",
+        "Both",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanation": "Open addressing stores all entries inside the table array itself and resolves collisions by probing, so no pointers are needed.",
+      "n": 45,
+      "id": "dsa-45"
+    },
+    {
+      "topic": "Hashing",
+      "q": "A perfect hash function results in:",
+      "options": [
+        "Many collisions",
+        "Zero collisions",
+        "Infinite index",
+        "Negative index"
+      ],
+      "answer": 1,
+      "explanation": "A perfect hash function maps every key to a distinct slot, producing zero collisions for the fixed key set.",
+      "n": 46,
+      "id": "dsa-46"
+    },
+    {
+      "topic": "Graphs",
+      "q": "Dijkstra finds:",
+      "options": [
+        "MST",
+        "Single-source shortest path",
+        "All-pairs shortest path",
+        "Negative cycles"
+      ],
+      "answer": 1,
+      "explanation": "Dijkstra computes single-source shortest paths in a graph with non-negative edge weights.",
+      "n": 47,
+      "id": "dsa-47"
+    },
+    {
+      "topic": "Graphs",
+      "q": "BFS uses:",
+      "options": [
+        "Stack",
+        "Queue",
+        "Heap",
+        "Tree"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores level by level using a FIFO queue to track the frontier.",
+      "n": 48,
+      "id": "dsa-48"
+    },
+    {
+      "topic": "Foundations",
+      "q": "MST connects all vertices with:",
+      "options": [
+        "Maximum weight",
+        "Minimum weight",
+        "Zero weight",
+        "Two edges"
+      ],
+      "answer": 1,
+      "explanation": "A minimum spanning tree connects all vertices with the minimum possible total edge weight (and no cycles).",
+      "n": 49,
+      "id": "dsa-49"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Bellman-Ford can detect:",
+      "options": [
+        "Only positive cycles",
+        "Negative weight cycles",
+        "MST",
+        "Graph density"
+      ],
+      "answer": 1,
+      "explanation": "Bellman-Ford can handle negative weights and detects negative-weight cycles by checking for further relaxation after V-1 passes.",
+      "n": 50,
+      "id": "dsa-50"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Edges in a tree with V vertices:",
+      "options": [
+        "V",
+        "V −1",
+        "V +1",
+        "2V"
+      ],
+      "answer": 1,
+      "explanation": "A tree on V vertices has exactly V-1 edges (it is minimally connected).",
+      "n": 51,
+      "id": "dsa-51"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "Adjacency Matrix space complexity:",
+      "options": [
+        "O(V)",
+        "O(V2)",
+        "O(E)",
+        "O(V +E)"
+      ],
+      "answer": 1,
+      "explanation": "An adjacency matrix stores V x V entries, so its space complexity is O(V^2).",
+      "n": 52,
+      "id": "dsa-52"
+    },
+    {
+      "topic": "Graphs",
+      "q": "Topological sort is for:",
+      "options": [
+        "Cyclic graphs",
+        "DAGs",
+        "Undirected graphs",
+        "Complete graphs"
+      ],
+      "answer": 1,
+      "explanation": "Topological sorting orders the vertices of a directed acyclic graph (DAG) so every edge goes from earlier to later.",
+      "n": 53,
+      "id": "dsa-53"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Floyd-Warshall is:",
+      "options": [
+        "O(V2)",
+        "O(V3)",
+        "O(ElogV)",
+        "O(1)"
+      ],
+      "answer": 1,
+      "explanation": "Floyd-Warshall computes all-pairs shortest paths in O(V^3) using dynamic programming over intermediate vertices.",
+      "n": 54,
+      "id": "dsa-54"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Kruskal’s algorithm uses:",
+      "options": [
+        "DFS",
+        "Disjoint Set (Union-Find)",
+        "Stacks",
+        "Recursion"
+      ],
+      "answer": 1,
+      "explanation": "Kruskal's algorithm sorts edges and uses a disjoint-set (union-find) structure to avoid creating cycles.",
+      "n": 55,
+      "id": "dsa-55"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Prim’s algorithm is:",
+      "options": [
+        "Divide and Conquer",
+        "Greedy",
+        "Dynamic Programming",
+        "Brute force"
+      ],
+      "answer": 1,
+      "explanation": "Prim's algorithm grows the tree greedily by repeatedly adding the cheapest edge connecting a new vertex.",
+      "n": 56,
+      "id": "dsa-56"
+    },
+    {
+      "topic": "Foundations",
+      "q": "DP uses:",
+      "options": [
+        "Memoization",
+        "Sorting",
+        "Stacks",
+        "Randomness"
+      ],
+      "answer": 0,
+      "explanation": "Dynamic programming stores solutions to subproblems (memoization/tabulation) to avoid recomputation.",
+      "n": 57,
+      "id": "dsa-57"
+    },
+    {
+      "topic": "Foundations",
+      "q": "0/1 Knapsack is solved by:",
+      "options": [
+        "Greedy",
+        "Dynamic Programming",
+        "Linear Search",
+        "Hashing"
+      ],
+      "answer": 1,
+      "explanation": "The 0/1 knapsack (items taken whole or not at all) is solved with dynamic programming over capacity.",
+      "n": 58,
+      "id": "dsa-58"
+    },
+    {
+      "topic": "Foundations",
+      "q": "N-Queens problem uses:",
+      "options": [
+        "Greedy",
+        "Backtracking",
+        "DP",
+        "BFS"
+      ],
+      "answer": 1,
+      "explanation": "N-Queens places queens row by row and backtracks when a partial placement becomes invalid.",
+      "n": 59,
+      "id": "dsa-59"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Fractional Knapsack is:",
+      "options": [
+        "Greedy",
+        "DP",
+        "Backtracking",
+        "Sorting"
+      ],
+      "answer": 0,
+      "explanation": "Fractional knapsack (items can be split) is solved greedily by taking items in decreasing value/weight ratio.",
+      "n": 60,
+      "id": "dsa-60"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Optimal Substructure means:",
+      "options": [
+        "Problem has no solution",
+        "Optimal solution contains optimal sub-solutions",
+        "Problem is O(1)",
+        "Problem is linear"
+      ],
+      "answer": 1,
+      "explanation": "Optimal substructure means an optimal solution is built from optimal solutions to its subproblems.",
+      "n": 61,
+      "id": "dsa-61"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Branch and Bound is for:",
+      "options": [
+        "Sorting",
+        "Optimization",
+        "Searching",
+        "Compiling"
+      ],
+      "answer": 1,
+      "explanation": "Branch and bound explores a search tree and prunes branches that cannot beat the best solution, for optimization problems.",
+      "n": 62,
+      "id": "dsa-62"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Memoization is:",
+      "options": [
+        "Bottom-up",
+        "Top-down",
+        "Greedy",
+        "Linear"
+      ],
+      "answer": 1,
+      "explanation": "Memoization is a top-down technique: recursion plus a cache of already-computed subproblems.",
+      "n": 63,
+      "id": "dsa-63"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Divide and Conquer step 1 is:",
+      "options": [
+        "Divide problem into subproblems",
+        "Sort the data",
+        "Delete elements",
+        "Print result"
+      ],
+      "answer": 0,
+      "explanation": "Divide and conquer first divides the problem into smaller subproblems, then solves and combines them.",
+      "n": 64,
+      "id": "dsa-64"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Greedy algorithm makes:",
+      "options": [
+        "Global choice",
+        "Local optimal choice",
+        "Random choice",
+        "No choice"
+      ],
+      "answer": 1,
+      "explanation": "A greedy algorithm makes the locally optimal choice at each step, hoping it leads to a global optimum.",
+      "n": 65,
+      "id": "dsa-65"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Overlapping subproblems is a feature of:",
+      "options": [
+        "Binary Search",
+        "Dynamic Programming",
+        "Selection Sort",
+        "Hashing"
+      ],
+      "answer": 1,
+      "explanation": "Overlapping subproblems (the same subproblems recur) is what makes dynamic programming worthwhile.",
+      "n": 66,
+      "id": "dsa-66"
+    },
+    {
+      "topic": "Foundations",
+      "q": "KMP algorithm is for:",
+      "options": [
+        "String matching",
+        "Sorting strings",
+        "Compressing strings",
+        "Reversing strings"
+      ],
+      "answer": 0,
+      "explanation": "KMP (Knuth-Morris-Pratt) performs linear-time string/pattern matching using a prefix table.",
+      "n": 67,
+      "id": "dsa-67"
+    },
+    {
+      "topic": "Foundations",
+      "q": "A Trie is best for:",
+      "options": [
+        "Sorting numbers",
+        "Prefix searching/Autocomplete",
+        "Graph traversal",
+        "LIFO"
+      ],
+      "answer": 1,
+      "explanation": "A trie stores strings character by character, making prefix search and autocomplete efficient.",
+      "n": 68,
+      "id": "dsa-68"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Rabin-Karp uses:",
+      "options": [
+        "Stacks",
+        "Rolling Hash",
+        "Queues",
+        "DFS"
+      ],
+      "answer": 1,
+      "explanation": "Rabin-Karp uses a rolling hash to compare the pattern against substrings in O(1) per shift on average.",
+      "n": 69,
+      "id": "dsa-69"
+    },
+    {
+      "topic": "Foundations",
+      "q": "LCS stands for:",
+      "options": [
+        "Last Common String",
+        "Longest Common Subsequence",
+        "Linear Code System",
+        "Local Core Search"
+      ],
+      "answer": 1,
+      "explanation": "LCS stands for Longest Common Subsequence, a classic dynamic-programming problem.",
+      "n": 70,
+      "id": "dsa-70"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Edit distance measures:",
+      "options": [
+        "String length",
+        "Operations to transform string",
+        "Memory size",
+        "Speed"
+      ],
+      "answer": 1,
+      "explanation": "Edit distance (Levenshtein) counts the minimum insertions, deletions and substitutions needed to transform one string into another.",
+      "n": 71,
+      "id": "dsa-71"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Suffix tree helps find:",
+      "options": [
+        "Longest repeated substring",
+        "String reverse",
+        "Total vowels",
+        "ASCII sum"
+      ],
+      "answer": 0,
+      "explanation": "A suffix tree indexes all suffixes of a string, enabling fast longest-repeated-substring and pattern queries.",
+      "n": 72,
+      "id": "dsa-72"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "Naive string matching complexity (worst):",
+      "options": [
+        "O(n)",
+        "O(n×m)",
+        "O(1)",
+        "O(logn)"
+      ],
+      "answer": 1,
+      "explanation": "The naive string matcher compares the pattern at every position, giving O(n*m) worst case.",
+      "n": 73,
+      "id": "dsa-73"
+    },
+    {
+      "topic": "Foundations",
+      "q": "KMP ’pi’ table stores:",
+      "options": [
+        "Pattern length",
+        "Longest proper prefix which is also suffix",
+        "Hash values",
+        "Sorted characters"
+      ],
+      "answer": 1,
+      "explanation": "The KMP pi (prefix) table stores, for each position, the length of the longest proper prefix that is also a suffix.",
+      "n": 74,
+      "id": "dsa-74"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Z-algorithm is used for:",
+      "options": [
+        "Pattern matching",
+        "Sorting",
+        "Shortest path",
+        "MST"
+      ],
+      "answer": 0,
+      "explanation": "The Z-algorithm computes Z-values (longest substring starting at i that matches a prefix) for efficient pattern matching.",
+      "n": 75,
+      "id": "dsa-75"
+    },
+    {
+      "topic": "Foundations",
+      "q": "A Trie node usually contains:",
+      "options": [
+        "One pointer",
+        "Array of pointers (alphabet size)",
+        "A stack",
+        "A queue"
+      ],
+      "answer": 1,
+      "explanation": "A trie node typically holds an array of child pointers sized to the alphabet (plus an is-end flag).",
+      "n": 76,
+      "id": "dsa-76"
+    },
+    {
+      "topic": "Searching",
+      "q": "Skip list search complexity:",
+      "options": [
+        "O(n)",
+        "O(logn)",
+        "O(1)",
+        "O(n2)"
+      ],
+      "answer": 1,
+      "explanation": "A skip list uses multiple linked levels to skip over elements, giving expected O(log n) search.",
+      "n": 77,
+      "id": "dsa-77"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Fenwick Tree is also called:",
+      "options": [
+        "AVL Tree",
+        "Binary Indexed Tree (BIT)",
+        "Segment Tree",
+        "B-Tree"
+      ],
+      "answer": 1,
+      "explanation": "A Fenwick tree, also called a Binary Indexed Tree (BIT), supports prefix sums in O(log n).",
+      "n": 78,
+      "id": "dsa-78"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Segment Tree is used for:",
+      "options": [
+        "Sorting",
+        "Range queries",
+        "LIFO",
+        "Hashing"
+      ],
+      "answer": 1,
+      "explanation": "A segment tree answers range queries (sum/min/max) and point updates in O(log n).",
+      "n": 79,
+      "id": "dsa-79"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "Disjoint Set Union (DSU) complexity with path compression:",
+      "options": [
+        "O(n)",
+        "O(α(n)) (Inverse Ackermann)",
+        "O(logn)",
+        "O(n2)"
+      ],
+      "answer": 1,
+      "explanation": "Union-Find with union by rank and path compression has amortized cost O(alpha(n)), the inverse Ackermann function (nearly constant).",
+      "n": 80,
+      "id": "dsa-80"
+    },
+    {
+      "topic": "Foundations",
+      "q": "A Bloom filter is:",
+      "options": [
+        "Exact search",
+        "Probabilistic data structure",
+        "Sorting tool",
+        "Memory allocator"
+      ],
+      "answer": 1,
+      "explanation": "A Bloom filter is a probabilistic data structure that can say 'definitely not present' or 'possibly present' with no false negatives.",
+      "n": 81,
+      "id": "dsa-81"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Splay tree’s main feature:",
+      "options": [
+        "Perfectly balanced",
+        "Recently accessed elements are moved to root",
+        "It is linear",
+        "It uses hashing"
+      ],
+      "answer": 1,
+      "explanation": "A splay tree moves recently accessed nodes to the root, giving good performance for skewed access patterns.",
+      "n": 82,
+      "id": "dsa-82"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Treap is a combination of:",
+      "options": [
+        "Tree and Heap",
+        "Tree and Stack",
+        "Stack and Heap",
+        "Graph and Trie"
+      ],
+      "answer": 0,
+      "explanation": "A treap combines a binary search tree (by key) with a heap (by random priority) to stay balanced.",
+      "n": 83,
+      "id": "dsa-83"
+    },
+    {
+      "topic": "Foundations",
+      "q": "A Self-organizing list:",
+      "options": [
+        "Never changes",
+        "Reorders based on access frequency",
+        "Is always sorted",
+        "Is a binary tree"
+      ],
+      "answer": 1,
+      "explanation": "A self-organizing list reorders elements based on access frequency so frequently used items are found faster.",
+      "n": 84,
+      "id": "dsa-84"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Sparse matrix representation:",
+      "options": [
+        "Full 2D array",
+        "Triplet or Linked List",
+        "Stack",
+        "Priority Queue"
+      ],
+      "answer": 1,
+      "explanation": "A sparse matrix (mostly zeros) is stored compactly as triplets (row, col, value) or as linked lists, not as a full 2D array.",
+      "n": 85,
+      "id": "dsa-85"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Fibonacci Heap is used in:",
+      "options": [
+        "Bubble sort",
+        "Faster Dijkstra/Prims",
+        "Hashing",
+        "Linear Search"
+      ],
+      "answer": 1,
+      "explanation": "A Fibonacci heap improves the theoretical complexity of Dijkstra and Prim by supporting fast decrease-key.",
+      "n": 86,
+      "id": "dsa-86"
+    },
+    {
+      "topic": "Graphs",
+      "q": "DFS uses:",
+      "options": [
+        "Stack",
+        "Queue",
+        "Binary Tree",
+        "Hash Map"
+      ],
+      "answer": 0,
+      "explanation": "DFS uses a stack (explicit or the call stack) to explore as deep as possible before backtracking.",
+      "n": 87,
+      "id": "dsa-87"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Which sorting is in-place and O(nlogn) avg?",
+      "options": [
+        "QuickSort",
+        "MergeSort",
+        "Bubble Sort",
+        "Counting Sort"
+      ],
+      "answer": 0,
+      "explanation": "QuickSort sorts in place with O(n log n) average time (O(n^2) worst case).",
+      "n": 88,
+      "id": "dsa-88"
+    },
+    {
+      "topic": "Graphs",
+      "q": "Finding a cycle in a graph:",
+      "options": [
+        "DFS",
+        "Binary Search",
+        "Selection Sort",
+        "Hashing"
+      ],
+      "answer": 0,
+      "explanation": "DFS can detect a cycle in a graph by finding a back edge to a vertex currently on the recursion stack.",
+      "n": 89,
+      "id": "dsa-89"
+    },
+    {
+      "topic": "Foundations",
+      "q": "”Overflow” occurs in:",
+      "options": [
+        "Full Stack",
+        "Empty Queue",
+        "Binary Tree root",
+        "Linked List head"
+      ],
+      "answer": 0,
+      "explanation": "Stack overflow occurs when a stack is full and another push is attempted (or when recursion exceeds the call-stack limit).",
+      "n": 90,
+      "id": "dsa-90"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Prim’s vs Kruskal:",
+      "options": [
+        "Prim’s is edge-based",
+        "Prim’s is vertex-based",
+        "Kruskal’s is vertex-based",
+        "Both are BFS"
+      ],
+      "answer": 1,
+      "explanation": "Prim's algorithm grows the MST vertex by vertex (vertex-based), while Kruskal's works edge by edge.",
+      "n": 91,
+      "id": "dsa-91"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Best-case of Bubble Sort:",
+      "options": [
+        "O(n)",
+        "O(n2)",
+        "O(1)",
+        "O(logn)"
+      ],
+      "answer": 0,
+      "explanation": "With the swapped-flag optimisation, bubble sort makes one pass with no swaps and stops in O(n) when the array is already sorted.",
+      "n": 92,
+      "id": "dsa-92"
+    },
+    {
+      "topic": "Graphs",
+      "q": "A graph with no cycles is:",
+      "options": [
+        "Acyclic",
+        "Complete",
+        "Bipartite",
+        "Dense"
+      ],
+      "answer": 0,
+      "explanation": "A graph with no cycles is acyclic; a directed acyclic graph is a DAG.",
+      "n": 93,
+      "id": "dsa-93"
+    },
+    {
+      "topic": "Linear Data Structures",
+      "q": "Priority Queue is best implemented with:",
+      "options": [
+        "Sorted Array",
+        "Binary Heap",
+        "Stack",
+        "Queue"
+      ],
+      "answer": 1,
+      "explanation": "A priority queue is most efficiently implemented with a binary heap, giving O(log n) insert/extract.",
+      "n": 94,
+      "id": "dsa-94"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Master Theorem solves:",
+      "options": [
+        "Sorting",
+        "Recurrence relations",
+        "Graph paths",
+        "Tree height"
+      ],
+      "answer": 1,
+      "explanation": "The Master Theorem solves divide-and-conquer recurrences of the form T(n) = aT(n/b) + f(n).",
+      "n": 95,
+      "id": "dsa-95"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Which is not a type of tree?",
+      "options": [
+        "AVL",
+        "B-Tree",
+        "Circular Queue",
+        "Red-Black"
+      ],
+      "answer": 2,
+      "explanation": "A circular queue is a kind of queue, not a tree, so it is the item that is not a tree type.",
+      "n": 96,
+      "id": "dsa-96"
+    },
+    {
+      "topic": "Foundations",
+      "q": "A node with no children:",
+      "options": [
+        "Internal node",
+        "Leaf node",
+        "Root node",
+        "Sibling"
+      ],
+      "answer": 1,
+      "explanation": "A leaf node has no children.",
+      "n": 97,
+      "id": "dsa-97"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "BST search (skewed tree) complexity:",
+      "options": [
+        "O(1)",
+        "O(logn)",
+        "O(n)",
+        "O(n2)"
+      ],
+      "answer": 2,
+      "explanation": "A skewed BST degenerates into a linked list, so search becomes O(n) in the worst case.",
+      "n": 98,
+      "id": "dsa-98"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Height of a node is distance to:",
+      "options": [
+        "Root",
+        "Deepest leaf",
+        "Neighbor",
+        "Itself"
+      ],
+      "answer": 1,
+      "explanation": "The height of a node is the number of edges on the longest path from that node down to a leaf (distance to the deepest leaf).",
+      "n": 99,
+      "id": "dsa-99"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "Hashing constant time is:",
+      "options": [
+        "Average case",
+        "Worst case",
+        "Best case only",
+        "Never possible"
+      ],
+      "answer": 0,
+      "explanation": "Hash tables give O(1) average-case lookup; worst case can degrade to O(n) with many collisions.",
+      "n": 100,
+      "id": "dsa-100"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Traveling Salesman Problem is:",
+      "options": [
+        "P",
+        "NP-Hard",
+        "O(n)",
+        "Linear"
+      ],
+      "answer": 1,
+      "explanation": "The Traveling Salesman Problem is NP-Hard: no known polynomial-time algorithm solves it exactly for all inputs.",
+      "n": 101,
+      "id": "dsa-101"
+    },
+    {
+      "topic": "Graphs",
+      "q": "Adjacency List for sparse graphs:",
+      "options": [
+        "Saves space",
+        "Wastes space",
+        "Is O(V2)",
+        "Is not possible"
+      ],
+      "answer": 0,
+      "explanation": "An adjacency list stores only existing edges, so it is space-efficient for sparse graphs (O(V+E)).",
+      "n": 102,
+      "id": "dsa-102"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Post-order traversal:",
+      "options": [
+        "Left, Right, Root",
+        "Root, Left, Right",
+        "Left, Root, Right",
+        "Right, Left, Root"
+      ],
+      "answer": 0,
+      "explanation": "Post-order traversal visits left subtree, then right subtree, then the root (useful for deletion/evaluation).",
+      "n": 103,
+      "id": "dsa-103"
+    },
+    {
+      "topic": "Foundations",
+      "q": "Recursive algorithms use:",
+      "options": [
+        "Iteration",
+        "System Call Stack",
+        "Queues",
+        "Files"
+      ],
+      "answer": 1,
+      "explanation": "Recursive calls use the system call stack to store return addresses and local variables.",
+      "n": 104,
+      "id": "dsa-104"
+    },
+    {
+      "topic": "Foundations",
+      "q": "”Pruning” occurs in:",
+      "options": [
+        "Hashing",
+        "Backtracking/Branch and Bound",
+        "Linear search",
+        "Stack push"
+      ],
+      "answer": 1,
+      "explanation": "Pruning (cutting off hopeless branches) is the key idea in backtracking and branch-and-bound.",
+      "n": 105,
+      "id": "dsa-105"
+    },
+    {
+      "topic": "Searching",
+      "q": "Best case for Linear Search:",
+      "options": [
+        "Element at index 0",
+        "Element at end",
+        "Element not found",
+        "Array is sorted"
+      ],
+      "answer": 0,
+      "explanation": "Linear search finds the target in one comparison when it is at index 0, which is the best case (O(1)).",
+      "n": 106,
+      "id": "dsa-106"
+    },
+    {
+      "topic": "Arrays",
+      "q": "What is the time complexity of accessing an element by index in an array?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "Arrays store elements in contiguous memory locations. Because each element is at a fixed offset from the base address, any element can be accessed directly with a single calculation: address = base + (index × element_size). This is O(1) — constant time regardless of array size.",
+      "n": 107,
+      "id": "dsa-107"
+    },
+    {
+      "topic": "Arrays",
+      "q": "What is the worst-case time complexity of inserting an element at the beginning of an array of n elements?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "To insert at index 0, every existing element must shift one position to the right to make room. With n elements, that's n shifts — making it O(n). Insertion at the END of an array (if space exists) is O(1) since no shifting is needed.",
+      "n": 108,
+      "id": "dsa-108"
+    },
+    {
+      "topic": "Arrays",
+      "q": "A two-dimensional array A[4][5] stored in row-major order. What is the address of A[2][3] if the base address is 100 and each element takes 4 bytes?",
+      "options": [
+        "152",
+        "156",
+        "160",
+        "148"
+      ],
+      "answer": 0,
+      "explanation": "Row-major address formula: base + (row × number_of_cols + col) × element_size = 100 + (2×5 + 3) × 4 = 100 + 52 = 152. Row-major means you traverse all columns of one row before moving to the next row, so row 2, col 3 is the 13th element (zero-indexed), at offset 52 bytes from base.",
+      "n": 109,
+      "id": "dsa-109"
+    },
+    {
+      "topic": "Arrays",
+      "q": "Which operation is MOST efficient in a dynamic array (like ArrayList) compared to a linked list?",
+      "options": [
+        "Insertion at the beginning",
+        "Deletion from the middle",
+        "Random access by index",
+        "Insertion at the end when full"
+      ],
+      "answer": 2,
+      "explanation": "Dynamic arrays store elements contiguously in memory, so index-based access is O(1) — just compute the offset. Linked lists must traverse from the head node one-by-one to reach a specific index, making random access O(n). This is the fundamental trade-off: arrays win on access, linked lists win on insertion/deletion.",
+      "n": 110,
+      "id": "dsa-110"
+    },
+    {
+      "topic": "Arrays",
+      "q": "What happens when a dynamic array's capacity is exceeded?",
+      "options": [
+        "The array permanently stops accepting new elements",
+        "The array overwrites the oldest element",
+        "A new larger array is allocated, existing elements are copied over, and the old array is discarded",
+        "The operating system automatically extends the array in-place"
+      ],
+      "answer": 2,
+      "explanation": "When a dynamic array runs out of space, it allocates a new array (typically 2× the old size), copies all existing elements into it, and frees the old memory. This resizing operation is O(n) but happens infrequently. Amortized over many insertions, the average cost per insertion remains O(1).",
+      "n": 111,
+      "id": "dsa-111"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "What is the time complexity of deleting a node from a singly linked list when you have a pointer directly to that node?",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "answer": 1,
+      "explanation": "Even with a pointer to the node you want to delete, you need its predecessor to update the 'next' pointer. In a singly linked list you must traverse from the head to find the predecessor — O(n). In a doubly linked list, O(1) deletion is possible because each node stores a previous pointer.",
+      "n": 112,
+      "id": "dsa-112"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "In a doubly linked list, each node contains:",
+      "options": [
+        "Data and one pointer (to next)",
+        "Data, a pointer to the next node, and a pointer to the previous node",
+        "Data and an array of pointers",
+        "Data and a pointer to the head node"
+      ],
+      "answer": 1,
+      "explanation": "A doubly linked list node has three parts: the data, a 'next' pointer to the following node, and a 'prev' pointer to the preceding node. This bidirectional linking allows O(1) insertion and deletion at any position when you have a pointer to that node, since you can update both neighbors directly without traversal.",
+      "n": 113,
+      "id": "dsa-113"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "What is a circular linked list?",
+      "options": [
+        "A linked list where every node points to the head",
+        "A linked list where the last node's next pointer points back to the first node",
+        "A linked list shaped like a circle in memory",
+        "A linked list where nodes point to random other nodes"
+      ],
+      "answer": 1,
+      "explanation": "In a circular linked list, the last node's 'next' pointer links back to the first node instead of NULL. This creates a circle. It's useful for applications that need continuous cycling through elements, like round-robin scheduling or implementing circular buffers.",
+      "n": 114,
+      "id": "dsa-114"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "What is the main advantage of a linked list over an array?",
+      "options": [
+        "Faster access by index",
+        "Less memory usage per element",
+        "Dynamic size — efficient insertion and deletion without shifting elements",
+        "Better cache performance"
+      ],
+      "answer": 2,
+      "explanation": "Linked lists grow and shrink dynamically. Inserting or deleting a node only requires updating a few pointers — O(1) if you have the right position — with no element shifting. Arrays require O(n) shifting for mid-array insertions/deletions. The trade-off: arrays are better for random access; linked lists for frequent insert/delete.",
+      "n": 115,
+      "id": "dsa-115"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "How do you detect a cycle in a linked list efficiently?",
+      "options": [
+        "Hash all node addresses and check for duplicates",
+        "Use Floyd's cycle detection algorithm (slow/fast pointers)",
+        "Sort the nodes and look for duplicates",
+        "Count nodes and compare to expected length"
+      ],
+      "answer": 1,
+      "explanation": "Floyd's cycle detection (the 'tortoise and hare' algorithm) uses two pointers: slow moves one step at a time, fast moves two. If there's a cycle, fast will eventually catch up to slow (they'll meet inside the cycle). This is O(n) time and O(1) space — no extra memory for a hash set needed.",
+      "n": 116,
+      "id": "dsa-116"
+    },
+    {
+      "topic": "Stacks",
+      "q": "What does the acronym LIFO stand for in the context of a stack?",
+      "options": [
+        "Linear Input First Output",
+        "Last In First Out",
+        "Linked Index First Order",
+        "Least Important First Out"
+      ],
+      "answer": 1,
+      "explanation": "LIFO — Last In First Out — means the most recently added element is the first one to be removed. Think of a stack of plates: you add to the top and remove from the top. The plate you placed last is the first one you pick up.",
+      "n": 117,
+      "id": "dsa-117"
+    },
+    {
+      "topic": "Stacks",
+      "q": "Which of the following is NOT a typical application of a stack?",
+      "options": [
+        "Function call management (call stack)",
+        "Undo/redo in text editors",
+        "Infix to postfix expression conversion",
+        "Breadth-First Search traversal"
+      ],
+      "answer": 3,
+      "explanation": "BFS uses a QUEUE (FIFO) to process nodes level by level, not a stack. Stacks are used for: the call stack (tracking function calls and returns), undo/redo (each action pushed, undo pops), and expression conversion (infix→postfix uses an operator stack). DFS uses a stack (or recursion which uses the call stack).",
+      "n": 118,
+      "id": "dsa-118"
+    },
+    {
+      "topic": "Stacks",
+      "q": "What is the postfix (Reverse Polish Notation) of the infix expression A + B * C?",
+      "options": [
+        "A B C * +",
+        "A B + C *",
+        "A B C + *",
+        "+ A * B C"
+      ],
+      "answer": 0,
+      "explanation": "Using standard operator precedence (* before +): B*C is evaluated first, then + A is applied. In postfix, operands come before their operator. B*C becomes 'B C *', then adding A gives 'A B C * +'. To verify: evaluating 'A B C * +' means compute B*C first, then add A — exactly A+(B*C).",
+      "n": 119,
+      "id": "dsa-119"
+    },
+    {
+      "topic": "Stacks",
+      "q": "A stack is implemented using an array of size 5. After pushing elements 1, 2, 3 and then popping once, what is the top element?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "Undefined"
+      ],
+      "answer": 1,
+      "explanation": "Push 1 → stack: [1], top=0. Push 2 → stack: [1,2], top=1. Push 3 → stack: [1,2,3], top=2. Pop → removes 3, top=1. The top element is now stack[1] = 2. Stacks push and pop from the same end, so the most recently pushed non-popped element is 2.",
+      "n": 120,
+      "id": "dsa-120"
+    },
+    {
+      "topic": "Stacks",
+      "q": "What condition represents a stack underflow?",
+      "options": [
+        "Pushing to a full stack",
+        "Popping from an empty stack",
+        "Accessing an element by index",
+        "Pushing NULL to a stack"
+      ],
+      "answer": 1,
+      "explanation": "Stack underflow occurs when you try to pop (or peek at) an element from an empty stack — there's nothing to remove. Stack overflow is the opposite: trying to push onto a full stack (in a fixed-size implementation). Both are errors that should be checked before each operation.",
+      "n": 121,
+      "id": "dsa-121"
+    },
+    {
+      "topic": "Queues",
+      "q": "In a queue using an array with FRONT=2 and REAR=5 (size=8), how many elements are in the queue?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "Elements occupy positions 2, 3, 4, 5 — that's REAR - FRONT + 1 = 5 - 2 + 1 = 4 elements. In a linear (non-circular) array queue, the count is REAR - FRONT + 1 when REAR >= FRONT. A circular queue uses the formula (REAR - FRONT + SIZE) % SIZE.",
+      "n": 122,
+      "id": "dsa-122"
+    },
+    {
+      "topic": "Queues",
+      "q": "What problem does a circular queue solve that a simple array queue does not?",
+      "options": [
+        "The queue is too slow for real-time systems",
+        "Wasted space at the front of the array after dequeues (false overflow)",
+        "The queue cannot store negative numbers",
+        "Circular queues have smaller memory footprint"
+      ],
+      "answer": 1,
+      "explanation": "In a simple array queue, after dequeuing, positions at the front become unusable but REAR keeps advancing toward the end of the array. Even if there's space at the front, you can't use it without resetting — leading to 'false overflow.' A circular queue wraps REAR around to index 0 when it hits the end, reusing freed front positions.",
+      "n": 123,
+      "id": "dsa-123"
+    },
+    {
+      "topic": "Queues",
+      "q": "A priority queue differs from a regular queue because:",
+      "options": [
+        "It processes elements in LIFO order",
+        "Elements are removed in order of their priority, not insertion order",
+        "It only stores integer values",
+        "It uses a linked list instead of an array"
+      ],
+      "answer": 1,
+      "explanation": "In a regular queue, the first element in is the first element out (FIFO). In a priority queue, each element has a priority, and the element with the highest (or lowest) priority is always dequeued first, regardless of when it was inserted. Priority queues are typically implemented with heaps for O(log n) insert and extract-min/max.",
+      "n": 124,
+      "id": "dsa-124"
+    },
+    {
+      "topic": "Queues",
+      "q": "Which data structure is used for implementing Breadth-First Search (BFS)?",
+      "options": [
+        "Stack",
+        "Queue",
+        "Priority Queue",
+        "Hash Table"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores a graph level by level. It starts at a source node, visits all its neighbors (level 1), then all their neighbors (level 2), and so on. A queue maintains the 'frontier' — nodes discovered but not yet processed. FIFO order ensures we process closer nodes before farther ones, which guarantees BFS finds the shortest path in unweighted graphs.",
+      "n": 125,
+      "id": "dsa-125"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What is the height of a complete binary tree with 15 nodes?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "A complete binary tree with height h has between 2^h and 2^(h+1)-1 nodes. With 15 nodes: 2^3=8 ≤ 15 ≤ 15=2^4-1. So height = 3. Wait — height 3 means 4 levels (0,1,2,3), which holds up to 15 nodes perfectly (2^4-1=15). A perfect binary tree with 15 nodes has height 3.",
+      "n": 126,
+      "id": "dsa-126"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "In a Binary Search Tree (BST), for any node N:",
+      "options": [
+        "Left subtree values > N, right subtree values < N",
+        "Left subtree values < N, right subtree values > N",
+        "Both subtrees have equal values",
+        "Values are stored in sorted order at each level"
+      ],
+      "answer": 1,
+      "explanation": "BST property: all values in a node's LEFT subtree are LESS than the node's value, and all values in its RIGHT subtree are GREATER. This ordering enables efficient search — at each node, you decide to go left or right, halving the search space. An in-order traversal of a BST produces elements in sorted ascending order.",
+      "n": 127,
+      "id": "dsa-127"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What is the worst-case time complexity of searching in an unbalanced BST?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 2,
+      "explanation": "In the worst case, a BST degenerates into a linked list — for example, if you insert elements in sorted order: 1, 2, 3, 4, 5. Each node has only a right child. Searching for the last element requires traversing all n nodes: O(n). Balanced BSTs (AVL, Red-Black) prevent this by keeping height O(log n).",
+      "n": 128,
+      "id": "dsa-128"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "An AVL tree maintains balance by ensuring:",
+      "options": [
+        "All leaf nodes are at the same level",
+        "The height difference (balance factor) between left and right subtrees of any node is at most 1",
+        "The tree is a complete binary tree at all times",
+        "Every node has exactly two children"
+      ],
+      "answer": 1,
+      "explanation": "An AVL tree is a self-balancing BST. After every insert or delete, it checks the 'balance factor' at each node: (height of left subtree) - (height of right subtree). If this exceeds ±1 anywhere, the tree performs rotations (LL, RR, LR, RL) to restore balance. This guarantees O(log n) search, insert, and delete always.",
+      "n": 129,
+      "id": "dsa-129"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What property defines a Max-Heap?",
+      "options": [
+        "Every node's value is less than its children",
+        "Every node's value is greater than or equal to both its children",
+        "The tree is a balanced BST",
+        "All levels are completely filled"
+      ],
+      "answer": 1,
+      "explanation": "In a Max-Heap, the parent node is always ≥ both its children. This means the maximum element is always at the root. Min-Heaps are the opposite: each parent ≤ both children, putting the minimum at root. Heaps are complete binary trees, which allows efficient array representation: children of node i are at 2i+1 and 2i+2.",
+      "n": 130,
+      "id": "dsa-130"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What is the time complexity of inserting an element into a binary heap?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Insert adds the new element at the last position (maintaining the complete tree property), then 'bubbles up' (sifts up) by swapping with the parent if the heap property is violated. In the worst case, the element bubbles all the way to the root — a path of length equal to the tree's height, which is log n for a complete binary tree.",
+      "n": 131,
+      "id": "dsa-131"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Inorder traversal of a BST produces nodes in which order?",
+      "options": [
+        "Descending order",
+        "Random order",
+        "Ascending (sorted) order",
+        "Level-by-level order"
+      ],
+      "answer": 2,
+      "explanation": "Inorder traversal visits Left → Root → Right. For a BST, this means: visit all smaller-than-root nodes first (left subtree), then the root, then all larger-than-root nodes (right subtree). Applied recursively, this visits all nodes in ascending sorted order. This property is used to check if a tree is a valid BST.",
+      "n": 132,
+      "id": "dsa-132"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What is a B-tree primarily used for?",
+      "options": [
+        "In-memory binary search operations",
+        "Database and file system indexing where data is stored on disk",
+        "Network routing tables",
+        "Sorting large arrays in memory"
+      ],
+      "answer": 1,
+      "explanation": "B-trees are optimized for disk storage. Unlike BSTs (which are binary — 2 children max), B-trees have many children per node (order m means up to m children). This keeps the tree very shallow. Since each disk read retrieves a whole block (node), fewer disk accesses are needed. Database systems (MySQL, PostgreSQL) use B+ trees for indexes.",
+      "n": 133,
+      "id": "dsa-133"
+    },
+    {
+      "topic": "Graphs",
+      "q": "What is the time complexity of BFS and DFS on a graph with V vertices and E edges?",
+      "options": [
+        "O(V) for both",
+        "O(V + E) for both",
+        "O(V²) for BFS, O(V+E) for DFS",
+        "O(E log V) for both"
+      ],
+      "answer": 1,
+      "explanation": "Both BFS and DFS visit every vertex once and traverse every edge once (or twice for undirected graphs). Using an adjacency list, the total work is O(V + E) — O(V) to initialize/visit all vertices plus O(E) to process all edges. With an adjacency matrix, it's O(V²) since you check all V² possible edges.",
+      "n": 134,
+      "id": "dsa-134"
+    },
+    {
+      "topic": "Graphs",
+      "q": "Dijkstra's algorithm finds:",
+      "options": [
+        "The minimum spanning tree of a graph",
+        "The shortest path from a single source to all other vertices in a weighted graph with non-negative weights",
+        "The strongly connected components of a directed graph",
+        "The maximum flow through a network"
+      ],
+      "answer": 1,
+      "explanation": "Dijkstra's algorithm starts at a source vertex and greedily expands the nearest unvisited vertex, updating shortest distances. It works correctly only with non-negative edge weights (negative weights can cause it to miss shorter paths). It's used in GPS navigation and network routing. Time complexity: O((V+E) log V) with a priority queue.",
+      "n": 135,
+      "id": "dsa-135"
+    },
+    {
+      "topic": "Graphs",
+      "q": "What is the difference between a directed graph (digraph) and an undirected graph?",
+      "options": [
+        "Directed graphs have weights; undirected graphs do not",
+        "In a directed graph, each edge has a direction (from u to v ≠ from v to u); undirected edges go both ways",
+        "Directed graphs can have cycles; undirected graphs cannot",
+        "Undirected graphs have more edges than directed graphs"
+      ],
+      "answer": 1,
+      "explanation": "In an undirected graph, an edge between u and v means you can travel from u to v AND from v to u. In a directed graph (digraph), each edge has an arrow — an edge from u to v means you can only travel u→v, not v→u (unless there's a separate edge v→u). Social networks (followers) are digraphs; friendships are undirected.",
+      "n": 136,
+      "id": "dsa-136"
+    },
+    {
+      "topic": "Graphs",
+      "q": "Kruskal's algorithm builds a Minimum Spanning Tree by:",
+      "options": [
+        "Starting from a vertex and greedily adding the nearest unvisited vertex",
+        "Sorting all edges by weight and adding each edge if it doesn't form a cycle (using Union-Find)",
+        "Running BFS from each vertex and keeping the minimum edges",
+        "Using dynamic programming on the adjacency matrix"
+      ],
+      "answer": 1,
+      "explanation": "Kruskal's sorts all edges by weight (ascending), then processes them one by one: add an edge if it connects two different components (checked using a Union-Find data structure to detect cycles). This continues until V-1 edges are added (forming a spanning tree). Result: minimum total weight spanning tree. Time: O(E log E).",
+      "n": 137,
+      "id": "dsa-137"
+    },
+    {
+      "topic": "Graphs",
+      "q": "In an adjacency list representation of a graph with V vertices and E edges, what is the space complexity?",
+      "options": [
+        "O(V²)",
+        "O(V + E)",
+        "O(E²)",
+        "O(V × E)"
+      ],
+      "answer": 1,
+      "explanation": "An adjacency list has V lists (one per vertex), and together these lists contain exactly 2E entries (each undirected edge appears twice) or E entries (directed). So total space is O(V + E). An adjacency matrix always uses O(V²) space, which wastes memory on sparse graphs (few edges) but is better for dense graphs and O(1) edge lookup.",
+      "n": 138,
+      "id": "dsa-138"
+    },
+    {
+      "topic": "Graphs",
+      "q": "Which graph traversal algorithm is used to find the shortest path in an UNWEIGHTED graph?",
+      "options": [
+        "Depth-First Search",
+        "Dijkstra's Algorithm",
+        "Bellman-Ford",
+        "Breadth-First Search"
+      ],
+      "answer": 3,
+      "explanation": "In an unweighted graph (or a graph where all edges have equal weight), BFS finds the shortest path because it explores nodes level by level — all nodes at distance 1 first, then distance 2, etc. The first time BFS reaches a node, it has found the shortest path. Dijkstra is needed for weighted graphs.",
+      "n": 139,
+      "id": "dsa-139"
+    },
+    {
+      "topic": "Sorting",
+      "q": "What is the best-case time complexity of Bubble Sort?",
+      "options": [
+        "O(n²)",
+        "O(n log n)",
+        "O(n)",
+        "O(1)"
+      ],
+      "answer": 2,
+      "explanation": "The optimized Bubble Sort uses a flag to detect if any swap was made in a pass. If the array is already sorted, no swaps occur in the first pass, and the algorithm terminates immediately after one pass through n elements — that's O(n). Without this optimization, Bubble Sort is always O(n²) even for sorted input.",
+      "n": 140,
+      "id": "dsa-140"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Why is Merge Sort preferred over Quick Sort in some scenarios?",
+      "options": [
+        "Merge Sort uses less memory",
+        "Merge Sort is O(n log n) in ALL cases including worst case; Quick Sort degrades to O(n²) with bad pivot choice",
+        "Merge Sort is faster in practice",
+        "Merge Sort works better for small arrays"
+      ],
+      "answer": 1,
+      "explanation": "Quick Sort's worst case (O(n²)) occurs when pivots are always the minimum or maximum element — e.g., sorting an already-sorted array with the first element as pivot. Merge Sort guarantees O(n log n) always. The trade-off: Merge Sort requires O(n) extra space for merging; Quick Sort is in-place and usually faster in practice due to better cache behavior.",
+      "n": 141,
+      "id": "dsa-141"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Which sorting algorithm is considered STABLE?",
+      "options": [
+        "Quick Sort (standard)",
+        "Heap Sort",
+        "Merge Sort",
+        "Selection Sort"
+      ],
+      "answer": 2,
+      "explanation": "A stable sort preserves the relative order of equal elements. If two elements have the same key, the one that appeared first in the original array still appears first after sorting. Merge Sort is stable because when merging, ties favor the left (earlier) element. Quick Sort and Heap Sort are typically unstable.",
+      "n": 142,
+      "id": "dsa-142"
+    },
+    {
+      "topic": "Sorting",
+      "q": "What is the time and space complexity of Heap Sort?",
+      "options": [
+        "O(n log n) time, O(n) space",
+        "O(n log n) time, O(1) space",
+        "O(n²) time, O(1) space",
+        "O(n) time, O(log n) space"
+      ],
+      "answer": 1,
+      "explanation": "Heap Sort first builds a max-heap from the array (O(n)), then repeatedly extracts the maximum (each extraction is O(log n) for n elements) = O(n log n) total. It operates in-place using the input array itself as the heap, so it only needs O(1) extra space (just a few variables). It combines Quick Sort's space efficiency with Merge Sort's worst-case guarantee.",
+      "n": 143,
+      "id": "dsa-143"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Insertion Sort performs best on:",
+      "options": [
+        "Large random arrays",
+        "Reverse-sorted arrays",
+        "Small arrays or nearly sorted arrays",
+        "Arrays with many duplicate values"
+      ],
+      "answer": 2,
+      "explanation": "Insertion Sort is O(n²) in general, but for a nearly-sorted array, most elements are close to their correct position, so each insertion requires very few comparisons and swaps. Best case is O(n) for an already-sorted array. For small arrays (say, fewer than 20 elements), Insertion Sort often outperforms fancier algorithms due to low overhead.",
+      "n": 144,
+      "id": "dsa-144"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Quick Sort selects a 'pivot' element. What is the ideal pivot?",
+      "options": [
+        "The first element",
+        "The last element",
+        "The median of the array (or close to it)",
+        "A random element"
+      ],
+      "answer": 2,
+      "explanation": "The ideal pivot is the median — it splits the array into two equal halves, giving the best O(n log n) performance. With the first or last element as pivot, sorted or reverse-sorted input degrades to O(n²). Random pivot selection or the 'median-of-three' heuristic (median of first, middle, last) approximates the median efficiently.",
+      "n": 145,
+      "id": "dsa-145"
+    },
+    {
+      "topic": "Searching",
+      "q": "What is the prerequisite for applying Binary Search?",
+      "options": [
+        "The array must be stored in a hash table",
+        "The array must be sorted",
+        "The array must have a size that is a power of 2",
+        "The array must have no duplicate values"
+      ],
+      "answer": 1,
+      "explanation": "Binary Search works by comparing the target to the middle element and eliminating half the array each time. This only works if the array is sorted — otherwise, eliminating half the array makes no sense because the target could be anywhere. For unsorted arrays, linear search (O(n)) is the only correct option.",
+      "n": 146,
+      "id": "dsa-146"
+    },
+    {
+      "topic": "Searching",
+      "q": "What is the time complexity of Binary Search?",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(log n)",
+        "O(1)"
+      ],
+      "answer": 2,
+      "explanation": "Binary Search halves the search space with each comparison. Starting with n elements: after 1 step, n/2 remain; after 2 steps, n/4; after k steps, n/2^k. The algorithm ends when 1 element remains: n/2^k = 1, so k = log₂(n). Therefore, Binary Search takes at most O(log n) comparisons — extremely efficient for large sorted arrays.",
+      "n": 147,
+      "id": "dsa-147"
+    },
+    {
+      "topic": "Searching",
+      "q": "Interpolation Search improves on Binary Search for:",
+      "options": [
+        "All arrays regardless of distribution",
+        "Uniformly distributed sorted arrays (estimates position based on value)",
+        "Arrays stored on disk",
+        "Very small arrays"
+      ],
+      "answer": 1,
+      "explanation": "Instead of always checking the middle, Interpolation Search estimates where the target value is likely to be, similar to how you'd open a dictionary: looking for 'Z', you open near the end. For uniformly distributed data, it achieves O(log log n) average-case time. It performs poorly on non-uniform distributions and can degrade to O(n).",
+      "n": 148,
+      "id": "dsa-148"
+    },
+    {
+      "topic": "Hashing",
+      "q": "What is a hash collision?",
+      "options": [
+        "When a hash function takes too long to compute",
+        "When two different keys produce the same hash value (map to the same index)",
+        "When the hash table is full",
+        "When a key cannot be found in the hash table"
+      ],
+      "answer": 1,
+      "explanation": "A collision occurs when hash(key1) == hash(key2) for different keys. No hash function can completely avoid collisions for arbitrary keys (pigeonhole principle). The hash table must handle collisions using either chaining (each slot holds a linked list of colliding elements) or open addressing (probe for the next empty slot).",
+      "n": 149,
+      "id": "dsa-149"
+    },
+    {
+      "topic": "Hashing",
+      "q": "In separate chaining collision resolution, each slot in the hash table contains:",
+      "options": [
+        "A single element only",
+        "A linked list of all elements that hash to that slot",
+        "A second hash table",
+        "A sorted array of colliding elements"
+      ],
+      "answer": 1,
+      "explanation": "Separate chaining keeps a linked list at each hash table slot. When a collision occurs, the new element is simply appended to the list at that index. Lookup requires hashing to the index then searching the list. With a good hash function and load factor ≤ 1, average chain length is O(1), giving O(1) average-case operations.",
+      "n": 150,
+      "id": "dsa-150"
+    },
+    {
+      "topic": "Hashing",
+      "q": "What is the load factor of a hash table?",
+      "options": [
+        "The maximum number of elements the table can store",
+        "The ratio of the number of stored elements to the total number of slots (n/m)",
+        "The number of collisions per second",
+        "The percentage of slots containing linked lists"
+      ],
+      "answer": 1,
+      "explanation": "Load factor λ = n/m, where n is the number of elements stored and m is the total number of slots. A load factor of 0.7 (70% full) is often considered a good threshold before resizing. High load factor → more collisions → slower performance. When load factor exceeds the threshold, the table is resized (typically doubled) and all elements are rehashed.",
+      "n": 151,
+      "id": "dsa-151"
+    },
+    {
+      "topic": "Hashing",
+      "q": "In linear probing (open addressing), when a collision occurs at index h, the next probe is at:",
+      "options": [
+        "h + random()",
+        "(h + 1) % m",
+        "h² mod m",
+        "A second hash function applied to the key"
+      ],
+      "answer": 1,
+      "explanation": "Linear probing resolves collisions by checking the next slot sequentially: h, h+1, h+2, ... (wrapping around with mod m). It's simple and cache-friendly, but suffers from 'primary clustering' — once a cluster of occupied slots forms, new insertions into the cluster make it even longer, degrading performance.",
+      "n": 152,
+      "id": "dsa-152"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What does Big-O notation describe?",
+      "options": [
+        "The exact running time in milliseconds",
+        "An upper bound on the growth rate of an algorithm's time/space as input size n grows",
+        "The best-case performance of an algorithm",
+        "The average-case number of operations"
+      ],
+      "answer": 1,
+      "explanation": "Big-O describes an asymptotic UPPER BOUND. We say f(n) = O(g(n)) if f grows no faster than g for large n (up to a constant factor). It describes the WORST case growth rate, not the exact time. O(n²) means the time grows at most quadratically — it could be faster on specific inputs.",
+      "n": 153,
+      "id": "dsa-153"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What is the time complexity of the following nested loop?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(2n)"
+      ],
+      "answer": 2,
+      "explanation": "The outer loop runs n times. For EACH iteration of the outer loop, the inner loop also runs n times. Total iterations = n × n = n². This is a classic nested loop pattern — whenever you have a loop inside a loop both running up to n, the complexity is O(n²). Each print is O(1), so total = O(n²).",
+      "n": 154,
+      "id": "dsa-154",
+      "code": {
+        "language": "c",
+        "title": "Nested Loop Complexity",
+        "code": "for (i = 0; i < n; i++) {\n    for (j = 0; j < n; j++) {\n        print(i + j);\n    }\n}"
+      }
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What is Omega (Ω) notation used for?",
+      "options": [
+        "Upper bound on running time",
+        "Lower bound on running time (best case or better)",
+        "Exact tight bound",
+        "Average case running time"
+      ],
+      "answer": 1,
+      "explanation": "Ω (Big-Omega) gives a LOWER BOUND — the algorithm takes at least this long. If an algorithm is Ω(n log n), no matter how good the input, it will take at least n log n time. For example, comparison-based sorting is Ω(n log n) — you provably CANNOT sort by comparisons faster than n log n in the worst case.",
+      "n": 155,
+      "id": "dsa-155"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "An algorithm that processes n items and for each item does log n work has what time complexity?",
+      "options": [
+        "O(log n)",
+        "O(n)",
+        "O(n log n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "For each of the n items, we do log n work. Total = n × log n = O(n log n). This is the complexity of efficient sorting algorithms like Merge Sort and Heap Sort, as well as algorithms that process n items using a balanced BST or heap (each operation is O(log n)).",
+      "n": 156,
+      "id": "dsa-156"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "Recursion T(n) = T(n/2) + O(1) describes which algorithm's complexity, and what does it evaluate to?",
+      "options": [
+        "Merge Sort — O(n log n)",
+        "Binary Search — O(log n)",
+        "Linear Search — O(n)",
+        "Bubble Sort — O(n²)"
+      ],
+      "answer": 1,
+      "explanation": "This recurrence means: to solve a problem of size n, solve a problem of size n/2 (the recursive call) plus O(1) work (the comparison). This is exactly Binary Search — compare the middle element, then recurse on half the array. By the Master Theorem (case 2), T(n) = O(log n).",
+      "n": 157,
+      "id": "dsa-157"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is memoization in dynamic programming?",
+      "options": [
+        "Writing clean, well-documented recursive code",
+        "Storing the results of expensive function calls and returning the cached result when the same inputs occur again",
+        "Converting recursion to iteration",
+        "Splitting a problem into non-overlapping subproblems"
+      ],
+      "answer": 1,
+      "explanation": "Memoization is a top-down DP technique. You write a recursive solution but store (cache) the result of each subproblem the first time it's computed. If the same subproblem is encountered again, return the cached result instead of recomputing. This converts exponential recursion (like naive Fibonacci O(2^n)) to polynomial time O(n).",
+      "n": 158,
+      "id": "dsa-158"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "The Fibonacci sequence F(n) = F(n-1) + F(n-2). The naive recursive solution has what time complexity?",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(2^n)",
+        "O(n log n)"
+      ],
+      "answer": 2,
+      "explanation": "The naive recursive Fibonacci repeatedly computes the same subproblems. F(n) calls F(n-1) and F(n-2); F(n-1) calls F(n-2) and F(n-3); etc. The call tree doubles in size at each level, leading to roughly 2^n total calls. With memoization or bottom-up DP, this drops to O(n) — a dramatic improvement.",
+      "n": 159,
+      "id": "dsa-159"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is the difference between top-down and bottom-up dynamic programming?",
+      "options": [
+        "Top-down uses iteration; bottom-up uses recursion",
+        "Top-down uses recursion with memoization; bottom-up iteratively fills a table from smallest subproblems to largest",
+        "Top-down is always faster than bottom-up",
+        "Bottom-up requires more memory than top-down"
+      ],
+      "answer": 1,
+      "explanation": "Top-down (memoization) starts with the original problem and recursively breaks it down, caching results. Bottom-up (tabulation) starts from the simplest base cases and iteratively builds up to the answer. Both give the same time complexity, but bottom-up avoids recursion overhead and stack overflow risks for large inputs.",
+      "n": 160,
+      "id": "dsa-160"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What is the purpose of tree rotations in self-balancing trees like AVL?",
+      "options": [
+        "To sort the tree's elements",
+        "To restructure the tree locally to restore the balance factor without changing the BST property",
+        "To insert a new element at the correct position",
+        "To delete a node while maintaining complete tree shape"
+      ],
+      "answer": 1,
+      "explanation": "When an insertion or deletion makes a subtree unbalanced (balance factor > 1), rotations fix it. A rotation restructures a few nodes locally (changing parent-child relationships) to reduce height, while preserving the BST ordering property. AVL trees use four rotation types: Left, Right, Left-Right, and Right-Left, depending on the imbalance pattern.",
+      "n": 161,
+      "id": "dsa-161"
+    },
+    {
+      "topic": "Graphs",
+      "q": "What is a topological sort and when is it applicable?",
+      "options": [
+        "Sorting graph vertices by their degree",
+        "A linear ordering of vertices such that for every directed edge u→v, u appears before v; only applicable to Directed Acyclic Graphs (DAGs)",
+        "Finding the shortest path between all pairs of vertices",
+        "Sorting edges by weight for Kruskal's algorithm"
+      ],
+      "answer": 1,
+      "explanation": "Topological sort orders tasks so dependencies come before the tasks that depend on them. It only works on DAGs (no cycles — a cycle would mean A must come before B must come before A, which is impossible). It's used for build systems (compile A before B), course prerequisites, and instruction scheduling. DFS-based or Kahn's algorithm (BFS-based) both compute it in O(V+E).",
+      "n": 162,
+      "id": "dsa-162"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "Space complexity of a recursive algorithm that calls itself n times with O(1) work per call is:",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "Each recursive call adds a stack frame (storing local variables, return address, etc.). If a function calls itself n times before reaching the base case (like factorial(n) → factorial(n-1) → ... → factorial(0)), there are n stack frames alive simultaneously. This requires O(n) stack space. Deep recursion on large n can cause stack overflow.",
+      "n": 163,
+      "id": "dsa-163"
+    },
+    {
+      "topic": "Hashing",
+      "q": "Why is a hash function that maps everything to index 0 considered a bad hash function?",
+      "options": [
+        "It wastes memory by using only one slot",
+        "It causes all elements to collide and form a single long linked list, degrading performance to O(n)",
+        "It is too slow to compute",
+        "It violates the pigeonhole principle"
+      ],
+      "answer": 1,
+      "explanation": "A good hash function distributes keys uniformly across all slots. If everything maps to index 0, the entire table degenerates into a single linked list at slot 0. Every lookup, insertion, and deletion requires searching through all n elements in that list — O(n) instead of O(1). The whole purpose of hashing (fast access) is lost.",
+      "n": 164,
+      "id": "dsa-164"
+    },
+    {
+      "topic": "Sorting",
+      "q": "What is the time complexity of counting sort and when is it NOT applicable?",
+      "options": [
+        "O(n log n) always; not applicable for small arrays",
+        "O(n + k) where k is the range of values; not applicable when k is very large or values are floats/strings",
+        "O(n) always; not applicable for negative numbers only",
+        "O(k) regardless of n; not applicable for sorted input"
+      ],
+      "answer": 1,
+      "explanation": "Counting sort counts how many times each value appears (O(n) to count, O(k) to build cumulative counts, O(n) to place elements). Total: O(n+k). It doesn't use comparisons at all! It fails when k (the value range) is huge (e.g., 64-bit integers), making it impractical. It also can't handle floating point or strings directly.",
+      "n": 165,
+      "id": "dsa-165"
+    },
+    {
+      "topic": "Searching",
+      "q": "In a hash table with n elements and m slots, what is the AVERAGE time complexity of a successful search with a good hash function?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n/m)"
+      ],
+      "answer": 2,
+      "explanation": "With a good hash function that distributes keys uniformly and a load factor λ = n/m kept constant (e.g., by resizing), the average chain length is O(1). Hash directly to the slot, then search a list of expected length O(1) = O(1) total. This is why hash tables are used for dictionaries — O(1) average search, insert, and delete.",
+      "n": 166,
+      "id": "dsa-166"
+    },
+    {
+      "topic": "Arrays",
+      "q": "What is the advantage of using a 2D array for a sparse matrix?",
+      "options": [
+        "2D arrays save memory for sparse matrices",
+        "2D arrays give O(1) access to any element, making it simple despite memory waste",
+        "Sparse matrices must always be stored as 2D arrays",
+        "2D arrays automatically compress zero values"
+      ],
+      "answer": 1,
+      "explanation": "For a sparse matrix (mostly zeros), a 2D array wastes memory storing all those zeros but provides O(1) random access to any element by coordinates. For memory efficiency, sparse matrices use alternative representations like compressed sparse row (CSR) or linked list of non-zero elements. The choice depends on whether access speed or memory matters more.",
+      "n": 167,
+      "id": "dsa-167"
+    },
+    {
+      "topic": "Graphs",
+      "q": "Prim's algorithm for Minimum Spanning Tree differs from Kruskal's because:",
+      "options": [
+        "Prim's works on directed graphs; Kruskal's on undirected",
+        "Prim's grows the MST from a starting vertex by always adding the minimum-weight edge connecting the tree to a new vertex; Kruskal's processes all edges globally",
+        "Prim's is slower for dense graphs",
+        "Kruskal's produces a different MST than Prim's for the same graph"
+      ],
+      "answer": 1,
+      "explanation": "Prim's is 'vertex-based': start with one vertex, repeatedly add the cheapest edge that connects the growing tree to any unvisited vertex. Kruskal's is 'edge-based': sort all edges, add cheapest edges that don't form a cycle. Both produce the same MST (if edge weights are unique), but Prim's is better for dense graphs O(V²) while Kruskal's suits sparse graphs O(E log E).",
+      "n": 168,
+      "id": "dsa-168"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "If an algorithm runs in O(2^n) time, what does doubling the input size n do to the running time?",
+      "options": [
+        "Doubles it",
+        "Quadruples it",
+        "Squares it",
+        "Increases it by a factor of 2^n"
+      ],
+      "answer": 2,
+      "explanation": "For O(2^n): if input is n, time is proportional to 2^n. If input is 2n, time is proportional to 2^(2n) = (2^n)² — the original time SQUARED. This exponential growth is catastrophic: an algorithm taking 1 second for n=20 would take about 1 trillion seconds for n=60. This is why exponential algorithms are only practical for tiny inputs.",
+      "n": 169,
+      "id": "dsa-169"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is the base case in recursion and why is it essential?",
+      "options": [
+        "The first recursive call in the function",
+        "A condition that stops the recursion by returning a result without making another recursive call",
+        "The return type of the recursive function",
+        "The largest input the function can handle"
+      ],
+      "answer": 1,
+      "explanation": "Without a base case, a recursive function calls itself indefinitely, eventually causing a stack overflow (memory exhausted by accumulating stack frames). The base case is the simplest version of the problem with a known direct answer (e.g., factorial(0) = 1, fibonacci(0) = 0, fibonacci(1) = 1). Every recursive call must move toward the base case.",
+      "n": 170,
+      "id": "dsa-170"
+    },
+    {
+      "topic": "Arrays",
+      "q": "When you insert an element at the beginning of an array of n elements, how many elements need to be shifted?",
+      "options": [
+        "0",
+        "1",
+        "n/2",
+        "n"
+      ],
+      "answer": 3,
+      "explanation": "To make room at index 0, every existing element must move one position to the right. With n elements already in the array, all n of them shift, making this an O(n) operation.",
+      "n": 171,
+      "id": "dsa-171"
+    },
+    {
+      "topic": "Arrays",
+      "q": "What is the memory layout of a 2D array A[3][4] in row-major order?",
+      "options": [
+        "Columns are stored one after another",
+        "Rows are stored one after another",
+        "Elements are stored diagonally",
+        "Elements are stored randomly"
+      ],
+      "answer": 1,
+      "explanation": "Row-major order means the entire first row is stored in memory, then the entire second row, and so on. Most languages like C use row-major order, so A[0][0], A[0][1], A[0][2], A[0][3], A[1][0]... is the memory sequence.",
+      "n": 172,
+      "id": "dsa-172"
+    },
+    {
+      "topic": "Arrays",
+      "q": "What is the result of rotating the array [1,2,3,4,5] one step to the right?",
+      "options": [
+        "[2,3,4,5,1]",
+        "[5,1,2,3,4]",
+        "[1,2,3,4,5]",
+        "[3,4,5,1,2]"
+      ],
+      "answer": 1,
+      "explanation": "A right rotation moves every element one position forward, and the last element wraps around to the front. So 5 (the last element) goes to index 0, and 1,2,3,4 each shift right by one, giving [5,1,2,3,4].",
+      "n": 173,
+      "id": "dsa-173"
+    },
+    {
+      "topic": "Arrays",
+      "q": "Deleting an element from the middle of an array requires:",
+      "options": [
+        "Rebuilding the entire array",
+        "Shifting all elements after it one position left",
+        "Shifting all elements before it one position right",
+        "No shifting at all"
+      ],
+      "answer": 1,
+      "explanation": "When you remove a middle element, you leave a gap. To fill that gap and keep the array contiguous, all elements that come after the deleted position must shift one step to the left. This takes O(n) time in the worst case.",
+      "n": 174,
+      "id": "dsa-174"
+    },
+    {
+      "topic": "Arrays",
+      "q": "For a 2D array declared as A[R][C], what is the row-major address formula for element A[i][j]?",
+      "options": [
+        "Base + (j * R + i) * size",
+        "Base + (i * C + j) * size",
+        "Base + (i + j) * size",
+        "Base + (i * R + j) * size"
+      ],
+      "answer": 1,
+      "explanation": "In row-major order, row i starts at offset i×C from the base (skipping i full rows of C elements each). Then you add j to reach column j within that row. The full formula is Base + (i×C + j) × element_size.",
+      "n": 175,
+      "id": "dsa-175"
+    },
+    {
+      "topic": "Arrays",
+      "q": "Which operation is most efficient in a static array compared to a dynamic array?",
+      "options": [
+        "Insertion at the end when full",
+        "Deletion from the middle",
+        "Random access by index",
+        "Resizing capacity"
+      ],
+      "answer": 2,
+      "explanation": "Both static and dynamic arrays store data contiguously, so random access by index is O(1) for both. The difference is that static arrays have fixed size (no resize cost), but dynamic arrays can grow. Random access is equally fast in both cases.",
+      "n": 176,
+      "id": "dsa-176"
+    },
+    {
+      "topic": "Arrays",
+      "q": "What is the worst-case time complexity of searching for a value in an unsorted array?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 2,
+      "explanation": "In an unsorted array there is no shortcut — you may need to check every element before finding the target or confirming it doesn't exist. In the worst case you scan all n elements, so the complexity is O(n).",
+      "n": 177,
+      "id": "dsa-177"
+    },
+    {
+      "topic": "Arrays",
+      "q": "What is the time complexity of deleting an element from the end of an array (given size)?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "Deleting from the end of an array simply decrements the size counter — no elements need to be shifted because nothing comes after the last element. This is a single operation regardless of array size, making it O(1) constant time.",
+      "n": 178,
+      "id": "dsa-178"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "In a singly linked list, each node contains:",
+      "options": [
+        "Only data",
+        "Data and two pointers",
+        "Data and one pointer to the next node",
+        "Only a pointer"
+      ],
+      "answer": 2,
+      "explanation": "A singly linked list node holds exactly two things: the data value and one pointer (or reference) that points to the next node in the list. It does not point backward, which is why it is called 'singly' linked.",
+      "n": 179,
+      "id": "dsa-179"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "What is the time complexity of inserting a node at the beginning of a singly linked list?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "Inserting at the head only requires creating a new node, pointing it to the current head, and updating the head pointer. This takes a fixed number of steps no matter how long the list is — so it's O(1) constant time.",
+      "n": 180,
+      "id": "dsa-180"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "How does a doubly linked list differ from a singly linked list?",
+      "options": [
+        "It stores two data values per node",
+        "Each node has pointers to both next and previous nodes",
+        "It uses arrays instead of pointers",
+        "It can only be traversed forward"
+      ],
+      "answer": 1,
+      "explanation": "A doubly linked list gives each node an extra pointer pointing backward to its previous node. This allows traversal in both directions (forward and backward), which makes operations like deletion easier since you don't need to track the previous node separately.",
+      "n": 181,
+      "id": "dsa-181"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "In a circular linked list, the last node's next pointer points to:",
+      "options": [
+        "NULL",
+        "Itself",
+        "The first node",
+        "The middle node"
+      ],
+      "answer": 2,
+      "explanation": "In a circular linked list, instead of ending with NULL, the last node's next pointer loops back to the first node (head). This creates a circle, allowing continuous traversal without hitting a dead end.",
+      "n": 182,
+      "id": "dsa-182"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "What is the main disadvantage of a linked list compared to an array?",
+      "options": [
+        "Linked lists cannot store data",
+        "Linked lists have no random access — you must traverse from the head",
+        "Linked lists use less memory",
+        "Linked lists are slower for all operations"
+      ],
+      "answer": 1,
+      "explanation": "Arrays let you jump to any element in O(1) using an index. Linked lists don't — to reach the 5th element you must follow pointers from the head through nodes 1, 2, 3, 4, then 5. This sequential traversal is O(n) in the worst case.",
+      "n": 183,
+      "id": "dsa-183"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "To delete a node from the middle of a singly linked list, you need:",
+      "options": [
+        "The node itself only",
+        "The node and its next node's reference",
+        "A reference to the node before it",
+        "To rebuild the entire list"
+      ],
+      "answer": 2,
+      "explanation": "In a singly linked list you can only follow pointers forward. To remove a node, you must update the previous node's next pointer to skip over the deleted node. Without a reference to the previous node, you can't perform this bypass.",
+      "n": 184,
+      "id": "dsa-184"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "Which linked list type is most suitable for implementing a browser's back/forward navigation?",
+      "options": [
+        "Singly linked list",
+        "Circular linked list",
+        "Doubly linked list",
+        "Static array"
+      ],
+      "answer": 2,
+      "explanation": "Browser navigation requires moving both backward (back button) and forward (forward button). A doubly linked list is perfect here because each page (node) has a pointer to the previous page and the next page, enabling movement in both directions efficiently.",
+      "n": 185,
+      "id": "dsa-185"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "What is the time complexity to find the length of a linked list?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "Unlike arrays, linked lists don't store their length directly (unless you maintain a counter). To find the length, you must traverse the list from head to tail, visiting each node once. With n nodes, this takes O(n) time.",
+      "n": 186,
+      "id": "dsa-186"
+    },
+    {
+      "topic": "Linked Lists",
+      "q": "What is the time complexity of reversing a singly linked list?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "To reverse a singly linked list, you must visit every node and change its next pointer to point to the previous node. Since there are n nodes, you need n iterations. This gives O(n) time complexity and O(1) extra space (just a few temporary pointers).",
+      "n": 187,
+      "id": "dsa-187"
+    },
+    {
+      "topic": "Stacks",
+      "q": "Which of the following real-world scenarios best models a stack?",
+      "options": [
+        "People waiting in a queue at a bank",
+        "Plates stacked on top of each other",
+        "Books arranged on a shelf",
+        "Cars in a parking lot"
+      ],
+      "answer": 1,
+      "explanation": "A stack follows LIFO — Last In, First Out. A pile of plates is the classic example: you add plates on top and remove from the top too. The last plate placed is the first one taken. A bank queue is FIFO, the opposite of a stack.",
+      "n": 188,
+      "id": "dsa-188"
+    },
+    {
+      "topic": "Stacks",
+      "q": "What operation removes and returns the top element of a stack?",
+      "options": [
+        "push",
+        "peek",
+        "pop",
+        "insert"
+      ],
+      "answer": 2,
+      "explanation": "The 'pop' operation both removes the top element and returns its value to the caller. 'Push' adds an element to the top. 'Peek' (or 'top') only reads the top element without removing it. Only 'pop' does both remove and return.",
+      "n": 189,
+      "id": "dsa-189"
+    },
+    {
+      "topic": "Stacks",
+      "q": "What happens when you try to pop from an empty stack?",
+      "options": [
+        "Returns 0",
+        "Returns NULL",
+        "Stack overflow",
+        "Stack underflow"
+      ],
+      "answer": 3,
+      "explanation": "Stack underflow occurs when you attempt to remove an element from a stack that has no elements. It's the opposite of stack overflow (which happens when you push onto a full stack). Underflow is an error condition that must be handled in code.",
+      "n": 190,
+      "id": "dsa-190"
+    },
+    {
+      "topic": "Stacks",
+      "q": "Which data structure is used to convert an infix expression to a postfix expression?",
+      "options": [
+        "Queue",
+        "Tree",
+        "Stack",
+        "Array"
+      ],
+      "answer": 2,
+      "explanation": "The classic Shunting Yard algorithm uses a stack to hold operators temporarily while scanning the infix expression left to right. Operators are pushed/popped based on precedence rules, and the resulting postfix expression comes out in the correct evaluation order.",
+      "n": 191,
+      "id": "dsa-191"
+    },
+    {
+      "topic": "Stacks",
+      "q": "To check if parentheses in an expression are balanced, a stack is used. What do you do when you encounter a closing bracket?",
+      "options": [
+        "Push it onto the stack",
+        "Ignore it",
+        "Pop from the stack and check if it matches the opening bracket",
+        "Clear the stack"
+      ],
+      "answer": 2,
+      "explanation": "For balanced parentheses checking, you push every opening bracket onto the stack. When you see a closing bracket, you pop the top of the stack and verify it's the matching opening bracket. If the stack is empty at the end, the brackets are balanced.",
+      "n": 192,
+      "id": "dsa-192"
+    },
+    {
+      "topic": "Stacks",
+      "q": "In postfix notation, the expression A B + C * means:",
+      "options": [
+        "A + B * C",
+        "(A + B) * C",
+        "A * (B + C)",
+        "A + B + C"
+      ],
+      "answer": 1,
+      "explanation": "Postfix is evaluated left to right using a stack. Reading A B +: push A, push B, then + pops both and pushes (A+B). Then C is pushed, then * pops (A+B) and C, pushing (A+B)*C. So the infix equivalent is (A+B)*C.",
+      "n": 193,
+      "id": "dsa-193"
+    },
+    {
+      "topic": "Stacks",
+      "q": "What is the minimum number of stacks needed to implement a queue?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "You need exactly 2 stacks to simulate a queue. One stack handles enqueue operations (inbox), and the second handles dequeue operations (outbox). When the outbox is empty, you transfer all elements from inbox to outbox, which reverses the order and achieves FIFO behavior.",
+      "n": 194,
+      "id": "dsa-194"
+    },
+    {
+      "topic": "Stacks",
+      "q": "What is the time complexity of push and pop operations on a stack implemented with an array?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(n²)",
+        "O(1)"
+      ],
+      "answer": 3,
+      "explanation": "Both push and pop on an array-based stack are O(1). Push adds to the top (increments a pointer and assigns), and pop removes from the top (reads the value and decrements the pointer). No shifting or searching is involved — both are constant-time operations.",
+      "n": 195,
+      "id": "dsa-195"
+    },
+    {
+      "topic": "Stacks",
+      "q": "Which of these notations eliminates the need for parentheses and operator precedence rules during evaluation?",
+      "options": [
+        "Infix notation",
+        "Prefix (Polish) notation",
+        "Postfix (Reverse Polish) notation",
+        "Both prefix and postfix"
+      ],
+      "answer": 3,
+      "explanation": "Both prefix (operator before operands) and postfix (operator after operands) notations are unambiguous without parentheses. The position of the operator itself encodes the order of operations. Infix requires parentheses and precedence rules (like PEMDAS) to remove ambiguity.",
+      "n": 196,
+      "id": "dsa-196"
+    },
+    {
+      "topic": "Queues",
+      "q": "In which order does a queue remove elements?",
+      "options": [
+        "Last In First Out",
+        "Random order",
+        "First In First Out",
+        "Highest priority first"
+      ],
+      "answer": 2,
+      "explanation": "A queue follows FIFO — First In, First Out. The first element added to the queue is the first one removed, just like people lining up at a ticket counter. The person who arrived first gets served first.",
+      "n": 197,
+      "id": "dsa-197"
+    },
+    {
+      "topic": "Queues",
+      "q": "What is the problem with a simple linear queue implemented with an array?",
+      "options": [
+        "It cannot store integers",
+        "Front and rear pointers never move",
+        "Memory at the front gets wasted after dequeue operations",
+        "It is too slow for all operations"
+      ],
+      "answer": 2,
+      "explanation": "In a linear array queue, when elements are dequeued the front index moves forward, but that freed space at the beginning can never be reused. Even if the queue looks 'full' (rear reached end), there may be empty slots at the front — a circular queue solves this.",
+      "n": 198,
+      "id": "dsa-198"
+    },
+    {
+      "topic": "Queues",
+      "q": "In a circular queue of size n, the rear pointer after enqueuing moves to position:",
+      "options": [
+        "rear + 1",
+        "(rear + 1) % n",
+        "rear - 1",
+        "(rear - 1) % n"
+      ],
+      "answer": 1,
+      "explanation": "The modulo operation wraps the rear pointer around. When rear reaches the last index (n-1), adding 1 and taking mod n gives 0, sending it back to the beginning of the array. This reuses the freed front slots, eliminating wasted space.",
+      "n": 199,
+      "id": "dsa-199"
+    },
+    {
+      "topic": "Queues",
+      "q": "What is a deque (double-ended queue)?",
+      "options": [
+        "A queue that works only at the rear",
+        "A queue where insertion and deletion can happen at both ends",
+        "A circular linked list",
+        "A priority-based queue"
+      ],
+      "answer": 1,
+      "explanation": "A deque (pronounced 'deck') is a generalization of a queue that allows elements to be added or removed from either end — front or rear. It combines the behaviors of both a stack and a queue, making it very flexible.",
+      "n": 200,
+      "id": "dsa-200"
+    },
+    {
+      "topic": "Queues",
+      "q": "In a priority queue, elements are removed in which order?",
+      "options": [
+        "FIFO order",
+        "LIFO order",
+        "By their priority value",
+        "Random order"
+      ],
+      "answer": 2,
+      "explanation": "A priority queue ignores the order in which elements were inserted. Instead, the element with the highest (or lowest, depending on implementation) priority is always dequeued first. It's commonly implemented using a heap for efficient O(log n) operations.",
+      "n": 201,
+      "id": "dsa-201"
+    },
+    {
+      "topic": "Queues",
+      "q": "Which real-world scenario best represents a priority queue?",
+      "options": [
+        "Supermarket checkout line",
+        "Emergency room triage system",
+        "Stack of cafeteria trays",
+        "Library book return system"
+      ],
+      "answer": 1,
+      "explanation": "In an emergency room, patients are not treated in the order they arrived — the most critically ill patient is treated first regardless of arrival time. This is exactly how a priority queue works: highest priority element is processed first.",
+      "n": 202,
+      "id": "dsa-202"
+    },
+    {
+      "topic": "Queues",
+      "q": "What is the time complexity of enqueue and dequeue operations in a circular queue?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "In a circular queue with an array, enqueue adds to the rear and dequeue removes from the front — both just move a pointer using modulo arithmetic. Neither operation requires shifting elements, so both are O(1) regardless of how many elements are in the queue.",
+      "n": 203,
+      "id": "dsa-203"
+    },
+    {
+      "topic": "Queues",
+      "q": "Which data structure is used internally by BFS to track nodes to visit?",
+      "options": [
+        "Stack",
+        "Priority Queue",
+        "Queue",
+        "Binary Heap"
+      ],
+      "answer": 2,
+      "explanation": "BFS processes nodes level by level. A regular FIFO queue holds the nodes discovered but not yet processed. When a node is processed, its unvisited neighbors are enqueued at the rear. The front node is always dequeued next, ensuring level-by-level exploration.",
+      "n": 204,
+      "id": "dsa-204"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "In a Binary Search Tree (BST), where is the smallest element located?",
+      "options": [
+        "Root node",
+        "Rightmost node",
+        "Leftmost node",
+        "Middle node"
+      ],
+      "answer": 2,
+      "explanation": "BST property states that all values in the left subtree are smaller than the root, and values in the right subtree are larger. Following this rule recursively, the smallest value is always found by going left at every step until you can't go further left.",
+      "n": 205,
+      "id": "dsa-205"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What is the time complexity of searching in a balanced BST?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "In a balanced BST, each comparison eliminates half the remaining nodes (similar to binary search). With n nodes and height log n, you need at most log n comparisons to find any element. That's why balanced BSTs are preferred over unbalanced ones.",
+      "n": 206,
+      "id": "dsa-206"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Inorder traversal of a BST produces elements in which order?",
+      "options": [
+        "Reverse sorted order",
+        "Random order",
+        "Sorted ascending order",
+        "Level by level order"
+      ],
+      "answer": 2,
+      "explanation": "Inorder traversal visits nodes in Left → Root → Right sequence. For a BST, since left < root < right at every node, following this pattern recursively visits all nodes in strictly ascending (sorted) order. This property is very useful for sorted output.",
+      "n": 207,
+      "id": "dsa-207"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What distinguishes an AVL tree from a regular BST?",
+      "options": [
+        "AVL trees cannot store duplicate values",
+        "AVL trees automatically maintain balance with height difference ≤ 1",
+        "AVL trees only allow up to 2 children",
+        "AVL trees sort in descending order"
+      ],
+      "answer": 1,
+      "explanation": "An AVL tree is a self-balancing BST where the heights of the left and right subtrees of any node differ by at most 1 (the balance factor). After every insertion or deletion, rotations are performed automatically to restore this balance and keep operations at O(log n).",
+      "n": 208,
+      "id": "dsa-208"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What is the property of a Max-Heap?",
+      "options": [
+        "The root is the smallest element",
+        "Every parent node is smaller than its children",
+        "Every parent node is greater than or equal to its children",
+        "All leaf nodes are equal"
+      ],
+      "answer": 2,
+      "explanation": "In a Max-Heap, every parent node's value is greater than or equal to its children's values. This guarantees that the maximum element is always at the root. It does NOT mean the array is fully sorted — only the heap property (parent ≥ children) is maintained.",
+      "n": 209,
+      "id": "dsa-209"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Preorder traversal visits nodes in which sequence?",
+      "options": [
+        "Left, Root, Right",
+        "Right, Root, Left",
+        "Root, Left, Right",
+        "Left, Right, Root"
+      ],
+      "answer": 2,
+      "explanation": "Preorder traversal follows the Root → Left → Right sequence. You process (visit) the current node first, then recursively traverse the left subtree, then the right subtree. It's useful for copying a tree or generating prefix expressions.",
+      "n": 210,
+      "id": "dsa-210"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Postorder traversal is used for:",
+      "options": [
+        "Printing BST in sorted order",
+        "Evaluating expression trees and deleting a tree",
+        "Level-order traversal",
+        "Finding the minimum element"
+      ],
+      "answer": 1,
+      "explanation": "Postorder visits Left → Right → Root. For expression trees, this evaluates subexpressions before the operator (useful for calculators). For deletion, it's ideal because you delete children before the parent, ensuring no memory leaks or dangling references.",
+      "n": 211,
+      "id": "dsa-211"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What is the maximum number of nodes in a binary tree of height h?",
+      "options": [
+        "h",
+        "2h",
+        "2^(h+1) - 1",
+        "h²"
+      ],
+      "answer": 2,
+      "explanation": "A perfect binary tree of height h has the maximum node count. Level 0 (root) has 1 node, level 1 has 2, level 2 has 4, and so on. Summing the geometric series gives 2^(h+1) - 1 total nodes. For h=2, that's 2³-1 = 7 nodes.",
+      "n": 212,
+      "id": "dsa-212"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "In a B-tree of order m, each internal node can have at most how many children?",
+      "options": [
+        "m-1",
+        "m",
+        "m+1",
+        "2m"
+      ],
+      "answer": 1,
+      "explanation": "A B-tree of order m allows each internal node to have at most m children. Since a node with m children has m-1 keys (keys separate the child ranges), the order directly defines the branching factor maximum. B-trees are widely used in databases and file systems.",
+      "n": 213,
+      "id": "dsa-213"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "Which heap operation is used to remove the maximum element from a Max-Heap?",
+      "options": [
+        "heapify-up",
+        "extract-max",
+        "insert",
+        "decrease-key"
+      ],
+      "answer": 1,
+      "explanation": "Extract-max removes the root (which holds the maximum), replaces it with the last element, then calls heapify-down to restore the heap property by sifting the new root down to its correct position. This operation runs in O(log n) time.",
+      "n": 214,
+      "id": "dsa-214"
+    },
+    {
+      "topic": "Trees & Heaps",
+      "q": "What is the height of a complete binary tree with n nodes?",
+      "options": [
+        "n",
+        "n/2",
+        "⌊log₂(n)⌋",
+        "√n"
+      ],
+      "answer": 2,
+      "explanation": "A complete binary tree fills levels from left to right. With n nodes, the height (number of levels minus 1) is floor(log₂(n)). For example, 7 nodes gives height floor(log₂(7)) = floor(2.81) = 2. This logarithmic height is what gives BST operations their O(log n) efficiency.",
+      "n": 215,
+      "id": "dsa-215"
+    },
+    {
+      "topic": "Graphs",
+      "q": "What is the difference between a directed and an undirected graph?",
+      "options": [
+        "Directed graphs cannot have cycles",
+        "In directed graphs edges have a specific direction; in undirected they don't",
+        "Undirected graphs cannot have weights",
+        "Directed graphs always have more edges"
+      ],
+      "answer": 1,
+      "explanation": "In a directed graph (digraph), each edge has an arrow pointing from one vertex to another — you can only travel that direction. In an undirected graph, edges have no direction, so a connection between A and B means you can go from A to B OR from B to A.",
+      "n": 216,
+      "id": "dsa-216"
+    },
+    {
+      "topic": "Graphs",
+      "q": "What data structure does Breadth-First Search (BFS) use internally?",
+      "options": [
+        "Stack",
+        "Priority queue",
+        "Queue",
+        "Heap"
+      ],
+      "answer": 2,
+      "explanation": "BFS explores a graph level by level — all neighbors of the starting node first, then their neighbors, etc. A regular queue (FIFO) is used to hold nodes that need to be visited next, ensuring each 'layer' is fully processed before moving deeper.",
+      "n": 217,
+      "id": "dsa-217"
+    },
+    {
+      "topic": "Graphs",
+      "q": "What data structure does Depth-First Search (DFS) use internally?",
+      "options": [
+        "Queue",
+        "Stack (or recursion)",
+        "Priority queue",
+        "Linked list"
+      ],
+      "answer": 1,
+      "explanation": "DFS dives as deep as possible down one path before backtracking. It uses a stack — either explicitly or via the call stack in a recursive implementation. The LIFO nature of a stack ensures we keep going deeper on the current path before exploring alternatives.",
+      "n": 218,
+      "id": "dsa-218"
+    },
+    {
+      "topic": "Graphs",
+      "q": "What is the main difference between Prim's and Kruskal's algorithms?",
+      "options": [
+        "Prim's works on directed graphs only",
+        "Prim's grows one connected tree from a starting vertex; Kruskal's works globally on edges",
+        "Kruskal's is always faster",
+        "Prim's cannot handle weighted graphs"
+      ],
+      "answer": 1,
+      "explanation": "Prim's algorithm starts at one vertex and greedily adds the cheapest edge that extends the growing tree to an unvisited vertex. Kruskal's doesn't start at a vertex — it looks at all edges globally and picks the cheapest one that doesn't create a cycle. Both produce a valid MST.",
+      "n": 219,
+      "id": "dsa-219"
+    },
+    {
+      "topic": "Graphs",
+      "q": "For a dense graph with many edges, which representation is more space-efficient?",
+      "options": [
+        "Adjacency list",
+        "Adjacency matrix",
+        "Edge list",
+        "Linked list of nodes"
+      ],
+      "answer": 1,
+      "explanation": "An adjacency matrix uses O(V²) space regardless of edge count — perfect when most pairs of vertices ARE connected (dense graph). An adjacency list uses O(V+E) space, which is better for sparse graphs. When E ≈ V², the matrix doesn't waste much space.",
+      "n": 220,
+      "id": "dsa-220"
+    },
+    {
+      "topic": "Graphs",
+      "q": "In an adjacency matrix for an undirected graph with n vertices, how many cells are there in total?",
+      "options": [
+        "n",
+        "n²",
+        "2n",
+        "n(n-1)/2"
+      ],
+      "answer": 1,
+      "explanation": "An adjacency matrix is an n×n grid where cell [i][j] = 1 if there's an edge between vertex i and vertex j. The total number of cells is n rows × n columns = n². For undirected graphs, the matrix is symmetric, so only half the cells are unique, but the total is still n².",
+      "n": 221,
+      "id": "dsa-221"
+    },
+    {
+      "topic": "Graphs",
+      "q": "What does it mean for a graph to be 'connected'?",
+      "options": [
+        "It has no cycles",
+        "Every pair of vertices has a path between them",
+        "All edges have equal weight",
+        "It has exactly n-1 edges"
+      ],
+      "answer": 1,
+      "explanation": "A connected graph means you can get from any vertex to any other vertex by following edges. There are no isolated vertices or disconnected components. A tree is a special case of a connected graph that also has no cycles and exactly n-1 edges.",
+      "n": 222,
+      "id": "dsa-222"
+    },
+    {
+      "topic": "Sorting",
+      "q": "What is the time complexity of Bubble Sort in the worst case?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "Bubble Sort uses two nested loops — the outer loop runs n-1 times and the inner loop runs up to n-1 times each. In the worst case (reverse sorted array), every pair of adjacent elements needs to be swapped, leading to approximately n×n/2 operations, which simplifies to O(n²).",
+      "n": 223,
+      "id": "dsa-223"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Which sorting algorithm is based on the 'divide and conquer' strategy and has O(n log n) average performance?",
+      "options": [
+        "Bubble Sort",
+        "Insertion Sort",
+        "Quick Sort",
+        "Selection Sort"
+      ],
+      "answer": 2,
+      "explanation": "Quick Sort picks a pivot element, partitions the array into elements less than and greater than the pivot, then recursively sorts each partition. This divide-and-conquer approach gives O(n log n) average time. The worst case is O(n²) when the pivot is always the smallest or largest element.",
+      "n": 224,
+      "id": "dsa-224"
+    },
+    {
+      "topic": "Sorting",
+      "q": "What is the time complexity of Merge Sort in ALL cases (best, average, worst)?",
+      "options": [
+        "O(n²)",
+        "O(n log n)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "answer": 1,
+      "explanation": "Merge Sort always divides the array in half (log n levels) and merges them back (O(n) work per level). Unlike Quick Sort, the split is always even regardless of data, so there's no worst case — it's consistently O(n log n) for best, average, and worst cases.",
+      "n": 225,
+      "id": "dsa-225"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Which sorting algorithm has O(1) extra space complexity (in-place) and O(n log n) worst-case time?",
+      "options": [
+        "Merge Sort",
+        "Quick Sort",
+        "Bubble Sort",
+        "Heap Sort"
+      ],
+      "answer": 3,
+      "explanation": "Heap Sort first builds a max-heap from the array (in place), then repeatedly extracts the maximum to the end of the array. The entire process modifies only the original array with O(1) extra space and always runs in O(n log n) time regardless of input distribution.",
+      "n": 226,
+      "id": "dsa-226"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Insertion Sort works best when:",
+      "options": [
+        "The array is in reverse order",
+        "The array is very large",
+        "The array is nearly sorted",
+        "The array has many duplicates"
+      ],
+      "answer": 2,
+      "explanation": "Insertion Sort builds the sorted array one element at a time, inserting each new element into its correct position. For a nearly sorted array, most elements are already close to their correct positions, so very few swaps are needed — this gives close to O(n) performance.",
+      "n": 227,
+      "id": "dsa-227"
+    },
+    {
+      "topic": "Sorting",
+      "q": "What is the space complexity of Merge Sort?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "Merge Sort requires extra memory to hold the two halves while merging them. At any point it needs up to O(n) additional space for the temporary arrays. This is its main disadvantage compared to in-place sorts like Heap Sort or Quick Sort (average case).",
+      "n": 228,
+      "id": "dsa-228"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Selection Sort selects the minimum element and places it at the correct position in each pass. What is its best-case time complexity?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(1)"
+      ],
+      "answer": 2,
+      "explanation": "Selection Sort always scans the entire unsorted portion to find the minimum, regardless of whether the array is already sorted. This means it always performs n+(n-1)+(n-2)+...+1 ≈ n²/2 comparisons — so best, average, and worst cases are all O(n²).",
+      "n": 229,
+      "id": "dsa-229"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Which sorting algorithm is stable — meaning equal elements maintain their original relative order?",
+      "options": [
+        "Heap Sort",
+        "Quick Sort",
+        "Merge Sort",
+        "Selection Sort"
+      ],
+      "answer": 2,
+      "explanation": "Merge Sort is stable because when merging two halves, if two elements are equal, the one from the left half (which came first in the original) is placed first. This preserves relative order. Heap Sort and Quick Sort rearrange elements in ways that can disrupt original order.",
+      "n": 230,
+      "id": "dsa-230"
+    },
+    {
+      "topic": "Sorting",
+      "q": "What is the best-case time complexity of Quick Sort?",
+      "options": [
+        "O(n²)",
+        "O(n)",
+        "O(n log n)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "Quick Sort's best case occurs when the pivot always splits the array into two equal halves. With perfectly balanced partitions, the recursion has depth log n and each level processes n elements total, giving O(n log n). The worst case is O(n²) when the pivot is always the smallest or largest.",
+      "n": 231,
+      "id": "dsa-231"
+    },
+    {
+      "topic": "Sorting",
+      "q": "Which sorting algorithm is adaptive — meaning it performs faster on nearly-sorted input than on random input?",
+      "options": [
+        "Merge Sort",
+        "Heap Sort",
+        "Selection Sort",
+        "Insertion Sort"
+      ],
+      "answer": 3,
+      "explanation": "Insertion Sort checks if the next element is already in the right place relative to the sorted portion. For nearly-sorted data, most elements are already correctly positioned, requiring very few swaps — giving close to O(n) performance. The other three always do the same work regardless of input order.",
+      "n": 232,
+      "id": "dsa-232"
+    },
+    {
+      "topic": "Searching",
+      "q": "What is the prerequisite for Binary Search to work correctly?",
+      "options": [
+        "The array must be linked",
+        "The array must be sorted",
+        "The array must have no duplicates",
+        "The array must have an odd number of elements"
+      ],
+      "answer": 1,
+      "explanation": "Binary Search works by comparing the target to the middle element and discarding half the array. This strategy only works if the array is sorted — if elements are in random order, cutting the array in half doesn't help since the target could be in either half.",
+      "n": 233,
+      "id": "dsa-233"
+    },
+    {
+      "topic": "Searching",
+      "q": "In Linear Search, what is the best-case time complexity?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "The best case for Linear Search is when the target element is at the very first position. You check index 0, find the match immediately, and stop — that's just one operation, which is O(1). The worst case (target at end or missing) is O(n).",
+      "n": 234,
+      "id": "dsa-234"
+    },
+    {
+      "topic": "Searching",
+      "q": "Interpolation Search improves on Binary Search by:",
+      "options": [
+        "Using two pointers simultaneously",
+        "Estimating the target's position based on its value relative to the range",
+        "Always starting from the end",
+        "Using a hash table for lookups"
+      ],
+      "answer": 1,
+      "explanation": "Instead of always checking the exact middle, Interpolation Search uses the value of the target and the range of values to estimate WHERE the target likely is — similar to how you'd open a dictionary closer to 'Z' when searching for 'zebra'. This gives O(log log n) for uniform distributions.",
+      "n": 235,
+      "id": "dsa-235"
+    },
+    {
+      "topic": "Searching",
+      "q": "For which type of data does Interpolation Search perform worst?",
+      "options": [
+        "Sorted integer arrays",
+        "Uniformly distributed data",
+        "Non-uniformly distributed or skewed data",
+        "Small arrays"
+      ],
+      "answer": 2,
+      "explanation": "Interpolation Search assumes data is roughly uniformly distributed to make good position estimates. When data is skewed or clustered, its estimates are way off and it may perform as poorly as O(n) in the worst case. Binary Search's O(log n) is safer for unknown distributions.",
+      "n": 236,
+      "id": "dsa-236"
+    },
+    {
+      "topic": "Hashing",
+      "q": "What is the purpose of a hash function?",
+      "options": [
+        "To sort data",
+        "To map a key to a fixed-size index in a hash table",
+        "To compress files",
+        "To encrypt passwords"
+      ],
+      "answer": 1,
+      "explanation": "A hash function takes a key (like a name or number) and returns an integer index that tells us where to store or look up that key in the hash table array. A good hash function distributes keys evenly to minimize collisions.",
+      "n": 237,
+      "id": "dsa-237"
+    },
+    {
+      "topic": "Hashing",
+      "q": "What is a 'collision' in a hash table?",
+      "options": [
+        "When the hash table runs out of memory",
+        "When two different keys produce the same hash index",
+        "When a key is not found",
+        "When the hash function returns a negative number"
+      ],
+      "answer": 1,
+      "explanation": "A collision occurs when two different keys hash to the same array index. For example, if 'Alice' and 'Bob' both hash to index 5, they collide. Hash tables must handle collisions using techniques like chaining or open addressing to store both values correctly.",
+      "n": 238,
+      "id": "dsa-238"
+    },
+    {
+      "topic": "Hashing",
+      "q": "In 'separate chaining' collision resolution, each bucket contains:",
+      "options": [
+        "Only one element (extras are rejected)",
+        "A sorted array of elements",
+        "A linked list of all elements that hashed to that bucket",
+        "A secondary hash table"
+      ],
+      "answer": 2,
+      "explanation": "Separate chaining keeps a linked list (or another dynamic structure) at each array index. When multiple keys hash to the same index, they all get added to that index's list. Searching requires finding the right bucket and then scanning the list.",
+      "n": 239,
+      "id": "dsa-239"
+    },
+    {
+      "topic": "Hashing",
+      "q": "In 'open addressing', when a collision occurs, the algorithm:",
+      "options": [
+        "Chains elements in a linked list",
+        "Rejects the new element",
+        "Probes for the next available empty slot in the table",
+        "Doubles the table size immediately"
+      ],
+      "answer": 2,
+      "explanation": "Open addressing stores all elements directly in the hash table array — no linked lists. When a collision happens, it uses a probing strategy (linear, quadratic, or double hashing) to find the next empty slot in the array where the element can be stored.",
+      "n": 240,
+      "id": "dsa-240"
+    },
+    {
+      "topic": "Hashing",
+      "q": "What is the 'load factor' of a hash table?",
+      "options": [
+        "The maximum number of elements allowed",
+        "The ratio of number of stored elements to total table capacity",
+        "The number of collisions that occurred",
+        "The speed of the hash function"
+      ],
+      "answer": 1,
+      "explanation": "Load factor = (number of elements stored) / (table capacity). For example, if a table of size 10 holds 7 elements, the load factor is 0.7. A high load factor (close to 1) means more collisions and slower performance. Tables are usually resized when load factor exceeds ~0.75.",
+      "n": 241,
+      "id": "dsa-241"
+    },
+    {
+      "topic": "Hashing",
+      "q": "Which probing technique in open addressing computes the next slot as (hash + i²) mod size, where i is the probe count?",
+      "options": [
+        "Linear probing",
+        "Double hashing",
+        "Quadratic probing",
+        "Chaining"
+      ],
+      "answer": 2,
+      "explanation": "Quadratic probing uses the probe number squared to determine the next slot: (hash + 1²), then (hash + 2²), then (hash + 3²), and so on. This reduces primary clustering (adjacent slots all filling up) that occurs with linear probing, spreading elements more widely.",
+      "n": 242,
+      "id": "dsa-242"
+    },
+    {
+      "topic": "Hashing",
+      "q": "What is the average time complexity for search, insert, and delete in a hash table under a good hash function?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n log n)"
+      ],
+      "answer": 2,
+      "explanation": "With a good hash function and low load factor, hash tables achieve O(1) average-case performance for all three operations. The hash function directly computes the index, so no searching is needed — you jump straight to the right bucket.",
+      "n": 243,
+      "id": "dsa-243"
+    },
+    {
+      "topic": "Hashing",
+      "q": "What happens when the load factor of a hash table exceeds the threshold (e.g., 0.75)?",
+      "options": [
+        "Elements are deleted automatically",
+        "The hash table is rehashed — a larger table is created and all elements are reinserted",
+        "The hash function changes",
+        "Collisions stop occurring"
+      ],
+      "answer": 1,
+      "explanation": "When load factor gets too high, too many collisions occur and performance degrades toward O(n). To fix this, rehashing creates a new, larger table (typically double the size), applies the hash function to all existing elements, and reinserts them. This restores O(1) average performance.",
+      "n": 244,
+      "id": "dsa-244"
+    },
+    {
+      "topic": "Hashing",
+      "q": "What is 'double hashing' in open addressing?",
+      "options": [
+        "Using two separate hash tables",
+        "Hashing the key twice and storing in both results",
+        "Using a second hash function to compute the probe step size",
+        "Chaining with two linked lists"
+      ],
+      "answer": 2,
+      "explanation": "Double hashing uses two hash functions: h1(key) finds the initial slot, and h2(key) determines the step size for probing. The probe sequence is (h1(k) + i × h2(k)) mod n. Using a different step size for each key virtually eliminates clustering, giving better performance than linear or quadratic probing.",
+      "n": 245,
+      "id": "dsa-245"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is the base case in a recursive function?",
+      "options": [
+        "The case that calls itself again",
+        "The first function call",
+        "The condition that stops the recursion",
+        "The return type of the function"
+      ],
+      "answer": 2,
+      "explanation": "Every recursive function must have a base case — a condition where the function returns a result directly without making another recursive call. Without a base case, the function would call itself infinitely, eventually causing a stack overflow error.",
+      "n": 246,
+      "id": "dsa-246"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is the time complexity of calculating Fibonacci(n) using simple recursion without memoization?",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(2ⁿ)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "Naive recursive Fibonacci recalculates the same subproblems many times. fib(5) calls fib(4) and fib(3); fib(4) calls fib(3) and fib(2) — fib(3) is computed twice. This exponential branching makes the total calls grow as O(2ⁿ), making it very slow for large n.",
+      "n": 247,
+      "id": "dsa-247"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is 'memoization' in the context of Dynamic Programming?",
+      "options": [
+        "Writing code comments",
+        "Storing the results of expensive function calls to avoid recomputing them",
+        "Sorting data before processing",
+        "Breaking a problem into independent subproblems"
+      ],
+      "answer": 1,
+      "explanation": "Memoization is a top-down DP technique where you cache (store) the result of each subproblem the first time you compute it. If the same subproblem is encountered again, you return the cached result instantly instead of recomputing it, dramatically reducing time complexity.",
+      "n": 248,
+      "id": "dsa-248"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is the difference between 'memoization' and 'tabulation' in Dynamic Programming?",
+      "options": [
+        "They are identical techniques",
+        "Memoization is top-down with recursion; tabulation is bottom-up with iteration",
+        "Tabulation uses more memory",
+        "Memoization is always faster"
+      ],
+      "answer": 1,
+      "explanation": "Memoization (top-down) starts with the original problem, recurses down to subproblems, and caches results. Tabulation (bottom-up) starts from the smallest subproblems, fills a table iteratively from base cases up to the final answer. Both achieve the same result but via different approaches.",
+      "n": 249,
+      "id": "dsa-249"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is the time complexity of computing Fibonacci(n) using Dynamic Programming (memoization or tabulation)?",
+      "options": [
+        "O(2ⁿ)",
+        "O(n²)",
+        "O(n log n)",
+        "O(n)"
+      ],
+      "answer": 3,
+      "explanation": "With DP, each Fibonacci number from 1 to n is computed exactly once and stored. When fib(n) needs fib(n-1) and fib(n-2), both are already in the cache/table. Computing n values each in O(1) gives a total time complexity of O(n) — exponentially faster than naive recursion.",
+      "n": 250,
+      "id": "dsa-250"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "The 0/1 Knapsack problem is best solved using:",
+      "options": [
+        "Greedy algorithm",
+        "Binary search",
+        "Dynamic programming",
+        "Linear search"
+      ],
+      "answer": 2,
+      "explanation": "The 0/1 Knapsack problem has overlapping subproblems (the same item-weight combinations are evaluated multiple times) and optimal substructure (optimal solutions contain optimal sub-solutions). These two properties make it a perfect candidate for Dynamic Programming with an O(n×W) DP table.",
+      "n": 251,
+      "id": "dsa-251"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is the factorial of 0 (base case in recursive factorial)?",
+      "options": [
+        "0",
+        "Undefined",
+        "1",
+        "Infinity"
+      ],
+      "answer": 2,
+      "explanation": "By mathematical definition, 0! = 1. In a recursive factorial function, this is the base case: factorial(0) returns 1 without further recursion. Without this base case, the recursion would never stop. factorial(n) = n × factorial(n-1) until n reaches 0.",
+      "n": 252,
+      "id": "dsa-252"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "Which of the following problems exhibits 'overlapping subproblems', making it suitable for DP?",
+      "options": [
+        "Binary search",
+        "Merge sort",
+        "Longest Common Subsequence",
+        "Quick sort"
+      ],
+      "answer": 2,
+      "explanation": "Longest Common Subsequence (LCS) repeatedly solves the same smaller subproblems (e.g., LCS of shorter prefixes). Without DP, naive recursion recomputes these overlapping subproblems exponentially. Storing results in a 2D table reduces it from O(2^(m+n)) to O(m×n).",
+      "n": 253,
+      "id": "dsa-253"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is 'tail recursion'?",
+      "options": [
+        "Recursion where the base case returns null",
+        "Recursion where the recursive call is the very last operation in the function",
+        "Recursion with more than one base case",
+        "Recursion that uses a loop"
+      ],
+      "answer": 1,
+      "explanation": "In tail recursion, the recursive call is the last action in the function — nothing happens after it returns. This allows compilers/interpreters to optimize it into a loop (tail call optimization), reusing the same stack frame instead of creating a new one for each call, preventing stack overflow.",
+      "n": 254,
+      "id": "dsa-254"
+    },
+    {
+      "topic": "Recursion & DP",
+      "q": "What is the Longest Common Subsequence (LCS) of 'ABCDE' and 'ACE'?",
+      "options": [
+        "AB",
+        "ACE",
+        "ADE",
+        "BCE"
+      ],
+      "answer": 1,
+      "explanation": "LCS finds the longest sequence of characters that appear in both strings in the same relative order (not necessarily contiguous). 'ACE' appears in 'ABCDE' (A at index 0, C at index 2, E at index 4) in order, making it length 3. No subsequence of length 4 exists in both strings.",
+      "n": 255,
+      "id": "dsa-255"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What does Big-O notation represent?",
+      "options": [
+        "The exact running time of an algorithm",
+        "The best-case performance",
+        "An upper bound on the growth rate of running time",
+        "The average-case performance"
+      ],
+      "answer": 2,
+      "explanation": "Big-O gives an upper bound — it describes the worst-case growth rate of an algorithm's time or space as input size grows. When we say an algorithm is O(n²), we mean its running time will never grow faster than n² (times some constant) for large inputs.",
+      "n": 256,
+      "id": "dsa-256"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What does Big-Omega (Ω) notation represent?",
+      "options": [
+        "Upper bound on running time",
+        "Exact running time",
+        "Lower bound on running time",
+        "Average-case running time"
+      ],
+      "answer": 2,
+      "explanation": "Big-Omega (Ω) gives a lower bound — it describes the best-case growth rate. If an algorithm is Ω(n), it means no matter what the input is, the algorithm needs at least some constant multiple of n steps. It guarantees the algorithm can't do better than this.",
+      "n": 257,
+      "id": "dsa-257"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What does Big-Theta (Θ) notation mean?",
+      "options": [
+        "Only worst case",
+        "Only best case",
+        "Both upper and lower bound — the algorithm grows at exactly this rate",
+        "The average of best and worst cases"
+      ],
+      "answer": 2,
+      "explanation": "Big-Theta (Θ) is the tightest bound — it means both upper and lower bounds are the same. If an algorithm is Θ(n log n), it means it always runs in time proportional to n log n — not faster, not slower. It's the most precise of the three asymptotic notations.",
+      "n": 258,
+      "id": "dsa-258"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What is the time complexity of a single for-loop that runs from 1 to n?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "A single loop that iterates from 1 to n performs exactly n iterations. The number of operations grows linearly with the input size n. This is O(n) — if you double the input, the time roughly doubles too.",
+      "n": 259,
+      "id": "dsa-259"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What is the time complexity of two nested for-loops each running from 1 to n?",
+      "options": [
+        "O(n)",
+        "O(n + n)",
+        "O(n²)",
+        "O(2n)"
+      ],
+      "answer": 2,
+      "explanation": "The outer loop runs n times. For each iteration of the outer loop, the inner loop also runs n times. So the total number of operations is n × n = n². This O(n²) pattern is common in algorithms like bubble sort and selection sort.",
+      "n": 260,
+      "id": "dsa-260"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "An algorithm that halves the problem size with each step has which time complexity?",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(1)",
+        "O(log n)"
+      ],
+      "answer": 3,
+      "explanation": "When an algorithm halves the remaining work at each step, the number of steps needed to reduce n down to 1 is log₂(n). Binary search is the classic example — each comparison cuts the array in half, so it needs at most log₂(n) comparisons for n elements.",
+      "n": 261,
+      "id": "dsa-261"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "Which complexity class represents the best possible (most efficient) performance?",
+      "options": [
+        "O(n log n)",
+        "O(n)",
+        "O(log n)",
+        "O(1)"
+      ],
+      "answer": 3,
+      "explanation": "O(1) constant time is the best possible complexity — the algorithm takes the same amount of time regardless of input size. Array index access, hash table lookups (average case), and reading the first element of a list are all O(1) operations.",
+      "n": 262,
+      "id": "dsa-262"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What is the space complexity of an in-place sorting algorithm?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(log n)",
+        "O(1)"
+      ],
+      "answer": 3,
+      "explanation": "An in-place algorithm sorts the array by rearranging elements within the original array using only a constant amount of extra memory (a few variables for swapping). This constant extra space is O(1). Note: recursive in-place algorithms like Quick Sort use O(log n) stack space.",
+      "n": 263,
+      "id": "dsa-263"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "If an algorithm has complexity O(2ⁿ), what happens to its running time when n increases from 10 to 20?",
+      "options": [
+        "It doubles",
+        "It increases by 10",
+        "It increases about 1024 times",
+        "It stays the same"
+      ],
+      "answer": 2,
+      "explanation": "Exponential growth is dramatic. At n=10, the time is proportional to 2¹⁰ = 1024. At n=20, it's 2²⁰ = 1,048,576. That's 2²⁰ / 2¹⁰ = 2¹⁰ = 1024 times more. Exponential algorithms become impractical very quickly as input grows.",
+      "n": 264,
+      "id": "dsa-264"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What is the time complexity of accessing an element in a hash table in the worst case?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "While hash tables achieve O(1) average case, the worst case is O(n). This happens when every key hashes to the same bucket (all in one chain), turning the hash table into a linked list that requires scanning all n elements. Good hash functions make this extremely unlikely in practice.",
+      "n": 265,
+      "id": "dsa-265"
+    },
+    {
+      "topic": "Complexity Analysis",
+      "q": "What is the time complexity of building a Max-Heap from an unsorted array of n elements?",
+      "options": [
+        "O(n log n)",
+        "O(n²)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "Naively inserting n elements into a heap one by one takes O(n log n). However, the smarter 'heapify' approach — starting from the last internal node and calling sift-down for each — runs in O(n). The mathematical proof shows that most sift-down calls only move elements a small distance, giving O(n) total.",
+      "n": 266,
+      "id": "dsa-266"
+    }
+  ],
+  "cards": [],
+  "prompts": []
+}

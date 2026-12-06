@@ -1,0 +1,4141 @@
+{
+  "id": "prog",
+  "name": "Programming (C++ / Java / Python)",
+  "short": "Programming",
+  "phase": 2,
+  "weightage": 10,
+  "accent": "#9A5E42",
+  "softBg": "#F7E9E0",
+  "borderTint": "#E6CCB9",
+  "icon": "code",
+  "type": "hybrid_cards",
+  "desc": "90 high-yield C++/Java/Python MCQs (including code-tracing & basic pillars) plus 469 active-recall flashcards from the C & OOP workbook.",
+  "mcqCount": 90,
+  "cardCount": 469,
+  "promptCount": 0,
+  "totalCount": 559,
+  "questions": [
+    {
+      "topic": "Memory Management Concepts",
+      "q": "What does the following C pointer snippet print?",
+      "options": [
+        "10 15",
+        "15 15",
+        "10 10",
+        "Compile error"
+      ],
+      "answer": 1,
+      "explanation": "`p` stores the memory address of `x`, so `*p = *p + 5` modifies `x` directly in place—making both `x` and `*p` equal `15`.",
+      "code": {
+        "language": "c",
+        "code": "int x = 10;\nint *p = &x;\n*p = *p + 5;\nprintf(\"%d %d\", x, *p);"
+      },
+      "n": 1,
+      "id": "prog-1"
+    },
+    {
+      "topic": "Arrays & Collections",
+      "q": "What is the output of this Python slicing and comprehension snippet?",
+      "options": [
+        "[2, 6, 10]",
+        "[6]",
+        "[4, 8]",
+        "[2, 6]"
+      ],
+      "answer": 1,
+      "explanation": "`nums[1:4]` slices `[2, 3, 4]`. Filtering `x % 2 == 1` keeps only `3`, and `3 * 2` gives `[6]`.",
+      "code": {
+        "language": "python",
+        "code": "nums = [1, 2, 3, 4, 5]\nres = [x * 2 for x in nums[1:4] if x % 2 == 1]\nprint(res)"
+      },
+      "n": 2,
+      "id": "prog-2"
+    },
+    {
+      "topic": "Functions / Methods",
+      "q": "What does this Python snippet print?",
+      "options": [
+        "[2]",
+        "[1, 2]",
+        "[1]",
+        "TypeError"
+      ],
+      "answer": 1,
+      "explanation": "Default mutable list `lst=[]` is evaluated once when `def f` runs, so both `f(1)` and `f(2)` append to the exact same list, printing `[1, 2]`.",
+      "code": {
+        "language": "python",
+        "code": "def f(val, lst=[]):\n    lst.append(val)\n    return lst\n\na = f(1)\nb = f(2)\nprint(b)"
+      },
+      "n": 3,
+      "id": "prog-3"
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "What does this C++ polymorphic snippet output?",
+      "options": [
+        "Base",
+        "Derived",
+        "BaseDerived",
+        "Compile error"
+      ],
+      "answer": 1,
+      "explanation": "Because `show()` is marked `virtual`, C++ uses dynamic dispatch (vtable) at runtime based on the pointed object (`Derived`), printing `Derived`.",
+      "code": {
+        "language": "cpp",
+        "code": "struct Base {\n    virtual void show() { std::cout << \"Base\"; }\n};\nstruct Derived : Base {\n    void show() override { std::cout << \"Derived\"; }\n};\nBase* ptr = new Derived();\nptr->show();"
+      },
+      "n": 4,
+      "id": "prog-4"
+    },
+    {
+      "topic": "Strings & Text Processing",
+      "q": "What does this Java string comparison print?",
+      "options": [
+        "true true",
+        "false true",
+        "true false",
+        "false false"
+      ],
+      "answer": 1,
+      "explanation": "`new String(...)` creates two distinct objects on the heap, so `a == b` (reference equality) is `false`, while `a.equals(b)` (content equality) is `true`.",
+      "code": {
+        "language": "java",
+        "code": "String a = new String(\"HEC\");\nString b = new String(\"HEC\");\nSystem.out.println((a == b) + \" \" + a.equals(b));"
+      },
+      "n": 5,
+      "id": "prog-5"
+    },
+    {
+      "topic": "Control Structures",
+      "q": "Trace the output of this C loop with post-increment:",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "Infinite loop"
+      ],
+      "answer": 2,
+      "explanation": "Postfix `x--` adds `3`, then `2`, then `1` before stopping at `x = 0`: `3 + 2 + 1 = 6`.",
+      "code": {
+        "language": "c",
+        "code": "int x = 3, sum = 0;\nwhile (x > 0) {\n    sum += x--;\n}\nprintf(\"%d\", sum);"
+      },
+      "n": 6,
+      "id": "prog-6"
+    },
+    {
+      "topic": "Exception & Error Handling",
+      "q": "What does this Python `try / except / else / finally` block print?",
+      "options": [
+        "F",
+        "SF",
+        "ESF",
+        "EF"
+      ],
+      "answer": 1,
+      "explanation": "`10 // 2` succeeds without raising an exception, so `else` (`S`) runs, followed always by `finally` (`F`), printing `SF`.",
+      "code": {
+        "language": "python",
+        "code": "try:\n    x = 10 // 2\nexcept ZeroDivisionError:\n    print(\"E\", end=\"\")\nelse:\n    print(\"S\", end=\"\")\nfinally:\n    print(\"F\", end=\"\")"
+      },
+      "n": 7,
+      "id": "prog-7"
+    },
+    {
+      "topic": "Functions / Methods",
+      "q": "What does this recursive function return for `mystery(4)`?",
+      "options": [
+        "4",
+        "6",
+        "10",
+        "24"
+      ],
+      "answer": 2,
+      "explanation": "Sums `4 + 3 + 2 + 1 + 0 = 10`.",
+      "code": {
+        "language": "python",
+        "code": "def mystery(n):\n    if n == 0:\n        return 0\n    return n + mystery(n - 1)"
+      },
+      "n": 8,
+      "id": "prog-8"
+    },
+    {
+      "topic": "Operators & Expressions",
+      "q": "What is the output of this C++ bitwise expression?",
+      "options": [
+        "2 5",
+        "7 5",
+        "2 7",
+        "6 3"
+      ],
+      "answer": 0,
+      "explanation": "`0110 & 0011 = 0010` (`2`), and `0110 ^ 0011 = 0101` (`5`).",
+      "code": {
+        "language": "cpp",
+        "code": "int a = 6;  // 0110\nint b = 3;  // 0011\nstd::cout << (a & b) << \" \" << (a ^ b);"
+      },
+      "n": 9,
+      "id": "prog-9"
+    },
+    {
+      "topic": "Data Types & Variables",
+      "q": "In Python, what does this identity vs equality check print?",
+      "options": [
+        "True True",
+        "True False",
+        "False True",
+        "False False"
+      ],
+      "answer": 1,
+      "explanation": "`a` and `b` have equal contents (`a == b` is `True`), yet they are two distinct list objects in memory (`a is b` is `False`).",
+      "code": {
+        "language": "python",
+        "code": "a = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)"
+      },
+      "n": 10,
+      "id": "prog-10"
+    },
+    {
+      "topic": "Programming Fundamentals",
+      "q": "What are the 4 core pillars of Object-Oriented Programming (OOP)?",
+      "options": [
+        "Loops, Arrays, Pointers, Structs",
+        "Encapsulation, Abstraction, Inheritance, Polymorphism",
+        "HTML, CSS, JS, SQL",
+        "Compiling, Linking, Loading, Debugging"
+      ],
+      "answer": 1,
+      "explanation": "The four foundational OOP pillars are Encapsulation (bundling & hiding state), Abstraction (exposing essential behavior), Inheritance (reusing/extending), and Polymorphism (same interface, many forms).",
+      "n": 11,
+      "id": "prog-11"
+    },
+    {
+      "topic": "Data Types & Variables",
+      "q": "What is the difference between Local Scope and Global Scope for a variable?",
+      "options": [
+        "Local variables exist only inside the function/block where declared; Global variables are accessible throughout the module/program",
+        "Global variables run faster on CPU caches",
+        "Local variables persist after the program exits",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "Limiting variables to local scope avoids accidental side effects and naming collisions across functions.",
+      "n": 12,
+      "id": "prog-12"
+    },
+    {
+      "topic": "Operators & Expressions",
+      "q": "In JavaScript, what is the difference between `==` (loose equality) and `===` (strict equality)?",
+      "options": [
+        "`==` performs automatic type coercion before comparing (so `'5' == 5` is true); `===` checks BOTH value and type strictly (`'5' === 5` is false)",
+        "`===` assigns values",
+        "`==` only compares numbers",
+        "They behave identically"
+      ],
+      "answer": 0,
+      "explanation": "Always prefer strict `===` in JavaScript/TypeScript to avoid surprising coercion bugs like `'' == 0`.",
+      "n": 13,
+      "id": "prog-13"
+    },
+    {
+      "topic": "Control Structures",
+      "q": "What is the difference between `break` and `continue` inside a `for` loop?",
+      "options": [
+        "`break` exits the entire loop immediately; `continue` skips the rest of the current iteration and jumps to the next iteration",
+        "`continue` exits the whole program",
+        "`break` restarts the loop from i=0",
+        "They are synonyms"
+      ],
+      "answer": 0,
+      "explanation": "`break` terminates the loop early, while `continue` advances immediately to the next loop step.",
+      "n": 14,
+      "id": "prog-14"
+    },
+    {
+      "topic": "Control Structures",
+      "q": "What will this C loop print to stdout?",
+      "options": [
+        "1 2",
+        "1 2 4",
+        "1 2 3 4",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "`continue` skips printing `3` and proceeds to `i = 4`, printing `1 2 4`.",
+      "n": 15,
+      "id": "prog-15",
+      "code": {
+        "language": "c",
+        "title": "continue Inside Loop",
+        "code": "for (int i = 1; i <= 4; i++) {\n    if (i == 3) continue;\n    printf(\"%d \", i);\n}"
+      }
+    },
+    {
+      "topic": "Arrays & Collections",
+      "q": "If an array `nums` has `6` elements, what are its valid index bounds in C++, Java, and Python (non-negative)?",
+      "options": [
+        "1 to 6",
+        "0 to 5",
+        "0 to 6",
+        "1 to 5"
+      ],
+      "answer": 1,
+      "explanation": "Zero-based indexing starts at `0` and ends at `length - 1` (`0` through `5`).",
+      "n": 16,
+      "id": "prog-16"
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "What is the difference between a `Class` and an `Object`?",
+      "options": [
+        "A Class is the blueprint/template defining attributes and methods; an Object is a concrete runtime instance created from that blueprint",
+        "An Object is written at compile time; a Class runs at runtime",
+        "A Class can only have numbers",
+        "They are identical"
+      ],
+      "answer": 0,
+      "explanation": "Like an architectural house blueprint (Class) vs actual built houses (`house1`, `house2` Objects) with their own colors and addresses.",
+      "n": 17,
+      "id": "prog-17"
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "What is a Constructor in OOP?",
+      "options": [
+        "A method that deletes files on disk",
+        "A special method called automatically when an object is instantiated to initialize its state",
+        "A loop that builds arrays",
+        "A static global variable"
+      ],
+      "answer": 1,
+      "explanation": "Constructors share the class name (in C++/Java, or `__init__` in Python) and initialize object fields upon creation.",
+      "n": 18,
+      "id": "prog-18"
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "In OOP access modifiers, what does `protected` allow that `private` forbids?",
+      "options": [
+        "Access from anywhere in the entire program",
+        "Access from derived subclasses (child classes) while still hiding from unrelated external code",
+        "Disabling inheritance completely",
+        "Writing SQL queries"
+      ],
+      "answer": 1,
+      "explanation": "`private` restricts access strictly to the defining class; `protected` opens access to subclasses as well.",
+      "n": 19,
+      "id": "prog-19"
+    },
+    {
+      "topic": "Functions / Methods",
+      "q": "What is the difference between a Function's `Parameter` and an `Argument`?",
+      "options": [
+        "A parameter is the variable name in the function definition; an argument is the actual value passed when calling the function",
+        "Parameters are only integers",
+        "Arguments cannot be variables",
+        "They mean the exact opposite"
+      ],
+      "answer": 0,
+      "explanation": "In `def add(a, b):`, `a` and `b` are parameters; in `add(3, 5)`, `3` and `5` are arguments.",
+      "n": 20,
+      "id": "prog-20"
+    },
+    {
+      "topic": "Functions / Methods",
+      "q": "What does a `void` return type mean in C/C++/Java?",
+      "options": [
+        "The function returns `0`",
+        "The function performs an action (e.g., printing) and returns NO value to the caller",
+        "The function takes no CPU time",
+        "The function has syntax errors"
+      ],
+      "answer": 1,
+      "explanation": "`void` explicitly declares that a function does not return a value.",
+      "n": 21,
+      "id": "prog-21"
+    },
+    {
+      "topic": "Strings & Text Processing",
+      "q": "What marks the end of a C-style string (`char s[] = \"Hi\";`) in memory?",
+      "options": [
+        "A space character `' '`",
+        "A null terminator character `'\\0'` (ASCII 0)",
+        "A newline `'\\n'`",
+        "The length integer stored at index 0"
+      ],
+      "answer": 1,
+      "explanation": "C strings are null-terminated char arrays (`'H'`, `'i'`, `'\\0'`), taking `length + 1` bytes.",
+      "n": 22,
+      "id": "prog-22"
+    },
+    {
+      "topic": "Memory Management Concepts",
+      "q": "In C/C++, what is a Pointer?",
+      "options": [
+        "A variable that stores the memory address of another variable",
+        "A GUI mouse cursor only",
+        "A constant string literal",
+        "A compiler warning"
+      ],
+      "answer": 0,
+      "explanation": "A pointer holds a memory address (`&x` gets the address, `*ptr` dereferences the value stored there).",
+      "n": 23,
+      "id": "prog-23"
+    },
+    {
+      "topic": "Memory Management Concepts",
+      "q": "What is a 'Memory Leak'?",
+      "options": [
+        "Physical RAM falling out of the motherboard",
+        "Dynamically allocated heap memory that is no longer referenced/needed yet never freed, causing growing memory consumption",
+        "Saving a file to SSD",
+        "Using local stack variables inside a loop"
+      ],
+      "answer": 1,
+      "explanation": "In manual languages (`malloc`/`new` without `free`/`delete`) or unclosed global caches/listeners, lost references prevent memory from being reclaimed.",
+      "n": 24,
+      "id": "prog-24"
+    },
+    {
+      "topic": "Exception & Error Handling",
+      "q": "Why do programs use `try / catch` (or `try / except`) blocks?",
+      "options": [
+        "To speed up arithmetic loops",
+        "To handle runtime errors gracefully (like missing files or network drops) without crashing the entire application",
+        "To replace `if/else` for normal numbers",
+        "To encrypt source files"
+      ],
+      "answer": 1,
+      "explanation": "Exception handling separates normal execution from error-recovery logic so unexpected runtime faults can be caught, logged, and handled safely.",
+      "n": 25,
+      "id": "prog-25"
+    },
+    {
+      "topic": "Programming Fundamentals",
+      "q": "What is the difference between a Constant (`const` / `final`) and a regular Variable?",
+      "options": [
+        "A constant's binding/value cannot be reassigned after initialization",
+        "A constant is deleted after 1 line",
+        "A variable cannot hold integers",
+        "Constants only work in HTML"
+      ],
+      "answer": 0,
+      "explanation": "Declaring values like `PI` or config URLs as `const`/`final` prevents accidental reassignment bugs.",
+      "n": 26,
+      "id": "prog-26"
+    },
+    {
+      "topic": "Software Development Practices",
+      "q": "What is the purpose of Unit Testing individual functions early during development?",
+      "options": [
+        "To make deployments slower",
+        "To verify small pieces of logic work as expected (including edge cases) and catch regressions instantly when code changes",
+        "To replace Git commits",
+        "To design UI color palettes"
+      ],
+      "answer": 1,
+      "explanation": "Fast unit tests act as an automated safety net whenever developers refactor or add features.",
+      "n": 27,
+      "id": "prog-27"
+    },
+    {
+      "topic": "Software Development Practices",
+      "q": "In Git, what does `git commit` do compared to `git push`?",
+      "options": [
+        "`git commit` saves a snapshot in your LOCAL repository history; `git push` uploads your local commits to a REMOTE repository like GitHub",
+        "`git commit` sends code directly to production servers",
+        "`git push` deletes local branches",
+        "They are identical"
+      ],
+      "answer": 0,
+      "explanation": "Git is distributed: `git add` stages changes, `git commit` records them locally, and `git push` syncs them to the remote origin.",
+      "n": 28,
+      "id": "prog-28"
+    },
+    {
+      "topic": "Arrays & Collections",
+      "q": "In Python, what does negative indexing `my_list[-1]` return?",
+      "options": [
+        "An IndexError always",
+        "The very last element of `my_list`",
+        "The first element minus 1",
+        "A reversed copy of the list"
+      ],
+      "answer": 1,
+      "explanation": "Python supports negative indexing from the end: `-1` is the last element, `-2` is second-to-last.",
+      "n": 29,
+      "id": "prog-29"
+    },
+    {
+      "topic": "Debugging, Testing & Optimization",
+      "q": "What is a 'Breakpoint' in an IDE debugger (VS Code / IntelliJ / PyCharm)?",
+      "options": [
+        "A syntax error that breaks compilation",
+        "A marker that pauses program execution at a chosen line so you can inspect variable values and step line-by-line",
+        "A way to crash infinite loops permanently",
+        "A CSS media query width"
+      ],
+      "answer": 1,
+      "explanation": "Breakpoints let you freeze execution mid-run and examine call stacks and live state instead of guessing with dozens of `print` statements.",
+      "n": 30,
+      "id": "prog-30"
+    },
+    {
+      "topic": "Programming Fundamentals",
+      "q": "What is the key difference between a Compiler and an Interpreter?",
+      "options": [
+        "A compiler translates the entire source program into machine code/bytecode before execution, whereas an interpreter translates and executes statements line-by-line at runtime",
+        "An interpreter always produces faster executables than a compiler",
+        "A compiler cannot report syntax errors",
+        "Python can only be compiled to C++"
+      ],
+      "answer": 0,
+      "explanation": "Compilers perform ahead-of-time translation to native code or bytecode; interpreters execute source/bytecode instructions directly on the fly.",
+      "n": 31,
+      "id": "prog-31"
+    },
+    {
+      "topic": "Programming Fundamentals",
+      "q": "What does 'Statically Typed' mean in languages like C++ and Java compared to Python?",
+      "options": [
+        "Variables cannot change value at runtime",
+        "Variable types are checked at compile time rather than dynamically at runtime",
+        "Code cannot use functions",
+        "Memory cannot be allocated on the heap"
+      ],
+      "answer": 1,
+      "explanation": "In statically typed languages, type compatibility is verified during compilation, catching type mismatches before the program runs.",
+      "n": 32,
+      "id": "prog-32"
+    },
+    {
+      "topic": "Data Types & Variables",
+      "q": "In IEEE 754 floating-point arithmetic (e.g., `double` in C++/Java or `float` in Python), why does `0.1 + 0.2 == 0.3` often evaluate to `false`?",
+      "options": [
+        "Because `+` has lower precedence than `==`",
+        "Because binary floating-point cannot represent decimal fractions like 0.1 and 0.2 exactly, causing tiny rounding error",
+        "Because `0.3` is treated as a string",
+        "Because floating-point numbers ignore decimals"
+      ],
+      "answer": 1,
+      "explanation": "Decimal `0.1` and `0.2` are repeating fractions in base-2, so rounding to 53 bits of precision introduces ~`1e-17` error; financial math should use `Decimal` or integer cents.",
+      "n": 33,
+      "id": "prog-33"
+    },
+    {
+      "topic": "Data Types & Variables",
+      "q": "In C/C++, what is the result of integer division `7 / 2`?",
+      "options": [
+        "3.5",
+        "3",
+        "4",
+        "Compile error"
+      ],
+      "answer": 1,
+      "explanation": "When both operands are integers, C/C++ performs truncating integer division, discarding the fractional part (`.5`) and yielding `3`.",
+      "n": 34,
+      "id": "prog-34"
+    },
+    {
+      "topic": "Data Types & Variables",
+      "q": "In Python, which built-in collection type is immutable (cannot be modified in-place after creation)?",
+      "options": [
+        "list",
+        "dict",
+        "set",
+        "tuple"
+      ],
+      "answer": 3,
+      "explanation": "Tuples (and strings/frozensets) are immutable sequences in Python, whereas lists, dicts, and sets are mutable.",
+      "n": 35,
+      "id": "prog-35"
+    },
+    {
+      "topic": "Operators & Expressions",
+      "q": "What is 'Short-Circuit Evaluation' in boolean expressions like `ptr != NULL && ptr->value > 0`?",
+      "options": [
+        "The compiler skips the entire `if` block",
+        "If the left operand of `&&` is false (or `||` is true), the right operand is never evaluated",
+        "Both sides run in separate threads",
+        "Bitwise `&` runs instead of `&&`"
+      ],
+      "answer": 1,
+      "explanation": "Short-circuiting prevents unnecessary evaluation and safely guards dereferencing a null pointer or dividing by zero.",
+      "n": 36,
+      "id": "prog-36"
+    },
+    {
+      "topic": "Operators & Expressions",
+      "q": "In C/C++/Java, what is the difference between `++x` (prefix) and `x++` (postfix) inside an expression `y = x++`?",
+      "options": [
+        "`y = ++x` assigns the old value; `y = x++` assigns the new value",
+        "`y = x++` assigns the current value of `x` to `y` and then increments `x`; `y = ++x` increments `x` first",
+        "Postfix `x++` increments by 2",
+        "They are identical in assignments"
+      ],
+      "answer": 1,
+      "explanation": "Prefix `++x` increments and returns the incremented value; postfix `x++` yields the original value first, then increments `x`.",
+      "n": 37,
+      "id": "prog-37"
+    },
+    {
+      "topic": "Operators & Expressions",
+      "q": "What does the bitwise expression `(n & (n - 1)) == 0` check for a positive integer `n > 0`?",
+      "options": [
+        "Whether `n` is odd",
+        "Whether `n` is an exact power of 2",
+        "Whether `n` is divisible by 3",
+        "Whether `n` is prime"
+      ],
+      "answer": 1,
+      "explanation": "Powers of 2 have exactly one `1` bit; subtracting 1 flips that bit to `0` and all lower bits to `1`, so `n & (n - 1)` becomes `0`.",
+      "n": 38,
+      "id": "prog-38"
+    },
+    {
+      "topic": "Control Structures",
+      "q": "In a `switch` statement in C/C++/Java, what happens if you omit the `break;` statement at the end of a `case` block?",
+      "options": [
+        "A syntax error occurs",
+        "Execution 'falls through' into the next `case` block sequentially until a `break` or end of switch",
+        "The loop restarts from case 0",
+        "The program throws an exception"
+      ],
+      "answer": 1,
+      "explanation": "Without `break` (or `return`), control falls through into subsequent `case` statements even if their labels do not match.",
+      "n": 39,
+      "id": "prog-39"
+    },
+    {
+      "topic": "Control Structures",
+      "q": "How does a `do-while` loop differ from a standard `while` loop?",
+      "options": [
+        "`do-while` checks the condition first and may run 0 times",
+        "`do-while` executes the loop body at least once before evaluating the condition",
+        "`do-while` cannot contain `continue`",
+        "`do-while` only iterates over arrays"
+      ],
+      "answer": 1,
+      "explanation": "`do-while` is a post-test loop: its body always runs at least once before testing the continuation condition.",
+      "n": 40,
+      "id": "prog-40"
+    },
+    {
+      "topic": "Functions / Methods",
+      "q": "In C++, what is the difference between Pass-by-Value and Pass-by-Reference (`int& x`)?",
+      "options": [
+        "Pass-by-reference copies the whole struct; pass-by-value aliases the original",
+        "Pass-by-value copies the argument; pass-by-reference passes an alias to the caller's variable so changes affect the original",
+        "Pass-by-reference cannot be used with integers",
+        "Pass-by-value allocates variables on disk"
+      ],
+      "answer": 1,
+      "explanation": "Passing by reference (`&`) avoids copying large objects and lets the callee mutate the caller's variable directly (use `const T&` for read-only efficiency).",
+      "n": 41,
+      "id": "prog-41"
+    },
+    {
+      "topic": "Functions / Methods",
+      "q": "In Python, why is using a mutable default argument like `def add_item(x, items=[]):` considered a classic bug?",
+      "options": [
+        "Lists cannot be passed to functions",
+        "Default arguments are evaluated once at function definition time, so the same list is shared across all calls",
+        "Python deletes `items` after the first return",
+        "It causes infinite recursion"
+      ],
+      "answer": 1,
+      "explanation": "Default values in Python are bound once when `def` executes; mutating `items=[]` persists across invocations. Use `items=None` and initialize `if items is None: items = []`.",
+      "n": 42,
+      "id": "prog-42"
+    },
+    {
+      "topic": "Functions / Methods",
+      "q": "What is required for a recursive function to terminate without causing a Stack Overflow?",
+      "options": [
+        "At least two global variables",
+        "A well-defined Base Case and recursive steps that strictly progress toward it",
+        "A `while(true)` loop inside",
+        "Static memory allocation"
+      ],
+      "answer": 1,
+      "explanation": "Without a reachable base case that stops recursion and smaller subproblems converging toward it, call frames exhaust the call stack.",
+      "n": 43,
+      "id": "prog-43"
+    },
+    {
+      "topic": "Input / Output Handling",
+      "q": "In Python, why should file handles be opened using a `with open(...) as f:` context manager?",
+      "options": [
+        "It automatically encrypts the file",
+        "It guarantees `f.close()` is called deterministically when exiting the block, even if an exception occurs",
+        "It loads the entire hard drive into RAM",
+        "It converts binary files into CSV"
+      ],
+      "answer": 1,
+      "explanation": "The `with` statement invokes `__exit__`, ensuring OS file descriptors are flushed and closed reliably without leaking handles.",
+      "n": 44,
+      "id": "prog-44"
+    },
+    {
+      "topic": "Input / Output Handling",
+      "q": "In C, why is `fgets()` preferred over the deprecated `gets()` function for reading strings from `stdin`?",
+      "options": [
+        "`fgets()` automatically parses JSON",
+        "`fgets()` enforces a maximum buffer length, preventing buffer overflow vulnerabilities",
+        "`gets()` only reads integers",
+        "`fgets()` works without `#include <stdio.h>`"
+      ],
+      "answer": 1,
+      "explanation": "`gets()` does no bounds checking and was removed in C11 due to buffer overflows; `fgets(buf, sizeof(buf), stdin)` caps input size safely.",
+      "n": 45,
+      "id": "prog-45"
+    },
+    {
+      "topic": "Strings & Text Processing",
+      "q": "In Java, why should `s1.equals(s2)` be used instead of `s1 == s2` to compare two `String` values?",
+      "options": [
+        "`==` compares memory object references, whereas `.equals()` compares character contents",
+        "`==` causes a compile error on Strings",
+        "`.equals()` ignores case automatically",
+        "`==` converts Strings to arrays"
+      ],
+      "answer": 0,
+      "explanation": "In Java, `==` checks reference identity (same object address), whereas `.equals()` checks lexicographical content equality.",
+      "n": 46,
+      "id": "prog-46"
+    },
+    {
+      "topic": "Strings & Text Processing",
+      "q": "Why is `StringBuilder` (Java) or `''.join(parts)` (Python) far more efficient than `s += chunk` inside a large loop?",
+      "options": [
+        "Strings are immutable, so repeated `+` concatenation copies the growing string on every iteration in O(n²) total time",
+        "`join()` runs on the GPU",
+        "Strings cannot exceed 256 bytes with `+`",
+        "`StringBuilder` skips UTF-8 encoding"
+      ],
+      "answer": 0,
+      "explanation": "Because strings in Java and Python are immutable, concatenating `n` times in a loop allocates O(n²) characters, whereas `StringBuilder`/`join()` runs in O(n) linear time.",
+      "n": 47,
+      "id": "prog-47"
+    },
+    {
+      "topic": "Arrays & Collections",
+      "q": "In Python, what is the average-case time complexity of checking membership `x in my_set` vs `x in my_list`?",
+      "options": [
+        "O(1) for both",
+        "O(1) average for a `set` (hash table) vs O(n) linear scan for a `list`",
+        "O(log n) for `set` vs O(1) for `list`",
+        "O(n²) for `set`"
+      ],
+      "answer": 1,
+      "explanation": "Python sets and dicts use open-addressing hash tables offering O(1) expected lookup, while lists perform an O(n) sequential scan.",
+      "n": 48,
+      "id": "prog-48"
+    },
+    {
+      "topic": "Arrays & Collections",
+      "q": "In Java, what is the key difference between `ArrayList` and `LinkedList`?",
+      "options": [
+        "`ArrayList` uses a dynamic contiguous array with O(1) random index access; `LinkedList` uses doubly-linked nodes with O(n) index lookup",
+        "`LinkedList` allows O(1) random access by index",
+        "`ArrayList` has fixed capacity that never grows",
+        "`LinkedList` cannot store Strings"
+      ],
+      "answer": 0,
+      "explanation": "`ArrayList` backs elements with a resizable array (O(1) `get(i)` and cache locality), whereas `LinkedList` stores pointers per node (O(n) `get(i)`).",
+      "n": 49,
+      "id": "prog-49"
+    },
+    {
+      "topic": "Arrays & Collections",
+      "q": "In C++, what happens to a `std::vector`'s capacity when `push_back()` exceeds its current allocated buffer?",
+      "options": [
+        "It throws an unrecoverable error",
+        "It allocates a larger contiguous buffer (typically 1.5× or 2×), moves/copies elements, and invalidates old iterators/pointers",
+        "It turns into a linked list automatically",
+        "It overwrites element 0"
+      ],
+      "answer": 1,
+      "explanation": "Dynamic arrays double (or grow geometrically) on capacity exhaustion to preserve O(1) amortized `push_back()`, though reallocation invalidates existing element pointers.",
+      "n": 50,
+      "id": "prog-50"
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "What is the difference between Method Overloading and Method Overriding?",
+      "options": [
+        "Overloading shares a name with different parameter lists (compile-time); overriding redefines a base class method in a subclass with the same signature (runtime)",
+        "Overriding changes parameter types; overloading requires inheritance",
+        "Both happen only in C",
+        "Overloading is always dynamic dispatch"
+      ],
+      "answer": 0,
+      "explanation": "Overloading is static polymorphism (same class/scope, different parameter signature); overriding is dynamic polymorphism (subclass replaces superclass virtual method).",
+      "n": 51,
+      "id": "prog-51"
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "In C++, why should a polymorphic base class declare its destructor as `virtual`?",
+      "options": [
+        "To make objects immutable",
+        "So deleting a derived object through a base class pointer invokes the derived destructor first, preventing resource leaks",
+        "To disable inheritance",
+        "To convert stack variables to heap variables"
+      ],
+      "answer": 1,
+      "explanation": "Without a `virtual` destructor, `delete basePtr` only calls `~Base()`, skipping `~Derived()` and leaking derived class resources (undefined behavior).",
+      "n": 52,
+      "id": "prog-52"
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "In Python, what does the Method Resolution Order (MRO) C3 linearization determine?",
+      "options": [
+        "How garbage collection sorts integers",
+        "The exact order in which Python searches base classes when resolving methods in multiple inheritance (and `super()`)",
+        "How many threads a process spawns",
+        "File import paths on disk"
+      ],
+      "answer": 1,
+      "explanation": "Python computes a deterministic C3 MRO (`Class.__mro__`) to resolve diamond multiple-inheritance hierarchies consistently.",
+      "n": 53,
+      "id": "prog-53"
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "When should Composition ('has-a') generally be preferred over Inheritance ('is-a')?",
+      "options": [
+        "Never, inheritance is always cleaner",
+        "When you want flexible runtime behavior assembly and loose coupling without fragile deep class hierarchies",
+        "Only in procedural C",
+        "When two classes share zero methods"
+      ],
+      "answer": 1,
+      "explanation": "'Favor composition over inheritance' avoids tight coupling to parent implementation details and lets objects swap composed components dynamically.",
+      "n": 54,
+      "id": "prog-54"
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "In Java, how does an `interface` differ from an `abstract class`?",
+      "options": [
+        "A class can implement multiple interfaces, whereas it can extend only one abstract class",
+        "Interfaces can never have any methods",
+        "Abstract classes cannot have constructors",
+        "Interfaces store instance mutable fields directly"
+      ],
+      "answer": 0,
+      "explanation": "Java supports single class inheritance (`extends` one abstract/concrete class) and multiple interface implementation (`implements`), with abstract classes able to hold instance state and constructors.",
+      "n": 55,
+      "id": "prog-55"
+    },
+    {
+      "topic": "Memory Management Concepts",
+      "q": "What is the key difference between Stack memory and Heap memory in C/C++?",
+      "options": [
+        "Stack stores dynamic `new`/`malloc` objects; Heap stores local function parameters",
+        "Stack manages automatic LIFO function frames fast and deterministically; Heap holds dynamically allocated memory with manual/RAII lifetime",
+        "Heap memory is faster than CPU registers",
+        "Stack memory persists after the program exits"
+      ],
+      "answer": 1,
+      "explanation": "Local variables live on the thread's LIFO call stack and vanish on function return; heap allocations survive across frames until freed (`delete`/`free`) or collected.",
+      "n": 56,
+      "id": "prog-56"
+    },
+    {
+      "topic": "Memory Management Concepts",
+      "q": "What is a 'Dangling Pointer' in C/C++?",
+      "options": [
+        "A pointer initialized to `nullptr`",
+        "A pointer that still holds the memory address of an object that has already been freed or gone out of scope",
+        "A pointer to a `const` variable",
+        "A pointer stored in a register"
+      ],
+      "answer": 1,
+      "explanation": "Dereferencing a dangling pointer causes undefined behavior (crashes or silent corruption); setting pointers to `nullptr` or using smart pointers prevents it.",
+      "n": 57,
+      "id": "prog-57"
+    },
+    {
+      "topic": "Memory Management Concepts",
+      "q": "In modern C++, what does RAII (`std::unique_ptr`, `std::lock_guard`) stand for and guarantee?",
+      "options": [
+        "Random Access Immediate Indexing — speeds up arrays",
+        "Resource Acquisition Is Initialization — ties resource lifetime to object scope so destructors automatically release resources even on exceptions",
+        "Runtime Allocation In Java — garbage collection",
+        "Recursive Automatic Inline Initialization"
+      ],
+      "answer": 1,
+      "explanation": "RAII acquires resources in constructors and releases them in destructors, eliminating memory/mutex/file leaks when leaving scope.",
+      "n": 58,
+      "id": "prog-58"
+    },
+    {
+      "topic": "Memory Management Concepts",
+      "q": "How does Python's automatic memory manager primarily reclaim unreferenced objects, and how does it handle reference cycles?",
+      "options": [
+        "Manual `free()` calls",
+        "Reference counting for immediate cleanup, supplemented by a generational cyclic garbage collector to break reference cycles",
+        "Restarting the interpreter every 10 seconds",
+        "Storing all objects on the C stack"
+      ],
+      "answer": 1,
+      "explanation": "CPython immediately frees objects whose reference count drops to zero, while its cyclic GC periodically detects and collects unreachable reference cycles.",
+      "n": 59,
+      "id": "prog-59"
+    },
+    {
+      "topic": "Memory Management Concepts",
+      "q": "In C++, what is the difference between `std::unique_ptr` and `std::shared_ptr`?",
+      "options": [
+        "`unique_ptr` enforces sole ownership (move-only, zero overhead), while `shared_ptr` uses atomic reference counting for shared ownership",
+        "`shared_ptr` cannot point to classes",
+        "`unique_ptr` leaks memory on return",
+        "Both copy the pointed object on assignment"
+      ],
+      "answer": 0,
+      "explanation": "`std::unique_ptr` has a single exclusive owner; `std::shared_ptr` shares ownership via a thread-safe control block reference count (paired with `weak_ptr` to break cycles).",
+      "n": 60,
+      "id": "prog-60"
+    },
+    {
+      "topic": "Exception & Error Handling",
+      "q": "In Java, what is the difference between Checked Exceptions (e.g., `IOException`) and Unchecked Exceptions (e.g., `NullPointerException`)?",
+      "options": [
+        "Checked exceptions must be declared with `throws` or caught at compile time; unchecked (`RuntimeException`) do not require explicit compile-time handling",
+        "Unchecked exceptions cannot be caught with `try-catch`",
+        "Checked exceptions only happen in Python",
+        "Unchecked exceptions are syntax errors"
+      ],
+      "answer": 0,
+      "explanation": "Java's compiler enforces handling or declaring checked exceptions, whereas `RuntimeException` and `Error` subclasses are unchecked.",
+      "n": 61,
+      "id": "prog-61"
+    },
+    {
+      "topic": "Exception & Error Handling",
+      "q": "In Python `try / except / else / finally`, when does the `else` block execute?",
+      "options": [
+        "Only when an exception was raised",
+        "Only when the `try` block completes with NO exception raised",
+        "Always, regardless of exceptions",
+        "Never in Python 3"
+      ],
+      "answer": 1,
+      "explanation": "`else` runs strictly if `try` succeeded without raising an exception (keeping non-risky post-try code clean), while `finally` always runs.",
+      "n": 62,
+      "id": "prog-62"
+    },
+    {
+      "topic": "Exception & Error Handling",
+      "q": "Why is catching bare `except:` (Python) or `catch (Exception e) {}` silently without logging or rethrowing considered an anti-pattern?",
+      "options": [
+        "It makes the program run faster",
+        "It swallows unexpected bugs, keyboard interrupts, and failure signals, making root causes invisible",
+        "It corrupts RAM immediately",
+        "It converts checked exceptions into integers"
+      ],
+      "answer": 1,
+      "explanation": "Silent broad catches mask programming errors and hide failures; always catch specific exception types and log or handle/rethrow appropriately.",
+      "n": 63,
+      "id": "prog-63"
+    },
+    {
+      "topic": "Modules, Packages & Libraries",
+      "q": "In Python, why is `if __name__ == '__main__':` placed around top-level script execution code?",
+      "options": [
+        "It speeds up math operations",
+        "It ensures the block runs only when the file is executed directly as a script, not when imported as a module",
+        "It creates a virtual environment automatically",
+        "It exports private variables"
+      ],
+      "answer": 1,
+      "explanation": "When Python imports a file, `__name__` is set to the module name; when run directly, `__name__` equals `'__main__'`.",
+      "n": 64,
+      "id": "prog-64"
+    },
+    {
+      "topic": "Modules, Packages & Libraries",
+      "q": "In C/C++, what is the purpose of header include guards (`#ifndef MY_HEADER_H` / `#pragma once`)?",
+      "options": [
+        "To encrypt header files",
+        "To prevent a header file from being included multiple times in the same translation unit, avoiding redefinition errors",
+        "To speed up runtime disk reads",
+        "To link external DLLs"
+      ],
+      "answer": 1,
+      "explanation": "Include guards ensure declarations/definitions in a header are processed at most once per `.cpp` compilation unit.",
+      "n": 65,
+      "id": "prog-65"
+    },
+    {
+      "topic": "Modules, Packages & Libraries",
+      "q": "Why do Python developers use virtual environments (`venv` / `uv`) per project?",
+      "options": [
+        "To run Python without a CPU",
+        "To isolate project-specific package dependencies and versions from global system Python and other projects",
+        "To compile Python into C#",
+        "To disable garbage collection"
+      ],
+      "answer": 1,
+      "explanation": "Virtual environments prevent dependency version conflicts across projects on the same machine.",
+      "n": 66,
+      "id": "prog-66"
+    },
+    {
+      "topic": "Advanced Programming Concepts",
+      "q": "In Python, what makes a Generator (`yield`) memory-efficient for processing a 10-million-line log file?",
+      "options": [
+        "It compresses strings using ZIP",
+        "It computes and yields one item lazily on demand rather than materializing the entire 10M-element list in RAM",
+        "It skips every second line",
+        "It runs inside the kernel"
+      ],
+      "answer": 1,
+      "explanation": "Generators maintain suspended frame state and produce values lazily (`O(1)` memory) instead of allocating an entire list upfront.",
+      "n": 67,
+      "id": "prog-67"
+    },
+    {
+      "topic": "Advanced Programming Concepts",
+      "q": "What is a Python Decorator (`@my_decorator`)?",
+      "options": [
+        "A CSS styling rule",
+        "A higher-order function that wraps another function or class to extend or modify its behavior without altering its source",
+        "A multi-line comment",
+        "A compiler optimization flag"
+      ],
+      "answer": 1,
+      "explanation": "Decorators (`@dec` -> `fn = dec(fn)`) wrap callables cleanly for cross-cutting concerns like logging, caching (`@lru_cache`), timing, and auth checks.",
+      "n": 68,
+      "id": "prog-68"
+    },
+    {
+      "topic": "Advanced Programming Concepts",
+      "q": "In Java 8+, what does `stream.filter(...).map(...).collect(...)` exemplify?",
+      "options": [
+        "Manual pointer arithmetic",
+        "Functional-style lazy pipeline processing over collections using lambda expressions",
+        "Inline assembly",
+        "Database schema migration"
+      ],
+      "answer": 1,
+      "explanation": "Java Streams support declarative, lazily evaluated intermediate operations (`filter`, `map`) triggered by a terminal operation (`collect`, `reduce`).",
+      "n": 69,
+      "id": "prog-69"
+    },
+    {
+      "topic": "Advanced Programming Concepts",
+      "q": "In C++, what is the purpose of Templates (`template <typename T>`)?",
+      "options": [
+        "To create HTML web pages",
+        "To write type-independent generic functions and classes resolved at compile time with zero runtime virtual-dispatch overhead",
+        "To catch runtime null pointers",
+        "To parse XML files"
+      ],
+      "answer": 1,
+      "explanation": "C++ templates enable compile-time generic programming (like `std::vector<T>` and `std::sort`) specialized for each concrete type.",
+      "n": 70,
+      "id": "prog-70"
+    },
+    {
+      "topic": "Concurrency & Parallelism",
+      "q": "What is the key difference between Concurrency and Parallelism?",
+      "options": [
+        "Concurrency is dealing with multiple tasks overlapping in structure (e.g., task switching/async); Parallelism is executing multiple tasks simultaneously across multiple CPU cores",
+        "Parallelism works only on single-core CPUs",
+        "Concurrency means running tasks strictly one after another with zero overlap",
+        "They are exact synonyms"
+      ],
+      "answer": 0,
+      "explanation": "Concurrency is about structuring interleaved progress (even on 1 core); parallelism is simultaneous physical execution across multiple hardware cores.",
+      "n": 71,
+      "id": "prog-71"
+    },
+    {
+      "topic": "Concurrency & Parallelism",
+      "q": "In CPython, why does CPU-bound multi-threading (`threading`) fail to speed up pure Python computation across multiple cores, and what is the standard alternative?",
+      "options": [
+        "Python has no threads",
+        "The Global Interpreter Lock (GIL) allows only one thread to execute Python bytecode at a time; use `multiprocessing` for CPU-bound parallelism",
+        "Threads cannot share memory",
+        "CPU cores ignore Python"
+      ],
+      "answer": 1,
+      "explanation": "Because the CPython GIL serializes bytecode execution, CPU-bound workloads benefit from `multiprocessing` (separate processes/GILs) or C extensions, while `threading`/`asyncio` excels at I/O-bound tasks.",
+      "n": 72,
+      "id": "prog-72"
+    },
+    {
+      "topic": "Concurrency & Parallelism",
+      "q": "What is a 'Race Condition' in multithreaded programming?",
+      "options": [
+        "A benchmark measuring CPU clock speed",
+        "A bug where program correctness depends on the unpredictable timing/interleaving of threads accessing shared mutable state without synchronization",
+        "When two threads finish at the exact same millisecond cleanly",
+        "A fast sorting algorithm"
+      ],
+      "answer": 1,
+      "explanation": "Unsynchronized concurrent reads/writes (like two threads doing `count++`) lose updates depending on thread scheduling; protect critical sections with mutexes or atomics.",
+      "n": 73,
+      "id": "prog-73"
+    },
+    {
+      "topic": "Concurrency & Parallelism",
+      "q": "When is `asyncio` (single-threaded cooperative multitasking with `async`/`await`) ideal?",
+      "options": [
+        "For heavy matrix multiplication",
+        "For high-concurrency I/O-bound workloads like thousands of network requests, DB queries, or WebSockets",
+        "For video encoding in pure Python",
+        "For single-line arithmetic scripts"
+      ],
+      "answer": 1,
+      "explanation": "Tasks yield control at `await` while waiting on slow network/disk I/O, letting one event loop juggle thousands of concurrent connections with minimal memory overhead.",
+      "n": 74,
+      "id": "prog-74"
+    },
+    {
+      "topic": "Debugging, Testing & Optimization",
+      "q": "What is the difference between a Unit Test and an Integration Test?",
+      "options": [
+        "Unit tests verify an isolated function/class (often mocking dependencies); Integration tests verify multiple real modules/services working together",
+        "Integration tests never touch databases or APIs",
+        "Unit tests require deploying to production first",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "Unit tests isolate a single unit quickly via mocks/stubs, while integration tests catch contract mismatches between real collaborating components.",
+      "n": 75,
+      "id": "prog-75"
+    },
+    {
+      "topic": "Debugging, Testing & Optimization",
+      "q": "Which tool helps identify which exact functions consume the most CPU time or heap allocations in a slow program?",
+      "options": [
+        "A Profiler (e.g., `cProfile`, `perf`, Chrome DevTools Profiler)",
+        "A syntax highlighter",
+        "A Git merge commit",
+        "A DNS resolver"
+      ],
+      "answer": 0,
+      "explanation": "Profiling measures actual runtime CPU hotspots and memory allocations so you optimize bottlenecks guided by data rather than guessing.",
+      "n": 76,
+      "id": "prog-76"
+    },
+    {
+      "topic": "Debugging, Testing & Optimization",
+      "q": "In C/C++, what tool detects memory leaks, invalid heap reads/writes, and use-after-free bugs during testing?",
+      "options": [
+        "AddressSanitizer (ASan) or Valgrind",
+        "Prettier",
+        "ESLint",
+        "Zip"
+      ],
+      "answer": 0,
+      "explanation": "AddressSanitizer (`-fsanitize=address`) and Valgrind instrument memory accesses to pinpoint buffer overflows, leaks, and use-after-free bugs.",
+      "n": 77,
+      "id": "prog-77"
+    },
+    {
+      "topic": "Software Development Practices",
+      "q": "What does the 'Single Responsibility Principle' (the S in SOLID) state?",
+      "options": [
+        "Every program must have only one file",
+        "A class or module should have one cohesive responsibility and one reason to change",
+        "Only one developer should edit a repository",
+        "Every function must contain a single line of code"
+      ],
+      "answer": 1,
+      "explanation": "Separating unrelated concerns (e.g., tax calculation vs PDF formatting vs DB persistence) makes code easier to test, maintain, and evolve safely.",
+      "n": 78,
+      "id": "prog-78"
+    },
+    {
+      "topic": "Software Development Practices",
+      "q": "What does the DRY principle stand for in software engineering?",
+      "options": [
+        "Debug Repeatedly Yearly",
+        "Don't Repeat Yourself — avoid duplicating non-trivial business logic across multiple places",
+        "Deploy Releases Yesterday",
+        "Data Requires YAML"
+      ],
+      "answer": 1,
+      "explanation": "Extracting shared logic into a single authoritative helper or module ensures fixes and rule changes happen in one place without drift.",
+      "n": 79,
+      "id": "prog-79"
+    },
+    {
+      "topic": "Software Development Practices",
+      "q": "In Git, what is the practical difference between `git merge` and `git rebase`?",
+      "options": [
+        "`merge` preserves branching history with a merge commit; `rebase` replays commits onto a new base tip creating a linear history",
+        "`rebase` deletes all remote branches",
+        "`merge` only works on single files",
+        "They produce identical commit hashes"
+      ],
+      "answer": 0,
+      "explanation": "`git merge` keeps full branch topology via a merge commit; `git rebase` rewrites feature commits on top of the target branch for a clean linear history (never rebase shared public history).",
+      "n": 80,
+      "id": "prog-80"
+    },
+    {
+      "topic": "Arrays & Collections",
+      "q": "In Python, what does `[x * x for x in nums if x % 2 == 0]` produce?",
+      "options": [
+        "A dictionary of odd numbers",
+        "A list comprehension containing squares of all even numbers in `nums`",
+        "A syntax error",
+        "A set of booleans"
+      ],
+      "answer": 1,
+      "explanation": "List comprehensions filter elements (`if x % 2 == 0`) and transform each matching item (`x * x`) concisely in one expression.",
+      "n": 81,
+      "id": "prog-81"
+    },
+    {
+      "topic": "Object-Oriented Programming (OOP)",
+      "q": "In C++, what is the 'Rule of Three / Five'?",
+      "options": [
+        "Classes must have 3 or 5 methods",
+        "If a class manually manages a resource and defines a custom destructor, copy constructor, or copy assignment (plus move operations), it should define all of them",
+        "Loops should never nest more than 3 levels",
+        "Files must be split into 5 headers"
+      ],
+      "answer": 1,
+      "explanation": "Custom resource-owning classes need matching destructor, copy/move constructors, and copy/move assignment operators to prevent double-free or shallow-copy bugs (or prefer Rule of Zero with smart pointers).",
+      "n": 82,
+      "id": "prog-82"
+    },
+    {
+      "topic": "Data Types & Variables",
+      "q": "What is 'Integer Overflow' in fixed-width languages like C/C++/Java?",
+      "options": [
+        "Dividing by zero",
+        "When an arithmetic result exceeds the maximum representable value for an integer type (e.g., 32-bit `int`), wrapping around or causing undefined behavior for signed types in C/C++",
+        "Converting float to double",
+        "Running out of disk space"
+      ],
+      "answer": 1,
+      "explanation": "Fixed-width types have finite bit ranges (e.g., signed 32-bit max `2,147,483,647`); exceeding them wraps in Java/unsigned C++ and is UB for signed C++.",
+      "n": 83,
+      "id": "prog-83"
+    },
+    {
+      "topic": "Functions / Methods",
+      "q": "What is a 'Pure Function' in programming?",
+      "options": [
+        "A function with no parameters",
+        "A function whose output depends solely on its input arguments and produces no observable side effects",
+        "A function marked `virtual = 0`",
+        "A function that prints directly to console"
+      ],
+      "answer": 1,
+      "explanation": "Pure functions are deterministic and side-effect-free (no mutating globals, no I/O), making them trivial to test, cache, and parallelize.",
+      "n": 84,
+      "id": "prog-84"
+    },
+    {
+      "topic": "Concurrency & Parallelism",
+      "q": "What is the purpose of a `volatile` keyword in Java vs C/C++?",
+      "options": [
+        "Both guarantee atomic `x++` increments across threads",
+        "In Java, `volatile` guarantees cross-thread memory visibility and ordering; in C/C++, `volatile` prevents compiler caching of memory-mapped I/O reads/writes (not thread atomicity)",
+        "It compresses variables in memory",
+        "It locks the entire CPU"
+      ],
+      "answer": 1,
+      "explanation": "In Java, `volatile` establishes happens-before visibility (though `x++` still needs `AtomicInteger`); in C/C++, use `std::atomic` for threads, not `volatile`.",
+      "n": 85,
+      "id": "prog-85"
+    },
+    {
+      "topic": "Programming Fundamentals",
+      "q": "In Python, what is the difference between `is` and `==`?",
+      "options": [
+        "`is` checks object identity (`id(a) == id(b)`); `==` checks value equality (`a.__eq__(b)`)",
+        "`==` checks memory address; `is` checks value",
+        "They are interchangeable for large strings and lists",
+        "`is` only works on numbers"
+      ],
+      "answer": 0,
+      "explanation": "Use `is None` for singleton identity checks, and `==` when comparing values such as strings, numbers, or lists.",
+      "n": 86,
+      "id": "prog-86"
+    },
+    {
+      "topic": "Debugging, Testing & Optimization",
+      "q": "What is a 'Boundary (Edge) Case' when testing a function `binary_search(arr, target)`?",
+      "options": [
+        "A normal element in the middle of a 10-item array",
+        "Empty array `[]`, single-element array, target at first/last index, target missing, or duplicate targets",
+        "Only testing with sorted 100-item arrays",
+        "Testing with valid syntax only"
+      ],
+      "answer": 1,
+      "explanation": "Most off-by-one bugs hide at boundaries (empty input, size 1, index `0`, index `n-1`, and absent values).",
+      "n": 87,
+      "id": "prog-87"
+    },
+    {
+      "topic": "Strings & Text Processing",
+      "q": "In Python and Java, what does UTF-8 encoding solve compared to 7-bit ASCII?",
+      "options": [
+        "It limits text to English letters",
+        "It encodes the entire Unicode character set (Urdu, Arabic, emojis, symbols) backwards-compatibly with ASCII using 1–4 bytes per code point",
+        "It encrypts text with AES",
+        "It removes whitespace automatically"
+      ],
+      "answer": 1,
+      "explanation": "UTF-8 represents every Unicode character globally while keeping ASCII bytes (`0x00–0x7F`) identical in 1 byte.",
+      "n": 88,
+      "id": "prog-88"
+    },
+    {
+      "topic": "Control Structures",
+      "q": "What causes an 'Off-by-One Error' (OBOE) in `for (int i = 0; i <= arr.length; i++)`?",
+      "options": [
+        "Starting at `i = 0`",
+        "Using `<=` instead of `<` on a 0-indexed array of length `N`, accessing out-of-bounds index `N`",
+        "Incrementing `i++`",
+        "Using `int` instead of `long`"
+      ],
+      "answer": 1,
+      "explanation": "Valid indexes for a 0-indexed array of size `N` are `0` through `N - 1`; looping up to `<= N` accesses one element past the end.",
+      "n": 89,
+      "id": "prog-89"
+    },
+    {
+      "topic": "Software Development Practices",
+      "q": "What is 'Dependency Injection' (DI)?",
+      "options": [
+        "Hardcoding `new MySQLDatabase()` inside every service class",
+        "Passing a component's dependencies from the outside (e.g., constructor/interface) rather than constructing them internally, improving testability and decoupling",
+        "Installing npm packages globally",
+        "Embedding SQL inside HTML"
+      ],
+      "answer": 1,
+      "explanation": "DI decouples components from concrete implementations so tests can inject lightweight fakes/mocks and production can swap providers cleanly.",
+      "n": 90,
+      "id": "prog-90"
+    }
+  ],
+  "cards": [
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "Computers process data under the control of sets of instructions called ____.",
+      "answer": "programs",
+      "id": "prog-card-1"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The key logical units of the computer are the ____, ____, ____, ____, and ____.",
+      "answer": "input unit, output unit, memory unit, central processing unit, arithmetic and logic unit, secondary storage unit",
+      "id": "prog-card-2"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The three types of languages discussed in the chapter are ____, ____ and ____.",
+      "answer": "machine languages, assembly languages, high-level languages",
+      "id": "prog-card-3"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The programs that translate high-level-language programs into machine language are called ____.",
+      "answer": "compilers",
+      "id": "prog-card-4"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "____ is an operating system for mobile devices based on the Linux kernel and Java.",
+      "answer": "Android",
+      "id": "prog-card-5"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "____ software is generally feature complete, (supposedly) bug free and ready for use by the community.",
+      "answer": "Release candidate",
+      "id": "prog-card-6"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The Wii Remote, as well as many smartphones, use a(n) ____ which allows the device to respond to motion.",
+      "answer": "accelerometer",
+      "id": "prog-card-7"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "C is widely known as the development language of the ____ operating system.",
+      "answer": "UNIX",
+      "id": "prog-card-8"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "____ is the new programming language for developing iOS and Mac apps.",
+      "answer": "Swift",
+      "id": "prog-card-9"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "C programs are normally typed into a computer using a(n) ____ program.",
+      "answer": "editor",
+      "id": "prog-card-10"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "In a C system, a(n) ____ program automatically executes before the translation phase begins.",
+      "answer": "preprocessor",
+      "id": "prog-card-11"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The two most common kinds of preprocessor directives are ____ and ____.",
+      "answer": "including other files in the file to be compiled, performing various text replacements",
+      "id": "prog-card-12"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The ____ program combines the output of the compiler with various library functions to produce an executable image.",
+      "answer": "linker",
+      "id": "prog-card-13"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The ____ program transfers the executable image from disk to memory.",
+      "answer": "loader",
+      "id": "prog-card-14"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "Objects have the property of ____ - although objects may know how to communicate with one another across well-defined interfaces, they normally are not allowed to know how other objects are implemented.",
+      "answer": "information hiding",
+      "id": "prog-card-15"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "In object-oriented programming languages, we create ____ to house the set of methods that perform tasks.",
+      "answer": "classes",
+      "id": "prog-card-16"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "With ____, new classes of objects are derived by absorbing characteristics of existing classes, then adding unique characteristics of their own.",
+      "answer": "inheritance",
+      "id": "prog-card-17"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The size, shape, color and weight of an object are considered ____ of the object's class.",
+      "answer": "attributes",
+      "id": "prog-card-18"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "Every C program begins execution at the function ____.",
+      "answer": "main",
+      "id": "prog-card-19"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "Every function's body begins with ____ and ends with ____.",
+      "answer": "left brace { and right brace }",
+      "id": "prog-card-20"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "Every statement ends with a(n) ____.",
+      "answer": "semicolon",
+      "id": "prog-card-21"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The standard library function ____ displays information on the screen.",
+      "answer": "printf",
+      "id": "prog-card-22"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The escape sequence for a newline (written as backslash-n) represents the ____ character.",
+      "answer": "newline",
+      "id": "prog-card-23"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The Standard Library function ____ is used to obtain data from the keyboard.",
+      "answer": "scanf",
+      "id": "prog-card-24"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The ____ conversion specifier indicates an integer in scanf/printf format strings.",
+      "answer": "%d",
+      "id": "prog-card-25"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "Whenever a new value is placed in a memory location it overrides the previous value; this process is said to be ____.",
+      "answer": "destructive",
+      "id": "prog-card-26"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "When a value is read from a memory location the value is preserved; this process is said to be ____.",
+      "answer": "nondestructive",
+      "id": "prog-card-27"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.1-2",
+      "prompt": "The ____ statement is used to make decisions.",
+      "answer": "if",
+      "id": "prog-card-28"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "A procedure for solving a problem in terms of the actions to be executed and the order in which they should be executed is called a(n) ____.",
+      "answer": "algorithm",
+      "id": "prog-card-29"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "Specifying the execution order of statements by the computer is called ____.",
+      "answer": "program control",
+      "id": "prog-card-30"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "All programs can be written in terms of three types of control statements: ____, ____ and ____.",
+      "answer": "sequence, selection, iteration",
+      "id": "prog-card-31"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "The ____ selection statement executes one action when a condition is true and another when it is false.",
+      "answer": "if...else",
+      "id": "prog-card-32"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "Several statements grouped together in braces ({ and }) are called a(n) ____.",
+      "answer": "compound statement or block",
+      "id": "prog-card-33"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "The ____ iteration statement specifies that a statement is to be executed repeatedly while some condition remains true.",
+      "answer": "while",
+      "id": "prog-card-34"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "Iteration of a set of instructions a specific number of times is called ____ iteration.",
+      "answer": "counter-controlled or definite",
+      "id": "prog-card-35"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "When it's not known in advance how many times a set of statements will be repeated, a(n) ____ value can be used to terminate the iteration.",
+      "answer": "sentinel",
+      "id": "prog-card-36"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "Counter-controlled iteration is also known as ____ iteration because the number of iterations is known in advance.",
+      "answer": "definite",
+      "id": "prog-card-37"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "Sentinel-controlled iteration is also known as ____ iteration because the number of iterations is not known in advance.",
+      "answer": "indefinite",
+      "id": "prog-card-38"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "In counter-controlled iteration, a(n) ____ is used to count the number of times a group of instructions should be repeated.",
+      "answer": "control variable or counter",
+      "id": "prog-card-39"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "The ____ statement, when executed in a loop, causes the next iteration to be performed immediately.",
+      "answer": "continue",
+      "id": "prog-card-40"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "The ____ statement, when executed in a loop or switch, causes an immediate exit from the statement.",
+      "answer": "break",
+      "id": "prog-card-41"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "The ____ is used to test a variable or expression for each of the constant integral values it may assume.",
+      "answer": "switch selection statement",
+      "id": "prog-card-42"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "True or False: The default case is required in the switch selection statement.",
+      "answer": "False - the default case is optional.",
+      "id": "prog-card-43"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "True or False: The break statement is required in the default case of a switch.",
+      "answer": "False - break is not required in any case.",
+      "id": "prog-card-44"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "True or False: (x > y && a < b) is true if either x > y or a < b is true.",
+      "answer": "False - both operands must be true for &&.",
+      "id": "prog-card-45"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.3-4",
+      "prompt": "True or False: An expression with || is true if either or both operands is true.",
+      "answer": "True.",
+      "id": "prog-card-46"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "____ are used to modularize programs.",
+      "answer": "functions",
+      "id": "prog-card-47"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "A function is invoked with a(n) ____.",
+      "answer": "function call",
+      "id": "prog-card-48"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "A variable known only within the function in which it's defined is called a(n) ____.",
+      "answer": "local variable",
+      "id": "prog-card-49"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "The ____ statement in a called function passes the value of an expression back to the calling function.",
+      "answer": "return",
+      "id": "prog-card-50"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "Keyword ____ indicates a function does not return a value or contains no parameters.",
+      "answer": "void",
+      "id": "prog-card-51"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "The ____ of an identifier is the portion of the program in which the identifier can be used.",
+      "answer": "scope",
+      "id": "prog-card-52"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "The three ways to return control from a called function to a caller are ____, ____ and ____.",
+      "answer": "return; / return expression; / encountering the closing right brace of a function",
+      "id": "prog-card-53"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "A(n) ____ allows the compiler to check the number, types and order of arguments passed to a function.",
+      "answer": "function prototype",
+      "id": "prog-card-54"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "The ____ function is used to produce random numbers.",
+      "answer": "rand",
+      "id": "prog-card-55"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "The ____ function is used to set the random number seed.",
+      "answer": "srand",
+      "id": "prog-card-56"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "The storage-class specifiers are ____, ____, ____ and ____.",
+      "answer": "auto, register, extern, static",
+      "id": "prog-card-57"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "A local variable in a function that must retain its value between calls must be declared with the storage-class specifier ____.",
+      "answer": "static",
+      "id": "prog-card-58"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "The four possible scopes of an identifier are ____, ____, ____ and ____.",
+      "answer": "function scope, file scope, block scope, function-prototype scope",
+      "id": "prog-card-59"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "A function that calls itself directly or indirectly is a(n) ____ function.",
+      "answer": "recursive",
+      "id": "prog-card-60"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "A recursive function needs a ____ case that terminates the recursion.",
+      "answer": "base",
+      "id": "prog-card-61"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "Scope of the variable x in main (from the textbook program).",
+      "answer": "block scope",
+      "id": "prog-card-62"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "Scope of the function cube.",
+      "answer": "file scope",
+      "id": "prog-card-63"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "Scope of the function prototype for cube.",
+      "answer": "file scope",
+      "id": "prog-card-64"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "Scope of the identifier y in the function prototype for cube.",
+      "answer": "function-prototype scope",
+      "id": "prog-card-65"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "Lists and tables of values are stored in ____.",
+      "answer": "arrays",
+      "id": "prog-card-66"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "The number used to refer to a particular element of an array is called its ____.",
+      "answer": "index",
+      "id": "prog-card-67"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "A(n) ____ should be used to specify the size of an array to make the program more modifiable.",
+      "answer": "symbolic constant",
+      "id": "prog-card-68"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "The process of placing the elements of an array in order is called ____ the array.",
+      "answer": "sorting",
+      "id": "prog-card-69"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "Determining whether an array contains a certain key value is called ____ the array.",
+      "answer": "searching",
+      "id": "prog-card-70"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "An array that uses two indices is referred to as a(n) ____ array.",
+      "answer": "two-dimensional",
+      "id": "prog-card-71"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "True or False: An array can store many different types of values.",
+      "answer": "False - an array stores values of the same type.",
+      "id": "prog-card-72"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "True or False: An array index can be of data type double.",
+      "answer": "False - an index must be an integer.",
+      "id": "prog-card-73"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "True or False: Fewer initializers than elements initializes the rest to the last value.",
+      "answer": "False - C initializes the remaining elements to zero.",
+      "id": "prog-card-74"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "True or False: More initializers than array elements is an error.",
+      "answer": "True.",
+      "id": "prog-card-75"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.5-6",
+      "prompt": "True or False: An element a[i] modified inside a function is changed in the caller.",
+      "answer": "False - individual elements are passed by value.",
+      "id": "prog-card-76"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "A pointer variable contains as its value the ____ of another variable.",
+      "answer": "address",
+      "id": "prog-card-77"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The three values that can be used to initialize a pointer are ____, ____ and ____.",
+      "answer": "0, NULL, an address",
+      "id": "prog-card-78"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The only integer that can be assigned to a pointer is ____.",
+      "answer": "0",
+      "id": "prog-card-79"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "True or False: A pointer declared to be void can be dereferenced.",
+      "answer": "False - a void pointer cannot be dereferenced.",
+      "id": "prog-card-80"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "True or False: Pointers of different types may not be assigned to one another without a cast.",
+      "answer": "False - void pointers can be assigned to/from any type.",
+      "id": "prog-card-81"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "A(n) ____ is a collection of related variables under one name.",
+      "answer": "structure",
+      "id": "prog-card-82"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "A(n) ____ is a collection of variables that share the same storage.",
+      "answer": "union",
+      "id": "prog-card-83"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The bitwise ____ operator sets a bit to 1 only if both corresponding bits are 1.",
+      "answer": "AND (&)",
+      "id": "prog-card-84"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The variables declared in a structure definition are called its ____.",
+      "answer": "members",
+      "id": "prog-card-85"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The bitwise inclusive ____ operator sets a bit to 1 if at least one corresponding bit is 1.",
+      "answer": "OR (|)",
+      "id": "prog-card-86"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The ____ operator reclaims memory dynamically allocated in C++ with new.",
+      "answer": "delete",
+      "id": "prog-card-87"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The ____ operator dynamically allocates memory and returns a pointer to the allocated type.",
+      "answer": "new",
+      "id": "prog-card-88"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "Function ____ closes a file.",
+      "answer": "fclose",
+      "id": "prog-card-89"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The function ____ reads data from a file like scanf from stdin.",
+      "answer": "fscanf",
+      "id": "prog-card-90"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "Function ____ reads a line from a file.",
+      "answer": "fgets",
+      "id": "prog-card-91"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "Function ____ writes a line to a file.",
+      "answer": "fputs",
+      "id": "prog-card-92"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The ____ function returns the file position pointer.",
+      "answer": "ftell",
+      "id": "prog-card-93"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The ____ function sets the file position pointer.",
+      "answer": "fseek",
+      "id": "prog-card-94"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The ____ macro tests for the end-of-file indicator.",
+      "answer": "feof",
+      "id": "prog-card-95"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The ____ macro tests for a file-read error.",
+      "answer": "ferror",
+      "id": "prog-card-96"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "Function ____ returns the number of characters read by the last input operation.",
+      "answer": "gcount",
+      "id": "prog-card-97"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The ____ function writes a block of data to a file.",
+      "answer": "fwrite",
+      "id": "prog-card-98"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "A self-____ structure is used to form dynamic data structures.",
+      "answer": "referential",
+      "id": "prog-card-99"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "Function ____ dynamically allocates memory in C.",
+      "answer": "malloc",
+      "id": "prog-card-100"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "A(n) ____ is a linked list where nodes are inserted/deleted only at the start.",
+      "answer": "stack",
+      "id": "prog-card-101"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "A ____ is a linked list where nodes are inserted at the start and deleted from the end.",
+      "answer": "queue",
+      "id": "prog-card-102"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "A ____ is a nonlinear two-dimensional structure whose nodes have two or more links.",
+      "answer": "tree",
+      "id": "prog-card-103"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The first node of a tree is the ____ node.",
+      "answer": "root",
+      "id": "prog-card-104"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The ____ link of a tree node typically points to a subtree with smaller keys.",
+      "answer": "left",
+      "id": "prog-card-105"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The ____ link of a tree node typically points to a subtree with larger keys.",
+      "answer": "right",
+      "id": "prog-card-106"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The process of visiting all nodes of a binary tree is called ____.",
+      "answer": "traversing",
+      "id": "prog-card-107"
+    },
+    {
+      "topic": "C Basics (Deitel) Ch.7-12",
+      "prompt": "The three types of tree traversals are ____, ____ and ____.",
+      "answer": "inorder, preorder, postorder",
+      "id": "prog-card-108"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.1",
+      "prompt": "The Systems Development Life Cycle describes a process for planning, creating, testing, and deploying an ____ system.",
+      "answer": "information",
+      "id": "prog-card-109"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.1",
+      "prompt": "The IPO approach stands for Inputs, ____, and Outputs.",
+      "answer": "Processing",
+      "id": "prog-card-110"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.1",
+      "prompt": "____ is an informal high-level description of the operating principle of a program or algorithm.",
+      "answer": "Pseudocode",
+      "id": "prog-card-111"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.1",
+      "prompt": "A ____ is a diagram that represents an algorithm, workflow, or process using boxes and arrows.",
+      "answer": "flowchart",
+      "id": "prog-card-112"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.1",
+      "prompt": "Software ____ involves executing a software component to evaluate one or more properties of interest.",
+      "answer": "testing",
+      "id": "prog-card-113"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.1",
+      "prompt": "An ____ (IDE) is a software application providing comprehensive facilities for software development.",
+      "answer": "Integrated Development Environment",
+      "id": "prog-card-114"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.1",
+      "prompt": "____ control, also known as revision or source control, manages changes to documents and programs.",
+      "answer": "Version",
+      "id": "prog-card-115"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.1",
+      "prompt": "In flowcharting, the ____ symbol (rounded rectangle) indicates the start and end points.",
+      "answer": "Terminal",
+      "id": "prog-card-116"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.1",
+      "prompt": "In flowcharting, the ____ symbol (parallelogram) designates input or output operations.",
+      "answer": "Input/Output",
+      "id": "prog-card-117"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.1",
+      "prompt": "In flowcharting, the ____ symbol (diamond) represents the true/false statement tested in a decision.",
+      "answer": "Decision",
+      "id": "prog-card-118"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "A ____ is a data item whose value cannot change during the program's execution.",
+      "answer": "constant",
+      "id": "prog-card-119"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "A ____ is a data item whose value can change during the program's execution.",
+      "answer": "variable",
+      "id": "prog-card-120"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "____ Names are given to constants, variables, type definitions, and functions to make code meaningful.",
+      "answer": "Identifier",
+      "id": "prog-card-121"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "The ____ data type represents whole numbers (no fractional parts).",
+      "answer": "integer",
+      "id": "prog-card-122"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "The ____ data type represents number values with fractional parts.",
+      "answer": "floating-point",
+      "id": "prog-card-123"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "The ____ data type is traditionally a sequence of characters.",
+      "answer": "string",
+      "id": "prog-card-124"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "The ____ data type has one of two possible values (usually true and false).",
+      "answer": "Boolean",
+      "id": "prog-card-125"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "The order of operations (operator ____) is the collection of rules for which procedures to perform first.",
+      "answer": "precedence",
+      "id": "prog-card-126"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "An ____ statement sets or re-sets the value stored in a variable.",
+      "answer": "assignment",
+      "id": "prog-card-127"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "____ overflow occurs when an arithmetic operation creates a value outside the representable range.",
+      "answer": "Integer",
+      "id": "prog-card-128"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "Changing a data type of a value is referred to as type ____.",
+      "answer": "conversion",
+      "id": "prog-card-129"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "____ conversion is when the change is implied automatically by the language.",
+      "answer": "Implicit",
+      "id": "prog-card-130"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "____ conversion is when the change is explicitly done with an operator or function.",
+      "answer": "Explicit",
+      "id": "prog-card-131"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "Going from a smaller domain to a larger domain in data types is called ____.",
+      "answer": "promotion",
+      "id": "prog-card-132"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.2",
+      "prompt": "Going from a larger domain to a smaller domain in data types is called ____.",
+      "answer": "demotion",
+      "id": "prog-card-133"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "____ programming is a design technique that emphasizes separating functionality into independent, interchangeable modules.",
+      "answer": "Modular",
+      "id": "prog-card-134"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "Functions allow us to divide large complicated programs into smaller manageable ____.",
+      "answer": "pieces",
+      "id": "prog-card-135"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "A ____ chart (structure chart) shows the relationship between various modules.",
+      "answer": "hierarchy",
+      "id": "prog-card-136"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "A ____ is a special kind of variable used in a function to refer to a piece of input data.",
+      "answer": "parameter",
+      "id": "prog-card-137"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "The values of the arguments with which the function is called are called ____.",
+      "answer": "arguments",
+      "id": "prog-card-138"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "In call by ____, a parameter acts as a new local variable initialized to the value of the argument (a copy).",
+      "answer": "value",
+      "id": "prog-card-139"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "A ____ statement causes execution to leave the current function and resume after where it was called.",
+      "answer": "return",
+      "id": "prog-card-140"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "The ____ data type is used for a function that returns but provides no result value.",
+      "answer": "void",
+      "id": "prog-card-141"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "____ is the area of the program where an item with an identifier name is recognized.",
+      "answer": "Scope",
+      "id": "prog-card-142"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "____ scope occurs when a variable is defined outside of a function.",
+      "answer": "Global",
+      "id": "prog-card-143"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "____ scope occurs when a variable is defined inside of a function.",
+      "answer": "Local",
+      "id": "prog-card-144"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "Many common or standard functions are organized into a group called a standard ____.",
+      "answer": "library",
+      "id": "prog-card-145"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "A ____ is a user-defined specific-task function designed to process an array.",
+      "answer": "array function",
+      "id": "prog-card-146"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "In most current programming languages, arrays are passed by ____.",
+      "answer": "reference",
+      "id": "prog-card-147"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.3",
+      "prompt": "A ____ array is a random-access, variable-size list that allows elements to be added or removed.",
+      "answer": "dynamic",
+      "id": "prog-card-148"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "Structured programming avoids the ____ category of control structures.",
+      "answer": "branching",
+      "id": "prog-card-149"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The ____ control structure executes items in the order listed.",
+      "answer": "sequence",
+      "id": "prog-card-150"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The ____ control structure allows the program to choose between two or more options.",
+      "answer": "selection",
+      "id": "prog-card-151"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The ____ control structure allows some lines of code to be executed many times.",
+      "answer": "iteration",
+      "id": "prog-card-152"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The ____ control structure is a two-way selection.",
+      "answer": "if then else",
+      "id": "prog-card-153"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The ____ control structure is a multi-way selection.",
+      "answer": "case",
+      "id": "prog-card-154"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "In many programming languages, the symbol = typically means ____.",
+      "answer": "assignment",
+      "id": "prog-card-155"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "To represent the relational operator of equality, we often use ____ equal symbols.",
+      "answer": "two",
+      "id": "prog-card-156"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The logical operator ____ returns true only if both operands are true.",
+      "answer": "AND",
+      "id": "prog-card-157"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The logical operator ____ returns true if at least one operand is true.",
+      "answer": "OR",
+      "id": "prog-card-158"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "A ____ loop is a test-before-iteration control structure.",
+      "answer": "while",
+      "id": "prog-card-159"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "A ____ loop is a test-after-iteration control structure that executes the action at least once.",
+      "answer": "do while",
+      "id": "prog-card-160"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The ____ loop is typically used when the number of iterations is known before entering the loop.",
+      "answer": "for",
+      "id": "prog-card-161"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "A(n) ____ occurs when a loop condition will never become false.",
+      "answer": "infinite loop",
+      "id": "prog-card-162"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "A ____ is a variable used to store information that controls the program.",
+      "answer": "flag",
+      "id": "prog-card-163"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The ____ statement terminates the existing structure (like a loop or switch).",
+      "answer": "break",
+      "id": "prog-card-164"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The ____ statement causes a loop to stop its current iteration and begin the next.",
+      "answer": "continue",
+      "id": "prog-card-165"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The ____ operator adds one to a variable.",
+      "answer": "increment",
+      "id": "prog-card-166"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "The ____ operator subtracts one from a variable.",
+      "answer": "decrement",
+      "id": "prog-card-167"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "Integer ____ occurs when an operation creates a value outside the representable range.",
+      "answer": "overflow",
+      "id": "prog-card-168"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "An ____ is a data structure of elements each identified by at least one index or key.",
+      "answer": "array",
+      "id": "prog-card-169"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "In Python, the built-in array data structure is a ____.",
+      "answer": "list",
+      "id": "prog-card-170"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "A single-dimension array is also known as a ____.",
+      "answer": "list",
+      "id": "prog-card-171"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "A two-dimension array is commonly known as a ____.",
+      "answer": "table",
+      "id": "prog-card-172"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "Most current programming languages use ____ as the array index operator.",
+      "answer": "square brackets []",
+      "id": "prog-card-173"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "Array members are referenced starting at ____.",
+      "answer": "zero",
+      "id": "prog-card-174"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "To display all array members, visit each element using a ____ loop and index notation.",
+      "answer": "for",
+      "id": "prog-card-175"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "Arrays are passed by ____ in most current programming languages.",
+      "answer": "reference",
+      "id": "prog-card-176"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "____ search (sequential search) finds a target value within a list.",
+      "answer": "Linear",
+      "id": "prog-card-177"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "A ____ algorithm puts elements of a list in a certain order.",
+      "answer": "sorting",
+      "id": "prog-card-178"
+    },
+    {
+      "topic": "Programming Fundamentals Ch.4-6",
+      "prompt": "A group of ____ arrays uses multiple arrays to represent a singular array of records.",
+      "answer": "parallel",
+      "id": "prog-card-179"
+    },
+    {
+      "topic": "OOP - Basics",
+      "prompt": "What is the blueprint or template for creating objects called?",
+      "answer": "Class",
+      "id": "prog-card-180"
+    },
+    {
+      "topic": "OOP - Basics",
+      "prompt": "What is a specific instance of a class called?",
+      "answer": "Object",
+      "id": "prog-card-181"
+    },
+    {
+      "topic": "OOP - Basics",
+      "prompt": "What term describes the data held within an object (data members)?",
+      "answer": "Attributes (or Data Members)",
+      "id": "prog-card-182"
+    },
+    {
+      "topic": "OOP - Basics",
+      "prompt": "What term describes the behaviors or functions of an object?",
+      "answer": "Methods (or Member Functions)",
+      "id": "prog-card-183"
+    },
+    {
+      "topic": "OOP - Basics",
+      "prompt": "What principle bundles data and methods together within a class?",
+      "answer": "Encapsulation",
+      "id": "prog-card-184"
+    },
+    {
+      "topic": "OOP - Basics",
+      "prompt": "What principle hides the internal state of an object from the outside world?",
+      "answer": "Information Hiding",
+      "id": "prog-card-185"
+    },
+    {
+      "topic": "OOP - Class Structure & Access",
+      "prompt": "In C++, what keyword is used to define a class?",
+      "answer": "class",
+      "id": "prog-card-186"
+    },
+    {
+      "topic": "OOP - Class Structure & Access",
+      "prompt": "What is the default access specifier for members of a C++ class?",
+      "answer": "private",
+      "id": "prog-card-187"
+    },
+    {
+      "topic": "OOP - Class Structure & Access",
+      "prompt": "What is the default access specifier for members of a C++ struct?",
+      "answer": "public",
+      "id": "prog-card-188"
+    },
+    {
+      "topic": "OOP - Class Structure & Access",
+      "prompt": "Which access specifier allows members to be accessed from anywhere?",
+      "answer": "public",
+      "id": "prog-card-189"
+    },
+    {
+      "topic": "OOP - Class Structure & Access",
+      "prompt": "Which access specifier restricts access to within the class itself?",
+      "answer": "private",
+      "id": "prog-card-190"
+    },
+    {
+      "topic": "OOP - Class Structure & Access",
+      "prompt": "Which access specifier allows access within the class and by derived classes?",
+      "answer": "protected",
+      "id": "prog-card-191"
+    },
+    {
+      "topic": "OOP - Class Structure & Access",
+      "prompt": "What operator is used to access a member via an object?",
+      "answer": ". (dot)",
+      "id": "prog-card-192"
+    },
+    {
+      "topic": "OOP - Class Structure & Access",
+      "prompt": "What operator is used to access a member via a pointer to an object?",
+      "answer": "-> (arrow)",
+      "id": "prog-card-193"
+    },
+    {
+      "topic": "OOP - Class Structure & Access",
+      "prompt": "What pointer refers to the object currently invoking a member function?",
+      "answer": "this",
+      "id": "prog-card-194"
+    },
+    {
+      "topic": "OOP - Class Structure & Access",
+      "prompt": "What keyword indicates a member function will not modify the object?",
+      "answer": "const",
+      "id": "prog-card-195"
+    },
+    {
+      "topic": "OOP - Constructors & Destructors",
+      "prompt": "What special function is called automatically when an object is created?",
+      "answer": "Constructor",
+      "id": "prog-card-196"
+    },
+    {
+      "topic": "OOP - Constructors & Destructors",
+      "prompt": "What special function is called automatically when an object is destroyed?",
+      "answer": "Destructor",
+      "id": "prog-card-197"
+    },
+    {
+      "topic": "OOP - Constructors & Destructors",
+      "prompt": "Does a constructor have a return type?",
+      "answer": "No",
+      "id": "prog-card-198"
+    },
+    {
+      "topic": "OOP - Constructors & Destructors",
+      "prompt": "What symbol prefixes the name of a destructor?",
+      "answer": "~ (tilde)",
+      "id": "prog-card-199"
+    },
+    {
+      "topic": "OOP - Constructors & Destructors",
+      "prompt": "What type of constructor is called when no arguments are provided?",
+      "answer": "Default Constructor",
+      "id": "prog-card-200"
+    },
+    {
+      "topic": "OOP - Constructors & Destructors",
+      "prompt": "What type of constructor creates an object as a copy of another object?",
+      "answer": "Copy Constructor",
+      "id": "prog-card-201"
+    },
+    {
+      "topic": "OOP - Constructors & Destructors",
+      "prompt": "If a class has a pointer member, what type of copy avoids shallow-copy issues?",
+      "answer": "Deep Copy",
+      "id": "prog-card-202"
+    },
+    {
+      "topic": "OOP - Constructors & Destructors",
+      "prompt": "Can a destructor take arguments?",
+      "answer": "No",
+      "id": "prog-card-203"
+    },
+    {
+      "topic": "OOP - Constructors & Destructors",
+      "prompt": "What happens if you do not define a constructor for a class?",
+      "answer": "The compiler generates a default one.",
+      "id": "prog-card-204"
+    },
+    {
+      "topic": "OOP - Constructors & Destructors",
+      "prompt": "In what order are destructors called for derived and base classes?",
+      "answer": "Derived first, then Base.",
+      "id": "prog-card-205"
+    },
+    {
+      "topic": "OOP - Inheritance",
+      "prompt": "What relationship does inheritance represent (e.g., Car is a Vehicle)?",
+      "answer": "Is-A",
+      "id": "prog-card-206"
+    },
+    {
+      "topic": "OOP - Inheritance",
+      "prompt": "What relationship does composition represent (e.g., Car has an Engine)?",
+      "answer": "Has-A",
+      "id": "prog-card-207"
+    },
+    {
+      "topic": "OOP - Inheritance",
+      "prompt": "What is the original class in an inheritance hierarchy called?",
+      "answer": "Base Class (or Parent Class)",
+      "id": "prog-card-208"
+    },
+    {
+      "topic": "OOP - Inheritance",
+      "prompt": "What is the new class derived from a base class called?",
+      "answer": "Derived Class (or Child Class)",
+      "id": "prog-card-209"
+    },
+    {
+      "topic": "OOP - Inheritance",
+      "prompt": "What symbol is used to specify inheritance in C++?",
+      "answer": ": (colon)",
+      "id": "prog-card-210"
+    },
+    {
+      "topic": "OOP - Inheritance",
+      "prompt": "Does public inheritance keep public base members public in the derived class?",
+      "answer": "Yes",
+      "id": "prog-card-211"
+    },
+    {
+      "topic": "OOP - Inheritance",
+      "prompt": "Does private inheritance make public base members private in the derived class?",
+      "answer": "Yes",
+      "id": "prog-card-212"
+    },
+    {
+      "topic": "OOP - Inheritance",
+      "prompt": "Can a derived class directly access private members of its base class?",
+      "answer": "No",
+      "id": "prog-card-213"
+    },
+    {
+      "topic": "OOP - Inheritance",
+      "prompt": "What keyword makes a base member accessible by derived classes but not the public?",
+      "answer": "protected",
+      "id": "prog-card-214"
+    },
+    {
+      "topic": "OOP - Inheritance",
+      "prompt": "Does C++ support multiple inheritance?",
+      "answer": "Yes",
+      "id": "prog-card-215"
+    },
+    {
+      "topic": "OOP - Polymorphism & Virtual Functions",
+      "prompt": "What does polymorphism allow a program to do regarding interfaces?",
+      "answer": "Provide a single interface to entities of different types.",
+      "id": "prog-card-216"
+    },
+    {
+      "topic": "OOP - Polymorphism & Virtual Functions",
+      "prompt": "What keyword enables dynamic binding in C++?",
+      "answer": "virtual",
+      "id": "prog-card-217"
+    },
+    {
+      "topic": "OOP - Polymorphism & Virtual Functions",
+      "prompt": "What type of binding occurs at compile time?",
+      "answer": "Static (or Early) binding",
+      "id": "prog-card-218"
+    },
+    {
+      "topic": "OOP - Polymorphism & Virtual Functions",
+      "prompt": "What type of binding occurs at runtime?",
+      "answer": "Dynamic (or Late) binding",
+      "id": "prog-card-219"
+    },
+    {
+      "topic": "OOP - Polymorphism & Virtual Functions",
+      "prompt": "What is a function declared with = 0 called?",
+      "answer": "Pure Virtual Function",
+      "id": "prog-card-220"
+    },
+    {
+      "topic": "OOP - Polymorphism & Virtual Functions",
+      "prompt": "What is a class containing at least one pure virtual function called?",
+      "answer": "Abstract Class",
+      "id": "prog-card-221"
+    },
+    {
+      "topic": "OOP - Polymorphism & Virtual Functions",
+      "prompt": "Can you instantiate an object of an abstract class?",
+      "answer": "No",
+      "id": "prog-card-222"
+    },
+    {
+      "topic": "OOP - Polymorphism & Virtual Functions",
+      "prompt": "What table is used to manage virtual function calls at runtime?",
+      "answer": "vtable (Virtual Function Table)",
+      "id": "prog-card-223"
+    },
+    {
+      "topic": "OOP - Polymorphism & Virtual Functions",
+      "prompt": "Should base class destructors be declared virtual?",
+      "answer": "Yes",
+      "id": "prog-card-224"
+    },
+    {
+      "topic": "OOP - Polymorphism & Virtual Functions",
+      "prompt": "Can a base class pointer point to a derived class object?",
+      "answer": "Yes",
+      "id": "prog-card-225"
+    },
+    {
+      "topic": "OOP - Advanced Class Features",
+      "prompt": "What keyword defines a member shared by all objects of a class?",
+      "answer": "static",
+      "id": "prog-card-226"
+    },
+    {
+      "topic": "OOP - Advanced Class Features",
+      "prompt": "What keyword allows a non-member function to access private class members?",
+      "answer": "friend",
+      "id": "prog-card-227"
+    },
+    {
+      "topic": "OOP - Advanced Class Features",
+      "prompt": "What operator is used for scope resolution in C++?",
+      "answer": "::",
+      "id": "prog-card-228"
+    },
+    {
+      "topic": "OOP - Advanced Class Features",
+      "prompt": "What is it called when a derived class function has the same name as a base class function?",
+      "answer": "Overriding",
+      "id": "prog-card-229"
+    },
+    {
+      "topic": "OOP - Advanced Class Features",
+      "prompt": "What is it called when operators like + or << are given new meanings for classes?",
+      "answer": "Operator Overloading",
+      "id": "prog-card-230"
+    },
+    {
+      "topic": "OOP - Advanced Class Features",
+      "prompt": "Can the dot operator (.) be overloaded?",
+      "answer": "No",
+      "id": "prog-card-231"
+    },
+    {
+      "topic": "OOP - Advanced Class Features",
+      "prompt": "Can the scope resolution operator (::) be overloaded?",
+      "answer": "No",
+      "id": "prog-card-232"
+    },
+    {
+      "topic": "OOP - Advanced Class Features",
+      "prompt": "What mechanism allows writing generic code that works with any data type?",
+      "answer": "Templates (or Generic Programming)",
+      "id": "prog-card-233"
+    },
+    {
+      "topic": "OOP - Advanced Class Features",
+      "prompt": "What keyword introduces a function template?",
+      "answer": "template",
+      "id": "prog-card-234"
+    },
+    {
+      "topic": "OOP - Advanced Class Features",
+      "prompt": "What is the common placeholder name for a template type parameter?",
+      "answer": "T",
+      "id": "prog-card-235"
+    },
+    {
+      "topic": "OOP - Encapsulation & Design",
+      "prompt": "What type of function is used to retrieve private data?",
+      "answer": "Getter (or Accessor)",
+      "id": "prog-card-236"
+    },
+    {
+      "topic": "OOP - Encapsulation & Design",
+      "prompt": "What type of function is used to modify private data?",
+      "answer": "Setter (or Mutator)",
+      "id": "prog-card-237"
+    },
+    {
+      "topic": "OOP - Encapsulation & Design",
+      "prompt": "What is another name for a getter function?",
+      "answer": "Accessor",
+      "id": "prog-card-238"
+    },
+    {
+      "topic": "OOP - Encapsulation & Design",
+      "prompt": "What is another name for a setter function?",
+      "answer": "Mutator",
+      "id": "prog-card-239"
+    },
+    {
+      "topic": "OOP - Encapsulation & Design",
+      "prompt": "Why is direct public access to data members considered bad practice?",
+      "answer": "It violates encapsulation.",
+      "id": "prog-card-240"
+    },
+    {
+      "topic": "OOP - Encapsulation & Design",
+      "prompt": "What principle suggests granting only the necessary access privileges?",
+      "answer": "Principle of Least Privilege",
+      "id": "prog-card-241"
+    },
+    {
+      "topic": "OOP - Encapsulation & Design",
+      "prompt": "What allows a class to be built from existing classes (reuse)?",
+      "answer": "Inheritance",
+      "id": "prog-card-242"
+    },
+    {
+      "topic": "OOP - Encapsulation & Design",
+      "prompt": "What allows a class to contain objects of other classes?",
+      "answer": "Composition",
+      "id": "prog-card-243"
+    },
+    {
+      "topic": "OOP - Encapsulation & Design",
+      "prompt": "What ensures that an object's data remains valid?",
+      "answer": "Encapsulation (or setters/validation)",
+      "id": "prog-card-244"
+    },
+    {
+      "topic": "OOP - Encapsulation & Design",
+      "prompt": "What reduces the impact of changes to internal implementation?",
+      "answer": "Encapsulation",
+      "id": "prog-card-245"
+    },
+    {
+      "topic": "OOP - Memory & Pointers",
+      "prompt": "What operator is used to allocate dynamic memory in C++?",
+      "answer": "new",
+      "id": "prog-card-246"
+    },
+    {
+      "topic": "OOP - Memory & Pointers",
+      "prompt": "What operator is used to deallocate dynamic memory in C++?",
+      "answer": "delete",
+      "id": "prog-card-247"
+    },
+    {
+      "topic": "OOP - Memory & Pointers",
+      "prompt": "What happens if you delete a null pointer?",
+      "answer": "Nothing - it is safe.",
+      "id": "prog-card-248"
+    },
+    {
+      "topic": "OOP - Memory & Pointers",
+      "prompt": "What is it called when memory is allocated but never freed?",
+      "answer": "Memory Leak",
+      "id": "prog-card-249"
+    },
+    {
+      "topic": "OOP - Memory & Pointers",
+      "prompt": "What pointer value indicates the pointer points to nothing?",
+      "answer": "NULL (or nullptr)",
+      "id": "prog-card-250"
+    },
+    {
+      "topic": "OOP - Memory & Pointers",
+      "prompt": "What is the size of a void* pointer compared to an int* pointer on a 32-bit system?",
+      "answer": "They are the same size.",
+      "id": "prog-card-251"
+    },
+    {
+      "topic": "OOP - Memory & Pointers",
+      "prompt": "Can you perform arithmetic on a void* pointer?",
+      "answer": "No",
+      "id": "prog-card-252"
+    },
+    {
+      "topic": "OOP - Memory & Pointers",
+      "prompt": "What keyword prevents a pointer from changing the value it points to?",
+      "answer": "const (e.g., const int*)",
+      "id": "prog-card-253"
+    },
+    {
+      "topic": "OOP - Memory & Pointers",
+      "prompt": "What keyword prevents a pointer from changing the address it holds?",
+      "answer": "const (e.g., int* const)",
+      "id": "prog-card-254"
+    },
+    {
+      "topic": "OOP - Memory & Pointers",
+      "prompt": "What is the term for a pointer that points to freed memory?",
+      "answer": "Dangling Pointer",
+      "id": "prog-card-255"
+    },
+    {
+      "topic": "OOP - True/False",
+      "prompt": "True or False: Objects exist at compile time.",
+      "answer": "False - objects exist at runtime.",
+      "id": "prog-card-256"
+    },
+    {
+      "topic": "OOP - True/False",
+      "prompt": "True or False: Classes exist at runtime.",
+      "answer": "False - classes are a compile-time concept.",
+      "id": "prog-card-257"
+    },
+    {
+      "topic": "OOP - True/False",
+      "prompt": "True or False: Encapsulation hides implementation details.",
+      "answer": "True.",
+      "id": "prog-card-258"
+    },
+    {
+      "topic": "OOP - True/False",
+      "prompt": "True or False: Inheritance creates a Has-A relationship.",
+      "answer": "False - inheritance is Is-A.",
+      "id": "prog-card-259"
+    },
+    {
+      "topic": "OOP - True/False",
+      "prompt": "True or False: Polymorphism allows a single interface to represent different types.",
+      "answer": "True.",
+      "id": "prog-card-260"
+    },
+    {
+      "topic": "OOP - True/False",
+      "prompt": "True or False: Constructors can be virtual functions.",
+      "answer": "False - constructors cannot be virtual.",
+      "id": "prog-card-261"
+    },
+    {
+      "topic": "OOP - True/False",
+      "prompt": "True or False: Destructors should be virtual in a base class intended for inheritance.",
+      "answer": "True.",
+      "id": "prog-card-262"
+    },
+    {
+      "topic": "OOP - True/False",
+      "prompt": "True or False: Private members are not inherited by derived classes.",
+      "answer": "False - they are inherited but not directly accessible.",
+      "id": "prog-card-263"
+    },
+    {
+      "topic": "OOP - True/False",
+      "prompt": "True or False: Static members belong to the class rather than individual objects.",
+      "answer": "True.",
+      "id": "prog-card-264"
+    },
+    {
+      "topic": "OOP - True/False",
+      "prompt": "True or False: Friend functions are considered members of the class.",
+      "answer": "False - they are not members.",
+      "id": "prog-card-265"
+    },
+    {
+      "topic": "OOP - Scenario & Application",
+      "prompt": "Which relationship best models a Student and a Person?",
+      "answer": "Inheritance (Is-A)",
+      "id": "prog-card-266"
+    },
+    {
+      "topic": "OOP - Scenario & Application",
+      "prompt": "Which relationship best models a Car and an Engine?",
+      "answer": "Composition (Has-A)",
+      "id": "prog-card-267"
+    },
+    {
+      "topic": "OOP - Scenario & Application",
+      "prompt": "Which feature ensures data integrity when setting a value?",
+      "answer": "Encapsulation (or setters with validation)",
+      "id": "prog-card-268"
+    },
+    {
+      "topic": "OOP - Scenario & Application",
+      "prompt": "Which feature allows treating a Dog object as an Animal object?",
+      "answer": "Polymorphism",
+      "id": "prog-card-269"
+    },
+    {
+      "topic": "OOP - Scenario & Application",
+      "prompt": "Which access specifier prevents direct external modification of data?",
+      "answer": "private",
+      "id": "prog-card-270"
+    },
+    {
+      "topic": "OOP - Scenario & Application",
+      "prompt": "Which function initializes an object's state?",
+      "answer": "Constructor",
+      "id": "prog-card-271"
+    },
+    {
+      "topic": "OOP - Scenario & Application",
+      "prompt": "Which function releases an object's resources?",
+      "answer": "Destructor",
+      "id": "prog-card-272"
+    },
+    {
+      "topic": "OOP - Scenario & Application",
+      "prompt": "Which keyword defines a function that belongs to the class itself?",
+      "answer": "static",
+      "id": "prog-card-273"
+    },
+    {
+      "topic": "OOP - Scenario & Application",
+      "prompt": "Which concept allows writing a Sort function that works for Integers and Strings?",
+      "answer": "Templates (or Polymorphism)",
+      "id": "prog-card-274"
+    },
+    {
+      "topic": "OOP - Scenario & Application",
+      "prompt": "Which concept reduces code duplication by sharing common behavior?",
+      "answer": "Inheritance",
+      "id": "prog-card-275"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "Object-Oriented Programming is based on the concept of \"_______________\", which may contain data and code.",
+      "answer": "objects",
+      "id": "prog-card-276"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "In OOP, data fields are often known as _______________.",
+      "answer": "attributes",
+      "id": "prog-card-277"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "In OOP, procedures are often known as _______________.",
+      "answer": "methods",
+      "id": "prog-card-278"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "A class is an extensible program-code-template for creating _______________.",
+      "answer": "objects",
+      "id": "prog-card-279"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "An object is a specific _______________ of a class.",
+      "answer": "instance",
+      "id": "prog-card-280"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "In procedural programming, functions operate on separate _______________ structures.",
+      "answer": "data",
+      "id": "prog-card-281"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "In OOP, an object operates on its \"_______________\" data structure.",
+      "answer": "own",
+      "id": "prog-card-282"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "Methods represent something the object can _______________.",
+      "answer": "do",
+      "id": "prog-card-283"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "Attributes represent something the object is or _______________.",
+      "answer": "has",
+      "id": "prog-card-284"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "Methods are typically defined using _______________.",
+      "answer": "verbs",
+      "id": "prog-card-285"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "Attributes are typically defined using nouns or _______________.",
+      "answer": "adjectives",
+      "id": "prog-card-286"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "A class defines the initial values for state and implementations of _______________.",
+      "answer": "behavior",
+      "id": "prog-card-287"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "In Java/C++, objects are instances of _______________.",
+      "answer": "classes",
+      "id": "prog-card-288"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "The keyword this, self, or Me refers to the object currently running the _______________.",
+      "answer": "code",
+      "id": "prog-card-289"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "Procedural programming breaks tasks into variables, data structures, and _______________.",
+      "answer": "subroutines",
+      "id": "prog-card-290"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "OOP bundles data and _______________ together.",
+      "answer": "methods",
+      "id": "prog-card-291"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "A door object might have a method called _______________().",
+      "answer": "open",
+      "id": "prog-card-292"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "A door object might have an attribute called _______________.",
+      "answer": "color (or Height/Width)",
+      "id": "prog-card-293"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "Larger programs benefit from better code and data _______________ provided by OOP.",
+      "answer": "isolation",
+      "id": "prog-card-294"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "In OOP, we design objects that have methods that can act on _______________.",
+      "answer": "themselves",
+      "id": "prog-card-295"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "A class is often designed to represent _______________ objects.",
+      "answer": "real-world",
+      "id": "prog-card-296"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "The most important distinction in OOP is that objects operate on their _______________ data.",
+      "answer": "own",
+      "id": "prog-card-297"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "In procedural programming, we might design functions to _______________ a door.",
+      "answer": "open",
+      "id": "prog-card-298"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "In OOP, we design doors that have methods to act on _______________.",
+      "answer": "themselves",
+      "id": "prog-card-299"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "An object's procedures can access and often modify the _______________ fields of the object.",
+      "answer": "data",
+      "id": "prog-card-300"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "Objects have a notion of \"this\" or \"_______________\".",
+      "answer": "self",
+      "id": "prog-card-301"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "There is significant diversity of OOP languages, but the most popular ones are _______________-based.",
+      "answer": "class",
+      "id": "prog-card-302"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "A class typically determines the object's _______________.",
+      "answer": "type",
+      "id": "prog-card-303"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "Small programs are often easier to develop using a simple _______________ approach.",
+      "answer": "procedural",
+      "id": "prog-card-304"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "OOP allows for better code and data _______________.",
+      "answer": "isolation",
+      "id": "prog-card-305"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "A class contains all of the methods a door can _______________.",
+      "answer": "perform",
+      "id": "prog-card-306"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "A class contains all of the attributes a door might _______________.",
+      "answer": "have",
+      "id": "prog-card-307"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "We create instances of the class to represent specific _______________.",
+      "answer": "doors",
+      "id": "prog-card-308"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "Examples of specific door objects include a front door or _______________ door.",
+      "answer": "back (or room)",
+      "id": "prog-card-309"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "In OOP, data inside the object should only be accessed through a public _______________.",
+      "answer": "interface",
+      "id": "prog-card-310"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "The object's methods form the public _______________.",
+      "answer": "interface",
+      "id": "prog-card-311"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "It is bad practice to retrieve information from inside the object and write separate code _______________ of the object.",
+      "answer": "outside",
+      "id": "prog-card-312"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "When we use a method, we only need to know what result the method will _______________.",
+      "answer": "produce",
+      "id": "prog-card-313"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "We don't need to know details about the object's _______________ to use it.",
+      "answer": "internals",
+      "id": "prog-card-314"
+    },
+    {
+      "topic": "OOP Workbook - Objects & Classes",
+      "prompt": "We could switch to using another object which is completely different on the _______________.",
+      "answer": "inside",
+      "id": "prog-card-315"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "_______________ is one of the fundamentals of OOP.",
+      "answer": "Encapsulation",
+      "id": "prog-card-316"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Encapsulation refers to the bundling of data with the methods that operate on that _______________.",
+      "answer": "data",
+      "id": "prog-card-317"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Encapsulation is used to hide the values or state of a structured data object inside a _______________.",
+      "answer": "class",
+      "id": "prog-card-318"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Encapsulation prevents unauthorized parties' _______________ access to data.",
+      "answer": "direct",
+      "id": "prog-card-319"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Publicly accessible methods are generally provided in the class called getters and _______________.",
+      "answer": "setters",
+      "id": "prog-card-320"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Client classes call these methods to retrieve and modify the values within the _______________.",
+      "answer": "object",
+      "id": "prog-card-321"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "The idea that data inside the object should only be accessed through a public interface is _______________.",
+      "answer": "encapsulation",
+      "id": "prog-card-322"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Functionality defined in one place and not in multiple places is a benefit of _______________.",
+      "answer": "encapsulation",
+      "id": "prog-card-323"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Data inside our object is not modified unexpectedly by external code in a completely different part of our _______________.",
+      "answer": "program",
+      "id": "prog-card-324"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "When we use a method, we don't need to know details about the object's _______________.",
+      "answer": "internals",
+      "id": "prog-card-325"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "We could switch to using another object which is completely different on the inside, and not have to change any _______________.",
+      "answer": "code",
+      "id": "prog-card-326"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Both objects must have the same _______________.",
+      "answer": "interface",
+      "id": "prog-card-327"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "The object \"knows how\" to do things with its own _______________.",
+      "answer": "data",
+      "id": "prog-card-328"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "It's a bad idea for us to access its internals and do things with the data _______________.",
+      "answer": "ourselves",
+      "id": "prog-card-329"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "If an object doesn't have an interface method which does what we want, we should add a new _______________.",
+      "answer": "method",
+      "id": "prog-card-330"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "In Java or C++, we can define access permissions on object _______________.",
+      "answer": "attributes (or members)",
+      "id": "prog-card-331"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "It is illegal for attributes to be accessed from outside the object's _______________ in strict languages.",
+      "answer": "class",
+      "id": "prog-card-332"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "In Java, it is considered good practice to write setters and _______________ for all attributes.",
+      "answer": "getters",
+      "id": "prog-card-333"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "A getter simply retrieves the _______________.",
+      "answer": "attribute (or value)",
+      "id": "prog-card-334"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "A setter just assigns it the value of the parameter which you pass _______________.",
+      "answer": "to it",
+      "id": "prog-card-335"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "In Python, encapsulation is not enforced by the _______________.",
+      "answer": "language",
+      "id": "prog-card-336"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "In Python, there is a convention to indicate that a property is intended to be _______________.",
+      "answer": "private",
+      "id": "prog-card-337"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "We begin a private property name with an _______________ in Python.",
+      "answer": "underscore",
+      "id": "prog-card-338"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Python supports the use of a property _______________ to replace a simple attribute with a method.",
+      "answer": "decorator",
+      "id": "prog-card-339"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "This allows changing the implementation without changing the object's _______________.",
+      "answer": "interface",
+      "id": "prog-card-340"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Encapsulation restricts direct access to some of an object's _______________.",
+      "answer": "components",
+      "id": "prog-card-341"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Information hiding is the principle of segregation of the design decisions from other parts of the _______________.",
+      "answer": "program (or system)",
+      "id": "prog-card-342"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "A method used to return the value of a private member variable is known as a _______________ method.",
+      "answer": "getter (or accessor)",
+      "id": "prog-card-343"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "A method used to control changes to a private member variable is known as a _______________ method.",
+      "answer": "setter (or mutator)",
+      "id": "prog-card-344"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "An access modifier that restricts visibility to the class in which it is defined is _______________.",
+      "answer": "private",
+      "id": "prog-card-345"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "An access modifier that opens visibility to all other classes is _______________.",
+      "answer": "public",
+      "id": "prog-card-346"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Encapsulation helps prevent data from being modified _______________.",
+      "answer": "unexpectedly",
+      "id": "prog-card-347"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Getters and setters are also known as _______________ and mutators.",
+      "answer": "accessors",
+      "id": "prog-card-348"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Accessors retrieve the value of the _______________ member variable.",
+      "answer": "private",
+      "id": "prog-card-349"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Mutators control changes to the private member _______________.",
+      "answer": "variable",
+      "id": "prog-card-350"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Private visibility restricts access to the _______________ only.",
+      "answer": "class",
+      "id": "prog-card-351"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Public visibility opens access to all other _______________.",
+      "answer": "classes",
+      "id": "prog-card-352"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "Encapsulation allows switching objects without changing _______________.",
+      "answer": "code",
+      "id": "prog-card-353"
+    },
+    {
+      "topic": "OOP Workbook - Encapsulation & Access",
+      "prompt": "The object's internals are hidden from the _______________.",
+      "answer": "outside",
+      "id": "prog-card-354"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "_______________ is the mechanism of basing an object or class upon another object or class.",
+      "answer": "Inheritance",
+      "id": "prog-card-355"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance retains similar _______________.",
+      "answer": "behavior (or implementation)",
+      "id": "prog-card-356"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "In class-based languages, a child object acquires all the properties and behaviors of the _______________ object.",
+      "answer": "parent",
+      "id": "prog-card-357"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance excludes constructors, destructor, overloaded operators and _______________ functions of the base class.",
+      "answer": "friend",
+      "id": "prog-card-358"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance allows programmers to create classes that are built upon _______________ classes.",
+      "answer": "existing",
+      "id": "prog-card-359"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance allows specifying a new implementation while maintaining the same _______________.",
+      "answer": "behaviors (or interface)",
+      "id": "prog-card-360"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance allows programmers to reuse _______________.",
+      "answer": "code",
+      "id": "prog-card-361"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance allows programmers to independently extend original software via public classes and _______________.",
+      "answer": "interfaces",
+      "id": "prog-card-362"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance arranges objects in a hierarchy from the most general to the most _______________.",
+      "answer": "specific",
+      "id": "prog-card-363"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "An object which inherits from another object is considered to be a _______________ of that object.",
+      "answer": "subtype",
+      "id": "prog-card-364"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "An example of inheritance is Instructor and Student inheriting from _______________.",
+      "answer": "Person",
+      "id": "prog-card-365"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "When we can describe the relationship between two objects using the phrase \"is-a\", that relationship is _______________.",
+      "answer": "inheritance",
+      "id": "prog-card-366"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "A class is a subclass or _______________ class of a class from which it inherits.",
+      "answer": "child (or derived)",
+      "id": "prog-card-367"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "The other class is its superclass or _______________ class.",
+      "answer": "parent (or base)",
+      "id": "prog-card-368"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "We can refer to the most generic class at the base of a hierarchy as a _______________ class.",
+      "answer": "base",
+      "id": "prog-card-369"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance helps represent objects which have some differences and some _______________ in the way they work.",
+      "answer": "similarities",
+      "id": "prog-card-370"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "We can put all the functionality that the objects have in common in a _______________ class.",
+      "answer": "base",
+      "id": "prog-card-371"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "We define subclasses with their own custom _______________.",
+      "answer": "functionality",
+      "id": "prog-card-372"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance is a way of reusing existing code _______________.",
+      "answer": "easily",
+      "id": "prog-card-373"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "If we already have a class which does almost what we want, we can create a _______________.",
+      "answer": "subclass",
+      "id": "prog-card-374"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "In a subclass, we can partially override some of its _______________.",
+      "answer": "behavior",
+      "id": "prog-card-375"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "In a subclass, we can perhaps add some new _______________.",
+      "answer": "functionality",
+      "id": "prog-card-376"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "In statically typed languages, inheritance allows working around some restrictions of static _______________.",
+      "answer": "typing",
+      "id": "prog-card-377"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "If an instructor and student are both a kind of person, we can write a function accepting a parameter of type _______________.",
+      "answer": "Person",
+      "id": "prog-card-378"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "This function can work on both instructor and student objects because they both inherit from _______________.",
+      "answer": "Person",
+      "id": "prog-card-379"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "This capability is known as _______________.",
+      "answer": "polymorphism",
+      "id": "prog-card-380"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Polymorphism is the provision of a single interface to entities of different _______________.",
+      "answer": "types",
+      "id": "prog-card-381"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance uses the same implementation or specifies a new implementation to maintain the same _______________.",
+      "answer": "behavior",
+      "id": "prog-card-382"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "A child object acquires properties and behaviors except for _______________.",
+      "answer": "constructors",
+      "id": "prog-card-383"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "A child object acquires properties and behaviors except for destructors and overloaded _______________.",
+      "answer": "operators",
+      "id": "prog-card-384"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "A child object acquires properties and behaviors except for friend functions of the _______________ class.",
+      "answer": "base",
+      "id": "prog-card-385"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance allows specifying a new implementation while realizing an _______________.",
+      "answer": "interface",
+      "id": "prog-card-386"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance extends original software via public classes and _______________.",
+      "answer": "interfaces",
+      "id": "prog-card-387"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance arranges objects from the most general to the most _______________.",
+      "answer": "specific",
+      "id": "prog-card-388"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "An inheriting object is a _______________ of the parent.",
+      "answer": "subtype",
+      "id": "prog-card-389"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "The \"is-a\" relationship indicates _______________.",
+      "answer": "inheritance",
+      "id": "prog-card-390"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "A subclass is also known as a _______________ class.",
+      "answer": "child (or derived)",
+      "id": "prog-card-391"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "A superclass is also known as a _______________ class.",
+      "answer": "parent (or base)",
+      "id": "prog-card-392"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "The most generic class is the _______________ class.",
+      "answer": "base",
+      "id": "prog-card-393"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance puts common functionality in a _______________ class.",
+      "answer": "base",
+      "id": "prog-card-394"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Subclasses have custom _______________.",
+      "answer": "functionality",
+      "id": "prog-card-395"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance reuses existing code _______________.",
+      "answer": "easily",
+      "id": "prog-card-396"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "We can create a _______________ to extend functionality.",
+      "answer": "subclass",
+      "id": "prog-card-397"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "We can override some _______________.",
+      "answer": "behavior",
+      "id": "prog-card-398"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "We can add new _______________.",
+      "answer": "functionality",
+      "id": "prog-card-399"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance helps with static _______________ restrictions.",
+      "answer": "typing",
+      "id": "prog-card-400"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "A function accepting a Parent type can work on _______________ objects.",
+      "answer": "child",
+      "id": "prog-card-401"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "This works because they inherit from the _______________.",
+      "answer": "parent",
+      "id": "prog-card-402"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "This is known as _______________.",
+      "answer": "polymorphism",
+      "id": "prog-card-403"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Polymorphism provides a single interface to different _______________.",
+      "answer": "types",
+      "id": "prog-card-404"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Child objects acquire properties and _______________.",
+      "answer": "behaviors",
+      "id": "prog-card-405"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Child objects do not acquire _______________.",
+      "answer": "constructors",
+      "id": "prog-card-406"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Child objects do not acquire friend functions of the _______________.",
+      "answer": "base",
+      "id": "prog-card-407"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance maintains the same _______________.",
+      "answer": "interface",
+      "id": "prog-card-408"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance extends software via public classes and _______________.",
+      "answer": "interfaces",
+      "id": "prog-card-409"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Hierarchy goes from general to _______________.",
+      "answer": "specific",
+      "id": "prog-card-410"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheriting object is a _______________.",
+      "answer": "subtype",
+      "id": "prog-card-411"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "\"Is-a\" indicates _______________.",
+      "answer": "inheritance",
+      "id": "prog-card-412"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Subclass is a _______________ class.",
+      "answer": "child (or derived)",
+      "id": "prog-card-413"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Superclass is a _______________ class.",
+      "answer": "parent (or base)",
+      "id": "prog-card-414"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Most generic class is the _______________ class.",
+      "answer": "base",
+      "id": "prog-card-415"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Common functionality goes in the _______________ class.",
+      "answer": "base",
+      "id": "prog-card-416"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance reuses code _______________.",
+      "answer": "easily",
+      "id": "prog-card-417"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Create a _______________ to extend.",
+      "answer": "subclass",
+      "id": "prog-card-418"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Override some _______________.",
+      "answer": "behavior",
+      "id": "prog-card-419"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Add new _______________.",
+      "answer": "functionality",
+      "id": "prog-card-420"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Helps with static _______________.",
+      "answer": "typing",
+      "id": "prog-card-421"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Function accepting Parent works on _______________ objects.",
+      "answer": "child",
+      "id": "prog-card-422"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Because they inherit from the _______________.",
+      "answer": "parent",
+      "id": "prog-card-423"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "This is _______________.",
+      "answer": "polymorphism",
+      "id": "prog-card-424"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Polymorphism provides single interface to different _______________.",
+      "answer": "types",
+      "id": "prog-card-425"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Child acquires properties and _______________.",
+      "answer": "behaviors",
+      "id": "prog-card-426"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Child does not acquire _______________.",
+      "answer": "constructors",
+      "id": "prog-card-427"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Child does not acquire friend functions of the _______________.",
+      "answer": "base",
+      "id": "prog-card-428"
+    },
+    {
+      "topic": "OOP Workbook - Inheritance & Polymorphism",
+      "prompt": "Inheritance maintains same _______________.",
+      "answer": "behavior",
+      "id": "prog-card-429"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Exception handling allows programs to resolve problems that occur at _______________ time.",
+      "answer": "execution",
+      "id": "prog-card-430"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Exceptions indicate a problem during program _______________.",
+      "answer": "execution",
+      "id": "prog-card-431"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Exception handling enables programs to continue executing as if no problems had _______________.",
+      "answer": "occurred",
+      "id": "prog-card-432"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Severe problems may require notifying the user before _______________.",
+      "answer": "terminating",
+      "id": "prog-card-433"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "A try block encloses statements that might throw an _______________.",
+      "answer": "exception",
+      "id": "prog-card-434"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "A catch block handles the _______________.",
+      "answer": "exception",
+      "id": "prog-card-435"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "If no exception occurs, the catch block is _______________.",
+      "answer": "skipped",
+      "id": "prog-card-436"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "If an exception occurs, the try block _______________.",
+      "answer": "expires",
+      "id": "prog-card-437"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Control transfers to the matching _______________ block.",
+      "answer": "catch",
+      "id": "prog-card-438"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "If no match is found, the program may _______________.",
+      "answer": "terminate",
+      "id": "prog-card-439"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "GUI stands for Graphical User _______________.",
+      "answer": "Interface",
+      "id": "prog-card-440"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "GUI components include Labels, Buttons, and Text _______________.",
+      "answer": "Fields",
+      "id": "prog-card-441"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "GUI components include Radio Buttons and Combo _______________.",
+      "answer": "Box",
+      "id": "prog-card-442"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "GUI components include List View and Scroll _______________.",
+      "answer": "Bar",
+      "id": "prog-card-443"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Containers hold other GUI _______________.",
+      "answer": "components",
+      "id": "prog-card-444"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Layout Managers arrange GUI _______________.",
+      "answer": "components",
+      "id": "prog-card-445"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Event Driven Programming responds to user _______________.",
+      "answer": "actions",
+      "id": "prog-card-446"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Events are actions like clicks or key _______________.",
+      "answer": "presses",
+      "id": "prog-card-447"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Listeners wait for _______________.",
+      "answer": "events",
+      "id": "prog-card-448"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Listeners can be Inner Classes or Anonymous Inner _______________.",
+      "answer": "Classes",
+      "id": "prog-card-449"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Event Handling can use Lambda _______________.",
+      "answer": "Expressions",
+      "id": "prog-card-450"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Externally Generated Events include Window _______________.",
+      "answer": "Listeners",
+      "id": "prog-card-451"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Adapter Classes help handle _______________.",
+      "answer": "events",
+      "id": "prog-card-452"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Exception handling prevents abnormal program _______________.",
+      "answer": "termination",
+      "id": "prog-card-453"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "A throw statement sends an _______________.",
+      "answer": "exception",
+      "id": "prog-card-454"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "A catch block receives the _______________.",
+      "answer": "exception",
+      "id": "prog-card-455"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Finally blocks execute regardless of _______________.",
+      "answer": "exception",
+      "id": "prog-card-456"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Exceptions can be _______________ to higher levels.",
+      "answer": "rethrown",
+      "id": "prog-card-457"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Standard exceptions include IO Exception and Null Pointer _______________.",
+      "answer": "Exception",
+      "id": "prog-card-458"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Custom exceptions can be _______________.",
+      "answer": "created",
+      "id": "prog-card-459"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "GUI programs are typically _______________ driven.",
+      "answer": "event",
+      "id": "prog-card-460"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Components generate _______________.",
+      "answer": "events",
+      "id": "prog-card-461"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Listeners implement _______________.",
+      "answer": "interfaces",
+      "id": "prog-card-462"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Event sources trigger _______________.",
+      "answer": "events",
+      "id": "prog-card-463"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Event handlers process _______________.",
+      "answer": "events",
+      "id": "prog-card-464"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Layout managers control _______________.",
+      "answer": "positioning",
+      "id": "prog-card-465"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Containers group _______________.",
+      "answer": "components",
+      "id": "prog-card-466"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Exceptions handle _______________ errors.",
+      "answer": "runtime",
+      "id": "prog-card-467"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "Try-catch blocks manage _______________.",
+      "answer": "exceptions",
+      "id": "prog-card-468"
+    },
+    {
+      "topic": "OOP Workbook - Exceptions & GUI",
+      "prompt": "OOP combines data and _______________.",
+      "answer": "methods",
+      "id": "prog-card-469"
+    }
+  ],
+  "prompts": []
+}

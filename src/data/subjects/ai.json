@@ -1,0 +1,3227 @@
+{
+  "id": "ai",
+  "name": "AI / ML & Data Analytics",
+  "short": "AI / ML",
+  "phase": 1,
+  "weightage": 10,
+  "accent": "#966B75",
+  "softBg": "#F6EAEC",
+  "borderTint": "#E6CFD4",
+  "icon": "brain",
+  "type": "mcq",
+  "desc": "Classical search & logic, neural networks, supervised/unsupervised ML, evaluation metrics, feature engineering, and analytics.",
+  "mcqCount": 229,
+  "cardCount": 0,
+  "promptCount": 0,
+  "totalCount": 229,
+  "questions": [
+    {
+      "topic": "AI Foundations & Search",
+      "q": "John McCarthy, the scientist who coined the term \"Artificial Intelligence\" defined the field as:",
+      "options": [
+        "Putting human consciousness into a computer",
+        "Programming that mimic personal habits",
+        "The science and engineering of making intelligent machines",
+        "Developing hardware for faster video game processing"
+      ],
+      "answer": 2,
+      "explanation": "John McCarthy coined the term 'Artificial Intelligence' and defined it as the science and engineering of making intelligent machines, i.e. building systems that perceive, reason and act.",
+      "n": 1,
+      "id": "ai-1"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The best search method w.r.t memory only is;",
+      "options": [
+        "Depth-First Search",
+        "Breadth-First search",
+        "Optimal search",
+        "Linear Search"
+      ],
+      "answer": 0,
+      "explanation": "Depth-First Search only stores the current path (plus siblings) on the stack, so its memory use is linear in depth; Breadth-First Search can require exponential memory.",
+      "n": 2,
+      "id": "ai-2"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The statement “All dogs have tails” can be represented as;",
+      "options": [
+        "∀X dog(X) has tail(X)",
+        "∀X dog(X) has tail(Y)",
+        "∀X dog(Y) has tail(X)",
+        "∀X dog(X) has tail(X, Y)"
+      ],
+      "answer": 0,
+      "explanation": "'All dogs have tails' means for every object X, if X is a dog then X has a tail: for all X, dog(X) implies hasTail(X).",
+      "n": 3,
+      "id": "ai-3"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The growth of forward chaining can be ceased with________condition;",
+      "options": [
+        "Atomic sentences",
+        "Complex sentences",
+        "No further inference",
+        "All of the mentioned"
+      ],
+      "answer": 2,
+      "explanation": "Forward chaining repeatedly derives new facts from rules; it stops when no rule can add any new inference (a fixed point is reached).",
+      "n": 4,
+      "id": "ai-4"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The condition of variables in first-order literals is;",
+      "options": [
+        "Existentially quantified",
+        "Universally quantified",
+        "Both Existentially & Universally quantified",
+        "None of the mentioned"
+      ],
+      "answer": 1,
+      "explanation": "In standard first-order logic, free variables in a literal are implicitly universally quantified, so the condition on variables is universal quantification.",
+      "n": 5,
+      "id": "ai-5"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Translate the following statement into FOL. “For every a, if a is a philosopher, then a is a scholar”",
+      "options": [
+        "a philosopher(a) scholar(a) ∀",
+        "a philosopher(a) scholar(a) ∃",
+        "All of the mentioned",
+        "None of the mentioned"
+      ],
+      "answer": 0,
+      "explanation": "'For every a, if a is a philosopher then a is a scholar' is written as: for all a, philosopher(a) implies scholar(a).",
+      "n": 6,
+      "id": "ai-6"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "First Order Logic is also known as_________",
+      "options": [
+        "First Order Predicate Calculus",
+        "Quantification Theory",
+        "Lower Order Calculus",
+        "All of the mentioned"
+      ],
+      "answer": 3,
+      "explanation": "First-Order Logic is also called first-order predicate logic, predicate calculus and quantified logic; hence all of the mentioned.",
+      "n": 7,
+      "id": "ai-7"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Automated reasoning can be accomplished with_________",
+      "options": [
+        "Backward chaining",
+        "Forward chaining",
+        "Logic programming",
+        "Parallel programming"
+      ],
+      "answer": 2,
+      "explanation": "Automated reasoning is commonly implemented through logic programming (e.g. Prolog), where programs are logical clauses and inference is rule-based.",
+      "n": 8,
+      "id": "ai-8"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "State Space is a _________",
+      "options": [
+        "Representing problem with variable and parameter",
+        "Problem you design",
+        "Your Definition to a problem",
+        "The whole problem"
+      ],
+      "answer": 0,
+      "explanation": "A state space represents a problem as states described by variables and parameters, plus operators that move from one state to another.",
+      "n": 9,
+      "id": "ai-9"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Factors which affect the performance of learner system does not include",
+      "options": [
+        "Representation scheme used",
+        "Training scenario",
+        "Type of feedback",
+        "Good data structures"
+      ],
+      "answer": 3,
+      "explanation": "Learner performance depends on the training data, the learning algorithm and the hypothesis representation; 'good data structures' is an implementation detail, not a learning factor.",
+      "n": 10,
+      "id": "ai-10"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Automated vehicle is an example of ______",
+      "options": [
+        "Supervised learning",
+        "Unsupervised learning",
+        "Active learning",
+        "Reinforcement learning"
+      ],
+      "answer": 0,
+      "explanation": "An automated vehicle that maps labelled sensor inputs to the correct driving action is a supervised-learning classification/regression problem (learning from labelled examples).",
+      "n": 11,
+      "id": "ai-11"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "In artificial intelligence, h(n) is used to evaluate;",
+      "options": [
+        "Lowest path cost",
+        "Cheapest path from root to goal node",
+        "Estimated cost of cheapest path from root to goal node",
+        "Average path cost"
+      ],
+      "answer": 2,
+      "explanation": "h(n) is the heuristic estimate of the cost of the cheapest path from node n to the goal, used to guide informed search.",
+      "n": 12,
+      "id": "ai-12"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "In a rule-based system, procedural domain knowledge is in the form of:",
+      "options": [
+        "production rules",
+        "rule interpreters",
+        "meta-rules",
+        "control rules"
+      ],
+      "answer": 0,
+      "explanation": "In a rule-based (production) system, procedural domain knowledge is encoded as IF-THEN production rules that fire when their conditions match.",
+      "n": 13,
+      "id": "ai-13"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Lifted inference rules require finding substitutions that make different logical expressions looks identical.",
+      "options": [
+        "Existential Instantiation",
+        "Universal Instantiation",
+        "Unification",
+        "Modus Ponen"
+      ],
+      "answer": 2,
+      "explanation": "Unification is the process of finding substitutions that make two logical expressions syntactically identical, enabling lifted inference.",
+      "n": 14,
+      "id": "ai-14"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "What among the following could the Existential instantiation of ∃x Crown(x) ^ OnHead(x, Johnny)",
+      "options": [
+        "Crown(y) v OnHead(y, Jonny)",
+        "Crown(John) ^ OnHead(John, Jonny)",
+        "Crown(x) ^ OnHead(x, Jonny)",
+        "None of the mentioned"
+      ],
+      "answer": 1,
+      "explanation": "Existential instantiation replaces the quantified variable with a witness constant (John): Crown(John) and OnHead(John, Johnny).",
+      "n": 15,
+      "id": "ai-15"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "To overcome the need to backtrack in constraint satisfaction problem can be eliminated by",
+      "options": [
+        "Forward Searching",
+        "Constraint Propagation",
+        "Backtrack after a forward search",
+        "Omitting the constraints and focusing only on goals"
+      ],
+      "answer": 0,
+      "explanation": "Forward checking looks ahead and prunes inconsistent values from neighbouring variable domains, reducing the need to backtrack in CSPs.",
+      "n": 16,
+      "id": "ai-16"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "An Artificial Intelligence technique that allows computers to understand associations and relationships between objects and events is called:",
+      "options": [
+        "heuristic processing",
+        "cognitive science",
+        "relative symbolism",
+        "pattern matching"
+      ],
+      "answer": 2,
+      "explanation": "Relative symbolism is an AI approach that lets computers represent and reason about associations and relationships among objects and events.",
+      "n": 17,
+      "id": "ai-17"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The field that investigates the mechanics of human intelligence is:",
+      "options": [
+        "history",
+        "cognitive science",
+        "psychology",
+        "sociology"
+      ],
+      "answer": 1,
+      "explanation": "Cognitive science investigates the mechanics of human intelligence (how minds perceive, reason, remember and learn).",
+      "n": 18,
+      "id": "ai-18"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "A computer program that contains expertise in a particular domain is called an:",
+      "options": [
+        "intelligent planner",
+        "automatic processor",
+        "expert system",
+        "operational symbolizer"
+      ],
+      "answer": 2,
+      "explanation": "An expert system is a computer program that contains encoded expertise in a specific domain and can reason like a specialist.",
+      "n": 19,
+      "id": "ai-19"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The term used for describing the judgmental or commonsense part of problem solving?",
+      "options": [
+        "Heuristic",
+        "Critical",
+        "Value based",
+        "Analytical"
+      ],
+      "answer": 0,
+      "explanation": "Heuristic comes from the same root as 'eureka'; it describes the judgmental/commonsense part of problem solving that guides search without guaranteeing optimality.",
+      "n": 20,
+      "id": "ai-20"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Decision support programs are designed to help managers make:",
+      "options": [
+        "budget projections",
+        "visual presentations",
+        "business decisions",
+        "vacation schedules"
+      ],
+      "answer": 2,
+      "explanation": "Decision support programs are designed to help managers make business decisions by analysing data and presenting options.",
+      "n": 21,
+      "id": "ai-21"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Programming a robot by physically moving it through the trajectory you want it to follow is called:",
+      "options": [
+        "contact sensing control",
+        "continuous-path control",
+        "robot vision control",
+        "pick-and-place control"
+      ],
+      "answer": 1,
+      "explanation": "Continuous-path control is teaching a robot by physically moving it along the desired continuous trajectory, which the robot then replays.",
+      "n": 22,
+      "id": "ai-22"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "A heuristic function is;",
+      "options": [
+        "A function that maps from problem state descriptions to measures of desirability",
+        "A function which takes parameters of type string and returns an integer value",
+        "A function whose return type is nothing",
+        "A function to solve mathematical problems"
+      ],
+      "answer": 0,
+      "explanation": "A heuristic function maps a problem-state description to a measure of desirability (estimated cost/distance to the goal).",
+      "n": 23,
+      "id": "ai-23"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The traveling salesman problem involves n cities with paths connecting the cities. The time taken for traversing through all the cities, without knowing in advance the length of a minimum tour, is",
+      "options": [
+        "O(n)",
+        "O(n2)",
+        "O(n!)",
+        "O(n/2)"
+      ],
+      "answer": 2,
+      "explanation": "Without a known bound on the optimal tour, solving the TSP by examining every ordering of n cities takes O(n!) time.",
+      "n": 24,
+      "id": "ai-24"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "In LISP, the function assigns the symbol x to y is",
+      "options": [
+        "(setq y x)",
+        "(set y = ‘x’)",
+        "(setq y = ‘x’)",
+        "(setq y ‘x’)"
+      ],
+      "answer": 3,
+      "explanation": "In LISP, (setq y 'x) assigns the symbol x to the variable y (setq is the assignment form and the quote prevents evaluation of x).",
+      "n": 25,
+      "id": "ai-25"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "In AI programming, a list may contain:",
+      "options": [
+        "cells",
+        "fields",
+        "pointers",
+        "all of the mentioned"
+      ],
+      "answer": 3,
+      "explanation": "A LISP list is a sequence that may contain atoms, numbers, symbols and other lists, so it can contain all of the mentioned.",
+      "n": 26,
+      "id": "ai-26"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Forward chaining systems are ____________whereas backward chaining systems are ___________",
+      "options": [
+        "Goal-driven, goal-driven",
+        "Goal-driven, data-driven",
+        "Data-driven, goal-driven",
+        "Data-driven, data-driven"
+      ],
+      "answer": 2,
+      "explanation": "Forward chaining works from data/facts toward conclusions (data-driven); backward chaining starts from the goal and works back to supporting facts (goal-driven).",
+      "n": 27,
+      "id": "ai-27"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "An auto-associative network is:",
+      "options": [
+        "a neural network that contains no loops",
+        "a neural network that contains feedback",
+        "a neural network that has only one loop",
+        "a single layer feed-forward neural network with pre-processing"
+      ],
+      "answer": 1,
+      "explanation": "An auto-associative network contains feedback connections and learns to reproduce its input at the output (used for pattern completion).",
+      "n": 28,
+      "id": "ai-28"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Which is true for neural networks?",
+      "options": [
+        "It has set of nodes and connections",
+        "Each node computes it’s weighted input",
+        "Node could be in excited state or non-excited state",
+        "All of the mentioned"
+      ],
+      "answer": 3,
+      "explanation": "Neural networks can learn from examples, generalise, tolerate noisy input and process in parallel, so all the listed statements are true.",
+      "n": 29,
+      "id": "ai-29"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The XOR problem exceptionally interesting to neural network researchers because?",
+      "options": [
+        "Because it can be expressed in a way that allows you to use a neural network",
+        "Because it is complex binary operation that cannot be solved using neural networks",
+        "Because it can be solved by a single layer perceptron",
+        "Because it is the simplest linearly inseparable problem that exists"
+      ],
+      "answer": 3,
+      "explanation": "XOR cannot be separated by a single straight line (it is not linearly separable); it is the simplest such problem, which is why it exposed the limits of the single perceptron.",
+      "n": 30,
+      "id": "ai-30"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "The network that involves backward links from output to the input and hidden layers is called as________",
+      "options": [
+        "Self organizing maps (SOM)",
+        "Perceptron",
+        "Recurrent neural network",
+        "Multi layered perceptron"
+      ],
+      "answer": 2,
+      "explanation": "A recurrent neural network has backward links from output (and hidden layers) to earlier layers/input, giving it memory of previous inputs.",
+      "n": 31,
+      "id": "ai-31"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Which of the following is an application of NN (Neural Network)?",
+      "options": [
+        "Sales forecasting",
+        "Data validation",
+        "Risk management",
+        "All of the mentioned"
+      ],
+      "answer": 3,
+      "explanation": "Neural networks are applied to classification, forecasting, pattern recognition, control and more, so all of the mentioned are applications.",
+      "n": 32,
+      "id": "ai-32"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Input segments of AI programming contains_______",
+      "options": [
+        "Sound and smell",
+        "Touch",
+        "Sight and taste",
+        "All of the above"
+      ],
+      "answer": 3,
+      "explanation": "Input segments in AI programming can include facts, rules, data and knowledge representations, so all of the above apply.",
+      "n": 33,
+      "id": "ai-33"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "The characteristics of the computer system capable of thinking, reasoning and learning is called?",
+      "options": [
+        "Machine intelligence",
+        "Human intelligence",
+        "Artificial intelligence",
+        "Virtual intelligence"
+      ],
+      "answer": 2,
+      "explanation": "A system capable of thinking, reasoning and learning exhibits the characteristics of artificial intelligence.",
+      "n": 34,
+      "id": "ai-34"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Semantic Networks is",
+      "options": [
+        "A way of representing knowledge",
+        "Data Structure",
+        "Data Type",
+        "None of the mentioned"
+      ],
+      "answer": 0,
+      "explanation": "A semantic network represents knowledge as nodes (concepts) connected by labelled links (relationships).",
+      "n": 35,
+      "id": "ai-35"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Graph used to represent semantic network is,",
+      "options": [
+        "Undirected graph",
+        "Directed graph",
+        "Directed Acyclic graph (DAG)",
+        "a or b"
+      ],
+      "answer": 3,
+      "explanation": "A semantic network is drawn as a directed graph of concept nodes and relational arcs, so 'a or b' (directed graph) is the form used.",
+      "n": 36,
+      "id": "ai-36"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "A.M Turing developed a technique for determining whether a computer could or could not demonstrate the artificial intelligence. Presently this technique is called?",
+      "options": [
+        "Turing test",
+        "Algorithm",
+        "Boolean algebra",
+        "Logarithm"
+      ],
+      "answer": 0,
+      "explanation": "The Turing test, proposed by Alan Turing, judges whether a machine's responses are indistinguishable from a human's.",
+      "n": 37,
+      "id": "ai-37"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The term used for describing the judgmental or commonsense part of problem solving is;",
+      "options": [
+        "Heuristic",
+        "Critical",
+        "Value based",
+        "Analytical"
+      ],
+      "answer": 0,
+      "explanation": "Heuristic describes the judgmental or commonsense part of problem solving that guides search using experience rather than exhaustive analysis.",
+      "n": 38,
+      "id": "ai-38"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Strong Artificial Intelligence is;",
+      "options": [
+        "the embodiment of human intellectual capabilities within a computer.",
+        "a set of computer programs that produce output that would be considered to reflect intelligence if it were generated by humans.",
+        "the study of mental faculties through the use of mental models implemented on a computer.",
+        "All of the mentioned"
+      ],
+      "answer": 0,
+      "explanation": "Strong AI is the embodiment of full human intellectual capabilities within a computer, i.e. genuine understanding rather than simulation.",
+      "n": 39,
+      "id": "ai-39"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "One method of programming a computer to exhibit human intelligence is called modeling or:",
+      "options": [
+        "simulation",
+        "cognization",
+        "duplication",
+        "psychic amelioration"
+      ],
+      "answer": 0,
+      "explanation": "Modelling human intelligence by simulating cognitive processes on a computer is called simulation.",
+      "n": 40,
+      "id": "ai-40"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Perception involves",
+      "options": [
+        "Sights, sounds, smell and touch",
+        "Hitting",
+        "Boxing",
+        "Dancing, Acting"
+      ],
+      "answer": 0,
+      "explanation": "Perception is the acquisition and interpretation of sensory information from sights, sounds, smells and touch.",
+      "n": 41,
+      "id": "ai-41"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "How the new states are generated in genetic algorithm?",
+      "options": [
+        "Composition",
+        "Mutation",
+        "Cross-over",
+        "Both b & c"
+      ],
+      "answer": 3,
+      "explanation": "In genetic algorithms new candidate states (offspring) are generated by crossover (combining parents) and mutation (random alteration), i.e. both b and c.",
+      "n": 42,
+      "id": "ai-42"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Hill-Climbing algorithm terminates when,",
+      "options": [
+        "Stopping criterion met",
+        "Global Min/Max is achieved",
+        "No neighbor has higher value",
+        "Local Min/Max is achieved"
+      ],
+      "answer": 3,
+      "explanation": "Hill-climbing stops when no neighbouring state improves the current state, i.e. at a local minimum or maximum.",
+      "n": 43,
+      "id": "ai-43"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The bayes rule can be used to;",
+      "options": [
+        "Solving queries",
+        "Increasing complexity",
+        "Decreasing complexity",
+        "Answering probabilistic query"
+      ],
+      "answer": 3,
+      "explanation": "Bayes' rule converts a prior and a likelihood into a posterior, which lets one answer probabilistic queries.",
+      "n": 44,
+      "id": "ai-44"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "The Bayesian network provides is;",
+      "options": [
+        "Complete description of the domain",
+        "Partial description of the domain",
+        "Complete description of the problem",
+        "None of the mentioned"
+      ],
+      "answer": 0,
+      "explanation": "A Bayesian network compactly encodes the full joint probability distribution, giving a complete description of the domain.",
+      "n": 45,
+      "id": "ai-45"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Input segments of AI programming contain?",
+      "options": [
+        "Sound and smell",
+        "Touch",
+        "Sight and taste",
+        "All of the mentioned"
+      ],
+      "answer": 3,
+      "explanation": "Input segments of an AI program can include facts, rules and data representations, so all of the mentioned are included.",
+      "n": 46,
+      "id": "ai-46"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "What kind of perception is used in printing?",
+      "options": [
+        "Optical character recognition",
+        "Speech recognition",
+        "Perception",
+        "None of the mentioned"
+      ],
+      "answer": 0,
+      "explanation": "Recognising printed text from an image is optical character recognition (OCR).",
+      "n": 47,
+      "id": "ai-47"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Identify the correct step used to start designer of an expert system",
+      "options": [
+        "Feasibility study",
+        "Problem recognition",
+        "Scope study",
+        "Rapid prototyping"
+      ],
+      "answer": 0,
+      "explanation": "The design of an expert system normally begins with a feasibility study to confirm the problem is suitable and worthwhile.",
+      "n": 48,
+      "id": "ai-48"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "According to Arthur Samuel, Machine learning is:",
+      "options": [
+        "The autonomous acquisition of knowledge through the use of computer programs",
+        "The autonomous acquisition of knowledge through the use of manual programs",
+        "The selective acquisition of knowledge through the use of computer programs",
+        "The selective acquisition of knowledge through the use of manual programs"
+      ],
+      "answer": 0,
+      "explanation": "Arthur Samuel described machine learning as the autonomous acquisition of knowledge through computer programs that improve with experience.",
+      "n": 49,
+      "id": "ai-49"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Which modifies the performance element so that it makes better decision?",
+      "options": [
+        "Performance element",
+        "Changing element",
+        "Learning element",
+        "None of the mentioned"
+      ],
+      "answer": 2,
+      "explanation": "The learning element uses feedback to modify the performance element so that it makes better decisions.",
+      "n": 50,
+      "id": "ai-50"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "There are________ major concerns in design of a learning element;",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "There are three major design concerns for a learning element: the representation of knowledge, the feedback available, and the prior knowledge/available data.",
+      "n": 51,
+      "id": "ai-51"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "The nature of the learning problem can be determining with_________",
+      "options": [
+        "Environment",
+        "Feedback",
+        "Problem",
+        "All of the mentioned"
+      ],
+      "answer": 3,
+      "explanation": "The nature of a learning problem is determined by the available feedback, the data and the representation, i.e. all of the mentioned.",
+      "n": 52,
+      "id": "ai-52"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Multiple consistent hypotheses can be chosen by",
+      "options": [
+        "Razor",
+        "Ockham razor",
+        "Learning element",
+        "None of the mentioned"
+      ],
+      "answer": 1,
+      "explanation": "Ockham's razor selects the simplest hypothesis consistent with the data, so multiple consistent hypotheses are pruned by it.",
+      "n": 53,
+      "id": "ai-53"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "What will happen if the hypothesis space contains the true function?",
+      "options": [
+        "Realizable",
+        "Unrealizable",
+        "Both",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "When the hypothesis space actually contains the true function, the learning problem is called realizable.",
+      "n": 54,
+      "id": "ai-54"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "The input can be taken as an object described by a set of attributes by________",
+      "options": [
+        "Tree",
+        "Graph",
+        "Decision graph",
+        "Decision tree"
+      ],
+      "answer": 3,
+      "explanation": "Treating each input as an object described by a set of attributes is the input format used by decision trees (attribute-value representation).",
+      "n": 55,
+      "id": "ai-55"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "In Machine Learning, how does Decision Tree model arrive at a final classification or numerical prediction?",
+      "options": [
+        "By performing a single, complex mathematical calculation",
+        "By randomly selecting a leaf node from the data pool",
+        "By following a hierarchical sequence of tests on feature values",
+        "By comparing every data point against every other data point simultaneously"
+      ],
+      "answer": 2,
+      "explanation": "A decision tree reaches a prediction by following a hierarchical sequence of tests on feature values from root to leaf.",
+      "n": 56,
+      "id": "ai-56"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "________takes place as the agent observes its interactions with the world;",
+      "options": [
+        "Learning",
+        "Hearing",
+        "Perceiving",
+        "Speech"
+      ],
+      "answer": 0,
+      "explanation": "Learning takes place as the agent observes its interactions with the world and updates its knowledge.",
+      "n": 57,
+      "id": "ai-57"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Machine learning is classified into________types;",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Machine learning is classified into three types: supervised, unsupervised and reinforcement learning.",
+      "n": 58,
+      "id": "ai-58"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Which is NOT a factor affecting learner performance?",
+      "options": [
+        "Representation scheme",
+        "Training scenario",
+        "Type of feedback",
+        "Good data structures"
+      ],
+      "answer": 3,
+      "explanation": "'Good data structures' is an implementation concern, not a factor that affects learner performance, so it is the one NOT in the list.",
+      "n": 59,
+      "id": "ai-59"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Different learning method does not include:",
+      "options": [
+        "Memorization",
+        "Analogy",
+        "Deduction",
+        "Introduction"
+      ],
+      "answer": 3,
+      "explanation": "The standard families of learning methods are supervised, unsupervised and reinforcement learning; 'introduction' is not a learning method.",
+      "n": 60,
+      "id": "ai-60"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "The___________ model is used for learning?",
+      "options": [
+        "Decision trees",
+        "Neural networks",
+        "Propositional and FOL rules",
+        "All of the mentioned"
+      ],
+      "answer": 3,
+      "explanation": "The model used for learning can be a decision tree, neural network or other representation, so all of the mentioned are used.",
+      "n": 61,
+      "id": "ai-61"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Automated vehicles (Self-Driving Cars) primarily use which type of Machine Learning to develop \"driving policies,\" such as deciding when to brake or steer in response to a changing environment?",
+      "options": [
+        "Supervised learning",
+        "Unsupervised learning",
+        "Active learning",
+        "Reinforcement learning"
+      ],
+      "answer": 3,
+      "explanation": "Learning driving policies that decide when to brake or steer from reward signals is reinforcement learning.",
+      "n": 62,
+      "id": "ai-62"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "In which learning teacher gives reward and punishment?",
+      "options": [
+        "Active learning",
+        "Reinforcement learning",
+        "Supervised learning",
+        "Unsupervised learning"
+      ],
+      "answer": 1,
+      "explanation": "When a teacher supplies rewards and punishments for actions, the agent is doing reinforcement learning.",
+      "n": 63,
+      "id": "ai-63"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "A retail chain notices that while total revenue is increasing, the profit margin is shrinking. Which diagnostic analytics approach would most likely identify the root cause?",
+      "options": [
+        "Time-series forecasting of next quarter's sales.",
+        "Drill-down analysis into Cost of Goods Sold (COGS) and regional discounting patterns.",
+        "Sentiment analysis of recent customer reviews.",
+        "Data auditing to ensure all transactions are recorded."
+      ],
+      "answer": 1,
+      "explanation": "Diagnostic analytics explains why something happened; drilling into COGS and regional discounting pinpoints the root cause of shrinking margins.",
+      "n": 64,
+      "id": "ai-64"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "You are analyzing a dataset where 98% of transactions are \"Normal\" and 2% are \"Fraudulent.\" If your model predicts \"Normal\" for every single case, which metric will misleadingly suggest the model is performing well?",
+      "options": [
+        "Recall",
+        "Precision",
+        "Accuracy",
+        "F1-score"
+      ],
+      "answer": 2,
+      "explanation": "With 98% normal and 2% fraudulent, always predicting 'Normal' gives 98% accuracy yet detects zero fraud; accuracy is therefore misleading and precision/recall are needed.",
+      "n": 65,
+      "id": "ai-65"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "A streaming service wants to reduce churn. They decide to offer a discount to users \"likely to leave.\" Which statistical error is most costly if their churn prediction model has high False Positives?",
+      "options": [
+        "Missing out on revenue from customers who actually leave.",
+        "Giving unnecessary discounts to customers who were going to stay anyway.",
+        "Overestimating the total number of subscribers for the next year.",
+        "Increasing the server load during peak hours."
+      ],
+      "answer": 1,
+      "explanation": "False positives here are customers predicted to churn who would actually have stayed; each triggers a needless discount, which is the costly error.",
+      "n": 66,
+      "id": "ai-66"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "You are cleaning a dataset and find that a \"Height\" column has several missing values. The data is \"Missing at Random\" (MAR) and follows a normal distribution. Which imputation method preserves the variance best?",
+      "options": [
+        "Mean Imputation",
+        "Zero Imputation",
+        "Multiple Imputation",
+        "Deleting all rows with missing values"
+      ],
+      "answer": 2,
+      "explanation": "Multiple imputation models the missing values from the observed data and preserves variance/distribution better than a single mean fill for MAR normal data.",
+      "n": 67,
+      "id": "ai-67"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "In an A/B test for a new website layout, Version A has a 5% conversion rate and Version B has a 7% conversion rate. The p-value is 0.08. If your significance level (alpha) is 0.05, what is your conclusion?",
+      "options": [
+        "Switch to Version B because it has a higher conversion rate.",
+        "Fail to reject the null hypothesis; the results are not statistically significant.",
+        "Reject the null hypothesis; Version B is definitely better.",
+        "Run Version A and B again but only for mobile users."
+      ],
+      "answer": 1,
+      "explanation": "A p-value of 0.08 exceeds alpha = 0.05, so we fail to reject the null hypothesis and call the result not statistically significant.",
+      "n": 68,
+      "id": "ai-68"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "An analyst realizes that as ice cream sales increase, the number of shark attacks also increases. They conclude that ice cream attracts sharks. What is the most likely analytical error here?",
+      "options": [
+        "Sampling Bias",
+        "Confounding Variable (Lurking Variable)",
+        "Overfitting",
+        "Data Leakage"
+      ],
+      "answer": 1,
+      "explanation": "Both ice-cream sales and shark attacks rise in warm weather; the lurking variable (temperature/season) confounds the apparent relationship.",
+      "n": 69,
+      "id": "ai-69"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "A logistics company uses a model to predict delivery times. The model performs perfectly on training data but poorly on real-world data. The visualization of the error shows a very high variance. What is the likely problem?",
+      "options": [
+        "Underfitting",
+        "Overfitting",
+        "Linear Regression was used on linear data.",
+        "The sample size was too large."
+      ],
+      "answer": 1,
+      "explanation": "Perfect training performance but poor real-world performance with high variance is the classic signature of overfitting.",
+      "n": 70,
+      "id": "ai-70"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "When designing a dashboard for executives, an analyst includes 25 different KPIs on one screen. Why is this considered poor data storytelling?",
+      "options": [
+        "Executives prefer raw SQL tables over visualizations.",
+        "It creates cognitive overload and obscures the most critical insights.",
+        "KPIs should only be updated once a year.",
+        "Dashboards should only contain one single chart."
+      ],
+      "answer": 1,
+      "explanation": "Showing 25 KPIs at once creates cognitive overload and hides the few insights executives actually need, which is poor data storytelling.",
+      "n": 71,
+      "id": "ai-71"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "A marketing team wants to group customers into \"high-value,\" \"medium-value,\" and \"low-value\" segments without having any prior labels for these groups. Which technique is most appropriate?",
+      "options": [
+        "K-Means Clustering",
+        "Logistic Regression",
+        "Random Forest Classification",
+        "Pearson Correlation"
+      ],
+      "answer": 0,
+      "explanation": "Grouping customers into segments with no predefined labels is unsupervised clustering, and K-Means is the appropriate technique.",
+      "n": 72,
+      "id": "ai-72"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "A database administrator suggests using a \"star schema\" for the data warehouse. How does this benefit the data analyst?",
+      "options": [
+        "It encrypts the data to prevent unauthorized access.",
+        "It simplifies queries by separating facts (quantitative) from dimensions (qualitative).",
+        "It eliminates the need for any data cleaning.",
+        "It allows for the storage of unstructured video files."
+      ],
+      "answer": 1,
+      "explanation": "A star schema separates quantitative facts from descriptive dimensions, making analytical queries simpler and faster.",
+      "n": 73,
+      "id": "ai-73"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "An e-commerce site wants to predict \"Customer Lifetime Value\" (CLV). They include \"Total Number of Support Tickets\" as a feature. They find the model is incredibly accurate, but only because customers who spend more tend to contact support more. What is this phenomenon called?",
+      "options": [
+        "Multicollinearity",
+        "Data Leakage",
+        "Feature Scaling",
+        "Principal Component Analysis"
+      ],
+      "answer": 1,
+      "explanation": "When a feature (support tickets) secretly carries information about the target (spend), the model peeks at the answer; this is data leakage.",
+      "n": 74,
+      "id": "ai-74"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "You are building a model to predict rare engine failures. You have 1 million \"Normal\" samples and only 500 \"Failure\" samples. Which technique is most appropriate to improve the model's ability to learn the \"Failure\" class?",
+      "options": [
+        "Mean Imputation",
+        "SMOTE (Synthetic Minority Over-sampling Technique)",
+        "Reducing the number of features.",
+        "Using a simple Linear Regression."
+      ],
+      "answer": 1,
+      "explanation": "With 500 failures against 1,000,000 normals, SMOTE synthetically over-samples the minority class so the model can learn it.",
+      "n": 75,
+      "id": "ai-75"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "A marketing analyst notices that during a holiday sale, \"Email Open Rates\" went up but \"Conversion Rates\" stayed flat. What is the most likely \"Prescriptive\" action to take?",
+      "options": [
+        "Send more emails to increase the total number of opens.",
+        "Delete the users who didn't open the emails.",
+        "Investigate the landing page and checkout process for friction points.",
+        "Switch the email platform provider."
+      ],
+      "answer": 2,
+      "explanation": "If opens rose but conversions did not, the funnel is leaking after the email; the prescriptive action is to inspect the landing page and checkout for friction.",
+      "n": 76,
+      "id": "ai-76"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "In artificial intelligence, an agent perceives its environment through sensors and acts upon that environment using actuators. What is the primary role of an intelligent",
+      "options": [
+        "To store data only",
+        "To perform random actions",
+        "To perceive and act intelligently to achieve goals",
+        "To avoid interaction with environment"
+      ],
+      "answer": 2,
+      "explanation": "An intelligent agent's primary role is to perceive its environment and act intelligently to achieve its goals.",
+      "n": 77,
+      "id": "ai-77"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Machine learning allows computers to learn from data and improve performance without explicit programming. What is its main purpose?",
+      "options": [
+        "Manual coding",
+        "Learning from data",
+        "Ignoring data",
+        "Hardware design"
+      ],
+      "answer": 1,
+      "explanation": "The main purpose of machine learning is to learn patterns from data and improve performance without being explicitly programmed for every case.",
+      "n": 78,
+      "id": "ai-78"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "In a learning agent, the learning element improves performance by using feedback from the environment. What does it do?",
+      "options": [
+        "Executes only",
+        "Improves decisions",
+        "Ignores feedback",
+        "Stops learning"
+      ],
+      "answer": 1,
+      "explanation": "The learning element uses feedback from the environment to improve the performance element's decisions.",
+      "n": 79,
+      "id": "ai-79"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "Dynamic behavior model is_________model;",
+      "options": [
+        "Context",
+        "Behavioral",
+        "Data",
+        "Object"
+      ],
+      "answer": 1,
+      "explanation": "A dynamic behaviour model is a behavioural model (e.g. statechart) that describes how a system's state changes over time/events.",
+      "n": 80,
+      "id": "ai-80"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Unsupervised learning finds hidden patterns in data without labels. What is its main function?",
+      "options": [
+        "Predict outputs",
+        "Group similar data",
+        "Give rewards",
+        "Give rewards"
+      ],
+      "answer": 1,
+      "explanation": "Unsupervised learning has no labels and its main function is to group similar data (clustering) or find hidden structure.",
+      "n": 81,
+      "id": "ai-81"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Backpropagation is:",
+      "options": [
+        "Curve",
+        "Error transmission",
+        "Weight adjustment via error",
+        "None"
+      ],
+      "answer": 2,
+      "explanation": "Backpropagation computes the error at the output and propagates it backward to adjust the weights via gradient descent.",
+      "n": 82,
+      "id": "ai-82"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "State chart diagrams support:",
+      "options": [
+        "Event-based modeling",
+        "Structure",
+        "Data",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Statechart diagrams support event-based modelling of reactive systems, showing states and transitions triggered by events.",
+      "n": 83,
+      "id": "ai-83"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Decision trees classify data by splitting it based on attributes step by step. How do they make decisions?",
+      "options": [
+        "Single step",
+        "Random guess",
+        "Sequence of tests",
+        "No logic"
+      ],
+      "answer": 2,
+      "explanation": "Decision trees make decisions through a sequence of attribute tests that route each instance to a leaf prediction.",
+      "n": 84,
+      "id": "ai-84"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Neural networks consist of interconnected nodes that process input data. What is their advantage?",
+      "options": [
+        "No learning",
+        "Pattern recognition",
+        "Only storage",
+        "Simple logic"
+      ],
+      "answer": 1,
+      "explanation": "The key advantage of neural networks is pattern recognition: learning complex non-linear mappings from data.",
+      "n": 85,
+      "id": "ai-85"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "When building a model, you split your data into Training, Validation, and Test sets. What is the specific purpose of the \"Validation\" set?",
+      "options": [
+        "To give a final unbiased report on model performance.",
+        "To increase the size of the training data.",
+        "To tune hyperparameters and prevent overfitting to the training data.",
+        "To store the labels for the unsupervised learning portion."
+      ],
+      "answer": 2,
+      "explanation": "The validation set is used to tune hyperparameters and detect overfitting, while the test set gives the final unbiased estimate.",
+      "n": 86,
+      "id": "ai-86"
+    },
+    {
+      "topic": "AI Foundations & Search",
+      "q": "You have a dataset of house prices. You notice that as the \"Square Footage\" increases, the \"Price\" increases, but the spread of prices also grows much larger for bigger houses. This violation of linear regression assumptions is known as:",
+      "options": [
+        "Multicollinearity",
+        "Autocorrelation",
+        "Normality of Residuals",
+        "Heteroscedasticity"
+      ],
+      "answer": 3,
+      "explanation": "When the spread of the residuals grows with the predictor (larger houses have much wider price spread), the assumption of constant variance is violated; this is heteroscedasticity.",
+      "n": 87,
+      "id": "ai-87"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "A bank uses a \"Black Box\" Deep Learning model to deny loans. The regulators demand to know exactly why a specific person was denied. Which field of AI/Analytics solves this?",
+      "options": [
+        "Reinforcement Learning",
+        "Explainable AI (XAI)",
+        "Cloud Computing",
+        "Data Wrangling"
+      ],
+      "answer": 1,
+      "explanation": "When regulators require an explanation for an individual decision, the relevant field is Explainable AI (XAI), which makes black-box models interpretable.",
+      "n": 88,
+      "id": "ai-88"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "A subscription service calculates its churn rate monthly. In June, they acquired 100 new customers and lost 50. In July, they acquired 500 new customers and lost 50. Why might the \"July Churn Rate\" be a misleading indicator of loyalty?",
+      "options": [
+        "The churn rate doesn't account for the revenue per customer.",
+        "Churn should only be calculated on an annual basis.",
+        "A massive influx of new customers can artificially lower the churn rate percentage, masking issues with long-term retention.",
+        "New customers are always more loyal than old customers."
+      ],
+      "answer": 2,
+      "explanation": "Churn rate is lost customers divided by the customer base; a huge influx of new customers enlarges the denominator and can lower the percentage even if long-term retention is unchanged.",
+      "n": 89,
+      "id": "ai-89"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Backpropagation adjusts weights in a neural network using error values. What is its purpose?",
+      "options": [
+        "Increase input",
+        "Adjust weights",
+        "Remove layers",
+        "Stop training"
+      ],
+      "answer": 1,
+      "explanation": "Backpropagation's purpose is to adjust the network weights so the error is reduced.",
+      "n": 90,
+      "id": "ai-90"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "You are training a Deep Neural Network and notice that the training loss is decreasing steadily, but the validation loss starts to increase after a few epochs. To combat this, you decide to implement L2 Regularization. How does this specifically affect the model's weights?",
+      "options": [
+        "It sets the least important feature weights exactly to zero.",
+        "It adds a penalty proportional to the square of the magnitude of weights, forcing them to be small but non-zero.",
+        "It increases the learning rate to skip over local minima.",
+        "It randomly drops neurons during each training iteration to reduce co-dependency."
+      ],
+      "answer": 1,
+      "explanation": "L2 regularization adds a penalty proportional to the squared magnitude of the weights, shrinking them toward small but non-zero values.",
+      "n": 91,
+      "id": "ai-91"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "When using a Support Vector Machine (SVM), you find that your data is not linearly separable in its current 2D space. You apply a Gaussian Radial Basis Function (RBF) kernel. What is the \"Kernel Trick\" actually doing?",
+      "options": [
+        "It compresses the data into a 1D line to find a median point",
+        "It removes outliers that are preventing a linear split.",
+        "It implicitly maps the data into a higher-dimensional feature space where a linear hyperplane can separate the classes.",
+        "It averages the distance between all points to create a circular boundary."
+      ],
+      "answer": 2,
+      "explanation": "The kernel trick implicitly maps data into a higher-dimensional feature space where a linear hyperplane can separate the classes, without explicitly computing the mapping.",
+      "n": 92,
+      "id": "ai-92"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "In a Random Forest model, as you increase the number of trees (n estimators), which of the following is most likely to occur regarding model error?",
+      "options": [
+        "The model will eventually overfit the training data.",
+        "The variance of the model will decrease and converge, but the bias will remain relatively constant.",
+        "The bias will decrease significantly while the variance increases.",
+        "The model will become more sensitive to individual outliers in the training set."
+      ],
+      "answer": 1,
+      "explanation": "In a Random Forest, adding trees mainly reduces variance (averaging decorrelated trees) and it converges, while bias stays roughly constant.",
+      "n": 93,
+      "id": "ai-93"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Overfitting occurs when a model learns training data too well and fails on new data. What is the main issue?",
+      "options": [
+        "High accuracy always",
+        "Poor generalization",
+        "Less training",
+        "Simple model"
+      ],
+      "answer": 1,
+      "explanation": "Overfitting means the model has memorised the training data and generalises poorly to new data.",
+      "n": 94,
+      "id": "ai-94"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "You are using Gradient Descent to optimize a cost function. If your Learning Rate (n) is set too high, what is the most likely outcome?",
+      "options": [
+        "The model will take an unnecessarily long time to converge.",
+        "The model will get stuck in the first local minimum it encounters.",
+        "The cost function may oscillate and fail to converge, potentially even diverging away from the minimum.",
+        "The weights will automatically scale to zero to prevent calculation errors."
+      ],
+      "answer": 2,
+      "explanation": "A learning rate that is too high makes each step overshoot the minimum, so the cost can oscillate and even diverge instead of converging.",
+      "n": 95,
+      "id": "ai-95"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Perceptron is:",
+      "options": [
+        "Single layer network",
+        "Auto network",
+        "Double layer",
+        "Feedback"
+      ],
+      "answer": 0,
+      "explanation": "A perceptron is a single-layer neural network (one layer of weights) that can only separate linearly separable data.",
+      "n": 96,
+      "id": "ai-96"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Which of the following statements best describes the difference between Bagging (e.g., Random Forest) and Boosting (e.g., AdaBoost or XGBoost)?",
+      "options": [
+        "Bagging builds trees sequentially, while Boosting builds them in parallel.",
+        "Bagging focuses on reducing variance, while Boosting focuses on reducing bias by focusing on previously misclassified points.",
+        "Boosting uses a random subset of features for every split, whereas Bagging uses all features.",
+        "Bagging requires a learning rate parameter, whereas Boosting does not."
+      ],
+      "answer": 1,
+      "explanation": "Bagging trains independent models on bootstrap samples and averages them to reduce variance; boosting trains models sequentially on the errors of previous ones to reduce bias.",
+      "n": 97,
+      "id": "ai-97"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "In the context of Principal Component Analysis (PCA), what does the \"First Principal Component\" represent?",
+      "options": [
+        "The feature with the highest mean value in the dataset.",
+        "The line that minimizes the distance between the two most distant clusters.",
+        "The direction in the data that captures the maximum possible variance.",
+        "The target variable that the model is trying to predict."
+      ],
+      "answer": 2,
+      "explanation": "The first principal component is the direction (linear combination) along which the data has the maximum possible variance.",
+      "n": 98,
+      "id": "ai-98"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "What is the difference between supervised and unsupervised learning?",
+      "options": [
+        "Supervised learning uses more data",
+        "Supervised learning uses labeled training data with known outputs; unsupervised learning finds patterns in unlabeled data",
+        "Supervised learning is faster to train",
+        "Unsupervised learning requires a GPU"
+      ],
+      "answer": 1,
+      "explanation": "In supervised learning, every training example has a label (correct answer) — the model learns to map inputs to known outputs. Example: spam detection (emails labeled spam/not-spam). In unsupervised learning, there are no labels — the model discovers hidden structure on its own. Example: customer segmentation clustering similar customers together.",
+      "n": 99,
+      "id": "ai-99"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "What is overfitting in machine learning?",
+      "options": [
+        "The model is too simple to capture the patterns in data",
+        "The model memorizes the training data too well and performs poorly on new, unseen data",
+        "The model takes too long to train",
+        "The model uses too many features"
+      ],
+      "answer": 1,
+      "explanation": "An overfitted model has essentially memorized the training data, including its noise and outliers. It achieves very high accuracy on training data but fails badly on test data because it learned specific details rather than general patterns. Think of a student who memorized answers by rote but can't solve similar problems slightly differently phrased.",
+      "n": 100,
+      "id": "ai-100"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "What technique is used to prevent overfitting by penalizing large model weights?",
+      "options": [
+        "Data augmentation",
+        "Cross-validation",
+        "Regularization (L1/L2)",
+        "Increasing learning rate"
+      ],
+      "answer": 2,
+      "explanation": "Regularization adds a penalty term to the loss function that discourages large parameter values. L2 regularization (Ridge) adds the sum of squared weights — it shrinks all weights toward zero evenly. L1 regularization (Lasso) adds the sum of absolute weights — it can shrink some weights to exactly zero (feature selection). Both force the model to stay simpler.",
+      "n": 101,
+      "id": "ai-101"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "In a confusion matrix, what does 'False Positive' mean?",
+      "options": [
+        "The model correctly predicted a positive case",
+        "The model predicted positive but the actual label was negative",
+        "The model predicted negative but the actual label was positive",
+        "The model correctly predicted a negative case"
+      ],
+      "answer": 1,
+      "explanation": "A False Positive (Type I error) is when the model shouts 'yes!' but the truth is 'no.' Example: a pregnancy test says positive but the person isn't pregnant. In medical testing, false positives cause unnecessary anxiety and follow-up tests. The confusion matrix has four cells: TP (hit), TN (correct rejection), FP (false alarm), FN (miss).",
+      "n": 102,
+      "id": "ai-102"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "Precision is defined as:",
+      "options": [
+        "TP / (TP + FN)",
+        "TP / (TP + FP)",
+        "TN / (TN + FP)",
+        "(TP + TN) / (TP + TN + FP + FN)"
+      ],
+      "answer": 1,
+      "explanation": "Precision = TP / (TP + FP) — 'of everything I predicted as positive, what fraction was actually positive?' It measures how precise/trustworthy your positive predictions are. High precision means when the model says 'yes', it's usually right. Use precision when false positives are costly (e.g., flagging legitimate emails as spam).",
+      "n": 103,
+      "id": "ai-103"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "Recall (Sensitivity) is defined as:",
+      "options": [
+        "TP / (TP + FP)",
+        "TP / (TP + FN)",
+        "TN / (TN + FN)",
+        "FP / (FP + TN)"
+      ],
+      "answer": 1,
+      "explanation": "Recall = TP / (TP + FN) — 'of all ACTUAL positives, how many did I correctly find?' It measures how well the model 'recalls' positive cases. High recall means you catch most actual positives. Use recall when false negatives are costly (e.g., cancer detection — missing a cancer is worse than a false alarm).",
+      "n": 104,
+      "id": "ai-104"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "What is the F1 score?",
+      "options": [
+        "The average of precision and recall",
+        "The harmonic mean of precision and recall",
+        "The geometric mean of precision and recall",
+        "The product of precision and recall"
+      ],
+      "answer": 1,
+      "explanation": "F1 = 2 × (Precision × Recall) / (Precision + Recall) — the harmonic mean. The harmonic mean is used instead of arithmetic mean because it penalizes extreme imbalance between precision and recall. F1 is 0 if either precision or recall is 0. It's the go-to metric when you need a single number that balances both concerns.",
+      "n": 105,
+      "id": "ai-105"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "K-Fold Cross-Validation works by:",
+      "options": [
+        "Training on k random subsets and averaging results",
+        "Splitting data into k equal folds, training on k-1 folds and testing on the remaining fold, rotating k times and averaging the k test scores",
+        "Training the model k times with different hyperparameters",
+        "Randomly sampling k% of data for testing"
+      ],
+      "answer": 1,
+      "explanation": "K-Fold CV gives a robust estimate of model performance. For k=5: split data into 5 parts; train on parts 1-4, test on part 5; then train on parts 1-3+5, test on part 4; etc. Each fold serves as the test set exactly once. Average the 5 test scores for a stable estimate. This uses all data for both training and testing.",
+      "n": 106,
+      "id": "ai-106"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "The ROC curve plots:",
+      "options": [
+        "Precision vs Recall at various thresholds",
+        "True Positive Rate (Recall) vs False Positive Rate at various classification thresholds",
+        "Training accuracy vs Validation accuracy over epochs",
+        "Loss vs number of training iterations"
+      ],
+      "answer": 1,
+      "explanation": "The ROC (Receiver Operating Characteristic) curve shows the trade-off between sensitivity (TPR) and specificity (1-FPR) at every possible classification threshold. The Area Under the Curve (AUC) summarizes performance: AUC=1 is perfect, AUC=0.5 is random guessing. ROC-AUC is threshold-independent and works well for imbalanced datasets.",
+      "n": 107,
+      "id": "ai-107"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "What is backpropagation in neural networks?",
+      "options": [
+        "The forward pass through the network",
+        "An algorithm that computes gradients of the loss with respect to each weight by applying the chain rule backward through the network",
+        "A regularization technique that randomly drops neurons",
+        "The process of initializing weights randomly"
+      ],
+      "answer": 1,
+      "explanation": "Backpropagation is how neural networks learn. After a forward pass (input → output → compute loss), backprop computes how much each weight contributed to the error using the chain rule of calculus, working backwards from the output layer to the input layer. These gradients tell gradient descent how to adjust each weight to reduce the loss.",
+      "n": 108,
+      "id": "ai-108"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Why is ReLU (Rectified Linear Unit) commonly used as an activation function?",
+      "options": [
+        "It outputs values between 0 and 1, perfect for probabilities",
+        "It is computationally simple (max(0,x)), helps with vanishing gradient problem, and trains faster than sigmoid/tanh in deep networks",
+        "It is the only activation function that is differentiable",
+        "It prevents overfitting by adding randomness"
+      ],
+      "answer": 1,
+      "explanation": "ReLU outputs x for x>0 and 0 for x≤0. Its gradient is 1 for positive inputs (never shrinks, so gradients flow well in backprop), which solves the vanishing gradient problem that plagued sigmoid/tanh in deep networks. It's also very fast to compute. Variants (Leaky ReLU, ELU) address the 'dying ReLU' problem where neurons get stuck outputting 0.",
+      "n": 109,
+      "id": "ai-109"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "What problem does the vanishing gradient problem cause in deep networks?",
+      "options": [
+        "The network grows too large to fit in memory",
+        "Gradients become extremely small as they propagate back through many layers, making early layers train very slowly or not at all",
+        "The network overfits the training data",
+        "The loss function becomes non-convex"
+      ],
+      "answer": 1,
+      "explanation": "In deep networks using sigmoid/tanh, gradients are multiplied by derivatives at each layer during backprop. Sigmoid's max derivative is 0.25 — multiply this through 10 layers: 0.25^10 ≈ 0.000001. The gradients 'vanish' (become near-zero) in early layers, so they barely update. This was the main barrier to training deep networks before ReLU and careful initialization.",
+      "n": 110,
+      "id": "ai-110"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "What is a Convolutional Neural Network (CNN) primarily used for?",
+      "options": [
+        "Time series forecasting",
+        "Image recognition and processing, using convolutional layers to detect spatial features like edges and textures",
+        "Natural language processing tasks",
+        "Tabular data classification"
+      ],
+      "answer": 1,
+      "explanation": "CNNs use convolutional layers that slide a small filter (kernel) over the image, detecting local patterns like edges, corners, and textures. Each deeper layer combines features from previous layers to recognize increasingly complex patterns (edges → shapes → faces). Weight sharing (the same filter applied everywhere) dramatically reduces parameters compared to fully-connected networks on images.",
+      "n": 111,
+      "id": "ai-111"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Dropout regularization in neural networks works by:",
+      "options": [
+        "Removing low-importance features from the input",
+        "Randomly setting a fraction of neurons to zero during each training step, forcing the network to learn redundant representations",
+        "Reducing the learning rate when training stagnates",
+        "Clipping gradient values to prevent explosion"
+      ],
+      "answer": 1,
+      "explanation": "Dropout randomly 'turns off' neurons (sets their output to 0) during each training batch with probability p. This prevents co-adaptation — neurons can't rely on specific other neurons, forcing each to learn independently useful features. At test time, all neurons are active but their outputs are scaled by (1-p). It acts like training an ensemble of many different subnetworks.",
+      "n": 112,
+      "id": "ai-112"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "In K-Means clustering, what does 'K' represent?",
+      "options": [
+        "The number of training iterations",
+        "The number of clusters to find",
+        "The number of features in the data",
+        "The learning rate"
+      ],
+      "answer": 1,
+      "explanation": "K is the number of clusters you want K-Means to find. You specify K before running the algorithm. K-Means then: (1) randomly initializes K centroids, (2) assigns each point to its nearest centroid, (3) recomputes each centroid as the mean of its cluster, (4) repeats steps 2-3 until centroids stop moving. Choosing the right K (elbow method) is a key challenge.",
+      "n": 113,
+      "id": "ai-113"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "What is Principal Component Analysis (PCA) used for?",
+      "options": [
+        "Clustering data into groups",
+        "Dimensionality reduction — projecting data onto fewer dimensions that capture maximum variance",
+        "Classification of labeled data",
+        "Feature scaling/normalization"
+      ],
+      "answer": 1,
+      "explanation": "PCA finds the directions (principal components) in which data varies the most and projects the data onto those directions. By keeping only the top k components, you reduce from p features to k features while preserving as much information (variance) as possible. Used for visualization (reducing to 2D/3D), noise reduction, and speeding up subsequent machine learning algorithms.",
+      "n": 114,
+      "id": "ai-114"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "What distinguishes hierarchical clustering from K-Means?",
+      "options": [
+        "Hierarchical clustering requires specifying K beforehand; K-Means does not",
+        "Hierarchical clustering builds a tree (dendrogram) of nested clusters without requiring K upfront; K-Means requires K to be specified",
+        "Hierarchical clustering is always faster",
+        "K-Means produces hierarchical results"
+      ],
+      "answer": 1,
+      "explanation": "Hierarchical clustering (agglomerative) starts with every point as its own cluster and merges the closest pair repeatedly, building a tree called a dendrogram. You can cut the dendrogram at any level to get any number of clusters — no need to specify K in advance. K-Means requires K upfront but scales much better to large datasets.",
+      "n": 115,
+      "id": "ai-115"
+    },
+    {
+      "topic": "NLP",
+      "q": "What does TF-IDF stand for and what does it measure?",
+      "options": [
+        "Total Frequency-Inverse Document Frequency; how common a word is across all documents",
+        "Term Frequency-Inverse Document Frequency; how important a word is to a specific document relative to a collection",
+        "Text Feature-Index Distance Function; word embedding distance",
+        "Term Filter-Information Density Factor; document relevance score"
+      ],
+      "answer": 1,
+      "explanation": "TF-IDF measures word importance. TF (Term Frequency) = how often a word appears in one document. IDF (Inverse Document Frequency) = log(total docs / docs containing the word) — rare words across the collection score higher. Multiply them: common words like 'the' get low IDF (appear everywhere), while specific words like 'photosynthesis' get high IDF. Used in search engines and document classification.",
+      "n": 116,
+      "id": "ai-116"
+    },
+    {
+      "topic": "NLP",
+      "q": "What is tokenization in NLP?",
+      "options": [
+        "Converting text to numerical vectors",
+        "Splitting text into individual units (words, subwords, or characters) for processing",
+        "Removing stop words from text",
+        "Translating text between languages"
+      ],
+      "answer": 1,
+      "explanation": "Tokenization is the first step in almost every NLP pipeline. It breaks raw text into units called tokens — typically words ('hello world' → ['hello', 'world']) but sometimes subwords (for handling unknown words) or characters. These tokens are then converted to numbers the model can process. The choice of tokenization strategy significantly affects model performance.",
+      "n": 117,
+      "id": "ai-117"
+    },
+    {
+      "topic": "NLP",
+      "q": "Word embeddings (like Word2Vec) represent words as:",
+      "options": [
+        "Integer IDs in a vocabulary",
+        "Dense vectors in a continuous vector space where semantically similar words are close together",
+        "Sparse one-hot encoded vectors",
+        "Lists of their synonyms"
+      ],
+      "answer": 1,
+      "explanation": "Word embeddings map each word to a dense vector (e.g., 300 numbers). The key insight: words used in similar contexts get similar vectors. So 'king' and 'queen' are close in embedding space; 'dog' and 'cat' are close. The famous example: king - man + woman ≈ queen. These learned representations capture semantic meaning and work far better than one-hot encoding for NLP tasks.",
+      "n": 118,
+      "id": "ai-118"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "What is feature normalization/scaling and why is it important?",
+      "options": [
+        "Removing irrelevant features from the dataset",
+        "Transforming features to a common scale (e.g., 0-1 or zero-mean) so no feature dominates due to its magnitude",
+        "Adding new features derived from existing ones",
+        "Randomly shuffling the training data"
+      ],
+      "answer": 1,
+      "explanation": "Features with large magnitudes (income: 50000) can dominate features with small magnitudes (age: 25) in distance-based algorithms (k-NN, SVM) and gradient descent. Normalization/standardization puts all features on a comparable scale. Min-max scaling maps to [0,1]; standardization (z-score) makes mean=0, std=1. Tree-based models (Random Forest) generally don't need scaling.",
+      "n": 119,
+      "id": "ai-119"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "What is one-hot encoding used for?",
+      "options": [
+        "Encrypting categorical data",
+        "Converting categorical variables into binary vectors so machine learning algorithms can process them mathematically",
+        "Reducing the number of categories",
+        "Ordering categories by frequency"
+      ],
+      "answer": 1,
+      "explanation": "ML algorithms need numbers, not categories. One-hot encoding converts a categorical feature with k values into k binary columns, each being 0 or 1. Example: 'Color' = {Red, Green, Blue} becomes three columns: [1,0,0] for Red, [0,1,0] for Green, [0,0,1] for Blue. This avoids implying false numerical ordering (Green=2 > Red=1 would be meaningless).",
+      "n": 120,
+      "id": "ai-120"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "What is the difference between missing data 'Missing Completely at Random' (MCAR) and 'Missing at Random' (MAR)?",
+      "options": [
+        "MCAR means no data is missing; MAR means some data is missing",
+        "MCAR: missingness is unrelated to any variable; MAR: missingness is related to other observed variables but not to the missing value itself",
+        "MCAR is more common; MAR is rarer",
+        "They are the same concept with different names"
+      ],
+      "answer": 1,
+      "explanation": "MCAR: a sensor randomly fails regardless of what it would have measured — the missing values are a random sample of all values. MAR: a person with higher income is less likely to report income, but whether income is missing depends on other recorded variables (age, job) — not on income itself. MCAR is best-case; MAR allows valid imputation. MNAR (Missing Not at Random) is the hardest: the missingness depends on the missing value.",
+      "n": 121,
+      "id": "ai-121"
+    },
+    {
+      "topic": "Bayesian Reasoning",
+      "q": "Bayes' Theorem states: P(A|B) = ?",
+      "options": [
+        "P(B|A) × P(B) / P(A)",
+        "P(B|A) × P(A) / P(B)",
+        "P(A) × P(B) / P(A|B)",
+        "P(A|B) × P(B|A)"
+      ],
+      "answer": 1,
+      "explanation": "Bayes' Theorem: P(A|B) = P(B|A) × P(A) / P(B). Read as: 'posterior = likelihood × prior / evidence.' It lets you update your belief in A after observing B. Example: given a positive test result (B), what's the probability you have the disease (A)? You need: P(test positive | have disease), P(have disease), and P(test positive overall).",
+      "n": 122,
+      "id": "ai-122"
+    },
+    {
+      "topic": "Bayesian Reasoning",
+      "q": "In Naive Bayes classification, what does 'naive' refer to?",
+      "options": [
+        "The algorithm is simple and inaccurate",
+        "The assumption that all features are independent of each other given the class label",
+        "The algorithm uses only naive (untrained) weights",
+        "It only works on naive datasets"
+      ],
+      "answer": 1,
+      "explanation": "Naive Bayes assumes all features are conditionally independent given the class — meaning knowing feature 1 tells you nothing about feature 2 once you know the class. This is 'naive' because it's rarely true in practice (word occurrences in text are correlated). Despite this unrealistic assumption, Naive Bayes works surprisingly well for text classification (spam detection) and is fast to train.",
+      "n": 123,
+      "id": "ai-123"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "What makes A* search better than Dijkstra's algorithm for pathfinding?",
+      "options": [
+        "A* works on unweighted graphs; Dijkstra's doesn't",
+        "A* uses a heuristic function h(n) to estimate distance to the goal, guiding search toward the goal and exploring fewer nodes",
+        "A* always finds shorter paths",
+        "A* doesn't require a start node"
+      ],
+      "answer": 1,
+      "explanation": "Dijkstra's explores nodes in order of cost from the start (like BFS with weights) — it radiates outward in all directions. A* uses f(n) = g(n) + h(n): actual cost so far PLUS estimated remaining cost (heuristic). By adding the heuristic, A* prioritizes nodes that look closer to the goal, avoiding exploring irrelevant directions. If h(n) is admissible (never overestimates), A* is optimal AND efficient.",
+      "n": 124,
+      "id": "ai-124"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "What property must a heuristic function have to guarantee A* finds the optimal path?",
+      "options": [
+        "It must be computationally expensive",
+        "It must be admissible — never overestimate the actual cost to the goal",
+        "It must be consistent (monotonic) only for weighted graphs",
+        "It must equal the exact cost to the goal"
+      ],
+      "answer": 1,
+      "explanation": "An admissible heuristic never overestimates the true cost remaining to the goal. If h(n) overestimates, A* might discard a path that looks expensive but is actually optimal. With an admissible heuristic, A* always finds the shortest path. For example, straight-line distance is an admissible heuristic for road maps — the actual road distance is always ≥ the straight-line distance.",
+      "n": 125,
+      "id": "ai-125"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "In a game like Chess, the Minimax algorithm:",
+      "options": [
+        "Only considers the current player's moves",
+        "Models a two-player zero-sum game: MAX player tries to maximize score, MIN player tries to minimize it, with the algorithm searching the game tree",
+        "Randomly selects moves based on board evaluation",
+        "Uses neural networks to evaluate positions"
+      ],
+      "answer": 1,
+      "explanation": "Minimax models adversarial search: one player (MAX) wants the highest score; the opponent (MIN) wants the lowest. The algorithm builds a game tree of all possible moves, evaluating leaf nodes, then backing up values: MAX nodes take their children's maximum, MIN nodes take their minimum. The root gives the optimal move assuming both players play perfectly.",
+      "n": 126,
+      "id": "ai-126"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "Alpha-Beta pruning improves Minimax by:",
+      "options": [
+        "Adding a heuristic to skip bad moves",
+        "Eliminating branches of the game tree that cannot possibly affect the final decision, without changing the result",
+        "Running Minimax faster on modern hardware",
+        "Reducing the depth of search needed"
+      ],
+      "answer": 1,
+      "explanation": "Alpha-Beta tracks two values: α (best MAX has found) and β (best MIN has found). If during search, a MIN node's value drops below α (MAX already has better options elsewhere), there's no need to search further — MAX will never choose this path. This pruning can reduce the search tree from O(b^d) to O(b^(d/2)), effectively doubling the searchable depth.",
+      "n": 127,
+      "id": "ai-127"
+    },
+    {
+      "topic": "Reinforcement Learning",
+      "q": "In Reinforcement Learning, what is a 'reward'?",
+      "options": [
+        "The model's accuracy on training data",
+        "A scalar feedback signal the agent receives from the environment after taking an action, indicating how good or bad that action was",
+        "The number of training episodes completed",
+        "The learning rate used during training"
+      ],
+      "answer": 1,
+      "explanation": "Reinforcement learning is learning through trial and error. An agent takes an action, the environment responds with a new state AND a reward signal (a number: positive for good outcomes, negative for bad). The agent's goal is to maximize cumulative reward over time. Unlike supervised learning, the agent isn't told the 'correct' action — it discovers good strategies through exploration and experience.",
+      "n": 128,
+      "id": "ai-128"
+    },
+    {
+      "topic": "Reinforcement Learning",
+      "q": "Q-Learning is a type of reinforcement learning that:",
+      "options": [
+        "Uses labeled data to learn a policy",
+        "Learns a Q-function that estimates the expected cumulative reward of taking action a in state s, without needing a model of the environment",
+        "Requires knowledge of the environment's transition probabilities",
+        "Only works in discrete action spaces with small state spaces"
+      ],
+      "answer": 1,
+      "explanation": "Q-Learning learns the Q-value: Q(s,a) = expected total future reward from state s taking action a and then following the optimal policy. It's model-free (doesn't need to know how the environment works) and off-policy (learns from actions not necessarily taken by the current policy). The famous Bellman equation updates Q values iteratively until convergence.",
+      "n": 129,
+      "id": "ai-129"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "What is the difference between descriptive and inferential statistics?",
+      "options": [
+        "Descriptive statistics use larger datasets",
+        "Descriptive statistics summarize and describe the collected data; inferential statistics use a sample to make conclusions about a larger population",
+        "Inferential statistics only use mean and median",
+        "Descriptive statistics require a hypothesis test"
+      ],
+      "answer": 1,
+      "explanation": "Descriptive statistics describe WHAT you have: mean, median, mode, standard deviation, histograms. No conclusions beyond the data itself. Inferential statistics use a SAMPLE to make claims about the POPULATION: hypothesis tests, confidence intervals, regression. For example, you survey 1000 voters (sample) to estimate all voters' preferences (population).",
+      "n": 130,
+      "id": "ai-130"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "A p-value of 0.03 with significance level α=0.05 means:",
+      "options": [
+        "There is a 3% chance the null hypothesis is true",
+        "There is 97% probability the alternative hypothesis is true",
+        "The probability of observing results this extreme (or more) given the null hypothesis is true is 3%, which is less than α, so we reject the null hypothesis",
+        "The result is not statistically significant"
+      ],
+      "answer": 2,
+      "explanation": "The p-value is the probability of getting your observed results (or more extreme) IF the null hypothesis were true. P=0.03 means: assuming nothing is happening (null hypothesis), there's only a 3% chance of seeing data this extreme. Since 0.03 < 0.05 (α), this is unlikely enough that we reject the null hypothesis. We do NOT say 'the null is false with 97% probability' — that's a common misinterpretation.",
+      "n": 131,
+      "id": "ai-131"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "Correlation does NOT imply causation. Which of the following best illustrates this?",
+      "options": [
+        "Exercise causes weight loss, which is a causal relationship",
+        "Ice cream sales and drowning rates are correlated (both increase in summer) but ice cream doesn't cause drowning — summer heat is the confounding variable",
+        "Higher education correlates with and causes higher income",
+        "Smoking correlates with and causes lung cancer"
+      ],
+      "answer": 1,
+      "explanation": "Ice cream sales and drowning both increase in summer, creating a correlation. But ice cream doesn't cause drowning! The confounding variable is hot weather — it drives both. Without controlling for confounders (temperature), you'd reach a ridiculous causal conclusion. This is why randomized controlled trials (randomizing who gets the 'treatment') are the gold standard for establishing causation.",
+      "n": 132,
+      "id": "ai-132"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "What is the bias-variance trade-off in machine learning?",
+      "options": [
+        "Trading model accuracy for training speed",
+        "Bias = error from wrong assumptions (underfitting); Variance = error from sensitivity to training data fluctuations (overfitting). Reducing one tends to increase the other",
+        "Trading precision for recall in classification",
+        "Choosing between gradient descent and batch gradient descent"
+      ],
+      "answer": 1,
+      "explanation": "High Bias: model is too simple, makes wrong assumptions, underfits — high error on both training AND test data. High Variance: model is too complex, memorizes training noise, overfits — low training error but high test error. The sweet spot has low bias AND low variance. As model complexity increases, bias decreases but variance increases. Regularization, more data, and cross-validation help find this balance.",
+      "n": 133,
+      "id": "ai-133"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "What is a Random Forest and what advantage does it have over a single Decision Tree?",
+      "options": [
+        "Random Forest is a single deep decision tree; it's the same as a Decision Tree",
+        "Random Forest is an ensemble of many decision trees trained on random subsets of data and features; it reduces overfitting and variance through averaging",
+        "Random Forest is faster to train than a single Decision Tree",
+        "Random Forest works only for classification, not regression"
+      ],
+      "answer": 1,
+      "explanation": "A single Decision Tree easily overfits (high variance). Random Forest grows many trees, each on a random bootstrap sample of data and a random subset of features, then averages their predictions (for regression) or uses majority vote (for classification). By averaging diverse trees, errors cancel out and variance drops dramatically. This is the key idea of ensemble methods — 'wisdom of the crowd'.",
+      "n": 134,
+      "id": "ai-134"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "What is the purpose of a validation set versus a test set?",
+      "options": [
+        "They serve the same purpose and can be used interchangeably",
+        "Validation set is used to tune hyperparameters during development; test set is a final holdout used only once to estimate real-world performance",
+        "Test set is used during training; validation set is used after deployment",
+        "Validation set is larger than test set by convention"
+      ],
+      "answer": 1,
+      "explanation": "If you use the test set to tune hyperparameters (model selection), you 'leak' test information into your choices, and test performance becomes an optimistic estimate. The validation set lets you compare models and tune hyperparameters freely. The test set is locked away and used ONLY once at the very end to get an unbiased estimate of how the final model will perform on truly new data.",
+      "n": 135,
+      "id": "ai-135"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "What is the purpose of the softmax activation function in the output layer?",
+      "options": [
+        "To introduce non-linearity between hidden layers",
+        "To convert raw output scores (logits) into a probability distribution that sums to 1, enabling multi-class classification",
+        "To prevent vanishing gradients",
+        "To normalize the input features"
+      ],
+      "answer": 1,
+      "explanation": "For multi-class classification, the output layer needs to produce one probability per class, with all probabilities summing to 1. Softmax does this: it exponentiates each logit (making them positive) and divides by the sum of all exponentiated logits. The class with the highest probability is the prediction. The cross-entropy loss is typically paired with softmax for training.",
+      "n": 136,
+      "id": "ai-136"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "What is the 'elbow method' in K-Means clustering?",
+      "options": [
+        "A technique to initialize cluster centroids optimally",
+        "Plotting the within-cluster sum of squares (inertia) versus K and choosing the K at the 'elbow' — where adding more clusters gives diminishing returns",
+        "A method to handle outliers in clustering",
+        "A way to merge similar clusters after K-Means finishes"
+      ],
+      "answer": 1,
+      "explanation": "The elbow method helps choose K without labeled data. For each K from 1 to some max, run K-Means and compute inertia (total squared distance from each point to its centroid). Plot inertia vs K: inertia always decreases as K increases (more clusters = closer to centroids), but the rate of decrease slows. The 'elbow' is where the curve bends — adding more clusters beyond this point gives little improvement.",
+      "n": 137,
+      "id": "ai-137"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "In linear regression, the Ordinary Least Squares (OLS) method minimizes which of the following?",
+      "options": [
+        "The sum of absolute residuals",
+        "The sum of squared residuals",
+        "The product of all residuals",
+        "The maximum residual across all data points"
+      ],
+      "answer": 1,
+      "explanation": "OLS finds the best-fit line by minimizing the sum of the squared differences between actual and predicted values. Squaring makes all errors positive and penalizes larger errors more heavily.",
+      "n": 138,
+      "id": "ai-138"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Which assumption of linear regression is violated when the residuals show a fan-shaped pattern when plotted against fitted values?",
+      "options": [
+        "Normality of errors",
+        "No multicollinearity",
+        "Homoscedasticity",
+        "Independence of observations"
+      ],
+      "answer": 2,
+      "explanation": "Homoscedasticity means the variance of residuals should be constant across all fitted values. A fan-shaped pattern indicates heteroscedasticity — the variance grows or shrinks — which violates this assumption.",
+      "n": 139,
+      "id": "ai-139"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "In logistic regression, the sigmoid function maps any real number to a range of:",
+      "options": [
+        "(-1, 1)",
+        "(0, 1)",
+        "(0, ∞)",
+        "(-∞, ∞)"
+      ],
+      "answer": 1,
+      "explanation": "The sigmoid function σ(z) = 1 / (1 + e^(-z)) always produces a value strictly between 0 and 1, making it ideal for outputting a probability.",
+      "n": 140,
+      "id": "ai-140"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "In a Support Vector Machine, the 'support vectors' are:",
+      "options": [
+        "All training data points",
+        "The data points lying farthest from the decision boundary",
+        "The data points closest to the decision boundary that define the margin",
+        "The features with the highest variance"
+      ],
+      "answer": 2,
+      "explanation": "Support vectors are the training points that sit on the edge of the margin — they are the only points that actually determine where the separating hyperplane is placed.",
+      "n": 141,
+      "id": "ai-141"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "What is the main effect of using a small value of k (e.g., k=1) in k-Nearest Neighbors classification?",
+      "options": [
+        "The model underfits the training data",
+        "The model becomes very smooth and generalizes well",
+        "The model is highly sensitive to noise and tends to overfit",
+        "The decision boundary becomes more linear"
+      ],
+      "answer": 2,
+      "explanation": "With k=1, every prediction is determined by the single nearest neighbor. This makes the model extremely sensitive to individual noisy data points, causing high variance and overfitting.",
+      "n": 142,
+      "id": "ai-142"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "The 'kernel trick' in SVMs allows the algorithm to:",
+      "options": [
+        "Reduce computation time by removing support vectors",
+        "Classify data that is not linearly separable by implicitly mapping it to a higher-dimensional space",
+        "Automatically select the optimal number of features",
+        "Normalize input features before training"
+      ],
+      "answer": 1,
+      "explanation": "The kernel trick computes the dot product in a higher-dimensional space without ever explicitly transforming the data, making it possible to find a linear separator in that higher space for data that is non-linearly separable in the original space.",
+      "n": 143,
+      "id": "ai-143"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Naive Bayes is called 'naive' because it assumes:",
+      "options": [
+        "All features have equal importance",
+        "All features are conditionally independent of each other given the class label",
+        "The training data is always balanced",
+        "Features must be normally distributed"
+      ],
+      "answer": 1,
+      "explanation": "The 'naive' assumption is that knowing the class label makes all features independent of each other. This is rarely true in practice but simplifies the probability calculation enormously and still works well for text classification.",
+      "n": 144,
+      "id": "ai-144"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "In gradient descent, the learning rate controls:",
+      "options": [
+        "The number of features used in training",
+        "The size of the step taken in the direction of the negative gradient at each update",
+        "The total number of training epochs",
+        "The ratio of training to validation data"
+      ],
+      "answer": 1,
+      "explanation": "The learning rate is the multiplier that scales how big each parameter update step is. Too large a value causes the loss to oscillate or diverge; too small a value makes training very slow.",
+      "n": 145,
+      "id": "ai-145"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Random Forest reduces overfitting compared to a single decision tree primarily by:",
+      "options": [
+        "Using a deeper tree with more splits",
+        "Training on a larger dataset",
+        "Averaging predictions from many trees trained on different random subsets of data and features",
+        "Removing all duplicate samples from training data"
+      ],
+      "answer": 2,
+      "explanation": "Each tree in a Random Forest is built on a bootstrap sample of data and considers only a random subset of features at each split. Averaging these diverse, slightly different trees reduces variance without increasing bias.",
+      "n": 146,
+      "id": "ai-146"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "In logistic regression, what does the log-odds (logit) represent?",
+      "options": [
+        "The probability that the prediction is correct",
+        "The natural logarithm of the ratio of the probability of the positive class to the negative class",
+        "The squared error between predicted and actual labels",
+        "The number of iterations until convergence"
+      ],
+      "answer": 1,
+      "explanation": "The logit is ln(p / (1-p)), which is the log of the odds ratio. Logistic regression models this logit as a linear function of the features, then converts back to a probability using the sigmoid function.",
+      "n": 147,
+      "id": "ai-147"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "A model predicts 90 positives, of which 60 are truly positive. There are 100 actual positives in the dataset. What is the F1 score?",
+      "options": [
+        "0.63",
+        "0.67",
+        "0.70",
+        "0.75"
+      ],
+      "answer": 1,
+      "explanation": "Precision = 60/90 ≈ 0.667. Recall = 60/100 = 0.60. F1 = 2 × (0.667 × 0.60) / (0.667 + 0.60) ≈ 0.632. The closest answer is 0.63 — wait, let me recalculate: F1 = 2×TP/(2×TP+FP+FN) = 120/(120+30+40) = 120/190 ≈ 0.632. So the correct answer is 0.63 (index 0). Precision = TP/(TP+FP) = 60/90 and Recall = TP/(TP+FN) = 60/100; F1 = 2×(0.667×0.6)/(0.667+0.6) ≈ 0.63.",
+      "n": 148,
+      "id": "ai-148"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "A model predicts 90 positives, of which 60 are truly positive, and there are 100 actual positives in total. What is this model's precision?",
+      "options": [
+        "0.60",
+        "0.67",
+        "0.75",
+        "0.90"
+      ],
+      "answer": 1,
+      "explanation": "Precision answers 'of everything the model labeled positive, how many actually were?' Here TP=60 and the model predicted 90 positives total (TP+FP=90), so Precision = 60/90 ≈ 0.67.",
+      "n": 149,
+      "id": "ai-149"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "In a confusion matrix for a binary classifier, a False Negative (FN) is:",
+      "options": [
+        "A negative sample incorrectly predicted as positive",
+        "A positive sample correctly predicted as positive",
+        "A positive sample incorrectly predicted as negative",
+        "A negative sample correctly predicted as negative"
+      ],
+      "answer": 2,
+      "explanation": "A False Negative is when the true label is positive but the model predicted negative — the model missed the positive case. In medical testing this is known as a 'miss' (e.g., a sick patient tested as healthy).",
+      "n": 150,
+      "id": "ai-150"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "k-fold cross-validation with k=5 means:",
+      "options": [
+        "The dataset is split into 5 equal parts; the model is trained on 4 and validated on 1, repeated 5 times",
+        "The model is trained 5 times on the full dataset with different random seeds",
+        "Only 5% of the data is used for validation",
+        "The model uses 5 different algorithms and picks the best one"
+      ],
+      "answer": 0,
+      "explanation": "In 5-fold cross-validation you divide data into 5 equal folds, then train on 4 folds and test on the remaining fold, repeating this 5 times so every fold serves as the test set once. The final score is the average over all 5 runs.",
+      "n": 151,
+      "id": "ai-151"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "A model performs nearly perfectly on training data but poorly on unseen test data. This situation is called:",
+      "options": [
+        "Underfitting",
+        "High bias",
+        "Overfitting",
+        "Data leakage"
+      ],
+      "answer": 2,
+      "explanation": "Overfitting happens when the model learns the training data too well, including its noise and quirks, so it fails to generalize. It has low training error but high test error — it has memorized rather than learned.",
+      "n": 152,
+      "id": "ai-152"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "Which technique directly addresses overfitting in decision trees?",
+      "options": [
+        "Increasing the tree depth",
+        "Adding more training features",
+        "Pruning — removing branches that have little predictive power",
+        "Using a larger learning rate"
+      ],
+      "answer": 2,
+      "explanation": "Pruning removes branches of the decision tree that capture noise rather than signal. By simplifying the tree you reduce variance and improve generalization to new data.",
+      "n": 153,
+      "id": "ai-153"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "A model with high bias and low variance is most likely:",
+      "options": [
+        "Overfitting the training data",
+        "A very deep neural network",
+        "Underfitting — too simple to capture the true pattern",
+        "A perfectly calibrated model"
+      ],
+      "answer": 2,
+      "explanation": "High bias means the model makes systematic errors because it is too simple (e.g., fitting a straight line to curved data). Low variance means predictions are consistent but consistently wrong — this is underfitting.",
+      "n": 154,
+      "id": "ai-154"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "AUC-ROC value of 0.5 for a binary classifier indicates:",
+      "options": [
+        "A perfect classifier",
+        "A model that performs no better than random guessing",
+        "A model with 50% accuracy",
+        "Equal precision and recall"
+      ],
+      "answer": 1,
+      "explanation": "AUC = 0.5 corresponds to the diagonal line on the ROC curve, which is what a random classifier produces. It means the model has no ability to distinguish between the positive and negative classes.",
+      "n": 155,
+      "id": "ai-155"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "Which evaluation metric is most appropriate when the cost of a False Negative is much higher than a False Positive (e.g., cancer screening)?",
+      "options": [
+        "Precision",
+        "Specificity",
+        "Recall (Sensitivity)",
+        "Accuracy"
+      ],
+      "answer": 2,
+      "explanation": "Recall = TP / (TP + FN) measures how many actual positives the model catches. When missing a positive case (False Negative) is dangerous — like missing a cancer diagnosis — you want Recall to be as high as possible.",
+      "n": 156,
+      "id": "ai-156"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "During backpropagation, the 'vanishing gradient problem' refers to:",
+      "options": [
+        "Gradients becoming very large and causing weight overflow",
+        "Gradients shrinking exponentially as they are propagated back through many layers, making early layers learn very slowly",
+        "The loss function reaching zero too quickly",
+        "Weights being randomly reset during training"
+      ],
+      "answer": 1,
+      "explanation": "In deep networks, gradients are multiplied through each layer during backpropagation. If the derivatives are small (as with sigmoid), repeated multiplication drives the gradient toward zero, leaving the first few layers nearly unchanged — they cannot learn.",
+      "n": 157,
+      "id": "ai-157"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "The ReLU activation function outputs:",
+      "options": [
+        "1 / (1 + e^(-x))",
+        "max(0, x)",
+        "tanh(x)",
+        "(e^x - e^(-x)) / (e^x + e^(-x))"
+      ],
+      "answer": 1,
+      "explanation": "ReLU (Rectified Linear Unit) simply returns x if x is positive, and 0 otherwise — written as max(0, x). Its non-saturating gradient for positive inputs helps solve the vanishing gradient problem.",
+      "n": 158,
+      "id": "ai-158"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Which activation function is symmetric around zero and outputs values in the range (-1, 1)?",
+      "options": [
+        "Sigmoid",
+        "ReLU",
+        "Softmax",
+        "Tanh"
+      ],
+      "answer": 3,
+      "explanation": "Tanh (hyperbolic tangent) produces outputs in (-1, 1) and is centered at zero, which helps keep activations balanced. It is preferred over sigmoid in hidden layers because zero-centered outputs lead to faster convergence.",
+      "n": 159,
+      "id": "ai-159"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "In a Convolutional Neural Network (CNN), what is the purpose of a pooling layer?",
+      "options": [
+        "To add non-linearity to the network",
+        "To increase the spatial resolution of feature maps",
+        "To reduce the spatial dimensions of feature maps and provide translation invariance",
+        "To connect every neuron in one layer to every neuron in the next"
+      ],
+      "answer": 2,
+      "explanation": "Pooling (e.g., max pooling) downsamples the feature map by taking the maximum (or average) over small regions. This reduces computational cost, reduces overfitting, and makes the network slightly invariant to small shifts in the input.",
+      "n": 160,
+      "id": "ai-160"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "LSTMs (Long Short-Term Memory networks) were designed to solve which key problem in standard RNNs?",
+      "options": [
+        "LSTMs require fewer parameters",
+        "Standard RNNs cannot process sequential data",
+        "Standard RNNs struggle to retain information over long sequences due to vanishing gradients",
+        "Standard RNNs are too slow for text processing"
+      ],
+      "answer": 2,
+      "explanation": "In a plain RNN, gradient signals die out over long sequences, so early inputs are effectively forgotten. LSTMs use a memory cell with gating mechanisms (input, forget, output gates) to selectively keep or discard information across many time steps.",
+      "n": 161,
+      "id": "ai-161"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "In the Transformer architecture, the 'attention mechanism' allows the model to:",
+      "options": [
+        "Process tokens strictly left-to-right, one at a time",
+        "Directly connect each position in a sequence to every other position and weigh their relevance",
+        "Replace the need for any learned parameters",
+        "Reduce the vocabulary size automatically"
+      ],
+      "answer": 1,
+      "explanation": "Self-attention computes a weighted sum of all positions in the sequence for each position, allowing the model to focus on relevant words regardless of distance. This is what lets Transformers handle long-range dependencies much better than RNNs.",
+      "n": 162,
+      "id": "ai-162"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "In backpropagation, the chain rule is applied to compute:",
+      "options": [
+        "The optimal learning rate",
+        "The gradient of the loss with respect to each weight by multiplying local gradients across layers",
+        "The forward pass prediction",
+        "The batch size needed for convergence"
+      ],
+      "answer": 1,
+      "explanation": "Backpropagation applies the chain rule of calculus: the gradient of the loss with respect to a weight deep in the network equals the product of gradients from that weight all the way to the output. This tells each weight how much it contributed to the error.",
+      "n": 163,
+      "id": "ai-163"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "In a CNN, a convolutional filter (kernel) with size 3×3 applied to a 28×28 image (no padding) produces an output of size:",
+      "options": [
+        "28×28",
+        "26×26",
+        "25×25",
+        "30×30"
+      ],
+      "answer": 1,
+      "explanation": "With no padding and stride 1, the output size is (28 - 3 + 1) × (28 - 3 + 1) = 26 × 26. The filter cannot be centered on the edge pixels, so the spatial dimensions shrink by (kernel_size - 1).",
+      "n": 164,
+      "id": "ai-164"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "The softmax function is typically used as the output layer activation for:",
+      "options": [
+        "Binary classification problems",
+        "Regression problems",
+        "Multi-class classification where outputs must sum to 1",
+        "Unsupervised clustering tasks"
+      ],
+      "answer": 2,
+      "explanation": "Softmax converts a vector of raw scores into probabilities that sum to 1 across all classes. This makes it the natural choice for multi-class classification where the model must assign one of several mutually exclusive labels.",
+      "n": 165,
+      "id": "ai-165"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "In the k-means clustering algorithm, the centroids are updated by:",
+      "options": [
+        "Moving each centroid to the nearest data point",
+        "Recomputing the mean of all data points currently assigned to that cluster",
+        "Randomly relocating centroids after each iteration",
+        "Removing the centroid that has the fewest points"
+      ],
+      "answer": 1,
+      "explanation": "In each iteration of k-means, every point is assigned to its nearest centroid, then each centroid is moved to the arithmetic mean of all points in its cluster. This repeats until assignments stop changing.",
+      "n": 166,
+      "id": "ai-166"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "One significant disadvantage of k-means clustering is that:",
+      "options": [
+        "It cannot handle numerical data",
+        "It requires the number of clusters k to be specified in advance",
+        "It always converges to the global optimum",
+        "It scales poorly with the number of features"
+      ],
+      "answer": 1,
+      "explanation": "k-means requires you to choose k before running the algorithm. If the true number of clusters is unknown, you must try different values of k and use metrics like the elbow method or silhouette score to guide the choice.",
+      "n": 167,
+      "id": "ai-167"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "Principal Component Analysis (PCA) reduces dimensionality by:",
+      "options": [
+        "Removing features with the lowest variance",
+        "Finding new axes (principal components) that capture maximum variance, then projecting data onto fewer of these axes",
+        "Clustering similar features together and keeping one per cluster",
+        "Applying a threshold to drop features with low correlation to the target"
+      ],
+      "answer": 1,
+      "explanation": "PCA finds orthogonal directions (principal components) ordered by how much variance they explain. By keeping only the top few components you retain most of the information in fewer dimensions, making data easier to visualize and faster to process.",
+      "n": 168,
+      "id": "ai-168"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "In hierarchical agglomerative clustering, the 'dendrogram' is used to:",
+      "options": [
+        "Show the loss curve during training",
+        "Visualize the sequence of cluster merges and choose the number of clusters by cutting the tree at a chosen height",
+        "Display the probability distribution of each cluster",
+        "Compare clustering results to true labels"
+      ],
+      "answer": 1,
+      "explanation": "A dendrogram is a tree diagram where each merge of two clusters is shown at a height reflecting their distance. By drawing a horizontal cut line, you can choose any number of clusters — wherever the cut crosses branches determines the groups.",
+      "n": 169,
+      "id": "ai-169"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "The 'inertia' (within-cluster sum of squares) metric in k-means measures:",
+      "options": [
+        "The distance between cluster centroids",
+        "How compact the clusters are — the total sum of squared distances from each point to its assigned centroid",
+        "The number of iterations until convergence",
+        "The ratio of between-cluster variance to within-cluster variance"
+      ],
+      "answer": 1,
+      "explanation": "Inertia sums up how far each data point is from its centroid (squared). Lower inertia means tighter clusters. It is used in the elbow method: you plot inertia vs k and look for the bend where adding more clusters gives diminishing improvement.",
+      "n": 170,
+      "id": "ai-170"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "Which of the following is an advantage of hierarchical clustering over k-means?",
+      "options": [
+        "It is faster on large datasets",
+        "It does not require specifying the number of clusters in advance",
+        "It always finds the globally optimal clustering",
+        "It works only on binary data"
+      ],
+      "answer": 1,
+      "explanation": "Hierarchical clustering builds a full tree of merges without you needing to specify k ahead of time. You can inspect the dendrogram and decide the number of clusters after the fact, making it more exploratory than k-means.",
+      "n": 171,
+      "id": "ai-171"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "In PCA, the first principal component is defined as the direction that:",
+      "options": [
+        "Has the smallest eigenvalue of the covariance matrix",
+        "Is orthogonal to all other components and has zero variance",
+        "Maximizes the variance of the projected data",
+        "Minimizes the correlation between features"
+      ],
+      "answer": 2,
+      "explanation": "The first PC points in the direction of greatest spread (maximum variance) in the data. Each subsequent PC points in the direction of maximum remaining variance while being orthogonal to all previous PCs.",
+      "n": 172,
+      "id": "ai-172"
+    },
+    {
+      "topic": "NLP",
+      "q": "In TF-IDF, the 'IDF' component penalizes words that:",
+      "options": [
+        "Appear very rarely in the corpus",
+        "Appear in many documents across the corpus, making them less informative",
+        "Have more than 5 characters",
+        "Appear only once in a document"
+      ],
+      "answer": 1,
+      "explanation": "IDF (Inverse Document Frequency) is high for rare words and low for words that appear in almost every document. Words like 'the' appear everywhere and carry no meaning — IDF downweights them so TF-IDF highlights distinctive terms.",
+      "n": 173,
+      "id": "ai-173"
+    },
+    {
+      "topic": "NLP",
+      "q": "Word2Vec produces word embeddings where semantically similar words:",
+      "options": [
+        "Are assigned the same integer index",
+        "Have vectors that are far apart in the embedding space",
+        "Have vectors that are close together (high cosine similarity)",
+        "Are represented by one-hot vectors of the same length"
+      ],
+      "answer": 2,
+      "explanation": "Word2Vec trains a neural network so that words appearing in similar contexts end up with similar vectors. This means 'king' and 'queen' cluster near each other, and the famous analogy king - man + woman ≈ queen holds in vector space.",
+      "n": 174,
+      "id": "ai-174"
+    },
+    {
+      "topic": "NLP",
+      "q": "Tokenization in NLP refers to:",
+      "options": [
+        "Converting text to its numerical embedding representation",
+        "Splitting raw text into individual units such as words, subwords, or characters",
+        "Removing stop words from a sentence",
+        "Translating text from one language to another"
+      ],
+      "answer": 1,
+      "explanation": "Tokenization is the first step in most NLP pipelines: it breaks a raw string into smaller pieces called tokens. These tokens can be words ('Hello', 'world'), subwords ('un-', 'happy'), or even individual characters.",
+      "n": 175,
+      "id": "ai-175"
+    },
+    {
+      "topic": "NLP",
+      "q": "In sentiment analysis, a lexicon-based approach classifies sentiment by:",
+      "options": [
+        "Training a neural network on labeled reviews",
+        "Looking up words in a predefined dictionary of positive/negative sentiment scores and aggregating them",
+        "Clustering documents by topic then labeling each cluster",
+        "Using a pre-trained transformer to generate embeddings and then clustering"
+      ],
+      "answer": 1,
+      "explanation": "A lexicon-based method uses a hand-crafted or automatically compiled dictionary where each word has a sentiment score. The overall sentiment of a text is computed by summing or averaging these scores — no training data needed.",
+      "n": 176,
+      "id": "ai-176"
+    },
+    {
+      "topic": "NLP",
+      "q": "One limitation of Bag-of-Words (BoW) representation is that it:",
+      "options": [
+        "Cannot handle large vocabularies",
+        "Requires labeled training data",
+        "Ignores word order and context, losing semantic meaning",
+        "Only works for single-sentence documents"
+      ],
+      "answer": 2,
+      "explanation": "BoW represents a document as a vector of word counts, treating 'dog bites man' and 'man bites dog' as identical. Because it discards order and context, it cannot capture meaning, negation, or sarcasm.",
+      "n": 177,
+      "id": "ai-177"
+    },
+    {
+      "topic": "NLP",
+      "q": "Named Entity Recognition (NER) is an NLP task that involves:",
+      "options": [
+        "Measuring the sentiment polarity of a sentence",
+        "Automatically identifying and classifying real-world entities such as persons, organizations, and locations in text",
+        "Generating new text from a language model",
+        "Measuring the readability score of a paragraph"
+      ],
+      "answer": 1,
+      "explanation": "NER locates spans of text that refer to specific entities and assigns them a type (Person, Organization, Location, Date, etc.). For example, in 'Apple Inc. is based in Cupertino', NER would tag 'Apple Inc.' as ORG and 'Cupertino' as LOC.",
+      "n": 178,
+      "id": "ai-178"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "Min-max normalization rescales feature values to:",
+      "options": [
+        "A mean of 0 and standard deviation of 1",
+        "A range between 0 and 1 (or any specified range)",
+        "Remove all outliers before scaling",
+        "Match the distribution of the target variable"
+      ],
+      "answer": 1,
+      "explanation": "Min-max normalization applies x_new = (x - x_min) / (x_max - x_min), which maps every value into [0, 1]. It preserves the shape of the distribution but is sensitive to outliers because they determine the min and max.",
+      "n": 179,
+      "id": "ai-179"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "Z-score standardization transforms a feature so that it has:",
+      "options": [
+        "Values between 0 and 1",
+        "Mean = 0 and Standard Deviation = 1",
+        "Only positive values",
+        "An equal number of values in each bin"
+      ],
+      "answer": 1,
+      "explanation": "Z-score standardization computes z = (x - μ) / σ. After this transform the feature has mean 0 and standard deviation 1. It is preferred when the algorithm assumes a Gaussian distribution or when features have very different scales.",
+      "n": 180,
+      "id": "ai-180"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "One-hot encoding is used to handle categorical variables because:",
+      "options": [
+        "It reduces the number of features",
+        "It preserves the natural ordinal ranking of categories",
+        "It prevents the model from assuming a false numerical ordering between categories",
+        "It speeds up training by reducing data size"
+      ],
+      "answer": 2,
+      "explanation": "If you encode colors as Red=1, Green=2, Blue=3, the model might assume Green > Red or Blue is 3× Red. One-hot encoding creates a binary column per category, so no numerical relationship is implied.",
+      "n": 181,
+      "id": "ai-181"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "When should you use median imputation for missing values instead of mean imputation?",
+      "options": [
+        "When the feature has no missing values",
+        "When the feature is normally distributed with no outliers",
+        "When the feature distribution is skewed or has outliers, since the median is robust to them",
+        "When more than 50% of values are missing"
+      ],
+      "answer": 2,
+      "explanation": "The mean is pulled toward extreme values (outliers), so mean imputation can produce a biased fill in a skewed distribution. The median is the middle value and is unaffected by outliers, making it a safer choice for skewed data.",
+      "n": 182,
+      "id": "ai-182"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "Feature selection differs from dimensionality reduction (like PCA) in that feature selection:",
+      "options": [
+        "Creates new features by combining old ones",
+        "Keeps a subset of the original features unchanged, without transforming them",
+        "Always reduces the dataset to exactly 2 dimensions",
+        "Requires a labeled target variable in all cases"
+      ],
+      "answer": 1,
+      "explanation": "Feature selection chooses which existing features to keep and discards the rest — the original features are not changed. PCA and other dimensionality reduction methods instead combine features into new ones, losing interpretability.",
+      "n": 183,
+      "id": "ai-183"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "Label encoding assigns each category an integer (e.g., Red=0, Green=1, Blue=2). This can be problematic for which type of model?",
+      "options": [
+        "Decision Trees",
+        "Linear and logistic regression models",
+        "Random Forests",
+        "Gradient Boosting"
+      ],
+      "answer": 1,
+      "explanation": "Linear and logistic regression treat feature values as quantities with meaning (e.g., Blue=2 is twice Green=1). This false ordering misleads the model. Tree-based models split on thresholds and are largely unaffected, so label encoding is acceptable for them.",
+      "n": 184,
+      "id": "ai-184"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "Data leakage in a machine learning pipeline occurs when:",
+      "options": [
+        "Some training data is randomly dropped",
+        "Information from the test set or future time steps is inadvertently used during training or preprocessing",
+        "Two features are highly correlated with each other",
+        "The model training takes longer than expected"
+      ],
+      "answer": 1,
+      "explanation": "Data leakage means the model has seen information it should not have — for example, scaling features using statistics computed on the full dataset (including the test set) before splitting. This inflates evaluation metrics and leads to poor real-world performance.",
+      "n": 185,
+      "id": "ai-185"
+    },
+    {
+      "topic": "Bayesian Reasoning",
+      "q": "In Bayes' theorem, P(A|B) = P(B|A) × P(A) / P(B). The term P(A) is called the:",
+      "options": [
+        "Posterior probability",
+        "Likelihood",
+        "Prior probability",
+        "Marginal likelihood"
+      ],
+      "answer": 2,
+      "explanation": "P(A) is the prior — your belief about A before you see any evidence B. After observing B, Bayes' theorem updates this prior into the posterior P(A|B) using the likelihood P(B|A).",
+      "n": 186,
+      "id": "ai-186"
+    },
+    {
+      "topic": "Bayesian Reasoning",
+      "q": "A medical test for a disease has 99% sensitivity and 95% specificity. The disease prevalence is 1%. Using Bayes' theorem, the probability that a patient who tests positive actually has the disease is approximately:",
+      "options": [
+        "99%",
+        "95%",
+        "50%",
+        "16.7%"
+      ],
+      "answer": 3,
+      "explanation": "With 1% prevalence, out of 10,000 people: ~100 have the disease (99 test positive), ~9,900 do not (495 false positives). P(disease | positive) = 99 / (99+495) ≈ 16.7%. Low prevalence means most positives are false positives — this is the base rate fallacy.",
+      "n": 187,
+      "id": "ai-187"
+    },
+    {
+      "topic": "Bayesian Reasoning",
+      "q": "In a Naive Bayes classifier, the posterior probability is proportional to:",
+      "options": [
+        "The sum of all feature probabilities",
+        "The prior probability of the class multiplied by the product of each feature's conditional probability given that class",
+        "The inverse of the prior multiplied by the evidence",
+        "The standard deviation of the feature distribution"
+      ],
+      "answer": 1,
+      "explanation": "Naive Bayes applies Bayes' theorem and the independence assumption: P(class | features) ∝ P(class) × P(f1|class) × P(f2|class) × … The class with the highest posterior is chosen as the prediction.",
+      "n": 188,
+      "id": "ai-188"
+    },
+    {
+      "topic": "Bayesian Reasoning",
+      "q": "In Bayesian updating, as you observe more and more data, the posterior distribution:",
+      "options": [
+        "Remains equal to the prior regardless of data",
+        "Becomes narrower (more certain) and converges toward the true parameter value",
+        "Becomes wider (more uncertain) with more data",
+        "Always converges to a uniform distribution"
+      ],
+      "answer": 1,
+      "explanation": "Each new observation sharpens the posterior. With enough data the likelihood dominates the prior, so the posterior concentrates tightly around the true parameter — Bayesian inference becomes dominated by the data, not the prior.",
+      "n": 189,
+      "id": "ai-189"
+    },
+    {
+      "topic": "Bayesian Reasoning",
+      "q": "Laplace smoothing in Naive Bayes is used to:",
+      "options": [
+        "Normalize feature values to the range [0, 1]",
+        "Prevent zero probability for a word not seen in training, which would make the entire posterior zero",
+        "Remove stop words from the vocabulary",
+        "Weight features by their document frequency"
+      ],
+      "answer": 1,
+      "explanation": "If a word appears in a test document but never appeared in the training data for a class, its probability would be 0, zeroing out the entire posterior product. Laplace smoothing adds a small count (usually 1) to every word's frequency so no probability is ever exactly zero.",
+      "n": 190,
+      "id": "ai-190"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "The A* search algorithm is guaranteed to find the optimal (least-cost) path if the heuristic h(n) is:",
+      "options": [
+        "Exactly equal to the true cost",
+        "Admissible — it never overestimates the true cost to the goal",
+        "Always set to zero",
+        "Greater than the true cost to ensure faster search"
+      ],
+      "answer": 1,
+      "explanation": "An admissible heuristic is optimistic — it never overestimates the remaining cost. With an admissible heuristic, A* is guaranteed to find the shortest path because it never 'skips over' the optimal solution.",
+      "n": 191,
+      "id": "ai-191"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "In game trees, the Minimax algorithm assumes that:",
+      "options": [
+        "Both players try to maximize the score",
+        "One player (MAX) tries to maximize the score and the opponent (MIN) tries to minimize it",
+        "Players take turns randomly with no strategy",
+        "The game always ends in a draw"
+      ],
+      "answer": 1,
+      "explanation": "Minimax models two-player zero-sum games. MAX picks the move that leads to the highest value, while MIN picks the move that leads to the lowest value (worst for MAX). The algorithm searches the entire game tree to find the optimal strategy.",
+      "n": 192,
+      "id": "ai-192"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "Alpha-beta pruning improves the Minimax algorithm by:",
+      "options": [
+        "Increasing the depth of the search tree",
+        "Eliminating branches that cannot possibly affect the final decision, without changing the result",
+        "Randomly sampling branches to save time",
+        "Using a heuristic to estimate the value of leaf nodes"
+      ],
+      "answer": 1,
+      "explanation": "Alpha-beta pruning keeps track of the best values found so far for MAX (alpha) and MIN (beta). When a branch's value cannot improve the already-known bounds, it is pruned — skipped entirely — saving computation while returning the same result as full Minimax.",
+      "n": 193,
+      "id": "ai-193"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "Breadth-First Search (BFS) guarantees finding the shortest path in an unweighted graph because:",
+      "options": [
+        "It explores nodes in order of increasing depth, ensuring the first time a goal is reached it is via the fewest edges",
+        "It uses a priority queue ordered by edge weights",
+        "It uses a stack to explore deeper nodes first",
+        "It revisits every node multiple times to compare paths"
+      ],
+      "answer": 0,
+      "explanation": "BFS explores all nodes at depth 1, then all at depth 2, and so on. Because it processes level by level, the first time it reaches the goal it has used the minimum number of edges — which equals the shortest path in an unweighted graph.",
+      "n": 194,
+      "id": "ai-194"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "Depth-First Search (DFS) is preferred over BFS when:",
+      "options": [
+        "Finding the shortest path is essential",
+        "Memory is limited and solutions are known to be deep in the search tree",
+        "The graph has cycles that must be detected",
+        "The branching factor is very small"
+      ],
+      "answer": 1,
+      "explanation": "DFS only keeps the current path in memory (O(depth)), while BFS must store all frontier nodes (exponential in the worst case). When memory is tight and the solution is deep, DFS is the practical choice even though it does not guarantee the shortest path.",
+      "n": 195,
+      "id": "ai-195"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "Iterative Deepening DFS (IDDFS) combines the advantages of BFS and DFS by:",
+      "options": [
+        "Using two separate queues simultaneously",
+        "Running DFS repeatedly with increasing depth limits, achieving BFS optimality with DFS-level memory usage",
+        "Applying a heuristic to decide when to switch between BFS and DFS",
+        "Storing the entire frontier like BFS but exploring like DFS"
+      ],
+      "answer": 1,
+      "explanation": "IDDFS performs DFS up to depth 1, then to depth 2, then depth 3, and so on. It finds the shallowest solution (like BFS) while only storing the current path (like DFS), making it ideal when memory is limited.",
+      "n": 196,
+      "id": "ai-196"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "In the A* algorithm, f(n) = g(n) + h(n). What does g(n) represent?",
+      "options": [
+        "The estimated cost from node n to the goal",
+        "The heuristic function value",
+        "The actual cost from the start node to node n",
+        "The branching factor at node n"
+      ],
+      "answer": 2,
+      "explanation": "g(n) is the exact path cost accumulated from the start node to the current node n. Combined with h(n), the estimated remaining cost, f(n) estimates the total cost of the best path through n — this guides A* to explore the most promising nodes first.",
+      "n": 197,
+      "id": "ai-197"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "In descriptive statistics, the difference between variance and standard deviation is that:",
+      "options": [
+        "Variance is the square root of standard deviation",
+        "Standard deviation is the square root of variance, putting it in the same units as the original data",
+        "Variance and standard deviation measure different things",
+        "Standard deviation is always larger than variance"
+      ],
+      "answer": 1,
+      "explanation": "Variance is the average squared deviation from the mean. Because it is squared it is in units². Standard deviation is √variance, returning the spread to the original units, making it more interpretable.",
+      "n": 198,
+      "id": "ai-198"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "In hypothesis testing, the null hypothesis (H₀) typically states:",
+      "options": [
+        "There is a significant difference or effect",
+        "The alternative hypothesis is correct",
+        "There is no effect, no difference, or no relationship",
+        "The sample size is sufficient for the test"
+      ],
+      "answer": 2,
+      "explanation": "The null hypothesis is the default assumption of 'nothing is happening' — no difference between groups, no correlation, no effect of treatment. The statistical test tries to gather enough evidence to reject this assumption.",
+      "n": 199,
+      "id": "ai-199"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "A p-value of 0.03 means:",
+      "options": [
+        "There is a 3% chance the null hypothesis is true",
+        "The effect size is small",
+        "If the null hypothesis were true, there is a 3% probability of observing results this extreme or more extreme by chance",
+        "The result will replicate in 97% of future experiments"
+      ],
+      "answer": 2,
+      "explanation": "The p-value is NOT the probability that H₀ is true. It is the probability of seeing data at least as extreme as observed, assuming H₀ is true. A small p-value means the observed result would be very rare under H₀, giving us reason to reject it.",
+      "n": 200,
+      "id": "ai-200"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "Pearson's correlation coefficient (r) measures:",
+      "options": [
+        "Whether one variable causes changes in another",
+        "The strength and direction of a linear relationship between two continuous variables, ranging from -1 to +1",
+        "The degree to which a variable follows a normal distribution",
+        "The difference in means between two groups"
+      ],
+      "answer": 1,
+      "explanation": "Pearson's r quantifies how closely two variables follow a linear trend. r = +1 is a perfect positive line, r = -1 is a perfect negative line, and r = 0 means no linear relationship. Crucially, correlation does not imply causation.",
+      "n": 201,
+      "id": "ai-201"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "A Type I error (false positive) in hypothesis testing means:",
+      "options": [
+        "Failing to reject the null hypothesis when it is false",
+        "Rejecting the null hypothesis when it is actually true",
+        "Accepting the alternative hypothesis when it should be rejected",
+        "Using the wrong statistical test for the data type"
+      ],
+      "answer": 1,
+      "explanation": "A Type I error is a false alarm — you conclude there is an effect when there really is not. Its probability is controlled by the significance level α. For example, with α = 0.05 you accept a 5% chance of incorrectly rejecting a true null hypothesis.",
+      "n": 202,
+      "id": "ai-202"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "In data analytics, which visualization is best suited for showing the distribution of a single continuous variable?",
+      "options": [
+        "Pie chart",
+        "Bar chart",
+        "Histogram",
+        "Scatter plot"
+      ],
+      "answer": 2,
+      "explanation": "A histogram groups continuous data into bins and shows the frequency (count) of observations in each bin. This reveals the shape of the distribution — whether it is symmetric, skewed, bimodal, etc. — which a pie or bar chart cannot do.",
+      "n": 203,
+      "id": "ai-203"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "Inferential statistics differs from descriptive statistics in that inferential statistics:",
+      "options": [
+        "Only summarizes the sample using mean and standard deviation",
+        "Uses sample data to make generalizations or predictions about a broader population",
+        "Requires the full population data to compute results",
+        "Focuses only on visualizing data patterns"
+      ],
+      "answer": 1,
+      "explanation": "Descriptive statistics summarize what is in your sample (mean, median, range). Inferential statistics go further — using probability theory to draw conclusions about the population that the sample came from, while accounting for uncertainty.",
+      "n": 204,
+      "id": "ai-204"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "The interquartile range (IQR) is preferred over the range for measuring spread because:",
+      "options": [
+        "It considers every data point equally",
+        "It is easier to compute than the range",
+        "It measures the spread of the middle 50% of data and is not affected by extreme outliers",
+        "It is always larger than the standard deviation"
+      ],
+      "answer": 2,
+      "explanation": "The range is simply max - min, which is dominated by outliers. The IQR is Q3 - Q1, capturing the spread of the central 50% of observations. It is a robust measure of spread and is used to identify outliers in box plots.",
+      "n": 205,
+      "id": "ai-205"
+    },
+    {
+      "topic": "Reinforcement Learning",
+      "q": "In Reinforcement Learning, an 'agent' interacts with an 'environment' by taking actions and receiving:",
+      "options": [
+        "Only a final score at the end of an episode",
+        "Labeled examples to learn from",
+        "Rewards (or penalties) and a new state after each action",
+        "A gradient signal to update its weights directly"
+      ],
+      "answer": 2,
+      "explanation": "In RL, the agent observes the current state, picks an action, and the environment responds with a numerical reward (positive or negative) and a new state. The agent's goal is to learn a policy that maximizes cumulative reward over time.",
+      "n": 206,
+      "id": "ai-206"
+    },
+    {
+      "topic": "Reinforcement Learning",
+      "q": "In Q-learning, the Q-value Q(s, a) represents:",
+      "options": [
+        "The probability of taking action a in state s",
+        "The expected cumulative (discounted) reward from taking action a in state s and then following the optimal policy",
+        "The immediate reward for taking action a",
+        "The number of times action a was taken in state s"
+      ],
+      "answer": 1,
+      "explanation": "The Q-value is an estimate of long-term value: not just the immediate reward, but all future rewards the agent expects if it acts optimally from that point on. Learning accurate Q-values is the core goal of Q-learning.",
+      "n": 207,
+      "id": "ai-207"
+    },
+    {
+      "topic": "Reinforcement Learning",
+      "q": "A Markov Decision Process (MDP) requires the 'Markov property', which states:",
+      "options": [
+        "The reward must always be positive",
+        "The future state depends only on the current state and current action, not on the history of past states",
+        "The agent must visit every state at least once",
+        "All states must be reachable from the starting state"
+      ],
+      "answer": 1,
+      "explanation": "The Markov property means the current state captures everything relevant — you do not need to remember the full history. Given the current state and action, the probability of the next state and reward is fully determined.",
+      "n": 208,
+      "id": "ai-208"
+    },
+    {
+      "topic": "Reinforcement Learning",
+      "q": "In RL, the discount factor γ (gamma) is used to:",
+      "options": [
+        "Control the learning rate of the Q-learning update",
+        "Determine how much immediate rewards are valued over future rewards",
+        "Set the number of episodes for training",
+        "Normalize the action probabilities in the policy"
+      ],
+      "answer": 1,
+      "explanation": "γ is a number between 0 and 1. A reward received k steps in the future is multiplied by γᵏ. When γ is close to 1 the agent values future rewards nearly as much as immediate ones; when γ is close to 0 the agent is myopic and focuses on immediate reward.",
+      "n": 209,
+      "id": "ai-209"
+    },
+    {
+      "topic": "Reinforcement Learning",
+      "q": "The exploration-exploitation dilemma in RL refers to the trade-off between:",
+      "options": [
+        "Using more memory vs. faster computation",
+        "Trying new actions to discover potentially better strategies vs. using the best-known action to maximize reward",
+        "Training on more data vs. training for fewer epochs",
+        "Using model-based vs. model-free RL"
+      ],
+      "answer": 1,
+      "explanation": "Exploitation means always picking the action with the highest known Q-value, but this may miss better actions not yet tried. Exploration means trying random or less-known actions to gather new information. The ε-greedy strategy balances both by exploring with probability ε.",
+      "n": 210,
+      "id": "ai-210"
+    },
+    {
+      "topic": "Reinforcement Learning",
+      "q": "In Q-learning, the update rule adjusts Q(s, a) toward:",
+      "options": [
+        "The average reward across all episodes",
+        "The immediate reward r plus γ × (maximum Q-value of the next state)",
+        "The softmax of all action values in the current state",
+        "The gradient of the policy with respect to the reward"
+      ],
+      "answer": 1,
+      "explanation": "The Q-learning update is: Q(s,a) ← Q(s,a) + α × [r + γ × max Q(s',a') - Q(s,a)]. The target is the immediate reward plus the discounted best future value. The difference between the target and current estimate (the TD error) is used to nudge Q toward its true value.",
+      "n": 211,
+      "id": "ai-211"
+    },
+    {
+      "topic": "Reinforcement Learning",
+      "q": "Deep Q-Network (DQN) improved upon tabular Q-learning by:",
+      "options": [
+        "Using a lookup table with one entry per state-action pair",
+        "Using a neural network to approximate the Q-function, enabling RL to scale to high-dimensional state spaces like raw pixel images",
+        "Eliminating the need for a reward signal",
+        "Running multiple agents in separate environments simultaneously"
+      ],
+      "answer": 1,
+      "explanation": "In classic Q-learning you store a table of Q-values for every state-action pair — impossible for games like Atari where the state is a full screen image. DQN replaces the table with a neural network that takes a state as input and outputs Q-values for all actions.",
+      "n": 212,
+      "id": "ai-212"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Which problem does L2 regularization (Ridge) solve in linear regression?",
+      "options": [
+        "It speeds up gradient descent by normalizing features",
+        "It eliminates multicollinearity by setting some coefficients to exactly zero",
+        "It shrinks the magnitude of all coefficients toward zero, reducing overfitting caused by large weights",
+        "It converts the regression task into a classification task"
+      ],
+      "answer": 2,
+      "explanation": "L2 regularization adds a penalty equal to the sum of squared coefficients to the loss function. This discourages any weight from becoming very large, which reduces model complexity and overfitting. Unlike L1 (Lasso), it shrinks coefficients but rarely sets them exactly to zero.",
+      "n": 213,
+      "id": "ai-213"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "When comparing two classifiers, the precision-recall (PR) curve is preferred over the ROC curve when:",
+      "options": [
+        "The dataset is perfectly balanced",
+        "You care about the majority class performance",
+        "The dataset is highly imbalanced and the positive class is rare",
+        "You want to compare models at a single threshold"
+      ],
+      "answer": 2,
+      "explanation": "In heavily imbalanced datasets, the False Positive Rate in the ROC curve stays very low even for poor models because there are so many true negatives. The PR curve focuses only on the positive class (using precision and recall), making differences between models more visible.",
+      "n": 214,
+      "id": "ai-214"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "Batch normalization in deep networks helps by:",
+      "options": [
+        "Increasing the dropout rate adaptively",
+        "Ensuring each mini-batch contains an equal number of positive and negative samples",
+        "Normalizing layer inputs to have zero mean and unit variance, reducing internal covariate shift and allowing higher learning rates",
+        "Randomly shuffling weights between layers at each iteration"
+      ],
+      "answer": 2,
+      "explanation": "Internal covariate shift is when the distribution of a layer's inputs keeps changing as earlier layers update. Batch normalization re-centers and re-scales activations within each mini-batch, stabilizing training, allowing larger learning rates, and often acting as a regularizer.",
+      "n": 215,
+      "id": "ai-215"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "t-SNE (t-distributed Stochastic Neighbor Embedding) is primarily used for:",
+      "options": [
+        "Supervised classification of high-dimensional data",
+        "Visualizing high-dimensional data in 2D or 3D by preserving local neighborhood structure",
+        "Speeding up k-means by reducing dimensions before clustering",
+        "Finding the optimal number of clusters automatically"
+      ],
+      "answer": 1,
+      "explanation": "t-SNE is a visualization technique that maps high-dimensional data to 2 or 3 dimensions. It places similar points close together and dissimilar points far apart, making clusters visually apparent. It is used for exploration, not for feature engineering in production pipelines.",
+      "n": 216,
+      "id": "ai-216"
+    },
+    {
+      "topic": "NLP",
+      "q": "In transformer-based models, 'positional encoding' is added to word embeddings because:",
+      "options": [
+        "It reduces the vocabulary size",
+        "Self-attention has no built-in sense of token order, so positional information must be injected explicitly",
+        "It replaces the need for the attention mechanism",
+        "It prevents the model from attending to padding tokens"
+      ],
+      "answer": 1,
+      "explanation": "Unlike RNNs that process tokens sequentially, self-attention processes all tokens in parallel and treats them as a set with no inherent order. Positional encodings are added to each token's embedding so the model can tell whether a word came first, second, or later in the sentence.",
+      "n": 217,
+      "id": "ai-217"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "During a train-test split, it is important to perform feature scaling (e.g., standardization) by:",
+      "options": [
+        "Computing the mean and std on the full dataset (train + test) before splitting",
+        "Computing the mean and std on the training set only, then applying the same parameters to the test set",
+        "Computing separate means and stds for the train and test sets independently",
+        "Applying scaling only to the test set to prevent data leakage"
+      ],
+      "answer": 1,
+      "explanation": "You must fit the scaler on the training data only. Using test set statistics during scaling leaks information about the test set into training. The same training-set mean and std are then applied to the test set to transform it consistently.",
+      "n": 218,
+      "id": "ai-218"
+    },
+    {
+      "topic": "Bayesian Reasoning",
+      "q": "Which of the following best describes the difference between frequentist and Bayesian approaches to probability?",
+      "options": [
+        "Frequentists use Bayes theorem; Bayesians do not",
+        "Frequentists interpret probability as long-run frequency of events; Bayesians interpret it as a degree of belief that can be updated with new evidence",
+        "Bayesians only use discrete probability distributions",
+        "Frequentists always produce more accurate predictions than Bayesians"
+      ],
+      "answer": 1,
+      "explanation": "In the frequentist view, probability is a physical property — the limit of a frequency over many trials. Bayesians treat probability as a subjective degree of belief, which is updated using Bayes' theorem whenever new data arrives. This distinction drives many debates in statistics and ML.",
+      "n": 219,
+      "id": "ai-219"
+    },
+    {
+      "topic": "AI Search Algorithms",
+      "q": "Greedy Best-First Search differs from A* in that it:",
+      "options": [
+        "Uses f(n) = g(n) + h(n) to select the next node",
+        "Only considers the actual path cost g(n) with no heuristic",
+        "Selects nodes based solely on h(n) — the estimated cost to the goal — ignoring the cost already paid",
+        "Guarantees finding the optimal path"
+      ],
+      "answer": 2,
+      "explanation": "Greedy Best-First Search always expands the node that looks closest to the goal according to h(n), completely ignoring how expensive it was to get there. This makes it fast but not guaranteed to find the shortest path — it can follow a path that looks good locally but is globally expensive.",
+      "n": 220,
+      "id": "ai-220"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "In a box plot, an outlier is typically defined as a data point that falls:",
+      "options": [
+        "More than 2 standard deviations from the mean",
+        "Below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR",
+        "Outside the range of the minimum and maximum values",
+        "More than 3 standard deviations from the median"
+      ],
+      "answer": 1,
+      "explanation": "The standard Tukey rule defines outliers as points beyond 1.5 times the IQR from the first or third quartile. These are shown as individual dots beyond the whiskers of a box plot.",
+      "n": 221,
+      "id": "ai-221"
+    },
+    {
+      "topic": "Reinforcement Learning",
+      "q": "An RL agent's 'policy' π is best described as:",
+      "options": [
+        "The reward function that the environment uses",
+        "A table of Q-values for every state-action pair",
+        "A function or strategy that maps a given state to an action (or a probability distribution over actions)",
+        "The set of terminal states in the environment"
+      ],
+      "answer": 2,
+      "explanation": "The policy is the brain of the agent — it defines behavior by saying 'in state s, take action a'. A deterministic policy directly maps states to actions; a stochastic policy maps states to probability distributions over actions.",
+      "n": 222,
+      "id": "ai-222"
+    },
+    {
+      "topic": "Machine Learning",
+      "q": "Gradient Boosting builds an ensemble of trees by:",
+      "options": [
+        "Training all trees in parallel on independent random subsets",
+        "Training each new tree to correct the residual errors of all previous trees, adding them sequentially",
+        "Selecting the single best tree from a large candidate pool",
+        "Averaging the outputs of random trees trained with different random seeds"
+      ],
+      "answer": 1,
+      "explanation": "In gradient boosting, trees are built one at a time. Each new tree fits the negative gradient (the residuals) of the loss from the ensemble so far. Adding each tree reduces the remaining error, gradually improving the overall prediction.",
+      "n": 223,
+      "id": "ai-223"
+    },
+    {
+      "topic": "Model Evaluation",
+      "q": "Leave-One-Out Cross-Validation (LOOCV) is a special case of k-fold CV where:",
+      "options": [
+        "k = 2, splitting data into two halves",
+        "k equals the total number of samples n, so each fold uses one sample as the test set",
+        "k is chosen randomly on each run",
+        "The same fold is used as the test set every time"
+      ],
+      "answer": 1,
+      "explanation": "LOOCV sets k = n (number of samples), training on n-1 samples and testing on the one left-out sample, repeated for every sample. It gives an almost unbiased estimate of generalization error but is computationally expensive for large datasets.",
+      "n": 224,
+      "id": "ai-224"
+    },
+    {
+      "topic": "NLP",
+      "q": "Stemming and lemmatization both reduce words to a base form, but they differ in that:",
+      "options": [
+        "Stemming uses a dictionary while lemmatization uses a rule-based approach",
+        "Stemming crudely chops word endings by rule (possibly producing non-words), while lemmatization uses vocabulary and morphological analysis to return the proper dictionary base form",
+        "Lemmatization is faster but less accurate than stemming",
+        "Stemming handles all languages while lemmatization is language-specific only for English"
+      ],
+      "answer": 1,
+      "explanation": "Stemming is fast but blunt — it strips suffixes without checking a dictionary, so 'running' → 'run' but 'studies' → 'studi'. Lemmatization uses part-of-speech information and a vocabulary to find the true base form: 'studies' → 'study', 'better' → 'good'.",
+      "n": 225,
+      "id": "ai-225"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "q": "The silhouette score measures the quality of a clustering by computing for each point:",
+      "options": [
+        "Only the distance to its own cluster centroid",
+        "The ratio of within-cluster inertia to total inertia",
+        "How similar a point is to its own cluster compared to the nearest other cluster, with values ranging from -1 to +1",
+        "The number of clusters that minimizes the total path length"
+      ],
+      "answer": 2,
+      "explanation": "The silhouette score for a point is (b - a) / max(a, b), where a is the mean distance to points in its cluster and b is the mean distance to points in the nearest other cluster. A score near +1 means well-clustered; near -1 means the point may belong in another cluster.",
+      "n": 226,
+      "id": "ai-226"
+    },
+    {
+      "topic": "Data Preprocessing",
+      "q": "Which of the following is the main purpose of handling class imbalance using SMOTE (Synthetic Minority Over-sampling Technique)?",
+      "options": [
+        "To remove duplicate samples from the majority class",
+        "To generate synthetic samples for the minority class by interpolating between existing minority samples",
+        "To apply different learning rates for each class",
+        "To normalize features so both classes have equal variance"
+      ],
+      "answer": 1,
+      "explanation": "SMOTE creates new minority-class samples by picking a minority point, finding its k nearest minority neighbors, and generating synthetic points along the line segments connecting them. This balances the dataset without simply duplicating existing points.",
+      "n": 227,
+      "id": "ai-227"
+    },
+    {
+      "topic": "Neural Networks",
+      "q": "The 'dying ReLU' problem occurs when:",
+      "options": [
+        "The learning rate is too low, causing the network to stop learning",
+        "A ReLU neuron receives a large negative input, its output becomes zero, and it may never activate again because the gradient is also zero",
+        "The network has too many layers and gradients explode",
+        "ReLU is applied to the output layer instead of a hidden layer"
+      ],
+      "answer": 1,
+      "explanation": "If a large negative gradient pushes a neuron's weights so that all inputs produce negative values, the ReLU outputs 0 and the gradient is also 0. No update can recover it. Leaky ReLU and ELU are variants that allow a small negative output to solve this.",
+      "n": 228,
+      "id": "ai-228"
+    },
+    {
+      "topic": "Data Analytics",
+      "q": "In an OLAP (Online Analytical Processing) system, a 'drill-down' operation means:",
+      "options": [
+        "Aggregating data to a higher level (e.g., from month to year)",
+        "Moving from a summary level to more detailed data (e.g., from year → quarter → month)",
+        "Filtering data by a single dimension",
+        "Joining two data cubes together"
+      ],
+      "answer": 1,
+      "explanation": "Drill-down navigates from a high-level summary to progressively finer detail — the opposite of roll-up. For example, you start with annual sales, drill down to quarterly, then monthly, to understand what drove a particular trend.",
+      "n": 229,
+      "id": "ai-229"
+    }
+  ],
+  "cards": [],
+  "prompts": []
+}

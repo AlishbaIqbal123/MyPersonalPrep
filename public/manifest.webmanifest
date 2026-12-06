@@ -1,0 +1,17 @@
+{
+  "name": "nsct studio — HEC NSCT & Interview Prep",
+  "short_name": "nsct studio",
+  "description": "100% offline HEC NSCT & tech career prep studio with all 10 boards, 196 role interviews, case studies, and timed weighted mocks.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F2EAE3",
+  "theme_color": "#241610",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

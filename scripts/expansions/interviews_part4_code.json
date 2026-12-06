@@ -1,0 +1,356 @@
+{
+  "questions": [
+    {
+      "id": "swe-c1",
+      "roleId": "swe",
+      "category": "Coding & Scenario",
+      "difficulty": "Basic",
+      "topic": "Python Mutable Defaults",
+      "question": "What does the following Python code print, why does this bug happen, and how do you fix it?",
+      "promptCode": {
+        "language": "python",
+        "title": "Spot the subtle Python bug",
+        "code": "def add_task(task, todo=[]):\n    todo.append(task)\n    return todo\n\nprint(add_task('Study'))\nprint(add_task('Code'))"
+      },
+      "answer": "It prints `['Study']` on the first call, and `['Study', 'Code']` on the second call instead of `['Code']`!\n\nIn Python, default parameter values are evaluated ONCE when `def add_task` executes—not on every call—so every invocation without an explicit `todo` shares and mutates the exact same list object. Fix it by defaulting to `None` and creating a fresh list inside the function body.",
+      "codeExample": {
+        "language": "python",
+        "title": "Safe immutable default pattern",
+        "code": "def add_task(task: str, todo: list[str] | None = None) -> list[str]:\n    if todo is None:\n        todo = []\n    todo.append(task)\n    return todo"
+      },
+      "keyPoints": ["Default arguments bind once at function definition time", "Mutating `todo=[]` leaks across calls", "Use `None` sentinel + `if todo is None: todo = []`"],
+      "followUp": "How does `@dataclass` solve this same issue for list fields (`field(default_factory=list)`)?",
+      "tags": ["Python", "Debugging", "Code Review"]
+    },
+    {
+      "id": "swe-c2",
+      "roleId": "swe",
+      "category": "Technical",
+      "difficulty": "Mid-Level",
+      "topic": "C++ Virtual Destructors",
+      "question": "Look at this C++ inheritance snippet. What happens when `delete s;` runs, and how do you fix the leak?",
+      "promptCode": {
+        "language": "cpp",
+        "title": "Memory leak in polymorphic delete",
+        "code": "class Shape {\npublic:\n    ~Shape() { std::cout << \"~Shape\\n\"; }\n};\nclass Polygon : public Shape {\n    int* vertices = new int[100];\npublic:\n    ~Polygon() { delete[] vertices; std::cout << \"~Polygon\\n\"; }\n};\n\nShape* s = new Polygon();\ndelete s;"
+      },
+      "answer": "Because `~Shape()` is NOT `virtual`, `delete s;` uses static binding on the pointer type `Shape*`: it calls ONLY `~Shape()`, skipping `~Polygon()` completely! `vertices` leaks (and in C++ deleting a derived object via a non-virtual base pointer is Undefined Behavior).\n\nFix by declaring `virtual ~Shape() = default;` in the base class (or better yet, store `std::vector<int>` and `std::unique_ptr<Shape>`).",
+      "codeExample": {
+        "language": "cpp",
+        "title": "Fixed with virtual destructor + smart pointer",
+        "code": "class Shape {\npublic:\n    virtual ~Shape() = default;\n};\nclass Polygon : public Shape {\n    std::vector<int> vertices = std::vector<int>(100);\n};\n\nauto s = std::make_unique<Polygon>(); // safely calls ~Polygon then ~Shape"
+      },
+      "keyPoints": ["Non-virtual base destructor skips derived cleanup on `delete basePtr`", "Mark polymorphic base destructors `virtual`", "Prefer `std::vector` + `std::unique_ptr` (RAII) over raw `new[]`/`delete[]`"],
+      "followUp": "Why shouldn't you call virtual methods inside a C++ constructor or destructor?",
+      "tags": ["C++", "Memory", "OOP"]
+    },
+    {
+      "id": "frontend-c1",
+      "roleId": "frontend",
+      "category": "Coding & Scenario",
+      "difficulty": "Basic",
+      "topic": "JS Event Loop Output",
+      "question": "What exact order of letters does this JavaScript snippet log to the console, and why?",
+      "promptCode": {
+        "language": "javascript",
+        "title": "Predict the exact console output",
+        "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');"
+      },
+      "answer": "It logs **`A`, `D`, `C`, `B`**.\n\nSynchronous statements (`A`, `D`) execute immediately on the Call Stack. Once the Call Stack empties, the Event Loop drains the entire **Microtask Queue** (`Promise.then` -> `C`) BEFORE picking the next task from the **Macrotask Queue** (`setTimeout(..., 0)` -> `B`).",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Async/Await equivalent mental model",
+        "code": "// Everything before the first `await` runs synchronously;\n// Everything after `await` resumes as a microtask:\nasync function demo() {\n  console.log('A');\n  await Promise.resolve();\n  console.log('C'); // microtask\n}\ndemo();\nconsole.log('D');"
+      },
+      "keyPoints": ["Sync (`A`, `D`) -> Microtasks (`C`) -> Macrotasks (`B`)", "Microtask queue drains completely before each macrotask/render", "Explain `await` continuation = `Promise.then` microtask"],
+      "followUp": "What happens if `Promise.then` schedules another `Promise.then` recursively?",
+      "tags": ["JavaScript", "Event Loop", "Basic"]
+    },
+    {
+      "id": "frontend-c2",
+      "roleId": "frontend",
+      "category": "Coding & Scenario",
+      "difficulty": "Mid-Level",
+      "topic": "React Stale Closure & State",
+      "question": "In this React counter component, clicking `+3` only increments `count` by `1`! Why does that happen and how do you fix it?",
+      "promptCode": {
+        "language": "tsx",
+        "title": "Why does +3 only add 1?",
+        "code": "function Counter() {\n  const [count, setCount] = useState(0);\n  const addThree = () => {\n    setCount(count + 1);\n    setCount(count + 1);\n    setCount(count + 1);\n  };\n  return <button onClick={addThree}>Count: {count}</button>;\n}"
+      },
+      "answer": "During that single render, `count` is a fixed constant (`0`). All three calls evaluate `setCount(0 + 1)` -> `setCount(1)`, and React batches them so the final state becomes `1`.\n\nFix by passing a **functional updater** `setCount(c => c + 1)`, so React queues each updater to receive the latest pending state (`0 -> 1 -> 2 -> 3`).",
+      "codeExample": {
+        "language": "tsx",
+        "title": "Functional state updater",
+        "code": "const addThree = () => {\n  setCount((prev) => prev + 1);\n  setCount((prev) => prev + 1);\n  setCount((prev) => prev + 1);\n};"
+      },
+      "keyPoints": ["State snapshot is constant within a single render closure", "React 18 batches multiple updates per event", "Use functional updater `prev => prev + 1` whenever next state depends on previous state"],
+      "followUp": "How does a similar stale-closure bug happen inside `setInterval` inside `useEffect`?",
+      "tags": ["React", "Hooks", "Closures"]
+    },
+    {
+      "id": "backend-c1",
+      "roleId": "backend",
+      "category": "Coding & Scenario",
+      "difficulty": "Basic",
+      "topic": "SQL & Concurrency Fix",
+      "question": "Spot the race condition in this Express + SQL checkout code when two users buy the last item simultaneously, and rewrite it safely.",
+      "promptCode": {
+        "language": "javascript",
+        "title": "Unsafe inventory check-then-act",
+        "code": "app.post('/buy', async (req, res) => {\n  const item = await db.query('SELECT stock FROM items WHERE id = $1', [req.body.id]);\n  if (item.rows[0].stock > 0) {\n    await db.query('UPDATE items SET stock = stock - 1 WHERE id = $1', [req.body.id]);\n    return res.json({ ok: true });\n  }\n  return res.status(409).json({ error: 'Sold out' });\n});"
+      },
+      "answer": "Two concurrent requests both execute `SELECT stock` (seeing `stock = 1`) before either runs `UPDATE`, causing `stock` to drop to `-1` (overselling!).\n\nFix by combining the condition and decrement into a single atomic SQL `UPDATE ... WHERE stock > 0 RETURNING stock` (or `SELECT ... FOR UPDATE` inside a transaction).",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Atomic conditional UPDATE",
+        "code": "app.post('/buy', async (req, res) => {\n  const result = await db.query(\n    'UPDATE items SET stock = stock - 1 WHERE id = $1 AND stock > 0 RETURNING stock',\n    [req.body.id]\n  );\n  if (result.rowCount === 0) {\n    return res.status(409).json({ error: 'Sold out' });\n  }\n  return res.json({ ok: true, remaining: result.rows[0].stock });\n});"
+      },
+      "keyPoints": ["Identify Check-Then-Act race window between `SELECT` and `UPDATE`", "Atomic `UPDATE ... WHERE stock > 0 RETURNING` executes safely under row lock", "Check `rowCount === 0` -> `409 Conflict`"],
+      "followUp": "What if you also need to insert an `orders` row and charge a payment gateway in the same flow?",
+      "tags": ["SQL", "Concurrency", "Node.js"]
+    },
+    {
+      "id": "backend-c2",
+      "roleId": "backend",
+      "category": "Coding & Scenario",
+      "difficulty": "Mid-Level",
+      "topic": "Python Async Blocking",
+      "question": "In this FastAPI async endpoint, calling `time.sleep(2)` or `requests.get()` makes ALL other users freeze for 2 seconds! Why, and how do you fix it?",
+      "promptCode": {
+        "language": "python",
+        "title": "Blocking the asyncio event loop",
+        "code": "import time, requests\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get('/profile')\nasync def get_profile():\n    time.sleep(2) # or requests.get('https://api.example.com')\n    return {'ok': True}"
+      },
+      "answer": "FastAPI runs `async def` routes directly on the single-threaded `asyncio` Event Loop. Synchronous blocking calls (`time.sleep`, `requests.get`, sync DB drivers) freeze the entire thread instead of yielding control at `await`, stalling every concurrent user.\n\nFix by using non-blocking async libraries (`await asyncio.sleep(2)`, `httpx.AsyncClient`, `asyncpg`)—or making the route a standard `def` (which FastAPI runs in a threadpool) / offloading CPU work.",
+      "codeExample": {
+        "language": "python",
+        "title": "Non-blocking async I/O with httpx",
+        "code": "import httpx\nfrom fastapi import FastAPI\n\napp = FastAPI()\nclient = httpx.AsyncClient(timeout=5.0)\n\n@app.get('/profile')\nasync def get_profile():\n    resp = await client.get('https://api.example.com')\n    return resp.json()"
+      },
+      "keyPoints": ["`async def` runs on shared event loop thread", "Sync `requests`/`time.sleep` blocks all concurrent requests", "Use `await httpx.AsyncClient` or sync `def` threadpool"],
+      "followUp": "How does Node.js behave identically if you call `fs.readFileSync` or `crypto.pbkdf2Sync` inside an Express route?",
+      "tags": ["FastAPI", "Python", "Async"]
+    },
+    {
+      "id": "aiml-c1",
+      "roleId": "aiml",
+      "category": "Coding & Scenario",
+      "difficulty": "Basic",
+      "topic": "Scikit-Learn Data Leakage",
+      "question": "Spot the ML evaluation bug in this scikit-learn training script, and rewrite it cleanly using a Pipeline.",
+      "promptCode": {
+        "language": "python",
+        "title": "Leaky preprocessing before split",
+        "code": "from sklearn.preprocessing import StandardScaler\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\n\nX_scaled = StandardScaler().fit_transform(X)\nX_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2)\nclf = LogisticRegression().fit(X_train, y_train)"
+      },
+      "answer": "Calling `StandardScaler().fit_transform(X)` on the full `X` BEFORE `train_test_split` leaks the mean and variance of `X_test` into the training features!\n\nFix by splitting FIRST and wrapping preprocessing + model inside `sklearn.pipeline.make_pipeline` so `.fit()` computes scaling statistics strictly from training rows (and cleanly inside every CV fold).",
+      "codeExample": {
+        "language": "python",
+        "title": "Zero-leakage sklearn Pipeline",
+        "code": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.linear_model import LogisticRegression\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)\npipe = make_pipeline(StandardScaler(), LogisticRegression())\nscores = cross_val_score(pipe, X_train, y_train, cv=5, scoring='roc_auc')\npipe.fit(X_train, y_train)"
+      },
+      "keyPoints": ["Split BEFORE fitting any scaler, imputer, or encoder", "Use `Pipeline` so CV folds stay isolated automatically", "Add `stratify=y` for classification splits"],
+      "followUp": "What other preprocessing steps cause leakage if fit before CV (SMOTE, PCA, TargetEncoder)?",
+      "tags": ["Scikit-Learn", "Leakage", "Python"]
+    },
+    {
+      "id": "aiml-c2",
+      "roleId": "aiml",
+      "category": "Coding & Scenario",
+      "difficulty": "Mid-Level",
+      "topic": "PyTorch Inference Bugs",
+      "question": "Users complain your PyTorch inference API produces random/inconsistent predictions on identical images AND leaks GPU VRAM until crashing. Spot BOTH missing lines!",
+      "promptCode": {
+        "language": "python",
+        "title": "Broken PyTorch inference endpoint",
+        "code": "def predict(model, img_tensor):\n    logits = model(img_tensor)\n    return logits.argmax(dim=-1).item()"
+      },
+      "answer": "Two classic PyTorch production bugs: (1) `model.eval()` wasn't called, leaving `Dropout` dropping random activations and `BatchNorm` using noisy mini-batch statistics instead of learned running stats! (2) `with torch.no_grad():` (or `torch.inference_mode()`) is missing, so PyTorch builds and retains autograd computation graphs on every call, eating memory.\n\nFix by setting `model.eval()` once at startup and wrapping inference in `with torch.inference_mode():`.",
+      "codeExample": {
+        "language": "python",
+        "title": "Production-safe PyTorch inference",
+        "code": "model.eval()  # freeze Dropout & BatchNorm running stats\n\ndef predict(model, img_tensor):\n    with torch.inference_mode():\n        logits = model(img_tensor)\n        return logits.argmax(dim=-1).item()"
+      },
+      "keyPoints": ["`model.eval()` disables Dropout & switches BatchNorm to running stats", "`torch.inference_mode()` / `no_grad()` disables autograd graph & saves VRAM", "Remember `optimizer.zero_grad()` inside training loops too!"],
+      "followUp": "What happens during PyTorch training if you forget `optimizer.zero_grad()`?",
+      "tags": ["PyTorch", "Deep Learning", "Inference"]
+    },
+    {
+      "id": "data-c1",
+      "roleId": "data",
+      "category": "Coding & Scenario",
+      "difficulty": "Basic",
+      "topic": "SQL LEFT JOIN Trap",
+      "question": "This SQL query is supposed to show ALL customers and their 2026 order totals (including $0 for customers with no 2026 orders). Why are 0-order customers missing?",
+      "promptCode": {
+        "language": "sql",
+        "title": "Why did LEFT JOIN drop customers?",
+        "code": "SELECT c.id, c.name, COALESCE(SUM(o.amount), 0) AS total_2026\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2026\nGROUP BY c.id, c.name;"
+      },
+      "answer": "For any customer with zero orders, `o.order_year` is `NULL`. Because `WHERE` executes AFTER the `LEFT JOIN`, `WHERE NULL = 2026` evaluates to UNKNOWN/false and drops those customers—silently turning the `LEFT JOIN` into an `INNER JOIN`!\n\nFix by moving `o.order_year = 2026` into the `LEFT JOIN ... ON` clause so non-matching rows are preserved as NULLs.",
+      "codeExample": {
+        "language": "sql",
+        "title": "Filter right table inside ON clause",
+        "code": "SELECT c.id, c.name, COALESCE(SUM(o.amount), 0) AS total_2026\nFROM customers c\nLEFT JOIN orders o\n  ON c.id = o.customer_id\n AND o.order_year = 2026\nGROUP BY c.id, c.name;"
+      },
+      "keyPoints": ["`WHERE` filters post-join rows and drops NULL-padded left rows", "Move right-table filters into `ON ... AND`", "Use `COALESCE(SUM(...), 0)` to turn NULL totals into 0"],
+      "followUp": "Why does `WHERE col NOT IN (SELECT nullable_col FROM t)` return 0 rows if `nullable_col` contains even a single `NULL`?",
+      "tags": ["SQL", "Joins", "Basic"]
+    },
+    {
+      "id": "data-c2",
+      "roleId": "data",
+      "category": "Coding & Scenario",
+      "difficulty": "Mid-Level",
+      "topic": "Pandas Vectorization",
+      "question": "This Pandas script uses `.iterrows()` over 2 million rows and takes 4 minutes. How do you speed it up 100× in idiomatic Pandas/NumPy?",
+      "promptCode": {
+        "language": "python",
+        "title": "Slow Python row-by-row loop",
+        "code": "tiers = []\nfor _, row in df.iterrows():\n    if row['spend'] >= 500:\n        tiers.append('VIP')\n    elif row['spend'] >= 100:\n        tiers.append('Regular')\n    else:\n        tiers.append('Starter')\ndf['tier'] = tiers"
+      },
+      "answer": "`.iterrows()` converts every row into a Python Series inside a Python loop, losing C-level vectorization. Replace it with `np.select` (or `pd.cut`) operating directly on contiguous NumPy columns—cutting 4 minutes down to milliseconds!",
+      "codeExample": {
+        "language": "python",
+        "title": "Vectorized np.select (100x faster)",
+        "code": "import numpy as np\n\nconditions = [df['spend'] >= 500, df['spend'] >= 100]\nchoices = ['VIP', 'Regular']\ndf['tier'] = np.select(conditions, choices, default='Starter')"
+      },
+      "keyPoints": ["Avoid `.iterrows()` and row-wise `.apply(axis=1)` on large DataFrames", "Use `np.select`, `np.where`, or `pd.cut` vectorized C/NumPy operations", "Mention DuckDB/Polars when datasets exceed single-machine RAM"],
+      "followUp": "Why is modifying a DataFrame slice like `df[df['a'] > 0]['b'] = 1` dangerous (`SettingWithCopyWarning`)?",
+      "tags": ["Pandas", "Python", "Performance"]
+    },
+    {
+      "id": "cyber-c1",
+      "roleId": "cyber",
+      "category": "Coding & Scenario",
+      "difficulty": "Basic",
+      "topic": "SQL Injection Fix",
+      "question": "Find the critical vulnerability in this login query and rewrite it securely.",
+      "promptCode": {
+        "language": "python",
+        "title": "Vulnerable string-formatted SQL",
+        "code": "def login(cursor, email, password_hash):\n    sql = f\"SELECT id, role FROM users WHERE email = '{email}' AND pw = '{password_hash}'\"\n    cursor.execute(sql)\n    return cursor.fetchone()"
+      },
+      "answer": "Direct string interpolation (`f\"...'{email}'...\"`) allows **SQL Injection**! An attacker submitting `admin@corp.com' -- ` comments out the password check and logs in as admin.\n\nFix by using **Parameterized Queries (Prepared Statements)** so the database driver binds `email` and `password_hash` strictly as literal data values, never executable SQL syntax.",
+      "codeExample": {
+        "language": "python",
+        "title": "Safe parameterized query",
+        "code": "def login(cursor, email, password):\n    cursor.execute(\n        'SELECT id, role, pw_hash FROM users WHERE email = %s',\n        (email,)\n    )\n    user = cursor.fetchone()\n    # Verify password with argon2/bcrypt verify(user['pw_hash'], password)"
+      },
+      "keyPoints": ["Identify SQL Injection (`' OR 1=1 --`)", "Use placeholders (`%s` / `$1` / `?`) with bound parameter tuple", "Compare stored Argon2/bcrypt hash in app code rather than plaintext/unsalted hash"],
+      "followUp": "Can an attacker bypass a parameterized query if you still concatenate the `ORDER BY` column name dynamically from user input?",
+      "tags": ["SQLi", "AppSec", "Basic"]
+    },
+    {
+      "id": "cyber-c2",
+      "roleId": "cyber",
+      "category": "Coding & Scenario",
+      "difficulty": "Mid-Level",
+      "topic": "JWT Verification Pitfall",
+      "question": "Spot the subtle authentication bypass bug in this JWT verification snippet.",
+      "promptCode": {
+        "language": "javascript",
+        "title": "Dangerous JWT decoding",
+        "code": "const payload = jwt.decode(req.headers.authorization.split(' ')[1]);\nif (payload.role === 'admin') {\n  return deleteAllUsers();\n}"
+      },
+      "answer": "`jwt.decode()` ONLY Base64-decodes the token payload WITHOUT verifying its cryptographic signature or expiration! Any attacker can craft `{ \"role\": \"admin\" }`, Base64-encode it, and bypass authentication.\n\nAlways call `jwt.verify(token, secretOrPublicKey, { algorithms: ['RS256'] })` with an explicit algorithm allow-list (preventing `alg: 'none'` or HS256/RS256 confusion) and verify `exp`/`aud`/`iss`.",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Verified JWT with pinned algorithm",
+        "code": "const token = req.headers.authorization?.replace(/^Bearer\\s+/i, '');\nconst payload = jwt.verify(token, process.env.JWT_PUBLIC_KEY, {\n  algorithms: ['RS256'],\n  issuer: 'auth.nsct.pk',\n});\nif (payload.role !== 'admin') return res.status(403).end();"
+      },
+      "keyPoints": ["`jwt.decode()` skips signature & expiry verification!", "Use `jwt.verify()` with explicit `algorithms` allow-list", "Defends against `alg: none` and key-confusion attacks"],
+      "followUp": "Why should JWT secrets/signing keys never be hardcoded in source code?",
+      "tags": ["JWT", "Auth", "AppSec"]
+    },
+    {
+      "id": "devops-c1",
+      "roleId": "devops",
+      "category": "Coding & Scenario",
+      "difficulty": "Basic",
+      "topic": "Docker Layer Caching & Security",
+      "question": "Why does this Dockerfile re-download `npm install` on every 1-line code edit AND create two security/signal issues in production? Fix it.",
+      "promptCode": {
+        "language": "dockerfile",
+        "title": "Slow & insecure Dockerfile",
+        "code": "FROM node:22\nWORKDIR /app\nCOPY . .\nRUN npm install\nCMD npm start"
+      },
+      "answer": "Three issues: (1) `COPY . .` invalidates Docker layer cache on any source edit, forcing `RUN npm install` to re-run every build! Copy `package*.json` and run `npm ci` BEFORE `COPY . .`. (2) Shell-form `CMD npm start` runs `/bin/sh -c` as PID 1, swallowing `SIGTERM` during Kubernetes shutdowns—use JSON exec form `CMD [\"node\", \"server.js\"]`. (3) It runs as `root` on a huge 1 GB image instead of a non-root user on `node:22-alpine` / multi-stage build.",
+      "codeExample": {
+        "language": "dockerfile",
+        "title": "Fast cached non-root multi-stage Dockerfile",
+        "code": "FROM node:22-alpine AS deps\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\n\nFROM node:22-alpine\nWORKDIR /app\nUSER node\nCOPY --from=deps /app/node_modules ./node_modules\nCOPY . .\nCMD [\"node\", \"server.js\"]"
+      },
+      "keyPoints": ["Copy `package*.json` -> `npm ci` BEFORE `COPY . .` for layer caching", "Exec-form `CMD [\"node\", ...]` delivers `SIGTERM` cleanly", "Use `alpine` + `USER node` (non-root) + multi-stage build"],
+      "followUp": "Why should `.env` and `node_modules` always be listed in `.dockerignore`?",
+      "tags": ["Docker", "CI/CD", "Basic"]
+    },
+    {
+      "id": "devops-c2",
+      "roleId": "devops",
+      "category": "Coding & Scenario",
+      "difficulty": "Mid-Level",
+      "topic": "Kubernetes Probes & Limits",
+      "question": "Look at this Kubernetes Deployment snippet. Why does it keep restarting slow-booting pods in a `CrashLoopBackOff` and fail scheduling?",
+      "promptCode": {
+        "language": "yaml",
+        "title": "Misconfigured K8s probe",
+        "code": "containers:\n  - name: api\n    image: myapp:latest\n    livenessProbe:\n      httpGet: { path: /health-with-db-check, port: 8080 }\n      initialDelaySeconds: 5\n      periodSeconds: 5"
+      },
+      "answer": "Three pitfalls: (1) If the app takes 20s to warm caches/JVM on boot, `livenessProbe` with `initialDelaySeconds: 5` kills the container before it ever finishes starting! Add a `startupProbe` for slow initialization. (2) Pointing `livenessProbe` at `/health-with-db-check` means a temporary 10-second database blip causes Kubernetes to kill & restart ALL healthy API pods simultaneously! Keep `/livez` process-local and put DB checks in `readinessProbe`. (3) Using `:latest` tag breaks deterministic rollbacks and missing `resources.requests/limits` causes OOM/CPU starvation.",
+      "codeExample": {
+        "language": "yaml",
+        "title": "Safe Startup + Liveness + Readiness separation",
+        "code": "image: myapp:v1.4.2\nstartupProbe:\n  httpGet: { path: /livez, port: 8080 }\n  failureThreshold: 12\n  periodSeconds: 5\nlivenessProbe:\n  httpGet: { path: /livez, port: 8080 }\nreadinessProbe:\n  httpGet: { path: /readyz, port: 8080 }"
+      },
+      "keyPoints": ["Separate `/livez` (process alive) from `/readyz` (DB/dependencies ready)", "Use `startupProbe` for slow boot instead of raising liveness failures", "Pin immutable image tags & set CPU/memory requests/limits"],
+      "followUp": "What does exit code `137` mean when inspecting a crashed pod?",
+      "tags": ["Kubernetes", "YAML", "SRE"]
+    },
+    {
+      "id": "qa-c1",
+      "roleId": "qa",
+      "category": "Coding & Scenario",
+      "difficulty": "Basic",
+      "topic": "Fixing Flaky Playwright Tests",
+      "question": "This Playwright test passes on your fast laptop yet fails 40% of the time in GitHub Actions CI. Why is it flaky, and how do you fix it?",
+      "promptCode": {
+        "language": "typescript",
+        "title": "Brittle & flaky E2E test",
+        "code": "await page.locator('div.card > div:nth-child(3) > button').click();\nawait page.waitForTimeout(1000);\nconst text = await page.locator('.toast-msg').textContent();\nexpect(text).toBe('Saved!');"
+      },
+      "answer": "Three classic causes of flakiness: (1) Positional CSS selector `div:nth-child(3)` breaks whenever layout markup shifts. (2) Hardcoded `waitForTimeout(1000)` fails whenever CI runs slightly slower (1.2s) and wastes time when faster (100ms). (3) `.textContent()` reads once without auto-retrying!\n\nFix by using semantic accessible locators (`getByRole` / `getByTestId`) and web-first auto-retrying assertions (`await expect(...).toHaveText('Saved!')`).",
+      "codeExample": {
+        "language": "typescript",
+        "title": "Resilient auto-waiting Playwright test",
+        "code": "await page.getByRole('button', { name: 'Save Pin' }).click();\nawait expect(page.getByRole('status')).toHaveText('Saved!');"
+      },
+      "keyPoints": ["Eliminate `waitForTimeout()` static sleeps", "Use `getByRole` / `getByLabel` / `getByTestId` over brittle CSS chains", "Use `await expect(locator).toHaveText(...)` auto-retrying assertions"],
+      "followUp": "How do you prevent two parallel Playwright workers from colliding on the same user account?",
+      "tags": ["Playwright", "TypeScript", "Basic"]
+    },
+    {
+      "id": "qa-c2",
+      "roleId": "qa",
+      "category": "Coding & Scenario",
+      "difficulty": "Mid-Level",
+      "topic": "API Contract & Auth Testing",
+      "question": "Look at this API test. It passes with `200 OK`, yet a real security/regression bug slipped into production! What assertions are missing?",
+      "promptCode": {
+        "language": "javascript",
+        "title": "Incomplete API test",
+        "code": "test('GET /api/orders/42 returns order', async () => {\n  const res = await request(app).get('/api/orders/42').set('Authorization', userAToken);\n  expect(res.status).toBe(200);\n});"
+      },
+      "answer": "Checking ONLY `res.status === 200` leaves huge blind spots: (1) It never validates response body fields/schema (`id`, `total`, `status`)—`res` could be `{}` or leak `passwordHash`! (2) It never tests negative security boundaries: what if `userAToken` requests `userB`'s order `/api/orders/99` (IDOR check -> must return `403`/`404`) or omits the token (`401`)? Always assert schema, values, AND negative authZ cases.",
+      "codeExample": {
+        "language": "javascript",
+        "title": "Complete contract + IDOR security test",
+        "code": "test('GET /api/orders/:id enforces ownership & schema', async () => {\n  const ok = await request(app).get('/api/orders/42').set('Authorization', userAToken);\n  expect(ok.status).toBe(200);\n  expect(ok.body).toMatchObject({ id: 42, status: 'paid' });\n  expect(ok.body.secretNote).toBeUndefined();\n\n  const idor = await request(app).get('/api/orders/99').set('Authorization', userAToken);\n  expect([403, 404]).toContain(idor.status);\n});"
+      },
+      "keyPoints": ["Never assert status code alone—validate response payload & unexpected leaked fields", "Always include unauthenticated (`401`) and cross-tenant IDOR (`403`/`404`) negative tests", "Test boundary & malformed input payloads (`400`/`422`)"],
+      "followUp": "How do you mock a flaky third-party Stripe/email service in API integration tests?",
+      "tags": ["API Testing", "IDOR", "Automation"]
+    }
+  ]
+}

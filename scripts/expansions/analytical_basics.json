@@ -1,0 +1,492 @@
+[
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Five IT projects—Alpha, Beta, Gamma, Delta, and Epsilon—are deployed sequentially Monday through Friday (one per day). Alpha is deployed before Gamma. Delta is deployed immediately the day after Beta. Epsilon cannot be deployed on Monday. If Beta is scheduled for Tuesday, which project MUST be deployed on Wednesday?",
+    "options": ["Alpha", "Gamma", "Delta", "Epsilon"],
+    "answer": 2,
+    "explanation": "Rule 2 mandates that Delta is deployed immediately the day after Beta. Since Beta is on Tuesday, Delta must be deployed on Wednesday."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Using the same 5-project rules (Alpha before Gamma; Delta immediately after Beta; Epsilon not on Monday), which of the following is a VALID Monday-to-Friday deployment order?",
+    "options": ["Epsilon, Alpha, Beta, Delta, Gamma", "Alpha, Beta, Gamma, Delta, Epsilon", "Alpha, Epsilon, Beta, Delta, Gamma", "Beta, Gamma, Delta, Alpha, Epsilon"],
+    "answer": 2,
+    "explanation": "In (C): Alpha (Mon) is before Gamma (Fri), Delta (Thu) immediately follows Beta (Wed), and Epsilon (Tue) is not on Monday. Options A, B, and D each violate one rule."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Five interns (A, B, C, D, E) sit on a 5-seat bench (Seats 1 to 5 from left to right). A sits at Seat 1. C sits directly in the middle (Seat 3). D sits immediately to the right of C. E does NOT sit next to C. Who sits at Seat 2?",
+    "options": ["B", "D", "E", "A"],
+    "answer": 0,
+    "explanation": "Seat 1 = A, Seat 3 = C, Seat 4 = D (immediately right of C). E cannot sit next to C (Seat 2), so E must sit at Seat 5, leaving Seat 2 for B."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "In a simple +1 letter shift code where `AB` becomes `BC`, how is the word `NETWORK` coded?",
+    "options": ["OFUXPSL", "OFUXQSL", "MFUVPSL", "OFVXPSL"],
+    "answer": 0,
+    "explanation": "Shifting each letter forward by +1 in the alphabet: N->O, E->F, T->U, W->X, O->P, R->S, K->L, giving `OFUXPSL`."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "In an alternating shift cipher, `DATA` is coded as `EZUZ` (D+1=E, A-1=Z, T+1=U, A-1=Z). Using that exact same (+1, -1, +1, -1) rule, how is `CODE` coded?",
+    "options": ["DNED", "DNCD", "BNED", "DNCF"],
+    "answer": 0,
+    "explanation": "Apply +1, -1, +1, -1: C(+1)=D, O(-1)=N, D(+1)=E, E(-1)=D -> `DNED`."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Pointing to a software architect in a photo, Sana says: 'His mother is the only daughter of my mother.' How is the architect related to Sana?",
+    "options": ["Brother", "Son", "Father", "Nephew"],
+    "answer": 1,
+    "explanation": "'The only daughter of my mother' is Sana herself. Therefore, Sana is the architect's mother, meaning the architect is Sana's son."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Ali walks 6 km North, turns right and walks 8 km East, then stops. What is the shortest straight-line distance from his starting point?",
+    "options": ["10 km", "12 km", "14 km", "48 km"],
+    "answer": 0,
+    "explanation": "By the Pythagorean theorem: sqrt(6² + 8²) = sqrt(36 + 64) = sqrt(100) = 10 km."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Which of the following is the ODD one out conceptually in computing?",
+    "options": ["Python", "Java", "PostgreSQL", "C++"],
+    "answer": 2,
+    "explanation": "Python, Java, and C++ are general-purpose programming languages, whereas PostgreSQL is a relational database management system (RDBMS)."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Analogy: `Compiler : Source Code` is most similar to:",
+    "options": ["Keyboard : Monitor", "Translator : Foreign Book", "Printer : Paper", "Router : Hard Drive"],
+    "answer": 1,
+    "explanation": "A compiler translates high-level source code into machine code, just as a translator converts a foreign book into another readable language."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Statements: (1) All laptops are electronics. (2) Some electronics are expensive. Conclusion I: Some laptops are expensive. Conclusion II: Some electronics are laptops. Which conclusion(s) logically follow?",
+    "options": ["Only Conclusion I", "Only Conclusion II", "Both I and II", "Neither I nor II"],
+    "answer": 1,
+    "explanation": "From 'All laptops are electronics', 'Some electronics are laptops' (Conclusion II) always follows. Conclusion I is NOT guaranteed because the expensive electronics might all be non-laptops."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Statements: (1) No firewall is 100% foolproof. (2) Some security tools are firewalls. Which conclusion MUST follow?",
+    "options": ["No security tool is 100% foolproof", "Some security tools are not 100% foolproof", "All security tools are firewalls", "Every 100% foolproof tool is a firewall"],
+    "answer": 1,
+    "explanation": "Because some security tools are firewalls and no firewall is 100% foolproof, at least those security tools (the firewalls) are not 100% foolproof."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Given boolean `P = True` and `Q = False`, what is the truth value of `(!P || Q) && (P || !Q)`?",
+    "options": ["True", "False", "Null", "Undefined"],
+    "answer": 1,
+    "explanation": "`!P` is False and `Q` is False, so `(!P || Q)` is False. `False && Anything` always evaluates to False."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "In propositional logic, `P -> Q` (If P then Q) is FALSE ONLY when:",
+    "options": ["P is False and Q is False", "P is False and Q is True", "P is True and Q is False", "P is True and Q is True"],
+    "answer": 2,
+    "explanation": "An implication 'If P then Q' is broken (False) solely when the premise P is True yet the conclusion Q fails to hold (False)."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "You stand outside a closed room with 3 light switches controlling 3 incandescent bulbs inside. You can flip switches as much as you want, then open the door ONCE. How do you identify which switch controls which bulb?",
+    "options": ["It is mathematically impossible in one visit", "Turn Switch 1 ON for 10 minutes then turn it OFF; turn Switch 2 ON; open door: lit bulb = Switch 2, warm dark bulb = Switch 1, cold dark bulb = Switch 3", "Flip all three switches rapidly and guess", "Unscrew one bulb first"],
+    "answer": 1,
+    "explanation": "Using heat as a second information channel (in addition to light) distinguishes 3 states in a single observation: ON, OFF-and-warm, and OFF-and-cold."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "You have an empty 5-liter jug and an empty 3-liter jug with unlimited water. How do you measure EXACTLY 4 liters of water?",
+    "options": ["Fill 3L, pour into 5L, fill 3L again and top up 5L (leaving 1L in 3L), empty 5L, pour 1L into 5L, then pour another full 3L into 5L", "Estimate 80% of the 5-liter jug by eye", "Fill both jugs halfway", "It cannot be measured using 5L and 3L jugs"],
+    "answer": 0,
+    "explanation": "1L remaining + 3L = 4L cleanly with exact pours (or alternatively: fill 5L -> pour 3L out leaving 2L -> move 2L to 3L -> fill 5L -> pour 1L into 3L leaving 4L)."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "At a tech meetup of 10 engineers, every engineer shakes hands with every other engineer exactly once. How many total handshakes occur?",
+    "options": ["20", "45", "90", "100"],
+    "answer": 1,
+    "explanation": "Number of unique pairs = n(n - 1) / 2 = (10 × 9) / 2 = 45 handshakes."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "A drawer contains 6 black socks and 6 brown socks mixed in the dark. What is the MINIMUM number of socks you must pull out blindly to guarantee a matching pair of the same color?",
+    "options": ["2", "3", "6", "7"],
+    "answer": 1,
+    "explanation": "By the Pigeonhole Principle, with 2 colors, pulling 3 socks guarantees at least 2 socks share the same color."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "If yesterday was Wednesday, what day will it be 100 days from TODAY?",
+    "options": ["Friday", "Saturday", "Sunday", "Monday"],
+    "answer": 1,
+    "explanation": "If yesterday was Wednesday, today is Thursday. 100 mod 7 = 2 (since 98 = 14 × 7). Two days after Thursday is Saturday."
+  },
+  {
+    "topic": "Pattern Recognition & Generalization",
+    "q": "Find the next number in the series: `5, 11, 23, 47, 95, ___`",
+    "options": ["143", "189", "191", "192"],
+    "answer": 2,
+    "explanation": "Each term follows `prev * 2 + 1`: 95 × 2 + 1 = 191."
+  },
+  {
+    "topic": "Pattern Recognition & Generalization",
+    "q": "Find the missing number in the series: `1, 4, 9, 16, 25, ___, 49`",
+    "options": ["30", "35", "36", "40"],
+    "answer": 2,
+    "explanation": "The series lists consecutive perfect squares: 1², 2², 3², 4², 5², 6² = 36, 7²."
+  },
+  {
+    "topic": "Pattern Recognition & Generalization",
+    "q": "Find the next number in the alternating series: `10, 15, 13, 18, 16, 21, ___`",
+    "options": ["18", "19", "24", "26"],
+    "answer": 1,
+    "explanation": "The pattern alternates `+5, -2, +5, -2, +5, -2`: 21 - 2 = 19."
+  },
+  {
+    "topic": "Pattern Recognition & Generalization",
+    "q": "Find the missing letter group: `ACE, FHJ, KMO, PRT, ___`",
+    "options": ["UWY", "UVX", "TWY", "UXZ"],
+    "answer": 0,
+    "explanation": "Each group steps by +2 internally (A+2=C+2=E) and starts +5 after the previous start (A->F->K->P->U). Starting at U gives U, W, Y -> `UWY`."
+  },
+  {
+    "topic": "Pattern Recognition & Generalization",
+    "q": "Find the next term: `1, 8, 27, 64, 125, ___`",
+    "options": ["196", "216", "225", "256"],
+    "answer": 1,
+    "explanation": "Consecutive cubes: 1³, 2³, 3³, 4³, 5³, 6³ = 216."
+  },
+  {
+    "topic": "Pattern Recognition & Generalization",
+    "q": "Find the wrong (misfit) number in the pattern: `2, 5, 10, 17, 26, 38, 50`",
+    "options": ["10", "17", "26", "38"],
+    "answer": 3,
+    "explanation": "Each term follows `n² + 1`: 1²+1=2, 2²+1=5, 3²+1=10, 4²+1=17, 5²+1=26, 6²+1=37 (not 38), 7²+1=50."
+  },
+  {
+    "topic": "Pattern Recognition & Generalization",
+    "q": "What is the next fraction in the sequence: `1/2, 2/3, 3/5, 5/8, 8/13, ___`?",
+    "options": ["11/19", "13/21", "12/20", "13/20"],
+    "answer": 1,
+    "explanation": "Each numerator equals the previous denominator, and each denominator is the sum of the previous numerator + denominator (Fibonacci ratios): next is 13 / (8 + 13) = 13/21."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "A student scores 72, 84, 90, and 78 on four quizzes. What score is needed on the 5th quiz to reach an exact average of 82?",
+    "options": ["84", "86", "88", "90"],
+    "answer": 1,
+    "explanation": "Target sum for 5 quizzes = 5 × 82 = 410. Current sum = 72 + 84 + 90 + 78 = 324. Needed = 410 - 324 = 86."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "The ratio of Frontend to Backend developers on a team is 3 : 5. If there are 40 developers in total, how many are Backend developers?",
+    "options": ["15", "20", "25", "30"],
+    "answer": 2,
+    "explanation": "Total parts = 3 + 5 = 8. Each part = 40 / 8 = 5. Backend developers = 5 × 5 = 25."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "A laptop priced at PKR 200,000 gets a 15% student discount. What is the final sale price?",
+    "options": ["PKR 165,000", "PKR 170,000", "PKR 175,000", "PKR 185,000"],
+    "answer": 1,
+    "explanation": "15% of 200,000 = 30,000. Final price = 200,000 - 30,000 = PKR 170,000."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "An array contains 99 distinct integers from `1` to `100` (one number is missing). What is the fastest O(n) time, O(1) space mathematical way to find the missing number?",
+    "options": ["Sort the array first", "Subtract the sum of array elements from `100 × 101 / 2 = 5050`", "Use nested loops for each 1..100", "Build a binary search tree"],
+    "answer": 1,
+    "explanation": "The sum of 1..N is `N(N+1)/2`. Subtracting the actual array sum (or XORing 1..N with all elements) finds the missing integer in one pass with O(1) extra memory."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "If `3x - 7 = 2x + 5`, what is the value of `2x + 1`?",
+    "options": ["12", "13", "24", "25"],
+    "answer": 3,
+    "explanation": "Solving `3x - 7 = 2x + 5` gives `x = 12`. Then `2x + 1 = 2(12) + 1 = 25`."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "A train travels 180 km in 2.5 hours. At the same constant speed, how long will it take to travel 288 km?",
+    "options": ["3.5 hours", "4.0 hours", "4.2 hours", "4.5 hours"],
+    "answer": 1,
+    "explanation": "Speed = 180 / 2.5 = 72 km/h. Time for 288 km = 288 / 72 = 4.0 hours."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "In a group of 50 CS graduates, 30 passed the Cloud quiz and 28 passed the AI quiz. Every graduate passed at least one quiz. How many passed BOTH quizzes?",
+    "options": ["6", "8", "10", "12"],
+    "answer": 1,
+    "explanation": "|A ∪ B| = |A| + |B| - |A ∩ B| => 50 = 30 + 28 - both => both = 58 - 50 = 8."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "What is the probability of getting at least one Heads when tossing a fair coin twice?",
+    "options": ["1/4", "1/2", "3/4", "1"],
+    "answer": 2,
+    "explanation": "Outcomes are {HH, HT, TH, TT}. Three out of four contain at least one Heads -> 3/4 (or 1 - 1/4 = 3/4)."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "How many ways can 4 distinct books be arranged side-by-side on a shelf?",
+    "options": ["12", "16", "24", "64"],
+    "answer": 2,
+    "explanation": "4! = 4 × 3 × 2 × 1 = 24 permutations."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "How many 2-person teams can be chosen from 6 developers?",
+    "options": ["12", "15", "30", "36"],
+    "answer": 1,
+    "explanation": "Combinations C(6, 2) = (6 × 5) / 2 = 15."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "If a CPU executes 2 × 10^9 instructions per second, how long does a program taking 6 × 10^8 instructions run?",
+    "options": ["0.03 seconds", "0.3 seconds", "3 seconds", "30 seconds"],
+    "answer": 1,
+    "explanation": "(6 × 10^8) / (2 × 10^9) = 0.3 seconds (300 ms)."
+  },
+  {
+    "topic": "Mathematical & Quantitative Reasoning",
+    "q": "What is `2^10` (1 Kibibyte in bytes)?",
+    "options": ["512", "1,000", "1,024", "2,048"],
+    "answer": 2,
+    "explanation": "2^10 = 1,024."
+  },
+  {
+    "topic": "Algorithms & Flow Control",
+    "q": "What does the following pseudocode output?\n`x = 1; sum = 0; while x <= 5: if x % 2 == 0: sum = sum + x; x = x + 1; print(sum)`",
+    "options": ["0", "6", "9", "15"],
+    "answer": 1,
+    "explanation": "x loops from 1 to 5. Even values are 2 and 4, so `sum = 2 + 4 = 6`."
+  },
+  {
+    "topic": "Algorithms & Flow Control",
+    "q": "Trace the output:\n`a = 10; b = 3; print(a // b, a % b)` (integer division and modulo):",
+    "options": ["3 3", "3 1", "1 3", "3.33 1"],
+    "answer": 1,
+    "explanation": "10 divided by 3 gives integer quotient 3 and remainder 1."
+  },
+  {
+    "topic": "Algorithms & Flow Control",
+    "q": "What is printed by:\n`n = 123; rev = 0; while n > 0: rev = rev * 10 + (n % 10); n = n // 10; print(rev)`?",
+    "options": ["6", "123", "321", "132"],
+    "answer": 2,
+    "explanation": "Iteratively extracts the last digit (`n % 10`) and shifts it into `rev`: 3 -> 32 -> 321 (reverses the integer digits)."
+  },
+  {
+    "topic": "Algorithms & Flow Control",
+    "q": "How many stars `*` are printed?\n`for i = 1 to 3: for j = 1 to i: print('*')`",
+    "options": ["3", "5", "6", "9"],
+    "answer": 2,
+    "explanation": "i=1 prints 1, i=2 prints 2, i=3 prints 3. Total = 1 + 2 + 3 = 6 stars."
+  },
+  {
+    "topic": "Algorithms & Flow Control",
+    "q": "What is the output of:\n`arr = [3, 7, 2, 9, 5]; m = arr[0]; for x in arr: if x > m: m = x; print(m)`?",
+    "options": ["2", "3", "5", "9"],
+    "answer": 3,
+    "explanation": "The loop scans linearly and updates `m` whenever a larger element appears, finding the maximum value `9`."
+  },
+  {
+    "topic": "Algorithms & Flow Control",
+    "q": "What happens in a flowchart inside a Diamond-shaped symbol?",
+    "options": ["Start or End of program", "Input or Output operation", "Decision / conditional branch (True/False)", "Arithmetic assignment"],
+    "answer": 2,
+    "explanation": "In standard flowcharts: Oval = Start/Stop, Parallelogram = I/O, Rectangle = Process, Diamond = Decision branch."
+  },
+  {
+    "topic": "Algorithms & Flow Control",
+    "q": "What is the value of `count` after:\n`count = 0; for i in [2, 4, 6]: if i == 4: break; count += 1`?",
+    "options": ["0", "1", "2", "3"],
+    "answer": 1,
+    "explanation": "On i=2, `count` becomes 1. On i=4, `break` exits the loop immediately before `count += 1` runs, so `count` stays 1."
+  },
+  {
+    "topic": "Algorithms & Flow Control",
+    "q": "What does `f(4)` return?\n`f(n): if n <= 1 return 1; return n * f(n - 1)`",
+    "options": ["4", "10", "16", "24"],
+    "answer": 3,
+    "explanation": "Computes 4! = 4 × 3 × 2 × 1 = 24."
+  },
+  {
+    "topic": "Data Representation & Abstraction",
+    "q": "Convert decimal `42` into binary:",
+    "options": ["101000", "101010", "110010", "100110"],
+    "answer": 1,
+    "explanation": "32 + 8 + 2 = 42 -> `101010`₂."
+  },
+  {
+    "topic": "Data Representation & Abstraction",
+    "q": "Convert binary `11011`₂ into decimal:",
+    "options": ["23", "25", "27", "29"],
+    "answer": 2,
+    "explanation": "16 + 8 + 0 + 2 + 1 = 27."
+  },
+  {
+    "topic": "Data Representation & Abstraction",
+    "q": "In ASCII, if `'A'` is `65`, what is the ASCII decimal value of `'E'`?",
+    "options": ["67", "68", "69", "70"],
+    "answer": 2,
+    "explanation": "A=65, B=66, C=67, D=68, E=69."
+  },
+  {
+    "topic": "Data Representation & Abstraction",
+    "q": "How many bits make up one Nibble, and how many hexadecimal digits does one Byte (8 bits) require?",
+    "options": ["2 bits; 1 hex digit", "4 bits; 2 hex digits", "8 bits; 4 hex digits", "16 bits; 2 hex digits"],
+    "answer": 1,
+    "explanation": "1 nibble = 4 bits (0–15 = 1 hex digit `0–F`), so 1 byte = 8 bits = 2 hex digits (`00–FF`)."
+  },
+  {
+    "topic": "Debugging & Error Analysis",
+    "q": "What is the difference between a Syntax Error and a Logic Error?",
+    "options": ["Syntax errors violate language grammar and fail before running; Logic errors compile/run cleanly yet produce wrong results", "Logic errors always crash the compiler", "Syntax errors only happen at runtime in C", "They are identical"],
+    "answer": 0,
+    "explanation": "A missing semicolon is a syntax error caught by the parser/compiler; writing `avg = a + b / 2` instead of `(a + b) / 2` is a logic error."
+  },
+  {
+    "topic": "Debugging & Error Analysis",
+    "q": "What is the bug in `avg = a + b / 2` when computing the average of two numbers `a` and `b`?",
+    "options": ["Division by zero", "Operator precedence divides `b` by 2 BEFORE adding `a`, instead of `(a + b) / 2`", "Integer overflow", "Null pointer error"],
+    "answer": 1,
+    "explanation": "Division `/` has higher precedence than addition `+`, so parentheses `(a + b) / 2` are required."
+  },
+  {
+    "topic": "Debugging & Error Analysis",
+    "q": "A student writes `if (x = 5)` instead of `if (x == 5)` in C. What happens?",
+    "options": ["Syntax error everywhere", "It assigns `5` to `x` and evaluates as True (`5 != 0`), executing the `if` body even when `x` was not 5", "It compares `x` and `5` safely", "It deletes `x`"],
+    "answer": 1,
+    "explanation": "Single `=` is assignment, not equality comparison `==`."
+  },
+  {
+    "topic": "Debugging & Error Analysis",
+    "q": "Why does dividing by `0` in integer arithmetic crash or raise an exception, whereas `5 / 2` in C returns `2`?",
+    "options": ["Division by zero is mathematically undefined; `5 / 2` performs truncating integer division", "C cannot store decimals", "Both cause syntax errors", "C rounds `5 / 2` down only on Fridays"],
+    "answer": 0,
+    "explanation": "Integer division truncates fractional remainders, while dividing by zero raises a hardware trap (`SIGFPE` / `ZeroDivisionError`)."
+  },
+  {
+    "topic": "Complexity & Efficiency Awareness",
+    "q": "Looking up an element by index `arr[500]` in a contiguous array takes what time complexity?",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+    "answer": 0,
+    "explanation": "Array memory address = `base + index * element_size`, computed in constant O(1) time regardless of array size."
+  },
+  {
+    "topic": "Complexity & Efficiency Awareness",
+    "q": "Searching for a target in an UNSORTED array of `n` elements takes how much time in the worst case?",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "answer": 2,
+    "explanation": "Without order or an auxiliary hash index, linear scan must inspect up to all `n` elements."
+  },
+  {
+    "topic": "Complexity & Efficiency Awareness",
+    "q": "Binary Search cuts the remaining search space in half at each step. Roughly how many steps does it take to search 1,000,000 sorted items in the worst case?",
+    "options": ["~20 steps", "~500 steps", "~1,000 steps", "~500,000 steps"],
+    "answer": 0,
+    "explanation": "log₂(1,000,000) ≈ 20 (since 2^20 = 1,048,576)."
+  },
+  {
+    "topic": "Complexity & Efficiency Awareness",
+    "q": "What is the time complexity of comparing every element in an array against every other element using two nested loops of length `n`?",
+    "options": ["O(n)", "O(n log n)", "O(n²)", "O(2^n)"],
+    "answer": 2,
+    "explanation": "`n × n` nested iterations produce quadratic O(n²) complexity."
+  },
+  {
+    "topic": "Problem Solving Using Programming",
+    "q": "Which data structure is best suited for implementing an Undo (`Ctrl+Z`) feature in a text editor?",
+    "options": ["Queue (FIFO)", "Stack (LIFO)", "Binary Heap", "Adjacency Matrix"],
+    "answer": 1,
+    "explanation": "Undo reverses the most recent action first (Last-In, First-Out), which is the exact behavior of a Stack."
+  },
+  {
+    "topic": "Problem Solving Using Programming",
+    "q": "Which data structure best models a print spooler or customer support ticket line served in arrival order?",
+    "options": ["Stack (LIFO)", "Queue (FIFO)", "Hash Set", "Trie"],
+    "answer": 1,
+    "explanation": "Queues process items First-In, First-Out (FIFO), preserving fair arrival order."
+  },
+  {
+    "topic": "Problem Solving Using Programming",
+    "q": "To check if two strings are Anagrams (e.g., `'listen'` and `'silent'`), which approach works in O(n) time?",
+    "options": ["Count character frequencies in a hash map / 26-letter array and verify counts match", "Generate all permutations of the first string", "Check only the first and last letters", "Compare string lengths only"],
+    "answer": 0,
+    "explanation": "Comparing character frequency tables takes O(n) time and O(1) space for fixed alphabets (vs O(n log n) sorting)."
+  },
+  {
+    "topic": "Problem Solving Using Programming",
+    "q": "How do you reverse an array `arr` of length `n` in-place using O(1) extra memory?",
+    "options": ["Allocate a second array of size `n`", "Use two pointers (`left = 0`, `right = n - 1`), swapping `arr[left]` and `arr[right]` while `left < right`", "Sort the array descending", "Push and pop every element twice"],
+    "answer": 1,
+    "explanation": "Two-pointer swapping mirrors ends inward in O(n) time and O(1) auxiliary space."
+  },
+  {
+    "topic": "Algorithmic Thinking",
+    "q": "What is the core idea of 'Divide and Conquer' (used in MergeSort and Binary Search)?",
+    "options": ["Try every possible combination blindly", "Break a problem into smaller subproblems of the same type, solve them recursively, and combine results", "Always pick the locally largest coin", "Store every intermediate step in a global string"],
+    "answer": 1,
+    "explanation": "Divide -> Conquer (solve subproblems) -> Combine."
+  },
+  {
+    "topic": "Algorithmic Thinking",
+    "q": "In Greedy coin change, picking the largest coin first works for standard coins `{1, 5, 10, 25}`—but why can Greedy fail for `{1, 3, 4}` when making `6`?",
+    "options": ["Greedy picks `4 + 1 + 1` (3 coins), missing the optimal `3 + 3` (2 coins); Dynamic Programming finds the true minimum", "Greedy cannot add numbers", "6 cannot be formed from `{1, 3, 4}`", "Dynamic Programming always takes O(n!) time"],
+    "answer": 0,
+    "explanation": "When the greedy-choice property fails, Dynamic Programming evaluates subproblem choices to guarantee global optimality."
+  },
+  {
+    "topic": "Introduction to Problem Solving",
+    "q": "What is an 'Algorithm' in computer science?",
+    "options": ["A specific Python library", "A finite, unambiguous, step-by-step sequence of well-defined instructions that solves a problem or performs a computation", "A hardware motherboard circuit", "Any random guess"],
+    "answer": 1,
+    "explanation": "An algorithm must be finite (terminates), unambiguous (precise steps), have defined inputs/outputs, and be effective."
+  },
+  {
+    "topic": "Introduction to Problem Solving",
+    "q": "What is 'Abstraction' when solving a complex problem?",
+    "options": ["Adding unnecessary decorative details", "Hiding low-level implementation details and exposing only the essential features/interface needed for the problem", "Deleting comments from code", "Writing everything in binary"],
+    "answer": 1,
+    "explanation": "Abstraction lets you reason about a map route or `sort()` function without worrying about asphalt atoms or memory registers."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "Four candidates—Hina, Omar, Tariq, and Zoya—sit in a row of 4 chairs (1 to 4 from left to right). Tariq sits at Chair 4. Hina sits somewhere to the left of Zoya. Omar sits immediately next to Tariq. Who sits in Chair 3?",
+    "options": ["Hina", "Omar", "Zoya", "Tariq"],
+    "answer": 1,
+    "explanation": "Tariq is at Chair 4, and Omar sits immediately next to Tariq—so Omar MUST be at Chair 3 (leaving Hina at 1 and Zoya at 2)."
+  },
+  {
+    "topic": "Logical Reasoning Fundamentals",
+    "q": "In a row of students, Sara is 7th from the left and 12th from the right. How many total students are in the row?",
+    "options": ["17", "18", "19", "20"],
+    "answer": 1,
+    "explanation": "Total = (position from left) + (position from right) - 1 (avoid counting Sara twice) = 7 + 12 - 1 = 18."
+  },
+  {
+    "topic": "Data-Driven Problem Solving",
+    "q": "A company reports monthly salaries of 5 staff: `[40k, 45k, 50k, 55k, 410k]`. Which statistic best represents a typical employee's pay?",
+    "options": ["Mean (120k)", "Median (50k)", "Range (370k)", "Sum (600k)"],
+    "answer": 1,
+    "explanation": "One extreme executive outlier (410k) inflates the mean to 120k, while the median (50k) accurately reflects the middle employee."
+  },
+  {
+    "topic": "Critical Thinking & Decision Making",
+    "q": "Your script must process a 100 GB server log file on a laptop that only has 4 GB of RAM to find the top 5 error codes. What happens if you call `file.read()` all at once, and what is the fix?",
+    "options": ["It works fine; RAM expands to 100 GB", "It crashes with Out-Of-Memory (OOM); fix by streaming line-by-line (buffered reader) and counting error codes in a hash map", "Convert the log into JPEG", "Sort the whole file in Excel"],
+    "answer": 1,
+    "explanation": "Streaming line-by-line keeps memory usage constant (`O(unique_error_codes)`) instead of loading 100 GB into 4 GB RAM."
+  },
+  {
+    "topic": "Real-World Problem Solving",
+    "q": "If a server can handle 200 requests per second and receives a sudden burst of 1,000 requests in 1 second, what prevents the server from crashing while still eventually completing valid jobs?",
+    "options": ["Infinite synchronous loops", "Placing incoming jobs into a bounded Queue with Rate Limiting / Backpressure so workers drain at 200/sec smoothly", "Disabling TCP/IP", "Turning off logging"],
+    "answer": 1,
+    "explanation": "Queues + rate limiting absorb traffic bursts (load leveling) instead of exhausting server threads/RAM."
+  }
+]

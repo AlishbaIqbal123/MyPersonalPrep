@@ -1,0 +1,422 @@
+[
+  {
+    "topic": "Security Fundamentals & Principles",
+    "q": "In the CIA Triad of Information Security, what does 'Integrity' specifically guarantee?",
+    "options": ["Data is always accessible 24/7 with zero downtime", "Data has not been altered, corrupted, or tampered with in an unauthorized manner", "Data is hidden from everyone except administrators", "Passwords are stored in plaintext"],
+    "answer": 1,
+    "explanation": "Confidentiality prevents unauthorized disclosure, Integrity ensures accuracy and completeness (verified via hashes/HMACs/signatures), and Availability ensures timely reliable access."
+  },
+  {
+    "topic": "Security Fundamentals & Principles",
+    "q": "What is the 'Principle of Least Privilege'?",
+    "options": ["Granting every new employee admin rights for convenience", "Giving each user, process, or service only the minimum permissions necessary to perform its intended task", "Blocking all network traffic permanently", "Sharing one root password across the team"],
+    "answer": 1,
+    "explanation": "Least privilege minimizes the blast radius if an account or microservice is compromised."
+  },
+  {
+    "topic": "Security Fundamentals & Principles",
+    "q": "What core assumption defines a 'Zero Trust' security architecture?",
+    "options": ["Internal corporate LAN traffic is automatically trusted", "Never trust, always verify — every user, device, and request must be authenticated and authorized regardless of network location", "Firewalls alone stop all breaches", "Only external guests need MFA"],
+    "answer": 1,
+    "explanation": "Zero Trust eliminates implicit trust based on perimeter IP/LAN location and enforces continuous verification, micro-segmentation, and least privilege."
+  },
+  {
+    "topic": "Security Fundamentals & Principles",
+    "q": "Which security mechanism provides 'Non-Repudiation', ensuring a sender cannot falsely deny having signed or sent a message?",
+    "options": ["Symmetric AES encryption with a shared key", "Digital Signatures using the sender's private key and public-key certificate", "Base64 encoding", "RAID 1 disk mirroring"],
+    "answer": 1,
+    "explanation": "Because only the sender holds their private key, a valid digital signature proves origin and integrity, providing non-repudiation (unlike shared symmetric keys)."
+  },
+  {
+    "topic": "Security Fundamentals & Principles",
+    "q": "What does 'Defense in Depth' mean?",
+    "options": ["Relying on one ultra-expensive firewall", "Layering independent security controls across network, host, application, data, and human layers so one failure does not cause total compromise", "Storing backups in the same folder as production files", "Disabling logging to save CPU"],
+    "answer": 1,
+    "explanation": "Layered defenses (MFA + WAF + RBAC + encryption + EDR + backups) force an attacker to defeat multiple independent controls."
+  },
+  {
+    "topic": "Cryptography Basics",
+    "q": "How do Symmetric encryption (e.g., AES) and Asymmetric encryption (e.g., RSA/ECC) differ primarily in practice?",
+    "options": ["Symmetric uses one shared secret key and is much faster for bulk data; Asymmetric uses a public/private key pair for key exchange and signatures", "Asymmetric is faster for encrypting 10 GB video files", "Symmetric uses two mathematically linked keys", "AES is a hashing algorithm"],
+    "answer": 0,
+    "explanation": "Protocols like TLS use asymmetric crypto (ECDHE/RSA/ECDSA) to authenticate and agree on a session key, then use fast symmetric AES-GCM/ChaCha20 for bulk traffic."
+  },
+  {
+    "topic": "Cryptography Basics",
+    "q": "Why must passwords ALWAYS be stored using slow, salted adaptive hashes (like Argon2id or bcrypt) rather than fast SHA-256?",
+    "options": ["SHA-256 cannot hash strings longer than 8 characters", "Salts defeat rainbow tables and slow memory-hard functions dramatically reduce offline GPU brute-force guesses per second", "Argon2 allows passwords to be decrypted back to plaintext", "bcrypt compresses the database size"],
+    "answer": 1,
+    "explanation": "Fast hashes like SHA-256 can be brute-forced at billions of guesses/sec on GPUs; per-user unique salts stop precomputed tables and Argon2id/bcrypt intentionally increase compute/memory cost."
+  },
+  {
+    "topic": "Cryptography Basics",
+    "q": "What is the role of a Certificate Authority (CA) in Public Key Infrastructure (PKI)?",
+    "options": ["To generate user passwords", "To digitally sign X.509 certificates binding an entity's identity (like a domain name) to its public key", "To inspect encrypted HTTP payloads", "To block ICMP pings"],
+    "answer": 1,
+    "explanation": "Browsers trust root CAs; a CA's signature proves a website's public key genuinely belongs to that domain, preventing Man-in-the-Middle impersonation."
+  },
+  {
+    "topic": "Cryptography Basics",
+    "q": "What property of a cryptographic hash function H(x) means it is computationally infeasible to find two distinct inputs x1 != x2 such that H(x1) == H(x2)?",
+    "options": ["Collision resistance", "Reversibility", "Linearity", "Key escrow"],
+    "answer": 0,
+    "explanation": "Collision resistance guarantees no two distinct messages share the same digest; MD5 and SHA-1 are deprecated because collisions have been demonstrated."
+  },
+  {
+    "topic": "Cryptography Basics",
+    "q": "Why is AES-ECB (Electronic Codebook) mode considered insecure for multi-block data?",
+    "options": ["It requires a 4096-bit key", "Identical plaintext blocks encrypt to identical ciphertext blocks, leaking patterns in the data", "It cannot decrypt data", "It adds random noise to every bit"],
+    "answer": 1,
+    "explanation": "ECB leaks structural patterns (famously the ECB penguin). Modern systems use authenticated encryption modes like AES-GCM or ChaCha20-Poly1305."
+  },
+  {
+    "topic": "Network Security",
+    "q": "How does an Intrusion Prevention System (IPS) differ from a passive Intrusion Detection System (IDS)?",
+    "options": ["An IDS only works on Wi-Fi", "An IDS monitors and alerts on suspicious traffic out-of-band, whereas an IPS sits inline and can actively block/drop malicious packets", "An IPS cannot inspect packet payloads", "An IDS encrypts all LAN traffic"],
+    "answer": 1,
+    "explanation": "IDS is detective (alerts analysts); IPS is inline and preventive (automatically drops malicious flows or resets connections)."
+  },
+  {
+    "topic": "Network Security",
+    "q": "What happens during a SYN Flood Denial-of-Service (DoS) attack?",
+    "options": ["An attacker sends valid HTTPS GET requests slowly", "An attacker floods a server with spoofed TCP SYN packets without completing the 3-way handshake, exhausting half-open connection tables", "An attacker deletes DNS records", "An attacker overwrites the MBR"],
+    "answer": 1,
+    "explanation": "SYN floods exhaust server backlog queues with half-open `SYN_RCVD` states; defenses include SYN cookies and rate limiting."
+  },
+  {
+    "topic": "Network Security",
+    "q": "Which attack exploits the stateless, unauthenticated nature of ARP on a local Ethernet LAN to intercept traffic between a host and the default gateway?",
+    "options": ["DNS Cache Poisoning", "ARP Spoofing / ARP Poisoning (MITM)", "SQL Injection", "BGP Hijacking"],
+    "answer": 1,
+    "explanation": "Sending forged ARP replies associates the attacker's MAC address with the gateway's IP, enabling local Man-in-the-Middle interception (mitigated by Dynamic ARP Inspection)."
+  },
+  {
+    "topic": "Network Security",
+    "q": "What does Perfect Forward Secrecy (PFS) in TLS 1.3 ensure?",
+    "options": ["Certificates never expire", "Compromising a server's long-term private key in the future cannot decrypt previously recorded TLS sessions because ephemeral session keys (ECDHE) are used", "Passwords are sent before the handshake", "All traffic uses UDP port 80"],
+    "answer": 1,
+    "explanation": "TLS 1.3 mandates ephemeral Diffie-Hellman (ECDHE) key exchange, so past captured traffic remains safe even if the server's identity key leaks later."
+  },
+  {
+    "topic": "Network Security",
+    "q": "What is the security purpose of placing public-facing servers (web, mail, reverse proxy) inside a DMZ (Demilitarized Zone) network segment?",
+    "options": ["To give external attackers direct access to internal database servers", "To isolate internet-exposed services in a screened subnet so a compromised web server cannot freely pivot into the internal LAN", "To disable firewalls between internal subnets", "To boost Wi-Fi signal strength"],
+    "answer": 1,
+    "explanation": "A DMZ acts as a buffer zone with strict firewall rules separating untrusted internet traffic from sensitive internal databases and corporate workstations."
+  },
+  {
+    "topic": "Operating System Security",
+    "q": "What security mechanism randomizes the memory addresses of stack, heap, and shared libraries at program startup to hinder buffer overflow exploits?",
+    "options": ["ASLR (Address Space Layout Randomization)", "RAID 5", "NAT", "DHCP"],
+    "answer": 0,
+    "explanation": "ASLR makes memory addresses unpredictable so return-oriented or shellcode jumps fail reliably (complemented by DEP/NX non-executable stack and stack canaries)."
+  },
+  {
+    "topic": "Operating System Security",
+    "q": "What does DEP / NX (No-Execute bit) prevent during a memory corruption exploit?",
+    "options": ["Reading files on disk", "Executing injected attacker shellcode placed inside writable data regions like the stack or heap", "Opening TCP sockets", "Creating symbolic links"],
+    "answer": 1,
+    "explanation": "NX/DEP marks memory pages as either writable or executable (W^X), stopping CPU instruction execution from data buffers."
+  },
+  {
+    "topic": "Operating System Security",
+    "q": "What is Privilege Escalation in OS security?",
+    "options": ["Adding a new monitor to a PC", "Exploiting a bug, misconfiguration, or weak permissions to gain higher access rights (e.g., standard user to root/SYSTEM)", "Compressing log files", "Resetting a forgotten Wi-Fi password cleanly"],
+    "answer": 1,
+    "explanation": "Vertical privilege escalation elevates a low-privilege shell to admin/root, whereas horizontal privilege escalation accesses another peer user's resources."
+  },
+  {
+    "topic": "Web Application Security",
+    "q": "According to the OWASP Top 10, what is Broken Access Control (A01) exemplified by IDOR (Insecure Direct Object Reference)?",
+    "options": ["Using weak CSS colors", "Changing `/api/invoices/1042` to `/api/invoices/1043` in a request and viewing another user's private invoice because the server skips ownership checks", "Missing `alt` attributes on images", "Slow database indexing"],
+    "answer": 1,
+    "explanation": "IDOR occurs when an endpoint trusts a user-supplied object ID without verifying that the authenticated caller is authorized to access that specific record."
+  },
+  {
+    "topic": "Web Application Security",
+    "q": "What is a Cross-Site Request Forgery (CSRF) attack?",
+    "options": ["Injecting `<script>` tags into a comment box", "Tricking an authenticated user's browser into sending an unintended state-changing request (e.g., money transfer) to a trusted site using their auto-attached session cookies", "Brute-forcing SSH ports", "Flooding DNS servers"],
+    "answer": 1,
+    "explanation": "CSRF abuses automatic cookie transmission by browsers; defenses include anti-CSRF synchronizer tokens and `SameSite=Lax/Strict` cookies."
+  },
+  {
+    "topic": "Web Application Security",
+    "q": "What is Server-Side Request Forgery (SSRF)?",
+    "options": ["Stealing cookies with JavaScript", "Abusing a server feature that fetches URLs (like webhooks or image previewers) to force the server into querying internal services or cloud metadata (`169.254.169.254`)", "Sending phishing emails to HR", "Guessing weak JWT secrets"],
+    "answer": 1,
+    "explanation": "SSRF tricks the backend into making requests inside the trusted internal network; mitigate by allow-listing schemes/hosts and blocking private/link-local IP ranges."
+  },
+  {
+    "topic": "Web Application Security",
+    "q": "How do you prevent Cross-Site Scripting (XSS) when rendering untrusted user text inside HTML?",
+    "options": ["Context-aware output encoding/escaping (e.g., converting `<` to `&lt;`) plus a strict Content Security Policy (CSP)", "Using `innerHTML` directly", "Storing text in uppercase", "Disabling HTTPS"],
+    "answer": 0,
+    "explanation": "Context-aware escaping prevents browsers from interpreting user strings as executable markup/JS, reinforced by CSP and `HttpOnly` cookies."
+  },
+  {
+    "topic": "Malware & Attack Techniques",
+    "q": "What distinguishes a Worm from a traditional computer Virus?",
+    "options": ["A virus spreads across networks automatically without host files", "A worm is self-replicating malware that propagates independently over networks without needing to attach to a host program or human action", "A worm only affects printers", "A virus cannot modify files"],
+    "answer": 1,
+    "explanation": "Viruses attach to host files/macros and require execution to spread; worms self-propagate autonomously across network vulnerabilities."
+  },
+  {
+    "topic": "Malware & Attack Techniques",
+    "q": "What is Ransomware, and what is the most reliable safeguard against paying ransom?",
+    "options": ["Adware displaying popups; safeguard is deleting cookies", "Malware that encrypts victim files/backups and demands payment; safeguard is immutable/offline (3-2-1) backups plus EDR and patching", "A hardware cooling failure", "A legitimate disk compression tool"],
+    "answer": 1,
+    "explanation": "Tested offline/immutable backups (3-2-1 rule) paired with MFA, least privilege, and EDR let organizations recover without paying attackers."
+  },
+  {
+    "topic": "Malware & Attack Techniques",
+    "q": "What is 'Spear Phishing' compared to generic mass phishing?",
+    "options": ["Scanning open TCP ports", "Targeted, personalized deception crafted for a specific individual or organization using researched context", "Sending spam to millions of random addresses", "Intercepting Bluetooth audio"],
+    "answer": 1,
+    "explanation": "Spear phishing uses OSINT details (colleague names, projects, invoices) to appear authentic to a specific target (and 'whaling' targets executives)."
+  },
+  {
+    "topic": "Malware & Attack Techniques",
+    "q": "In a Supply Chain Attack (like SolarWinds or compromised npm/PyPI packages), where does the compromise enter?",
+    "options": ["Only through an employee's home Wi-Fi", "Through a trusted third-party vendor, build pipeline, or upstream software dependency before reaching targets", "By cutting fiber cables", "Via physical USB printers only"],
+    "answer": 1,
+    "explanation": "Attackers compromise trusted upstream dependencies or CI/CD build systems to distribute signed/trusted malicious updates downstream."
+  },
+  {
+    "topic": "Authentication & Access Control",
+    "q": "Which of the following represents true Multi-Factor Authentication (MFA)?",
+    "options": ["Password + PIN (both knowledge factors)", "Password (knowledge) + Hardware FIDO2 key or TOTP app (possession) or Fingerprint (inherence)", "Two different passwords", "Username + Email address"],
+    "answer": 1,
+    "explanation": "True MFA combines at least two distinct authentication factor categories: something you know, something you have, or something you are."
+  },
+  {
+    "topic": "Authentication & Access Control",
+    "q": "Why is FIDO2 / WebAuthn (Passkeys) considered phishing-resistant compared to SMS OTP or TOTP codes?",
+    "options": ["Passkeys are shorter 4-digit numbers", "Cryptographic challenge-response signatures are bound to the exact legitimate origin domain (`rpId`), so a fake phishing domain cannot relay them", "SMS messages are never delivered", "Passkeys disable TLS"],
+    "answer": 1,
+    "explanation": "Even if a user clicks a lookalike phishing link, WebAuthn checks the browser origin before signing, defeating AiTM phishing proxies that steal TOTP/SMS codes."
+  },
+  {
+    "topic": "Authentication & Access Control",
+    "q": "How does Attribute-Based Access Control (ABAC) extend Role-Based Access Control (RBAC)?",
+    "options": ["ABAC removes roles completely and uses plaintext passwords", "ABAC evaluates dynamic policies combining user, resource, action, and environment attributes (e.g., department, time, device posture, sensitivity)", "RBAC is only for Linux files", "ABAC only checks IP addresses"],
+    "answer": 1,
+    "explanation": "RBAC assigns permissions purely by static role, while ABAC expresses fine-grained context-aware policies (e.g., 'allow doctor to view record only for assigned patients during shift from managed clinic device')."
+  },
+  {
+    "topic": "Secure Software Development",
+    "q": "What is the difference between SAST and DAST in a Secure SDLC pipeline?",
+    "options": ["SAST analyzes source code/bytecode statically without running it (white-box); DAST probes a running application externally for vulnerabilities (black-box)", "DAST reads source code only; SAST runs penetration tests on production", "SAST only checks CSS", "DAST replaces unit tests"],
+    "answer": 0,
+    "explanation": "SAST catches code-level flaws early in IDE/PRs; DAST discovers runtime/config issues (headers, auth flows, SSRF) on a deployed staging app."
+  },
+  {
+    "topic": "Secure Software Development",
+    "q": "What is Threat Modeling (e.g., STRIDE) used for during software design?",
+    "options": ["Benchmarking database disk throughput", "Systematically identifying potential threats (Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation of Privilege) before code is written", "Generating random passwords", "Compressing Docker images"],
+    "answer": 1,
+    "explanation": "Threat modeling shifts security left by uncovering architectural flaws and missing trust boundaries during design."
+  },
+  {
+    "topic": "Secure Software Development",
+    "q": "Why must secrets (API keys, DB passwords, private keys) never be committed to Git repositories, even if deleted in a later commit?",
+    "options": ["Git deletes the file permanently anyway", "Git retains full commit history, so anyone with repo access (or automated bots scanning public pushes) can extract secrets from past commits", "Git refuses to commit `.env` files", "Secrets slow down `git status`"],
+    "answer": 1,
+    "explanation": "Once pushed, secrets linger in git history and caches; revoke/rotate compromised keys immediately and manage secrets via vaults/env managers + pre-commit secret scanning."
+  },
+  {
+    "topic": "Wireless & Mobile Security",
+    "q": "What major security improvement did WPA3 introduce over WPA2-Personal (PSK)?",
+    "options": ["Removal of all encryption", "SAE (Simultaneous Authentication of Equals / Dragonfly handshake), protecting against offline dictionary attacks on captured 4-way handshakes", "Return to WEP 40-bit keys", "Disabling MAC addresses"],
+    "answer": 1,
+    "explanation": "WPA2-PSK handshakes can be captured and cracked offline; WPA3's SAE key exchange resists offline dictionary cracking and adds forward secrecy."
+  },
+  {
+    "topic": "Wireless & Mobile Security",
+    "q": "What is an 'Evil Twin' Wi-Fi attack?",
+    "options": ["A dual-band 2.4/5 GHz router", "A rogue access point broadcasting the same SSID as a legitimate public/corporate Wi-Fi network to trick devices into connecting through the attacker", "Two laptops sharing Bluetooth", "Using a VPN on mobile data"],
+    "answer": 1,
+    "explanation": "Evil Twin APs capture traffic or serve captive-portal credential phishing pages; defend with WPA2/3-Enterprise (802.1X certificate validation) and VPN/HTTPS."
+  },
+  {
+    "topic": "Cloud & Virtualization Security",
+    "q": "Under the Cloud Shared Responsibility Model for IaaS (e.g., AWS EC2), who is responsible for patching the guest OS, configuring security groups, and securing application data?",
+    "options": ["The Cloud Provider exclusively", "The Customer", "The ISP", "ICANN"],
+    "answer": 1,
+    "explanation": "Cloud providers secure the physical data centers, hardware, and hypervisor ('security OF the cloud'); customers secure guest OS patches, IAM, firewall rules, and data ('security IN the cloud')."
+  },
+  {
+    "topic": "Cloud & Virtualization Security",
+    "q": "Why is running containers with `--privileged` or as `root` inside Kubernetes/Docker discouraged in production?",
+    "options": ["It slows down DNS", "If an attacker exploits the app and breaks out of the container, root/privileged capabilities make host takeover far easier", "Containers cannot bind ports without `--privileged`", "It disables TLS"],
+    "answer": 1,
+    "explanation": "Running as non-root (`USER 1001`), dropping Linux capabilities, and using read-only root filesystems minimize container escape impact."
+  },
+  {
+    "topic": "Digital Forensics",
+    "q": "According to RFC 3227 (Order of Volatility) in digital forensics, which evidence source should an investigator acquire FIRST before shutting down a compromised machine?",
+    "options": ["Archived magnetic backup tapes", "Volatile RAM (memory), active network connections, and running process state", "Unmounted hard disk sectors", "Printed paper logs"],
+    "answer": 1,
+    "explanation": "Powering off immediately destroys RAM (keys, decrypted malware, process trees, open sockets); collect most volatile evidence first, then disk images."
+  },
+  {
+    "topic": "Digital Forensics",
+    "q": "What is the purpose of maintaining a strict 'Chain of Custody' and computing SHA-256 hashes of forensic disk images?",
+    "options": ["To speed up hard drive formatting", "To prove in legal/audit proceedings who handled the evidence when and verify mathematically that the evidence was never altered", "To compress disk images by 90%", "To decrypt BitLocker volumes automatically"],
+    "answer": 1,
+    "explanation": "Cryptographic hashes prove bit-for-bit integrity between original evidence and the working forensic copy, while Chain of Custody logs every transfer."
+  },
+  {
+    "topic": "Incident Response & Management",
+    "q": "In the NIST Incident Response Lifecycle (SP 800-61), what are the four primary phases?",
+    "options": ["Plan, Code, Test, Deploy", "Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-Incident Activity (Lessons Learned)", "Attack, Defend, Ignore, Report", "Encrypt, Backup, Restore, Format"],
+    "answer": 1,
+    "explanation": "NIST SP 800-61 structures IR into Preparation, Detection & Analysis, Containment/Eradication/Recovery, and Post-Incident Lessons Learned."
+  },
+  {
+    "topic": "Incident Response & Management",
+    "q": "During an active malware outbreak on a workstation, why is 'Containment' (e.g., network isolation via EDR) often performed before wiping the machine?",
+    "options": ["To let the malware finish spreading", "To stop lateral movement immediately while preserving forensic evidence and understanding full scope before eradication", "To save electricity", "To delete all firewall logs"],
+    "answer": 1,
+    "explanation": "Isolating the host stops spread while retaining RAM/logs so responders can trace initial access and ensure all compromised accounts/hosts are eradicated together."
+  },
+  {
+    "topic": "Security Monitoring & Auditing",
+    "q": "What is the core function of a SIEM (Security Information and Event Management) platform in a SOC?",
+    "options": ["Replacing developer code editors", "Aggregating, normalizing, and correlating logs from endpoints, firewalls, cloud, and IAM in real time to detect threats and support investigations", "Hosting public marketing websites", "Generating TLS certificates"],
+    "answer": 1,
+    "explanation": "SIEMs centralize telemetry and apply correlation rules/UEBA to turn noisy scattered logs into actionable security alerts."
+  },
+  {
+    "topic": "Security Monitoring & Auditing",
+    "q": "In SOC alert triage, what is the difference between a False Positive and a False Negative?",
+    "options": ["False Positive = benign activity incorrectly flagged as an attack; False Negative = real attack missed with no alert", "False Negative = benign activity flagged loudly; False Positive = missed breach", "Both mean the SIEM is offline", "False Positives are always caused by hardware failure"],
+    "answer": 0,
+    "explanation": "False positives cause analyst alert fatigue; false negatives are dangerous blind spots where real intrusions go undetected."
+  },
+  {
+    "topic": "Cyber Laws & Ethics",
+    "q": "In Pakistan, which primary legislation governs electronic crimes such as unauthorized access, electronic fraud, cyberstalking, and critical infrastructure attacks?",
+    "options": ["Companies Act 2017", "PECA (Prevention of Electronic Crimes Act, 2016)", "Copyright Ordinance 1962", "Motor Vehicles Ordinance"],
+    "answer": 1,
+    "explanation": "PECA 2016 (enforced with NCCIA/FIA Cyber Crime Wing) defines legal offenses and investigative procedures for cybercrimes in Pakistan."
+  },
+  {
+    "topic": "Cyber Laws & Ethics",
+    "q": "What distinguishes an Ethical Hacker (White Hat / Authorized Pentester) from a malicious attacker (Black Hat) discovering the exact same vulnerability?",
+    "options": ["The programming language used", "Explicit written authorization (Rules of Engagement) and responsible disclosure to help fix the flaw", "Using Linux instead of Windows", "Running Nmap faster"],
+    "answer": 1,
+    "explanation": "Written scope and authorization separate lawful security testing from illegal unauthorized access."
+  },
+  {
+    "topic": "Cyber Laws & Ethics",
+    "q": "Under GDPR and modern data privacy regulations, what does 'Data Minimization' require?",
+    "options": ["Collecting every possible personal field just in case", "Collecting and retaining only personal data that is strictly adequate, relevant, and limited to the stated purpose", "Deleting all server logs every hour", "Publishing anonymized data publicly"],
+    "answer": 1,
+    "explanation": "Data minimization reduces privacy exposure and breach liability by never gathering or keeping unnecessary PII."
+  },
+  {
+    "topic": "Emerging Trends in Cyber Security",
+    "q": "What is 'Prompt Injection' in LLM/AI-integrated applications?",
+    "options": ["Typing SQL commands into a bash terminal", "Crafting untrusted input (direct or embedded in retrieved docs) that hijacks an LLM's instructions to exfiltrate system prompts or trigger unauthorized tool calls", "Training a model with too many epochs", "Compressing model weights to FP16"],
+    "answer": 1,
+    "explanation": "Indirect/direct prompt injection blurs data vs instruction boundaries in LLMs; defend with strict least-privilege tool scoping, human confirmation on sensitive actions, and output validation."
+  },
+  {
+    "topic": "Emerging Trends in Cyber Security",
+    "q": "Why is Post-Quantum Cryptography (PQC, e.g., ML-KEM / ML-DSA) being standardized now even before large fault-tolerant quantum computers exist?",
+    "options": ["Because AES-256 is already broken on laptops", "Because of 'Harvest Now, Decrypt Later' — adversaries can store encrypted RSA/ECC traffic today and decrypt it once quantum computers run Shor's algorithm", "Because PQC removes the need for keys", "To speed up Wi-Fi hardware"],
+    "answer": 1,
+    "explanation": "Shor's algorithm threatens RSA and ECC; NIST standardized lattice-based PQC algorithms to protect long-lived confidentiality against Harvest-Now-Decrypt-Later attacks."
+  },
+  {
+    "topic": "Network Security",
+    "q": "What is DNS Spoofing / DNS Cache Poisoning?",
+    "options": ["Encrypting DNS over HTTPS", "Injecting forged DNS records into a resolver's cache so users requesting a legitimate domain are routed to a malicious IP", "Running `nslookup` locally", "Using IPv6 instead of IPv4"],
+    "answer": 1,
+    "explanation": "DNSSEC cryptographically signs DNS records to verify authenticity and prevent cache poisoning."
+  },
+  {
+    "topic": "Web Application Security",
+    "q": "What is the security danger of 'Insecure Deserialization' in backends (e.g., Python `pickle`, Java `ObjectInputStream`)?",
+    "options": ["It increases JSON file size slightly", "Deserializing untrusted user bytes can instantiate arbitrary gadget chains leading to Remote Code Execution (RCE)", "It slows down CSS animations", "It disables HTTPS"],
+    "answer": 1,
+    "explanation": "Never pass untrusted input to `pickle.loads` or unsafe binary deserializers; use safe data-only formats like JSON with schema validation."
+  },
+  {
+    "topic": "Cryptography Basics",
+    "q": "What is a 'Salt' vs a 'Pepper' when storing password hashes?",
+    "options": ["A salt is a unique per-user random value stored alongside the hash; a pepper is a global secret stored separately (e.g., HSM/env) rather than in the DB", "A salt is reused across every user; a pepper is stored in plaintext next to username", "Both are encryption algorithms", "Salts are only used in AES"],
+    "answer": 0,
+    "explanation": "Unique salts prevent rainbow tables and identical-password detection in a leaked DB, while a pepper adds defense-in-depth if only the database leaks."
+  },
+  {
+    "topic": "Authentication & Access Control",
+    "q": "What is 'Credential Stuffing' and how do sites defend against it?",
+    "options": ["Guessing `123456` on one account", "Automated login attempts reusing username/password pairs leaked from other breached websites; defended with MFA, rate limiting, breached-password checks, and anomaly detection", "Encrypting cookies with Base64", "Adding a forgot-password email link"],
+    "answer": 1,
+    "explanation": "Because users reuse passwords across sites, leaked credential lists from one breach unlock accounts elsewhere unless MFA and rate-limiting block automated reuse."
+  },
+  {
+    "topic": "Security Monitoring & Auditing",
+    "q": "What does an EDR (Endpoint Detection and Response) agent provide that legacy signature-only antivirus lacks?",
+    "options": ["Faster CPU clock speeds", "Continuous behavioral telemetry, process-tree visibility, memory inspection, and remote host containment to catch fileless and novel threats", "Free cloud file storage", "Automatic OS upgrades"],
+    "answer": 1,
+    "explanation": "Legacy AV relies mainly on known file hashes/signatures; EDR tracks live process behaviors (e.g., Word spawning PowerShell) and enables rapid isolation."
+  },
+  {
+    "topic": "Cloud & Virtualization Security",
+    "q": "Why should cloud workloads (like EC2 instances or Lambda functions) use short-lived IAM Roles/OIDC tokens instead of long-lived static access keys?",
+    "options": ["Static keys expire every 5 seconds", "IAM roles issue automatically rotated temporary credentials, eliminating hardcoded secret sprawl and long-lived key theft risk", "IAM roles disable encryption", "Static keys cost extra per byte"],
+    "answer": 1,
+    "explanation": "Temporary STS/OIDC credentials auto-rotate and never live in config files or source code."
+  },
+  {
+    "topic": "Operating System Security",
+    "q": "On Linux, what does the permission mode `chmod 750 script.sh` grant?",
+    "options": ["Read/write/execute for everyone", "Owner: read/write/execute (7); Group: read/execute (5); Others: no access (0)", "Owner: read-only; Others: full write", "Execute only for everyone"],
+    "answer": 1,
+    "explanation": "Octal digits represent r(4)+w(2)+x(1): 7=rwx (owner), 5=r-x (group), 0=--- (others)."
+  },
+  {
+    "topic": "Incident Response & Management",
+    "q": "What is a 'Tabletop Exercise' in Incident Response preparation?",
+    "options": ["Buying new server racks", "A discussion-based simulation where security, engineering, legal, and comms teams walk through a realistic attack scenario to uncover gaps in playbooks", "Running a live DDoS attack on production without notice", "Formatting employee laptops"],
+    "answer": 1,
+    "explanation": "Tabletop exercises test decision-making, escalation paths, and communication clarity safely before a real crisis hits."
+  },
+  {
+    "topic": "Security Fundamentals & Principles",
+    "q": "What is the formula conceptually relating Risk to Threats, Vulnerabilities, and Impact?",
+    "options": ["Risk = Availability ÷ Encryption", "Risk = Likelihood (Threat × Vulnerability) × Business Impact", "Risk = Firewall + Antivirus", "Risk = Latency × Bandwidth"],
+    "answer": 1,
+    "explanation": "Risk arises when a threat actor can exploit a vulnerability on an asset, weighted by likelihood and business impact."
+  },
+  {
+    "topic": "Web Application Security",
+    "q": "Why should file upload endpoints validate file magic bytes, enforce size limits, rename files to random UUIDs, and store them outside the executable web root (or on isolated object storage)?",
+    "options": ["To make filenames prettier", "To prevent attackers from uploading malicious executable scripts (e.g., `.php`/`.jsp` web shells) or path-traversal filenames (`../../`) and executing them on the server", "To speed up CSS rendering", "To convert PNGs into SQL"],
+    "answer": 1,
+    "explanation": "Trusting client `Content-Type` or original filenames lets attackers upload web shells or overwrite server files via path traversal."
+  },
+  {
+    "topic": "Network Security",
+    "q": "How does a Stateful Firewall improve upon a basic Stateless Packet Filter?",
+    "options": ["It inspects only MAC addresses", "It tracks active connection state tables (e.g., TCP handshake/established flows) to allow legitimate return traffic dynamically while blocking unsolicited packets", "It replaces TLS encryption", "It runs inside the browser"],
+    "answer": 1,
+    "explanation": "Stateful firewalls maintain connection state (NEW, ESTABLISHED, RELATED) rather than checking every packet in isolation."
+  },
+  {
+    "topic": "Secure Software Development",
+    "q": "What is an SBOM (Software Bill of Materials)?",
+    "options": ["A receipt for buying laptops", "A machine-readable inventory of all open-source and third-party components/versions inside an application, enabling rapid vulnerability (CVE) tracking", "A database backup schedule", "A CSS framework"],
+    "answer": 1,
+    "explanation": "When a new critical CVE (like Log4Shell) breaks, an SBOM lets teams immediately check which deployed services include the vulnerable library."
+  },
+  {
+    "topic": "Emerging Trends in Cyber Security",
+    "q": "What is 'SOAR' (Security Orchestration, Automation, and Response) used for alongside a SIEM?",
+    "options": ["Designing website logos", "Automating repetitive triage playbooks (e.g., enriching IPs, isolating compromised endpoints, blocking malicious hashes) to cut Mean Time to Respond (MTTR)", "Replacing HTTPS with HTTP", "Compiling C++ binaries"],
+    "answer": 1,
+    "explanation": "SOAR connects security tools via automated playbooks so Tier-1 analysts spend less time on manual enrichment and respond in seconds."
+  }
+]

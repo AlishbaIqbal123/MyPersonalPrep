@@ -1,0 +1,4833 @@
+{
+  "id": "web",
+  "name": "Web Development",
+  "short": "Web Dev",
+  "phase": 2,
+  "weightage": 10,
+  "accent": "#B37272",
+  "softBg": "#F9ECEA",
+  "borderTint": "#EBD1CD",
+  "icon": "globe",
+  "type": "mcq",
+  "desc": "HTML, CSS Grid/Flexbox, JS Event Loop, React & Next.js, REST/GraphQL APIs, CORS/XSS/CSRF security, and Core Web Vitals.",
+  "mcqCount": 342,
+  "cardCount": 0,
+  "promptCount": 0,
+  "totalCount": 342,
+  "questions": [
+    {
+      "topic": "JavaScript",
+      "q": "What is the exact console output order of this JavaScript Event Loop snippet?",
+      "options": [
+        "1, 2, 3, 4",
+        "1, 4, 2, 3",
+        "1, 4, 3, 2",
+        "3, 1, 4, 2"
+      ],
+      "answer": 2,
+      "explanation": "Sync logs `1` and `4` run first, then the Microtask queue (`Promise.then` -> `3`) drains completely before the Macrotask (`setTimeout` -> `2`).",
+      "code": {
+        "language": "javascript",
+        "code": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');"
+      },
+      "n": 1,
+      "id": "web-1"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What does this JavaScript snippet log when comparing `||` vs `??`?",
+      "options": [
+        "0 0",
+        "10 0",
+        "0 10",
+        "10 10"
+      ],
+      "answer": 1,
+      "explanation": "`0` is falsy so `0 || 10` returns `10`, whereas `??` only falls back on `null`/`undefined` so `0 ?? 10` preserves `0`.",
+      "code": {
+        "language": "javascript",
+        "code": "const count = 0;\nconsole.log(count || 10, count ?? 10);"
+      },
+      "n": 2,
+      "id": "web-2"
+    },
+    {
+      "topic": "Frontend Frameworks & Libraries",
+      "q": "In this React component, clicking the button once calls `setN(n + 1)` twice. What will `n` display after the click?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Throws an error"
+      ],
+      "answer": 1,
+      "explanation": "Both calls read the same render's snapshot `n = 0`, setting `1`. Use functional updaters `setN(prev => prev + 1)` to increment twice to `2`.",
+      "code": {
+        "language": "tsx",
+        "code": "const [n, setN] = useState(0);\nconst onClick = () => {\n  setN(n + 1);\n  setN(n + 1);\n};"
+      },
+      "n": 3,
+      "id": "web-3"
+    },
+    {
+      "topic": "CSS",
+      "q": "If a card has this CSS, what is its total rendered outer width?",
+      "options": [
+        "300px",
+        "322px",
+        "340px",
+        "344px"
+      ],
+      "answer": 0,
+      "explanation": "`box-sizing: border-box` includes `padding` and `border` inside the declared `width`, keeping total rendered width at exactly `300px`.",
+      "code": {
+        "language": "css",
+        "code": ".card {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #EADBD0;\n}"
+      },
+      "n": 4,
+      "id": "web-4"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What does this closure snippet print?",
+      "options": [
+        "3 3 3",
+        "0 1 2",
+        "0 0 0",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanation": "Because `let` is block-scoped, each loop iteration creates a fresh `i` binding captured by its arrow closure, logging `0 1 2` (unlike `var`, which logs `3 3 3`).",
+      "code": {
+        "language": "javascript",
+        "code": "for (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 10);\n}"
+      },
+      "n": 5,
+      "id": "web-5"
+    },
+    {
+      "topic": "Web Security",
+      "q": "What security vulnerability exists in this React/DOM snippet if `comment` comes from a user?",
+      "options": [
+        "SQL Injection",
+        "Cross-Site Scripting (XSS) — use `.textContent` or sanitize HTML",
+        "CSRF",
+        "Integer overflow"
+      ],
+      "answer": 1,
+      "explanation": "Assigning raw user strings to `innerHTML` executes injected `<img onerror=...>` or `<script>` payloads; use `.textContent` (or React JSX auto-escaping).",
+      "code": {
+        "language": "javascript",
+        "code": "document.getElementById('box').innerHTML = userComment;"
+      },
+      "n": 6,
+      "id": "web-6"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does WWW stand for?",
+      "options": [
+        "World Wide Web",
+        "World Web Wide",
+        "Web Wide World",
+        "Wide World Web"
+      ],
+      "answer": 0,
+      "explanation": "WWW stands for World Wide Web, the system of linked hypertext documents accessed over the internet.",
+      "n": 7,
+      "id": "web-7"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What software do you use to view a website?",
+      "options": [
+        "A text editor",
+        "A web browser",
+        "A database",
+        "An operating system"
+      ],
+      "answer": 1,
+      "explanation": "A web browser is the software used to request, render and view websites.",
+      "n": 8,
+      "id": "web-8"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which of the following is a popular web browser?",
+      "options": [
+        "Microsoft Word",
+        "Adobe Photoshop",
+        "Google Chrome",
+        "VLC Media Player"
+      ],
+      "answer": 2,
+      "explanation": "Google Chrome is a popular web browser (others include Firefox, Safari and Edge).",
+      "n": 9,
+      "id": "web-9"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a website?",
+      "options": [
+        "A type of computer hardware",
+        "A collection of linked web pages",
+        "A physical server",
+        "An internet cable"
+      ],
+      "answer": 1,
+      "explanation": "A website is a collection of linked web pages served from a common location.",
+      "n": 10,
+      "id": "web-10"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the main job of a web developer?",
+      "options": [
+        "Repairing computers",
+        "Building and maintaining websites",
+        "Designing hardware",
+        "Selling internet plans"
+      ],
+      "answer": 1,
+      "explanation": "The main job of a web developer is to build and maintain websites and web applications.",
+      "n": 11,
+      "id": "web-11"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What do you type in a browser's address bar to visit a site?",
+      "options": [
+        "A password",
+        "A MAC address",
+        "A URL (web address)",
+        "A search query"
+      ],
+      "answer": 2,
+      "explanation": "You type a URL (Uniform Resource Locator), the web address, into the browser's address bar.",
+      "n": 12,
+      "id": "web-12"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is a server?",
+      "options": [
+        "A person who browses the web",
+        "A computer that stores and delivers website files",
+        "A type of keyboard",
+        "A computer screen"
+      ],
+      "answer": 1,
+      "explanation": "A server is a computer (and software) that stores website files and delivers them to clients on request.",
+      "n": 13,
+      "id": "web-13"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the internet?",
+      "options": [
+        "A single computer",
+        "A global network of connected computers",
+        "A local office network",
+        "A web browser"
+      ],
+      "answer": 1,
+      "explanation": "The internet is a global network of interconnected computers that exchange data.",
+      "n": 14,
+      "id": "web-14"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does the 's' in HTTPS stand for?",
+      "options": [
+        "System",
+        "Speed",
+        "Secure",
+        "Standard"
+      ],
+      "answer": 2,
+      "explanation": "The 's' in HTTPS stands for Secure, meaning the traffic is encrypted with SSL/TLS.",
+      "n": 15,
+      "id": "web-15"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is a domain name?",
+      "options": [
+        "The physical location of a server",
+        "The address of a website (like google.com)",
+        "A secret password",
+        "A type of router"
+      ],
+      "answer": 1,
+      "explanation": "A domain name is a human-readable address for a site (e.g. google.com) that maps to an IP address.",
+      "n": 16,
+      "id": "web-16"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which language provides the basic structure of a webpage?",
+      "options": [
+        "Python",
+        "CSS",
+        "HTML",
+        "JavaScript"
+      ],
+      "answer": 2,
+      "explanation": "HTML provides the basic structure and content of a web page.",
+      "n": 17,
+      "id": "web-17"
+    },
+    {
+      "topic": "HTML",
+      "q": "What does the <p> tag stand for in HTML?",
+      "options": [
+        "Page",
+        "Picture",
+        "Paragraph",
+        "Print"
+      ],
+      "answer": 2,
+      "explanation": "The <p> tag defines a paragraph of text.",
+      "n": 18,
+      "id": "web-18"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which tag is used for the largest main heading on a page?",
+      "options": [
+        "<h6>",
+        "<heading>",
+        "<head>",
+        "<h1>"
+      ],
+      "answer": 3,
+      "explanation": "The <h1> tag is the largest (most important) main heading.",
+      "n": 19,
+      "id": "web-19"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which HTML tag is used to display an image?",
+      "options": [
+        "<image>",
+        "<pic>",
+        "<img>",
+        "<photo>"
+      ],
+      "answer": 2,
+      "explanation": "The <img> tag embeds an image in an HTML page.",
+      "n": 20,
+      "id": "web-20"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which tag is used to make text bold?",
+      "options": [
+        "<b>",
+        "<bold>",
+        "<bb>",
+        "<heavy>"
+      ],
+      "answer": 0,
+      "explanation": "The <b> tag makes text bold (visual emphasis).",
+      "n": 21,
+      "id": "web-21"
+    },
+    {
+      "topic": "CSS",
+      "q": "What is CSS primarily used for?",
+      "options": [
+        "Storing user passwords",
+        "Styling and making web pages look good",
+        "Writing database queries",
+        "Creating servers"
+      ],
+      "answer": 1,
+      "explanation": "CSS is primarily used to style pages: colours, fonts, spacing and layout.",
+      "n": 22,
+      "id": "web-22"
+    },
+    {
+      "topic": "CSS",
+      "q": "What does CSS stand for?",
+      "options": [
+        "Computer Style Sheets",
+        "Cascading Style Sheets",
+        "Colorful Style Sheets",
+        "Creative Style Sheets"
+      ],
+      "answer": 1,
+      "explanation": "CSS stands for Cascading Style Sheets.",
+      "n": 23,
+      "id": "web-23"
+    },
+    {
+      "topic": "CSS",
+      "q": "Which CSS property changes the text color?",
+      "options": [
+        "font-color",
+        "text-color",
+        "color",
+        "bgcolor"
+      ],
+      "answer": 2,
+      "explanation": "The color property sets the colour of text.",
+      "n": 24,
+      "id": "web-24"
+    },
+    {
+      "topic": "CSS",
+      "q": "How do you change the background color of a page?",
+      "options": [
+        "background-color",
+        "color-background",
+        "bg",
+        "page-color"
+      ],
+      "answer": 0,
+      "explanation": "The background-color property sets an element's background colour.",
+      "n": 25,
+      "id": "web-25"
+    },
+    {
+      "topic": "CSS",
+      "q": "Where is the best place to put your CSS code?",
+      "options": [
+        "Inside every HTML tag",
+        "In a separate .css file",
+        "In the database",
+        "In an image file"
+      ],
+      "answer": 1,
+      "explanation": "Putting CSS in a separate .css file best separates content from presentation and allows browser caching.",
+      "n": 26,
+      "id": "web-26"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is JavaScript used for on a website?",
+      "options": [
+        "To store databases",
+        "To make the page interactive and dynamic",
+        "To add images",
+        "To format text colors"
+      ],
+      "answer": 1,
+      "explanation": "JavaScript adds interactivity and dynamic behaviour to web pages.",
+      "n": 27,
+      "id": "web-27"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Is JavaScript the same programming language as Java?",
+      "options": [
+        "Yes, they are identical",
+        "Yes, JavaScript is a newer version of Java",
+        "No, they are completely different languages",
+        "No, Java is only for browsers"
+      ],
+      "answer": 2,
+      "explanation": "JavaScript and Java are completely different languages despite the similar name.",
+      "n": 28,
+      "id": "web-28"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "How do you show a simple pop-up message in JavaScript?",
+      "options": [
+        "popup('Hello')",
+        "alert('Hello')",
+        "message('Hello')",
+        "show('Hello')"
+      ],
+      "answer": 1,
+      "explanation": "alert('Hello') shows a simple pop-up message in the browser.",
+      "n": 29,
+      "id": "web-29"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Which of these is used to create a variable in JavaScript?",
+      "options": [
+        "let",
+        "var",
+        "const",
+        "All of the above"
+      ],
+      "answer": 3,
+      "explanation": "var, let and const can all be used to declare variables in JavaScript (all of the above).",
+      "n": 30,
+      "id": "web-30"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What symbol is used for multiplication in JavaScript?",
+      "options": [
+        "x",
+        "*",
+        "#",
+        "@"
+      ],
+      "answer": 1,
+      "explanation": "The asterisk (*) is the multiplication operator in JavaScript.",
+      "n": 31,
+      "id": "web-31"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is React?",
+      "options": [
+        "A database",
+        "A backend language",
+        "A JavaScript library for building user interfaces",
+        "A web browser"
+      ],
+      "answer": 2,
+      "explanation": "React is a JavaScript library for building user interfaces.",
+      "n": 32,
+      "id": "web-32"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Who created and maintains React?",
+      "options": [
+        "Google",
+        "Apple",
+        "Microsoft",
+        "Facebook (Meta)"
+      ],
+      "answer": 3,
+      "explanation": "React was created and is maintained by Facebook (now Meta).",
+      "n": 33,
+      "id": "web-33"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a 'component' in React?",
+      "options": [
+        "A server-side database",
+        "A reusable piece of the user interface",
+        "A type of error",
+        "A styling rule"
+      ],
+      "answer": 1,
+      "explanation": "A React component is a reusable, self-contained piece of the user interface.",
+      "n": 34,
+      "id": "web-34"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Is React used for the frontend or backend?",
+      "options": [
+        "Backend",
+        "Database",
+        "Frontend",
+        "Server"
+      ],
+      "answer": 2,
+      "explanation": "React is used for the frontend (client-side UI).",
+      "n": 35,
+      "id": "web-35"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What programming language do you write React in?",
+      "options": [
+        "Python",
+        "C++",
+        "PHP",
+        "JavaScript"
+      ],
+      "answer": 3,
+      "explanation": "React code is written in JavaScript (often with JSX syntax).",
+      "n": 36,
+      "id": "web-36"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What does 'backend' refer to in web development?",
+      "options": [
+        "The part of the website the user sees",
+        "The server, database, and behind-the-scenes logic",
+        "The CSS styles",
+        "The web browser"
+      ],
+      "answer": 1,
+      "explanation": "The backend is the server, database and behind-the-scenes logic that users do not see.",
+      "n": 37,
+      "id": "web-37"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Can a normal user see the backend code of a website?",
+      "options": [
+        "Yes, by right-clicking and inspecting",
+        "No, it is hidden on the server",
+        "Yes, if they use Chrome",
+        "Yes, it is always public"
+      ],
+      "answer": 1,
+      "explanation": "A normal user cannot see backend code because it runs on the server, not in the browser.",
+      "n": 38,
+      "id": "web-38"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which of the following is commonly used for backend development?",
+      "options": [
+        "HTML",
+        "CSS",
+        "Node.js",
+        "React"
+      ],
+      "answer": 2,
+      "explanation": "Node.js is a common choice for backend development with JavaScript.",
+      "n": 39,
+      "id": "web-39"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What does the backend usually communicate with to get data?",
+      "options": [
+        "The CSS file",
+        "The database",
+        "The user's keyboard",
+        "The monitor"
+      ],
+      "answer": 1,
+      "explanation": "The backend typically communicates with a database to store and retrieve data.",
+      "n": 40,
+      "id": "web-40"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is Node.js?",
+      "options": [
+        "A frontend framework",
+        "A way to run JavaScript on the server",
+        "A relational database",
+        "A web browser"
+      ],
+      "answer": 1,
+      "explanation": "Node.js lets you run JavaScript on the server.",
+      "n": 41,
+      "id": "web-41"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is a database used for?",
+      "options": [
+        "Styling web pages",
+        "Running JavaScript",
+        "Storing and organizing data permanently",
+        "Creating animations"
+      ],
+      "answer": 2,
+      "explanation": "A database is used to store and organise data permanently.",
+      "n": 42,
+      "id": "web-42"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which of the following is a popular database?",
+      "options": [
+        "MySQL",
+        "HTML",
+        "Bootstrap",
+        "CSS"
+      ],
+      "answer": 0,
+      "explanation": "MySQL is a popular relational database.",
+      "n": 43,
+      "id": "web-43"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What does SQL stand for?",
+      "options": [
+        "Simple Query List",
+        "Structured Query Language",
+        "Server Query Logic",
+        "System Quick Link"
+      ],
+      "answer": 1,
+      "explanation": "SQL stands for Structured Query Language.",
+      "n": 44,
+      "id": "web-44"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is a 'table' in a database?",
+      "options": [
+        "A physical desk",
+        "A structured collection of rows and columns storing data",
+        "A list of CSS rules",
+        "A HTML element"
+      ],
+      "answer": 1,
+      "explanation": "A table is a structured collection of rows and columns that stores data.",
+      "n": 45,
+      "id": "web-45"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Is a database typically part of the frontend or backend?",
+      "options": [
+        "Frontend",
+        "Browser",
+        "Backend",
+        "User Interface"
+      ],
+      "answer": 2,
+      "explanation": "A database is part of the backend (server-side) layer.",
+      "n": 46,
+      "id": "web-46"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a 'bug' in programming?",
+      "options": [
+        "An insect inside the computer",
+        "An error or flaw in the code",
+        "A type of virus",
+        "A new feature"
+      ],
+      "answer": 1,
+      "explanation": "A bug is an error or flaw in the code.",
+      "n": 47,
+      "id": "web-47"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does 'debugging' mean?",
+      "options": [
+        "Adding more code",
+        "Deleting the website",
+        "Finding and fixing errors in the code",
+        "Writing CSS"
+      ],
+      "answer": 2,
+      "explanation": "Debugging means finding and fixing errors in the code.",
+      "n": 48,
+      "id": "web-48"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which tool helps developers find errors in the browser?",
+      "options": [
+        "Microsoft Paint",
+        "Developer Tools (DevTools)",
+        "Calculator",
+        "Notepad"
+      ],
+      "answer": 1,
+      "explanation": "Browser Developer Tools (DevTools) help developers inspect and find errors.",
+      "n": 49,
+      "id": "web-49"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Why do developers test their code?",
+      "options": [
+        "To make the code look longer",
+        "To ensure it works correctly and doesn't crash",
+        "To change the text color",
+        "To delete databases"
+      ],
+      "answer": 1,
+      "explanation": "Developers test code to ensure it works correctly and does not crash.",
+      "n": 50,
+      "id": "web-50"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Where do 'console.log()' messages appear?",
+      "options": [
+        "In the browser's developer console",
+        "On the main webpage",
+        "In the database",
+        "In a text message"
+      ],
+      "answer": 0,
+      "explanation": "console.log() messages appear in the browser's developer console.",
+      "n": 51,
+      "id": "web-51"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does API stand for?",
+      "options": [
+        "Application Programming Interface",
+        "Automated Program Integration",
+        "Advanced Process Internet",
+        "Apple Phone Interface"
+      ],
+      "answer": 0,
+      "explanation": "API stands for Application Programming Interface.",
+      "n": 52,
+      "id": "web-52"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does it mean to 'deploy' a website?",
+      "options": [
+        "To delete it",
+        "To put it live on the internet so others can visit it",
+        "To design the logo",
+        "To write the first line of code"
+      ],
+      "answer": 1,
+      "explanation": "To deploy a website is to put it live on the internet so others can visit it.",
+      "n": 53,
+      "id": "web-53"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is 'the cloud'?",
+      "options": [
+        "Weather over the server room",
+        "Servers accessed over the internet instead of a local hard drive",
+        "A type of database",
+        "A CSS animation"
+      ],
+      "answer": 1,
+      "explanation": "The cloud refers to servers accessed over the internet rather than a local machine.",
+      "n": 54,
+      "id": "web-54"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is GitHub commonly used for?",
+      "options": [
+        "Hosting video games",
+        "Storing, sharing, and collaborating on code",
+        "Writing CSS exclusively",
+        "Buying domain names"
+      ],
+      "answer": 1,
+      "explanation": "GitHub is used to store, share and collaborate on code (with Git version control).",
+      "n": 55,
+      "id": "web-55"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a 'Host' or 'Hosting Provider'?",
+      "options": [
+        "A person who writes code",
+        "A company that rents out server space to make your website accessible on the internet",
+        "A web browser",
+        "A type of computer mouse"
+      ],
+      "answer": 1,
+      "explanation": "A hosting provider rents out server space that makes your website accessible online.",
+      "n": 56,
+      "id": "web-56"
+    },
+    {
+      "topic": "HTML",
+      "q": "What does HTML stand for?",
+      "options": [
+        "Hyper Text Markup Language",
+        "High Tech Modern Language",
+        "Hyper Transfer Markup Language",
+        "Home Tool Markup Language"
+      ],
+      "answer": 0,
+      "explanation": "HTML stands for HyperText Markup Language.",
+      "n": 57,
+      "id": "web-57"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which of the following is considered a client-side language?",
+      "options": [
+        "Python",
+        "PHP",
+        "JavaScript",
+        "Java"
+      ],
+      "answer": 2,
+      "explanation": "JavaScript is a client-side language that runs in the user's browser.",
+      "n": 58,
+      "id": "web-58"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which organization defines web standards?",
+      "options": [
+        "Google",
+        "Microsoft",
+        "W3C",
+        "Apple"
+      ],
+      "answer": 2,
+      "explanation": "The W3C (World Wide Web Consortium) defines web standards.",
+      "n": 59,
+      "id": "web-59"
+    },
+    {
+      "topic": "CSS",
+      "q": "What is the primary purpose of CSS?",
+      "options": [
+        "Data storage",
+        "Structuring content",
+        "Styling and layout",
+        "Server-side logic"
+      ],
+      "answer": 2,
+      "explanation": "The primary purpose of CSS is styling and layout of web pages.",
+      "n": 60,
+      "id": "web-60"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does the frontend of a website refer to?",
+      "options": [
+        "The database",
+        "Server-side code",
+        "The part the user interacts with",
+        "Hosting provider"
+      ],
+      "answer": 2,
+      "explanation": "The frontend is the part of a website the user sees and interacts with.",
+      "n": 61,
+      "id": "web-61"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which file extension is typically used for the main page of a website?",
+      "options": [
+        "index.css",
+        "index.js",
+        "index.html",
+        "index.php"
+      ],
+      "answer": 2,
+      "explanation": "index.html is the conventional filename for a website's main page.",
+      "n": 62,
+      "id": "web-62"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is the role of a web server?",
+      "options": [
+        "To write code",
+        "To store and deliver website content to users",
+        "To design the UI",
+        "To browse the internet"
+      ],
+      "answer": 1,
+      "explanation": "A web server stores and delivers website content to users.",
+      "n": 63,
+      "id": "web-63"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a Full Stack developer?",
+      "options": [
+        "Works only on databases",
+        "Skilled in both frontend and backend",
+        "Works only on CSS",
+        "Manages hardware"
+      ],
+      "answer": 1,
+      "explanation": "A Full Stack developer is skilled in both frontend and backend.",
+      "n": 64,
+      "id": "web-64"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the difference between a static and dynamic website?",
+      "options": [
+        "Static uses video; dynamic does not",
+        "Static content stays the same; dynamic changes based on data",
+        "Static is faster; dynamic is slower",
+        "Static sites do not use CSS"
+      ],
+      "answer": 1,
+      "explanation": "A static site's content stays the same; a dynamic site changes based on data or user interaction.",
+      "n": 65,
+      "id": "web-65"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which of the following is a common version control system?",
+      "options": [
+        "Docker",
+        "Git",
+        "SASS",
+        "NPM"
+      ],
+      "answer": 1,
+      "explanation": "Git is a common version control system for tracking code changes.",
+      "n": 66,
+      "id": "web-66"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does HTTP stand for?",
+      "options": [
+        "Hyperlink Text Transfer Protocol",
+        "Hypertext Transfer Protocol",
+        "High Transfer Text Process",
+        "Hypertext Technical Protocol"
+      ],
+      "answer": 1,
+      "explanation": "HTTP stands for Hypertext Transfer Protocol.",
+      "n": 67,
+      "id": "web-67"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which HTTP status code represents Not Found?",
+      "options": [
+        "200",
+        "500",
+        "404",
+        "301"
+      ],
+      "answer": 2,
+      "explanation": "HTTP status code 404 means Not Found.",
+      "n": 68,
+      "id": "web-68"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the primary difference between HTTP and HTTPS?",
+      "options": [
+        "HTTPS is faster",
+        "HTTPS uses encryption (SSL/TLS)",
+        "HTTP is for mobile only",
+        "There is no difference"
+      ],
+      "answer": 1,
+      "explanation": "HTTPS is HTTP encrypted with SSL/TLS, unlike plain HTTP.",
+      "n": 69,
+      "id": "web-69"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which port is commonly used for standard HTTP traffic?",
+      "options": [
+        "443",
+        "21",
+        "80",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "Port 80 is the default port for standard HTTP traffic.",
+      "n": 70,
+      "id": "web-70"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does DNS stand for?",
+      "options": [
+        "Digital Network Service",
+        "Domain Name System",
+        "Data Node Server",
+        "Domain Number Serial"
+      ],
+      "answer": 1,
+      "explanation": "DNS stands for Domain Name System, which resolves names to IP addresses.",
+      "n": 71,
+      "id": "web-71"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which HTTP method is used to request data from a server?",
+      "options": [
+        "POST",
+        "PUT",
+        "DELETE",
+        "GET"
+      ],
+      "answer": 3,
+      "explanation": "The GET method is used to request (retrieve) data from a server.",
+      "n": 72,
+      "id": "web-72"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is an IP address?",
+      "options": [
+        "A website name",
+        "A unique string of numbers identifying a device on a network",
+        "A programming language",
+        "A type of router"
+      ],
+      "answer": 1,
+      "explanation": "An IP address is a unique string of numbers identifying a device on a network.",
+      "n": 73,
+      "id": "web-73"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does a Load Balancer do?",
+      "options": [
+        "Speeds up JavaScript",
+        "Distributes incoming traffic across multiple servers",
+        "Encrypts database passwords",
+        "Compresses images"
+      ],
+      "answer": 1,
+      "explanation": "A load balancer distributes incoming traffic across multiple servers.",
+      "n": 74,
+      "id": "web-74"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a Cache?",
+      "options": [
+        "A type of virus",
+        "A hardware failure",
+        "Temporary storage used to speed up data retrieval",
+        "A permanent database"
+      ],
+      "answer": 2,
+      "explanation": "A cache is temporary storage used to speed up data retrieval.",
+      "n": 75,
+      "id": "web-75"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is Latency in web networking?",
+      "options": [
+        "Number of users on a site",
+        "Time delay between a request and a response",
+        "Size of a file",
+        "Number of images on a page"
+      ],
+      "answer": 1,
+      "explanation": "Latency is the time delay between making a request and receiving the response.",
+      "n": 76,
+      "id": "web-76"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which tag is used to create a hyperlink in HTML?",
+      "options": [
+        "<link>",
+        "<a>",
+        "<href>",
+        "<hyper>"
+      ],
+      "answer": 1,
+      "explanation": "The <a> tag creates a hyperlink.",
+      "n": 77,
+      "id": "web-77"
+    },
+    {
+      "topic": "HTML",
+      "q": "What is the correct HTML element for inserting a line break?",
+      "options": [
+        "<break>",
+        "<lb>",
+        "<br>",
+        "<hr>"
+      ],
+      "answer": 2,
+      "explanation": "The <br> tag inserts a line break.",
+      "n": 78,
+      "id": "web-78"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which HTML attribute is used to provide alternative text for an image?",
+      "options": [
+        "title",
+        "alt",
+        "src",
+        "description"
+      ],
+      "answer": 1,
+      "explanation": "The alt attribute provides alternative text for an image (for accessibility/fallback).",
+      "n": 79,
+      "id": "web-79"
+    },
+    {
+      "topic": "HTML",
+      "q": "Choose the correct HTML element to define important text.",
+      "options": [
+        "<strong>",
+        "<b>",
+        "<i>",
+        "<important>"
+      ],
+      "answer": 0,
+      "explanation": "The <strong> element defines important (strongly emphasised) text.",
+      "n": 80,
+      "id": "web-80"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which character is used to indicate an end tag?",
+      "options": [
+        "*",
+        "/",
+        "<",
+        "^"
+      ],
+      "answer": 1,
+      "explanation": "The forward slash (/) indicates an end tag.",
+      "n": 81,
+      "id": "web-81"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "How can you make a numbered list?",
+      "options": [
+        "<ul>",
+        "<ol>",
+        "<dl>",
+        "<list>"
+      ],
+      "answer": 1,
+      "explanation": "The <ol> tag creates an ordered (numbered) list.",
+      "n": 82,
+      "id": "web-82"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which HTML element is used to specify a header for a document or section?",
+      "options": [
+        "<head>",
+        "<top>",
+        "<header>",
+        "<section>"
+      ],
+      "answer": 2,
+      "explanation": "The <header> element specifies a header for a document or section.",
+      "n": 83,
+      "id": "web-83"
+    },
+    {
+      "topic": "HTML",
+      "q": "What is the purpose of the <meta> tag?",
+      "options": [
+        "To create a navigation menu",
+        "To store metadata about the HTML document",
+        "To embed a video",
+        "To style the page"
+      ],
+      "answer": 1,
+      "explanation": "The <meta> tag stores metadata about the HTML document (e.g. charset, description).",
+      "n": 84,
+      "id": "web-84"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which attribute specifies the URL of the page the link goes to?",
+      "options": [
+        "src",
+        "href",
+        "link",
+        "url"
+      ],
+      "answer": 1,
+      "explanation": "The href attribute specifies the URL a link points to.",
+      "n": 85,
+      "id": "web-85"
+    },
+    {
+      "topic": "HTML",
+      "q": "What is the correct HTML for creating a drop-down list?",
+      "options": [
+        "<list>",
+        "<input type='dropdown'>",
+        "<select>",
+        "<dropdown>"
+      ],
+      "answer": 2,
+      "explanation": "The <select> element creates a drop-down list.",
+      "n": 86,
+      "id": "web-86"
+    },
+    {
+      "topic": "HTML",
+      "q": "Where in an HTML document is the correct place to refer to an external style sheet?",
+      "options": [
+        "In the <body> section",
+        "In the <head> section",
+        "At the end of the document",
+        "Before the <html> tag"
+      ],
+      "answer": 1,
+      "explanation": "External style sheets are referenced in the <head> section.",
+      "n": 87,
+      "id": "web-87"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which HTML attribute is used to define inline styles?",
+      "options": [
+        "font",
+        "class",
+        "styles",
+        "style"
+      ],
+      "answer": 3,
+      "explanation": "The style attribute applies inline styles to a single element.",
+      "n": 88,
+      "id": "web-88"
+    },
+    {
+      "topic": "CSS",
+      "q": "Which property is used to change the background color?",
+      "options": [
+        "color",
+        "bgcolor",
+        "background-color",
+        "bg-color"
+      ],
+      "answer": 2,
+      "explanation": "The background-color property changes an element's background colour.",
+      "n": 89,
+      "id": "web-89"
+    },
+    {
+      "topic": "HTML",
+      "q": "How do you add a background color for all <h1> elements?",
+      "options": [
+        "h1 {background-color:#FFFFFF;}",
+        "h1.all {background-color:#FFFFFF;}",
+        "all.h1 {background-color:#FFFFFF;}",
+        "h1 {color:#FFFFFF;}"
+      ],
+      "answer": 0,
+      "explanation": "h1 {background-color:#FFFFFF;} targets all h1 elements and sets their background.",
+      "n": 90,
+      "id": "web-90"
+    },
+    {
+      "topic": "CSS",
+      "q": "Which CSS property controls the text size?",
+      "options": [
+        "text-style",
+        "font-size",
+        "text-size",
+        "font-style"
+      ],
+      "answer": 1,
+      "explanation": "The font-size property controls text size.",
+      "n": 91,
+      "id": "web-91"
+    },
+    {
+      "topic": "HTML",
+      "q": "How do you select an element with id 'demo'?",
+      "options": [
+        "#demo",
+        ".demo",
+        "demo",
+        "*demo"
+      ],
+      "answer": 0,
+      "explanation": "#demo selects the element whose id is 'demo'.",
+      "n": 92,
+      "id": "web-92"
+    },
+    {
+      "topic": "HTML",
+      "q": "How do you select elements with class name 'test'?",
+      "options": [
+        "test",
+        "#test",
+        ".test",
+        "*test"
+      ],
+      "answer": 2,
+      "explanation": ".test selects all elements with the class 'test'.",
+      "n": 93,
+      "id": "web-93"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which property is used to change the left margin of an element?",
+      "options": [
+        "padding-left",
+        "margin-left",
+        "indent",
+        "left-margin"
+      ],
+      "answer": 1,
+      "explanation": "The margin-left property sets the left margin.",
+      "n": 94,
+      "id": "web-94"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the default value of the position property?",
+      "options": [
+        "relative",
+        "fixed",
+        "absolute",
+        "static"
+      ],
+      "answer": 3,
+      "explanation": "The default value of the position property is static.",
+      "n": 95,
+      "id": "web-95"
+    },
+    {
+      "topic": "CSS",
+      "q": "Which CSS property is used to create a Flexbox container?",
+      "options": [
+        "display: flexbox;",
+        "display: flex;",
+        "display: block;",
+        "position: flex;"
+      ],
+      "answer": 1,
+      "explanation": "display: flex; turns an element into a flexbox container.",
+      "n": 96,
+      "id": "web-96"
+    },
+    {
+      "topic": "CSS",
+      "q": "In CSS Grid, which property defines the columns of the grid?",
+      "options": [
+        "grid-template-rows",
+        "grid-columns",
+        "grid-template-columns",
+        "grid-layout"
+      ],
+      "answer": 2,
+      "explanation": "The grid-template-columns property defines the columns of a CSS grid.",
+      "n": 97,
+      "id": "web-97"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does the 'z-index' property control?",
+      "options": [
+        "The opacity of an element",
+        "The stacking order of positioned elements",
+        "The zoom level of an image",
+        "The width of a flex item"
+      ],
+      "answer": 1,
+      "explanation": "z-index controls the stacking order of positioned elements.",
+      "n": 98,
+      "id": "web-98"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which CSS unit is relative to the font-size of the root element?",
+      "options": [
+        "em",
+        "rem",
+        "px",
+        "vh"
+      ],
+      "answer": 1,
+      "explanation": "The rem unit is relative to the root element's font-size.",
+      "n": 99,
+      "id": "web-99"
+    },
+    {
+      "topic": "CSS",
+      "q": "What is a media query used for in CSS?",
+      "options": [
+        "To play audio files",
+        "To apply styles based on device characteristics like screen width",
+        "To query the database for styling rules",
+        "To print the webpage"
+      ],
+      "answer": 1,
+      "explanation": "A media query applies styles based on device characteristics such as screen width.",
+      "n": 100,
+      "id": "web-100"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which CSS function allows you to perform calculations to determine property values?",
+      "options": [
+        "calc()",
+        "math()",
+        "compute()",
+        "evaluate()"
+      ],
+      "answer": 0,
+      "explanation": "The calc() function performs calculations to determine property values.",
+      "n": 101,
+      "id": "web-101"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does 'mobile-first' design imply?",
+      "options": [
+        "Designing for desktop first, then scaling down",
+        "Writing CSS for mobile devices before larger screens",
+        "Only supporting mobile devices",
+        "Using JavaScript to detect mobile phones"
+      ],
+      "answer": 1,
+      "explanation": "Mobile-first design writes CSS for small screens first, then progressively enhances for larger screens.",
+      "n": 102,
+      "id": "web-102"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which pseudo-class is used to style an element when a user hovers over it?",
+      "options": [
+        ":active",
+        ":visited",
+        ":hover",
+        ":focus"
+      ],
+      "answer": 2,
+      "explanation": "The :hover pseudo-class styles an element while the pointer hovers over it.",
+      "n": 103,
+      "id": "web-103"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the purpose of the 'box-sizing: border-box;' property?",
+      "options": [
+        "It removes all borders",
+        "It includes padding and border in the element's total width and height",
+        "It makes the box a perfect square",
+        "It adds a shadow to the box"
+      ],
+      "answer": 1,
+      "explanation": "box-sizing: border-box; includes padding and border within the element's declared width/height.",
+      "n": 104,
+      "id": "web-104"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which property is used to make a responsive image that scales nicely to the parent element?",
+      "options": [
+        "max-width: 100%;",
+        "width: auto;",
+        "size: responsive;",
+        "image-scale: 100%;"
+      ],
+      "answer": 0,
+      "explanation": "max-width: 100%; makes an image scale responsively within its container.",
+      "n": 105,
+      "id": "web-105"
+    },
+    {
+      "topic": "HTML",
+      "q": "Inside which HTML element do we put the JavaScript?",
+      "options": [
+        "<javascript>",
+        "<scripting>",
+        "<js>",
+        "<script>"
+      ],
+      "answer": 3,
+      "explanation": "JavaScript is placed inside the <script> element (inline or via src).",
+      "n": 106,
+      "id": "web-106"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is the correct syntax for referring to an external script called 'xxx.js'?",
+      "options": [
+        "<script name='xxx.js'>",
+        "<script src='xxx.js'>",
+        "<script href='xxx.js'>",
+        "<link src='xxx.js'>"
+      ],
+      "answer": 1,
+      "explanation": "<script src='xxx.js'> correctly references an external script file.",
+      "n": 107,
+      "id": "web-107"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "How do you write 'Hello World' in an alert box?",
+      "options": [
+        "msg('Hello World');",
+        "alertBox('Hello World');",
+        "alert('Hello World');",
+        "msgBox('Hello World');"
+      ],
+      "answer": 2,
+      "explanation": "alert('Hello World'); displays 'Hello World' in an alert box.",
+      "n": 108,
+      "id": "web-108"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "How do you create a function in JavaScript?",
+      "options": [
+        "function = myFunction()",
+        "function myFunction()",
+        "function:myFunction()",
+        "create myFunction()"
+      ],
+      "answer": 1,
+      "explanation": "function myFunction() declares (defines) a function.",
+      "n": 109,
+      "id": "web-109"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "How do you call a function named 'myFunction'?",
+      "options": [
+        "call myFunction()",
+        "call function myFunction()",
+        "myFunction()",
+        "execute myFunction()"
+      ],
+      "answer": 2,
+      "explanation": "myFunction() calls (invokes) the function.",
+      "n": 110,
+      "id": "web-110"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "How to write an IF statement in JavaScript?",
+      "options": [
+        "if i = 5 then",
+        "if i == 5 then",
+        "if (i == 5)",
+        "if i = 5"
+      ],
+      "answer": 2,
+      "explanation": "if (i == 5) is the correct if-statement syntax.",
+      "n": 111,
+      "id": "web-111"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "How does a WHILE loop start?",
+      "options": [
+        "while i = 1 to 10",
+        "while (i <= 10; i++)",
+        "while (i <= 10)",
+        "while i <= 10"
+      ],
+      "answer": 2,
+      "explanation": "while (i <= 10) is the correct while-loop start.",
+      "n": 112,
+      "id": "web-112"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "How can you add a comment in a JavaScript?",
+      "options": [
+        "<!-- This is a comment -->",
+        "'This is a comment",
+        "//This is a comment",
+        "*This is a comment*"
+      ],
+      "answer": 2,
+      "explanation": "//This is a comment is a single-line JavaScript comment.",
+      "n": 113,
+      "id": "web-113"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Which operator is used to assign a value to a variable?",
+      "options": [
+        "*",
+        "-",
+        "=",
+        "x"
+      ],
+      "answer": 2,
+      "explanation": "The = operator assigns a value to a variable.",
+      "n": 114,
+      "id": "web-114"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is the correct way to declare a variable in modern JavaScript?",
+      "options": [
+        "var x;",
+        "let x;",
+        "const x;",
+        "Both let and const"
+      ],
+      "answer": 3,
+      "explanation": "let and const are the modern way to declare variables (both).",
+      "n": 115,
+      "id": "web-115"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is a Closure in JavaScript?",
+      "options": [
+        "A way to lock a variable",
+        "A function bundled together with references to its surrounding state",
+        "A method to close a browser window",
+        "A loop that never ends"
+      ],
+      "answer": 1,
+      "explanation": "A closure is a function bundled with references to its surrounding (lexical) state.",
+      "n": 116,
+      "id": "web-116"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What does the 'this' keyword refer to in JavaScript?",
+      "options": [
+        "The current function",
+        "The global object always",
+        "The object that is executing the current function",
+        "The HTML document"
+      ],
+      "answer": 2,
+      "explanation": "this refers to the object that is executing the current function.",
+      "n": 117,
+      "id": "web-117"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Which method is used to convert a JSON string into a JavaScript object?",
+      "options": [
+        "JSON.parse()",
+        "JSON.stringify()",
+        "JSON.toObject()",
+        "JSON.convert()"
+      ],
+      "answer": 0,
+      "explanation": "JSON.parse() converts a JSON string into a JavaScript object.",
+      "n": 118,
+      "id": "web-118"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is an IIFE?",
+      "options": [
+        "Immediately Invoked Function Expression",
+        "Internal Interface For Elements",
+        "Integrated Inline Function Execution",
+        "Initial Internet Fetch Error"
+      ],
+      "answer": 0,
+      "explanation": "An IIFE is an Immediately Invoked Function Expression that runs as soon as it is defined.",
+      "n": 119,
+      "id": "web-119"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What does the 'async' keyword do when placed before a function?",
+      "options": [
+        "Makes the function execute faster",
+        "Ensures the function returns a Promise",
+        "Stops the function from running",
+        "Runs the function in a web worker"
+      ],
+      "answer": 1,
+      "explanation": "async before a function ensures it returns a Promise.",
+      "n": 120,
+      "id": "web-120"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "How do you wait for a Promise to resolve inside an async function?",
+      "options": [
+        "Using the 'pause' keyword",
+        "Using the 'await' keyword",
+        "Using the 'stop' keyword",
+        "Using a while loop"
+      ],
+      "answer": 1,
+      "explanation": "await pauses inside an async function until the Promise resolves.",
+      "n": 121,
+      "id": "web-121"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which array method creates a new array populated with the results of calling a provided function on every element?",
+      "options": [
+        "forEach()",
+        "filter()",
+        "reduce()",
+        "map()"
+      ],
+      "answer": 3,
+      "explanation": "The map() method creates a new array by applying a function to every element.",
+      "n": 122,
+      "id": "web-122"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is the Event Loop in JavaScript?",
+      "options": [
+        "A loop that iterates over DOM events",
+        "The mechanism that handles asynchronous callbacks and execution stack",
+        "A way to attach multiple event listeners",
+        "A loop that infinitely creates events"
+      ],
+      "answer": 1,
+      "explanation": "The event loop handles asynchronous callbacks and the execution stack.",
+      "n": 123,
+      "id": "web-123"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What does 'hoisting' refer to in JavaScript?",
+      "options": [
+        "Lifting an element visually using CSS",
+        "Moving declarations to the top of the current scope before execution",
+        "Uploading files to a server",
+        "Increasing the priority of a function"
+      ],
+      "answer": 1,
+      "explanation": "Hoisting moves declarations to the top of their scope before execution.",
+      "n": 124,
+      "id": "web-124"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the purpose of the 'bind()' method?",
+      "options": [
+        "To join two strings",
+        "To attach an event listener",
+        "To create a new function with a specific 'this' context",
+        "To link a CSS file"
+      ],
+      "answer": 2,
+      "explanation": "bind() creates a new function with a specific this context.",
+      "n": 125,
+      "id": "web-125"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In React, what are 'props'?",
+      "options": [
+        "Properties used to pass data from parent to child components",
+        "Internal state of a component",
+        "HTML tags",
+        "Methods used to update the DOM"
+      ],
+      "answer": 0,
+      "explanation": "Props are properties used to pass data from a parent to a child component.",
+      "n": 126,
+      "id": "web-126"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a React Hook?",
+      "options": [
+        "A tool to catch errors",
+        "A function that lets you hook into React state and lifecycle features",
+        "A way to link external libraries",
+        "A custom HTML element"
+      ],
+      "answer": 1,
+      "explanation": "A React Hook is a function that lets you use state and lifecycle features in function components.",
+      "n": 127,
+      "id": "web-127"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which of the following is an Angular feature?",
+      "options": [
+        "Virtual DOM",
+        "Two-way data binding",
+        "JSX",
+        "Hooks"
+      ],
+      "answer": 1,
+      "explanation": "Two-way data binding is a signature Angular feature.",
+      "n": 128,
+      "id": "web-128"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is Vue.js primarily known for?",
+      "options": [
+        "Being a backend framework",
+        "Its progressive framework design and reactivity system",
+        "Being developed by Facebook",
+        "Replacing SQL databases"
+      ],
+      "answer": 1,
+      "explanation": "Vue.js is known for its progressive framework design and reactivity system.",
+      "n": 129,
+      "id": "web-129"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is the Virtual DOM?",
+      "options": [
+        "A direct copy of the database",
+        "A lightweight JavaScript representation of the actual DOM",
+        "An augmented reality interface",
+        "A hidden browser window"
+      ],
+      "answer": 1,
+      "explanation": "The Virtual DOM is a lightweight JavaScript representation of the real DOM.",
+      "n": 130,
+      "id": "web-130"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which command is used to create a new React app?",
+      "options": [
+        "npm create-react-app my-app",
+        "npx create-react-app my-app",
+        "react init my-app",
+        "new react-app my-app"
+      ],
+      "answer": 1,
+      "explanation": "npx create-react-app my-app scaffolds a new React application.",
+      "n": 131,
+      "id": "web-131"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In Redux, what is a 'reducer'?",
+      "options": [
+        "A tool to minify CSS",
+        "A pure function that takes previous state and action, returning next state",
+        "A method to delete components",
+        "A database query"
+      ],
+      "answer": 1,
+      "explanation": "A reducer is a pure function that takes the previous state and an action and returns the next state.",
+      "n": 132,
+      "id": "web-132"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is Next.js primarily used for?",
+      "options": [
+        "Styling web pages",
+        "Server-side rendering and static site generation for React",
+        "Managing databases",
+        "Writing shell scripts"
+      ],
+      "answer": 1,
+      "explanation": "Next.js is primarily used for server-side rendering and static generation of React apps.",
+      "n": 133,
+      "id": "web-133"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which library is commonly used for routing in React applications?",
+      "options": [
+        "React-Router",
+        "React-Navigator",
+        "Path-React",
+        "Route-JS"
+      ],
+      "answer": 0,
+      "explanation": "React-Router is the common routing library for React applications.",
+      "n": 134,
+      "id": "web-134"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which of the following is a backend programming language?",
+      "options": [
+        "HTML",
+        "CSS",
+        "Ruby",
+        "React"
+      ],
+      "answer": 2,
+      "explanation": "Ruby is a backend programming language (others include Python, Java, Node.js).",
+      "n": 135,
+      "id": "web-135"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does an API do?",
+      "options": [
+        "Styles the frontend",
+        "Allows different software applications to communicate with each other",
+        "Stores data permanently",
+        "Renders 3D graphics"
+      ],
+      "answer": 1,
+      "explanation": "An API allows different software applications to communicate with each other.",
+      "n": 136,
+      "id": "web-136"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does REST stand for in web services?",
+      "options": [
+        "Representational State Transfer",
+        "Rapid Execution Site Transfer",
+        "Remote Server Technology",
+        "Random Entity State Transfer"
+      ],
+      "answer": 0,
+      "explanation": "REST stands for Representational State Transfer.",
+      "n": 137,
+      "id": "web-137"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which protocol is fundamentally used by REST APIs?",
+      "options": [
+        "FTP",
+        "SMTP",
+        "HTTP",
+        "SSH"
+      ],
+      "answer": 2,
+      "explanation": "REST APIs are fundamentally built on the HTTP protocol.",
+      "n": 138,
+      "id": "web-138"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the purpose of a package manager like npm?",
+      "options": [
+        "To design UI mockups",
+        "To manage dependencies and libraries in a project",
+        "To host websites",
+        "To compile CSS"
+      ],
+      "answer": 1,
+      "explanation": "npm manages a project's dependencies and libraries.",
+      "n": 139,
+      "id": "web-139"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is middleware in the context of backend development?",
+      "options": [
+        "Hardware between client and server",
+        "Software that connects different applications or intercepts requests/responses",
+        "A type of database",
+        "The frontend UI"
+      ],
+      "answer": 1,
+      "explanation": "Middleware sits between components and intercepts/forwards requests and responses.",
+      "n": 140,
+      "id": "web-140"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which of the following is a common architectural pattern for backend systems?",
+      "options": [
+        "MVC (Model-View-Controller)",
+        "BEM (Block Element Modifier)",
+        "Flexbox",
+        "Grid"
+      ],
+      "answer": 0,
+      "explanation": "MVC (Model-View-Controller) is a common backend architectural pattern.",
+      "n": 141,
+      "id": "web-141"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does a '201 Created' HTTP status code indicate?",
+      "options": [
+        "Server error",
+        "Request was successful and a new resource was created",
+        "Unauthorized access",
+        "Page not found"
+      ],
+      "answer": 1,
+      "explanation": "201 Created means the request succeeded and a new resource was created.",
+      "n": 142,
+      "id": "web-142"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is the primary role of a backend developer?",
+      "options": [
+        "Creating wireframes",
+        "Writing HTML/CSS",
+        "Managing server logic, databases, and APIs",
+        "Testing website accessibility"
+      ],
+      "answer": 2,
+      "explanation": "A backend developer manages server logic, databases and APIs.",
+      "n": 143,
+      "id": "web-143"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Which module is used to create a web server in standard Node.js?",
+      "options": [
+        "http",
+        "web",
+        "server",
+        "url"
+      ],
+      "answer": 0,
+      "explanation": "The http module is used to create a web server in standard Node.js.",
+      "n": 144,
+      "id": "web-144"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is Express.js?",
+      "options": [
+        "A database",
+        "A fast, unopinionated, minimalist web framework for Node.js",
+        "A frontend templating engine",
+        "A CSS compiler"
+      ],
+      "answer": 1,
+      "explanation": "Express.js is a fast, minimalist web framework for Node.js.",
+      "n": 145,
+      "id": "web-145"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "In PHP, how do you declare a variable?",
+      "options": [
+        "var name;",
+        "$name;",
+        "let name;",
+        "variable name;"
+      ],
+      "answer": 1,
+      "explanation": "In PHP a variable is declared with a dollar sign, e.g. $name;.",
+      "n": 146,
+      "id": "web-146"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which Python framework is widely used for robust, full-featured web development?",
+      "options": [
+        "Flask",
+        "Django",
+        "Spring",
+        "Laravel"
+      ],
+      "answer": 1,
+      "explanation": "Django is a full-featured Python web framework.",
+      "n": 147,
+      "id": "web-147"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is the purpose of a templating engine (like EJS or Jinja)?",
+      "options": [
+        "To style the database",
+        "To mix dynamic backend data with static HTML templates",
+        "To manage server memory",
+        "To compress images"
+      ],
+      "answer": 1,
+      "explanation": "A templating engine mixes dynamic backend data with static HTML templates.",
+      "n": 148,
+      "id": "web-148"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What does 'CRUD' stand for in server-side operations?",
+      "options": [
+        "Create, Read, Update, Delete",
+        "Copy, Run, Upload, Download",
+        "Compile, Render, Use, Deploy",
+        "Catch, Resolve, Undo, Dispatch"
+      ],
+      "answer": 0,
+      "explanation": "CRUD stands for Create, Read, Update, Delete.",
+      "n": 149,
+      "id": "web-149"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "How do you handle a POST request in Express.js?",
+      "options": [
+        "app.get()",
+        "app.post()",
+        "app.send()",
+        "app.receive()"
+      ],
+      "answer": 1,
+      "explanation": "app.post() handles POST requests in Express.js.",
+      "n": 150,
+      "id": "web-150"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is an ORM?",
+      "options": [
+        "Object-Relational Mapping (technique to query databases using object-oriented paradigm)",
+        "Operational Request Manager",
+        "Object Routing Module",
+        "Original Resource Maker"
+      ],
+      "answer": 0,
+      "explanation": "An ORM (Object-Relational Mapping) lets you query databases using object-oriented code.",
+      "n": 151,
+      "id": "web-151"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which language uses the Spring Boot framework for backend development?",
+      "options": [
+        "Python",
+        "Ruby",
+        "Java",
+        "C#"
+      ],
+      "answer": 2,
+      "explanation": "Spring Boot is the Java framework for backend development.",
+      "n": 152,
+      "id": "web-152"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is the primary purpose of 'Sessions' in server-side programming?",
+      "options": [
+        "To store CSS files",
+        "To persist user data across multiple HTTP requests",
+        "To speed up the server clock",
+        "To permanently store database records"
+      ],
+      "answer": 1,
+      "explanation": "Sessions persist user data across multiple HTTP requests.",
+      "n": 153,
+      "id": "web-153"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which of the following is a Relational Database Management System (RDBMS)?",
+      "options": [
+        "MongoDB",
+        "Redis",
+        "PostgreSQL",
+        "Neo4j"
+      ],
+      "answer": 2,
+      "explanation": "PostgreSQL is a relational database management system (RDBMS).",
+      "n": 154,
+      "id": "web-154"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What language is used to query relational databases?",
+      "options": [
+        "JSON",
+        "XML",
+        "SQL",
+        "HTML"
+      ],
+      "answer": 2,
+      "explanation": "SQL is the language used to query relational databases.",
+      "n": 155,
+      "id": "web-155"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What does 'NoSQL' primarily refer to?",
+      "options": [
+        "Databases that have no security",
+        "Databases that do not use the tabular relations model of RDBMS",
+        "Databases that only store numbers",
+        "Databases without query capabilities"
+      ],
+      "answer": 1,
+      "explanation": "NoSQL refers to databases that do not use the tabular relational model.",
+      "n": 156,
+      "id": "web-156"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which of the following is a popular NoSQL document database?",
+      "options": [
+        "MySQL",
+        "Oracle",
+        "MongoDB",
+        "SQLite"
+      ],
+      "answer": 2,
+      "explanation": "MongoDB is a popular document-oriented NoSQL database.",
+      "n": 157,
+      "id": "web-157"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a Primary Key?",
+      "options": [
+        "A password to access the database",
+        "A unique identifier for a record in a table",
+        "The first column in any table",
+        "A key to encrypt data"
+      ],
+      "answer": 1,
+      "explanation": "A primary key is a unique identifier for a record in a table.",
+      "n": 158,
+      "id": "web-158"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a Foreign Key?",
+      "options": [
+        "A key from an external API",
+        "A field that links to the primary key of another table",
+        "A database hosted in another country",
+        "An unknown column"
+      ],
+      "answer": 1,
+      "explanation": "A foreign key is a field that links to the primary key of another table.",
+      "n": 159,
+      "id": "web-159"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is the purpose of database normalization?",
+      "options": [
+        "To make the database look normal",
+        "To organize data to reduce redundancy and improve data integrity",
+        "To convert all text to lowercase",
+        "To delete old records"
+      ],
+      "answer": 1,
+      "explanation": "Normalization organises data to reduce redundancy and improve integrity.",
+      "n": 160,
+      "id": "web-160"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What does 'ACID' stand for in database transactions?",
+      "options": [
+        "Atomicity, Consistency, Isolation, Durability",
+        "Always, Check, Insert, Delete",
+        "Auto, Correct, Index, Data",
+        "Array, Column, Integer, Double"
+      ],
+      "answer": 0,
+      "explanation": "ACID stands for Atomicity, Consistency, Isolation, Durability.",
+      "n": 161,
+      "id": "web-161"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which SQL statement is used to extract data from a database?",
+      "options": [
+        "GET",
+        "EXTRACT",
+        "SELECT",
+        "OPEN"
+      ],
+      "answer": 2,
+      "explanation": "The SELECT statement extracts data from a database.",
+      "n": 162,
+      "id": "web-162"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is Redis primarily used for?",
+      "options": [
+        "Long-term document storage",
+        "Relational data modeling",
+        "In-memory data structure store, used as a database, cache, and message broker",
+        "Styling web pages"
+      ],
+      "answer": 2,
+      "explanation": "Redis is an in-memory data store used as a database, cache and message broker.",
+      "n": 163,
+      "id": "web-163"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is SQL Injection?",
+      "options": [
+        "Inserting SQL code to improve performance",
+        "A code injection technique used to attack data-driven applications",
+        "A method to backup databases",
+        "A frontend vulnerability"
+      ],
+      "answer": 1,
+      "explanation": "SQL injection is a code-injection attack that executes malicious SQL through unvalidated input.",
+      "n": 164,
+      "id": "web-164"
+    },
+    {
+      "topic": "Web Security",
+      "q": "What is Cross-Site Scripting (XSS)?",
+      "options": [
+        "A database backup script",
+        "A vulnerability where an attacker injects malicious client-side scripts into webpages viewed by others",
+        "A feature to share scripts between websites",
+        "A server-side optimization technique"
+      ],
+      "answer": 1,
+      "explanation": "XSS (Cross-Site Scripting) injects malicious client-side scripts into pages viewed by others.",
+      "n": 165,
+      "id": "web-165"
+    },
+    {
+      "topic": "Web Security",
+      "q": "What does CSRF stand for?",
+      "options": [
+        "Cross-Site Request Forgery",
+        "Client-Server Routing Function",
+        "Cascading Style Response Format",
+        "Code Security Rating Factor"
+      ],
+      "answer": 0,
+      "explanation": "CSRF stands for Cross-Site Request Forgery.",
+      "n": 166,
+      "id": "web-166"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the purpose of CORS (Cross-Origin Resource Sharing)?",
+      "options": [
+        "To stop all cross-origin requests",
+        "To allow restricted resources on a web page to be requested from another domain",
+        "To infect other origins",
+        "To style cross-origin iframes"
+      ],
+      "answer": 1,
+      "explanation": "CORS allows restricted resources to be requested from another origin/domain.",
+      "n": 167,
+      "id": "web-167"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is HTTPS?",
+      "options": [
+        "A faster version of HTTP",
+        "HTTP layered over SSL/TLS for secure communication",
+        "A hardware protocol",
+        "A database security mechanism"
+      ],
+      "answer": 1,
+      "explanation": "HTTPS is HTTP layered over SSL/TLS for secure communication.",
+      "n": 168,
+      "id": "web-168"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the primary use of hashing passwords (e.g., using bcrypt)?",
+      "options": [
+        "To make passwords shorter",
+        "To securely store passwords as irreversable text strings",
+        "To compress user data",
+        "To easily retrieve forgotten passwords"
+      ],
+      "answer": 1,
+      "explanation": "Hashing passwords (e.g. bcrypt) stores them irreversibly so a breach does not reveal plaintext.",
+      "n": 169,
+      "id": "web-169"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a Man-in-the-Middle (MitM) attack?",
+      "options": [
+        "An attacker secretly relays and possibly alters communication between two parties",
+        "A server crashing due to traffic",
+        "A database error",
+        "A frontend rendering bug"
+      ],
+      "answer": 0,
+      "explanation": "A Man-in-the-Middle attack secretly relays and possibly alters communication between two parties.",
+      "n": 170,
+      "id": "web-170"
+    },
+    {
+      "topic": "Web Security",
+      "q": "What is the purpose of a Content Security Policy (CSP)?",
+      "options": [
+        "To dictate website content topics",
+        "To prevent XSS by specifying which dynamic resources are allowed to load",
+        "To encrypt the database",
+        "To format text securely"
+      ],
+      "answer": 1,
+      "explanation": "A Content Security Policy restricts which resources the browser may load, mitigating XSS.",
+      "n": 171,
+      "id": "web-171"
+    },
+    {
+      "topic": "Web Security",
+      "q": "What is an SSL certificate?",
+      "options": [
+        "A diploma for web developers",
+        "A digital certificate that authenticates a website's identity and enables an encrypted connection",
+        "A license to use open-source software",
+        "A database credential"
+      ],
+      "answer": 1,
+      "explanation": "An SSL certificate authenticates a website's identity and enables an encrypted connection.",
+      "n": 172,
+      "id": "web-172"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does the principle of 'Least Privilege' mean?",
+      "options": [
+        "Giving users maximum access",
+        "Users should only have the minimum access rights necessary to perform their job",
+        "No one has access to anything",
+        "Admin accounts are shared"
+      ],
+      "answer": 1,
+      "explanation": "Least privilege means users get only the minimum access needed to do their job.",
+      "n": 173,
+      "id": "web-173"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is 'Minification' in web development?",
+      "options": [
+        "Making images smaller in dimensions",
+        "Removing unnecessary characters (whitespace, comments) from code to reduce file size",
+        "Hiding elements with CSS",
+        "Writing shorter variable names manually"
+      ],
+      "answer": 1,
+      "explanation": "Minification removes unnecessary characters (whitespace/comments) to reduce file size.",
+      "n": 174,
+      "id": "web-174"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which image format provides modern, superior compression for the web compared to JPEG/PNG?",
+      "options": [
+        "BMP",
+        "TIFF",
+        "WebP",
+        "GIF"
+      ],
+      "answer": 2,
+      "explanation": "WebP is a modern format offering superior compression versus JPEG/PNG.",
+      "n": 175,
+      "id": "web-175"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is 'Lazy Loading'?",
+      "options": [
+        "A developer who writes code slowly",
+        "Delaying the initialization/loading of a resource until it is actually needed",
+        "Loading all resources at once immediately",
+        "A slow database query"
+      ],
+      "answer": 1,
+      "explanation": "Lazy loading defers loading a resource until it is actually needed.",
+      "n": 176,
+      "id": "web-176"
+    },
+    {
+      "topic": "HTML",
+      "q": "What does the 'defer' attribute do in a <script> tag?",
+      "options": [
+        "Stops the script from running entirely",
+        "Executes the script immediately, blocking HTML parsing",
+        "Downloads the script in parallel and executes it after HTML parsing is complete",
+        "Deletes the script"
+      ],
+      "answer": 2,
+      "explanation": "The defer attribute downloads the script in parallel and executes it after HTML parsing completes.",
+      "n": 177,
+      "id": "web-177"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a CDN (Content Delivery Network) used for?",
+      "options": [
+        "Generating passwords",
+        "Serving web content quickly from servers geographically closer to the user",
+        "Compiling backend code",
+        "Testing unit functions"
+      ],
+      "answer": 1,
+      "explanation": "A CDN serves content from servers geographically closer to the user for speed.",
+      "n": 178,
+      "id": "web-178"
+    },
+    {
+      "topic": "HTML",
+      "q": "What does 'TTFB' stand for in web performance?",
+      "options": [
+        "Time To First Byte",
+        "Total Text Format Block",
+        "Time To Finish Browsing",
+        "Text Transfer For Backend"
+      ],
+      "answer": 0,
+      "explanation": "TTFB stands for Time To First Byte.",
+      "n": 179,
+      "id": "web-179"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the purpose of HTTP/2 multiplexing?",
+      "options": [
+        "To slow down connections",
+        "To send multiple requests and responses simultaneously over a single TCP connection",
+        "To block unwanted traffic",
+        "To duplicate data packets"
+      ],
+      "answer": 1,
+      "explanation": "HTTP/2 multiplexing sends multiple requests/responses simultaneously over one TCP connection.",
+      "n": 180,
+      "id": "web-180"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which tool provided by Google analyzes web page performance and provides optimization suggestions?",
+      "options": [
+        "Google Sheets",
+        "Lighthouse (PageSpeed Insights)",
+        "Google Drive",
+        "Google Docs"
+      ],
+      "answer": 1,
+      "explanation": "Google Lighthouse (PageSpeed Insights) analyses page performance and suggests optimisations.",
+      "n": 181,
+      "id": "web-181"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is 'Tree Shaking' in modern JavaScript bundlers?",
+      "options": [
+        "A method to delete the DOM",
+        "Dead-code elimination to reduce bundle size",
+        "A way to organize folders",
+        "A CSS animation"
+      ],
+      "answer": 1,
+      "explanation": "Tree shaking is dead-code elimination that reduces the JavaScript bundle size.",
+      "n": 182,
+      "id": "web-182"
+    },
+    {
+      "topic": "CSS",
+      "q": "Why should you place CSS links in the <head> and JS scripts at the bottom of the <body> (traditionally)?",
+      "options": [
+        "To avoid validation errors",
+        "CSS is smaller than JS",
+        "To allow progressive rendering of the page while avoiding JS parsing blocks",
+        "There is no reason"
+      ],
+      "answer": 2,
+      "explanation": "CSS in the head allows progressive rendering, while scripts at the body's end avoid blocking HTML parsing.",
+      "n": 183,
+      "id": "web-183"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a Unit Test?",
+      "options": [
+        "Testing the entire application as a whole",
+        "Testing individual units or components of software in isolation",
+        "Testing the database connection",
+        "Testing the user interface manually"
+      ],
+      "answer": 1,
+      "explanation": "A unit test tests an individual unit/component in isolation.",
+      "n": 184,
+      "id": "web-184"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Which of the following is a popular JavaScript testing framework?",
+      "options": [
+        "React",
+        "Express",
+        "Jest",
+        "MongoDB"
+      ],
+      "answer": 2,
+      "explanation": "Jest is a popular JavaScript testing framework.",
+      "n": 185,
+      "id": "web-185"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is End-to-End (E2E) testing?",
+      "options": [
+        "Testing only the backend",
+        "Testing only the frontend",
+        "Testing the flow of an application from start to finish as a user would",
+        "Testing the network cables"
+      ],
+      "answer": 2,
+      "explanation": "End-to-End testing exercises an application's full flow as a user would.",
+      "n": 186,
+      "id": "web-186"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the purpose of Chrome DevTools?",
+      "options": [
+        "To edit photos",
+        "To debug, test, and profile web applications directly in the browser",
+        "To host databases",
+        "To write documentation"
+      ],
+      "answer": 1,
+      "explanation": "Chrome DevTools lets developers debug, test and profile web apps in the browser.",
+      "n": 187,
+      "id": "web-187"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which tool is commonly used for E2E testing in web development?",
+      "options": [
+        "Cypress",
+        "Webpack",
+        "Babel",
+        "Nodemon"
+      ],
+      "answer": 0,
+      "explanation": "Cypress is commonly used for end-to-end testing.",
+      "n": 188,
+      "id": "web-188"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does 'TDD' stand for?",
+      "options": [
+        "Test Driven Development",
+        "Technical Design Document",
+        "Total Data Deletion",
+        "Time Delay Debugging"
+      ],
+      "answer": 0,
+      "explanation": "TDD stands for Test Driven Development.",
+      "n": 189,
+      "id": "web-189"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In debugging, what is a 'Breakpoint'?",
+      "options": [
+        "Where the code crashes permanently",
+        "An intentional stopping or pausing place in a program put in place for debugging purposes",
+        "A CSS line break",
+        "A server timeout"
+      ],
+      "answer": 1,
+      "explanation": "A breakpoint is an intentional pause point in a program used for debugging.",
+      "n": 190,
+      "id": "web-190"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What does the 'console.log()' function do?",
+      "options": [
+        "Prints output to a physical printer",
+        "Logs messages to the browser's developer console for debugging",
+        "Saves logs to the database",
+        "Logs the user out"
+      ],
+      "answer": 1,
+      "explanation": "console.log() logs messages to the browser's developer console for debugging.",
+      "n": 191,
+      "id": "web-191"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is Integration Testing?",
+      "options": [
+        "Testing how individual modules work together",
+        "Testing the user interface design",
+        "Testing the deployment script",
+        "Testing server hardware"
+      ],
+      "answer": 0,
+      "explanation": "Integration testing checks how individual modules work together.",
+      "n": 192,
+      "id": "web-192"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is 'Mocking' in the context of testing?",
+      "options": [
+        "Insulting the code",
+        "Creating fake versions of external dependencies to isolate the unit being tested",
+        "Ignoring errors",
+        "Bypassing security checks"
+      ],
+      "answer": 1,
+      "explanation": "Mocking creates fake versions of external dependencies to isolate the unit under test.",
+      "n": 193,
+      "id": "web-193"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is CI/CD?",
+      "options": [
+        "Code Integration / Code Deletion",
+        "Continuous Integration / Continuous Deployment",
+        "Cascading Images / Cascading Data",
+        "Central Internet / Core Database"
+      ],
+      "answer": 1,
+      "explanation": "CI/CD stands for Continuous Integration / Continuous Deployment (or Delivery).",
+      "n": 194,
+      "id": "web-194"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which of the following is a popular Cloud hosting provider?",
+      "options": [
+        "Adobe",
+        "Microsoft Word",
+        "Amazon Web Services (AWS)",
+        "VLC Player"
+      ],
+      "answer": 2,
+      "explanation": "Amazon Web Services (AWS) is a popular cloud hosting provider.",
+      "n": 195,
+      "id": "web-195"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is Docker primarily used for?",
+      "options": [
+        "Editing images",
+        "Containerization to package applications and their dependencies",
+        "Writing CSS",
+        "Database normalization"
+      ],
+      "answer": 1,
+      "explanation": "Docker is used for containerisation: packaging an application with its dependencies.",
+      "n": 196,
+      "id": "web-196"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does a Reverse Proxy (like Nginx) do?",
+      "options": [
+        "Hides the client's IP address",
+        "Sits in front of web servers and forwards client requests to those web servers",
+        "Generates HTML",
+        "Compiles JavaScript"
+      ],
+      "answer": 1,
+      "explanation": "A reverse proxy (e.g. Nginx) sits in front of web servers and forwards client requests to them.",
+      "n": 197,
+      "id": "web-197"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which platform is widely used for hosting static websites directly from Git repositories?",
+      "options": [
+        "Netlify / Vercel",
+        "MySQL",
+        "Redis",
+        "Linux"
+      ],
+      "answer": 0,
+      "explanation": "Netlify and Vercel are widely used for hosting static sites directly from Git repositories.",
+      "n": 198,
+      "id": "web-198"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the purpose of a DNS 'A Record'?",
+      "options": [
+        "To authenticate emails",
+        "To map a domain name to an IPv4 address",
+        "To store API keys",
+        "To redirect HTTP to HTTPS"
+      ],
+      "answer": 1,
+      "explanation": "A DNS A Record maps a domain name to an IPv4 address.",
+      "n": 199,
+      "id": "web-199"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does 'Scaling Horizontally' mean?",
+      "options": [
+        "Upgrading the RAM of a single server",
+        "Adding more servers to handle increased traffic",
+        "Making the website wider",
+        "Reducing the database size"
+      ],
+      "answer": 1,
+      "explanation": "Scaling horizontally means adding more servers to handle increased traffic.",
+      "n": 200,
+      "id": "web-200"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is Serverless computing?",
+      "options": [
+        "Using computers without CPUs",
+        "A cloud execution model where the provider dynamically manages the allocation of machine resources",
+        "Hosting on a local hard drive",
+        "A network without routers"
+      ],
+      "answer": 1,
+      "explanation": "Serverless computing is a model where the provider dynamically manages machine allocation.",
+      "n": 201,
+      "id": "web-201"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is FTP used for in deployment?",
+      "options": [
+        "Formatting The Page",
+        "File Transfer Protocol, used to upload website files to a server",
+        "Finding The Problem",
+        "Fetching The Protocol"
+      ],
+      "answer": 1,
+      "explanation": "FTP (File Transfer Protocol) is used to upload website files to a server.",
+      "n": 202,
+      "id": "web-202"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a Web API?",
+      "options": [
+        "A frontend framework",
+        "An application programming interface for either a web server or a web browser",
+        "A database table",
+        "A CSS style"
+      ],
+      "answer": 1,
+      "explanation": "A Web API is an API exposed for use by a web server or a web browser.",
+      "n": 203,
+      "id": "web-203"
+    },
+    {
+      "topic": "HTML",
+      "q": "What format is most commonly used for sending and receiving data in modern REST APIs?",
+      "options": [
+        "XML",
+        "CSV",
+        "JSON",
+        "HTML"
+      ],
+      "answer": 2,
+      "explanation": "JSON is the most common data format for modern REST APIs.",
+      "n": 204,
+      "id": "web-204"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is GraphQL?",
+      "options": [
+        "A graphics library",
+        "A query language for APIs and a runtime for fulfilling those queries",
+        "A database engine",
+        "A CSS framework"
+      ],
+      "answer": 1,
+      "explanation": "GraphQL is a query language for APIs and a runtime for fulfilling those queries.",
+      "n": 205,
+      "id": "web-205"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the primary difference between GraphQL and REST?",
+      "options": [
+        "REST is faster",
+        "GraphQL allows clients to request exactly the data they need, no more, no less",
+        "GraphQL is only for databases",
+        "REST uses JSON, GraphQL uses XML"
+      ],
+      "answer": 1,
+      "explanation": "GraphQL lets clients request exactly the data they need, whereas REST endpoints return fixed shapes.",
+      "n": 206,
+      "id": "web-206"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is an API Key?",
+      "options": [
+        "A physical key for a server room",
+        "A unique identifier used to authenticate a user, developer, or calling program to an API",
+        "A password for the database",
+        "A tool to encrypt data"
+      ],
+      "answer": 1,
+      "explanation": "An API key is a unique identifier used to authenticate a caller to an API.",
+      "n": 207,
+      "id": "web-207"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is 'Pagination' in API design?",
+      "options": [
+        "Printing the API docs",
+        "Dividing a large set of data into smaller, manageable chunks or 'pages'",
+        "Formatting text",
+        "Caching API responses"
+      ],
+      "answer": 1,
+      "explanation": "Pagination divides a large result set into smaller pages/chunks.",
+      "n": 208,
+      "id": "web-208"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which tool is commonly used by developers to test API endpoints manually?",
+      "options": [
+        "Photoshop",
+        "Postman",
+        "Excel",
+        "Word"
+      ],
+      "answer": 1,
+      "explanation": "Postman is a common tool for manually testing API endpoints.",
+      "n": 209,
+      "id": "web-209"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is WebSockets?",
+      "options": [
+        "A type of physical plug",
+        "A protocol providing full-duplex communication channels over a single TCP connection",
+        "A database index",
+        "An HTML tag"
+      ],
+      "answer": 1,
+      "explanation": "WebSockets provide full-duplex communication over a single TCP connection.",
+      "n": 210,
+      "id": "web-210"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is an HTTP Header?",
+      "options": [
+        "The top of a webpage",
+        "Additional information passed between client and server with an HTTP request or response",
+        "The main body of an API",
+        "A JavaScript function"
+      ],
+      "answer": 1,
+      "explanation": "An HTTP header carries additional metadata with a request or response.",
+      "n": 211,
+      "id": "web-211"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is OAuth primarily used for?",
+      "options": [
+        "Data compression",
+        "Delegated authorization (e.g., 'Log in with Google')",
+        "Database routing",
+        "CSS styling"
+      ],
+      "answer": 1,
+      "explanation": "OAuth is used for delegated authorisation (e.g. 'Log in with Google').",
+      "n": 212,
+      "id": "web-212"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a Progressive Web App (PWA)?",
+      "options": [
+        "An app that requires a progressive web browser",
+        "A web app that uses modern web capabilities to deliver an app-like experience to users",
+        "A backend framework",
+        "A type of database"
+      ],
+      "answer": 1,
+      "explanation": "A PWA is a web app that uses modern web capabilities to deliver an app-like experience.",
+      "n": 213,
+      "id": "web-213"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a Service Worker in the context of PWAs?",
+      "options": [
+        "A customer support agent",
+        "A script that runs in the background, intercepting network requests and enabling offline functionality",
+        "A server-side cron job",
+        "A frontend UI component"
+      ],
+      "answer": 1,
+      "explanation": "A service worker runs in the background, intercepting network requests and enabling offline features.",
+      "n": 214,
+      "id": "web-214"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is 'Jamstack'?",
+      "options": [
+        "A brand of fruit preserves",
+        "An architecture designed to make the web faster, more secure, and easier to scale (JavaScript, APIs, Markup)",
+        "A database management system",
+        "A testing framework"
+      ],
+      "answer": 1,
+      "explanation": "Jamstack is an architecture built on JavaScript, APIs and pre-rendered Markup.",
+      "n": 215,
+      "id": "web-215"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which of the following describes 'Microservices' architecture?",
+      "options": [
+        "A monolith application",
+        "Structuring an application as a collection of loosely coupled, independently deployable services",
+        "A very small website",
+        "A single database server"
+      ],
+      "answer": 1,
+      "explanation": "Microservices structure an application as loosely coupled, independently deployable services.",
+      "n": 216,
+      "id": "web-216"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is WebAssembly (Wasm)?",
+      "options": [
+        "A tool to assemble HTML parts",
+        "A binary instruction format for a stack-based virtual machine, designed as a portable compilation target for programming languages",
+        "A CSS framework",
+        "A new database language"
+      ],
+      "answer": 1,
+      "explanation": "WebAssembly (Wasm) is a binary instruction format for a stack-based virtual machine.",
+      "n": 217,
+      "id": "web-217"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What does 'Accessibility' (a11y) mean in web development?",
+      "options": [
+        "How cheap the website is to host",
+        "Ensuring websites are usable by people with disabilities",
+        "How easy the code is to read",
+        "The speed of the website"
+      ],
+      "answer": 1,
+      "explanation": "Accessibility (a11y) means making websites usable by people with disabilities.",
+      "n": 218,
+      "id": "web-218"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is 'TypeScript'?",
+      "options": [
+        "A new font",
+        "A strict syntactical superset of JavaScript that adds optional static typing",
+        "A backend framework",
+        "A database query language"
+      ],
+      "answer": 1,
+      "explanation": "TypeScript is a strict syntactic superset of JavaScript that adds optional static typing.",
+      "n": 219,
+      "id": "web-219"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is 'Server-Side Rendering' (SSR) beneficial for?",
+      "options": [
+        "Making the database faster",
+        "Improving SEO and initial page load times compared to pure client-side rendering",
+        "Writing CSS easily",
+        "Hiding JavaScript code"
+      ],
+      "answer": 1,
+      "explanation": "Server-Side Rendering improves SEO and initial page load time versus pure client-side rendering.",
+      "n": 220,
+      "id": "web-220"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the concept of 'Single Page Application' (SPA)?",
+      "options": [
+        "A website with only one paragraph of text",
+        "A web application that interacts with the user by dynamically rewriting the current web page with new data from the web server",
+        "A website without any links",
+        "A static HTML file"
+      ],
+      "answer": 1,
+      "explanation": "A Single Page Application dynamically rewrites the current page with new data instead of full reloads.",
+      "n": 221,
+      "id": "web-221"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the primary purpose of a 'Manifest file' in a PWA?",
+      "options": [
+        "To store database passwords",
+        "To provide metadata about the web application (name, icons, theme colors) for installation on a device",
+        "To write routing logic",
+        "To cache API responses"
+      ],
+      "answer": 1,
+      "explanation": "A PWA manifest provides metadata (name, icons, theme colours) so the app can be installed.",
+      "n": 222,
+      "id": "web-222"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which sequence correctly describes the browser's Critical Rendering Path?",
+      "options": [
+        "DOM -> Render Tree -> CSSOM -> Paint -> Layout",
+        "Parse HTML -> DOM -> CSSOM -> Render Tree -> Layout -> Paint",
+        "CSSOM -> DOM -> Layout -> Render Tree -> Paint",
+        "Layout -> Render Tree -> DOM -> CSSOM -> Paint"
+      ],
+      "answer": 1,
+      "explanation": "The critical rendering path is: parse HTML -> DOM -> CSSOM -> render tree -> layout -> paint.",
+      "n": 223,
+      "id": "web-223"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is the primary difference between the Shadow DOM and the Virtual DOM?",
+      "options": [
+        "Shadow DOM scopes CSS and HTML; Virtual DOM is a JS representation of the real DOM for performance",
+        "Shadow DOM is used by React; Virtual DOM is a native browser API",
+        "They are two names for the same concept",
+        "Shadow DOM prevents XSS; Virtual DOM optimizes CSS"
+      ],
+      "answer": 0,
+      "explanation": "Shadow DOM scopes CSS/HTML for a component; the Virtual DOM is a JS representation used for performance.",
+      "n": 224,
+      "id": "web-224"
+    },
+    {
+      "topic": "HTML",
+      "q": "Why is the `rel='noopener noreferrer'` attribute crucial when using `target='_blank'` on anchor tags?",
+      "options": [
+        "It improves SEO ranking by isolating the linked page",
+        "It prevents the newly opened tab from accessing the `window.opener` object, mitigating security and performance risks",
+        "It forces the browser to load the page in a background thread",
+        "It triggers prefetching of the linked resource"
+      ],
+      "answer": 1,
+      "explanation": "rel='noopener noreferrer' prevents the new tab from accessing window.opener, mitigating security/performance risks.",
+      "n": 225,
+      "id": "web-225"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In the context of Progressive Enhancement vs. Graceful Degradation, which approach best describes Progressive Enhancement?",
+      "options": [
+        "Building a full-featured app first, then disabling features for older browsers",
+        "Starting with a basic, functional baseline and layering advanced features for modern browsers",
+        "Exclusively using polyfills to force old browsers to support modern features",
+        "Ignoring older browsers completely to focus on modern APIs"
+      ],
+      "answer": 1,
+      "explanation": "Progressive enhancement starts with a basic functional baseline and layers advanced features for capable browsers.",
+      "n": 226,
+      "id": "web-226"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which of the following best describes the execution environment of WebAssembly (Wasm) in the browser?",
+      "options": [
+        "It runs in a sandboxed execution environment alongside JavaScript, sharing the same event loop",
+        "It replaces the V8 engine and runs directly on the OS kernel",
+        "It runs entirely on the server and streams the UI to the client",
+        "It executes directly on the GPU for optimized rendering"
+      ],
+      "answer": 0,
+      "explanation": "WebAssembly runs in a sandboxed environment alongside JavaScript, sharing the same event loop.",
+      "n": 227,
+      "id": "web-227"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "HTTP/3 utilizes which transport layer protocol to eliminate head-of-line blocking?",
+      "options": [
+        "TCP",
+        "UDP (via QUIC)",
+        "SCTP",
+        "TLS 1.3"
+      ],
+      "answer": 1,
+      "explanation": "HTTP/3 uses UDP via QUIC to eliminate TCP head-of-line blocking.",
+      "n": 228,
+      "id": "web-228"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In a CORS preflight request, which HTTP method is automatically sent by the browser to check permissions?",
+      "options": [
+        "OPTIONS",
+        "HEAD",
+        "TRACE",
+        "CONNECT"
+      ],
+      "answer": 0,
+      "explanation": "A CORS preflight request is sent automatically using the OPTIONS method.",
+      "n": 229,
+      "id": "web-229"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "How is a WebSocket connection initially established between a client and a server?",
+      "options": [
+        "Via an HTTP/2 server push",
+        "By sending a UDP broadcast packet",
+        "Through an HTTP request with an 'Upgrade: websocket' header",
+        "By bypassing the web server and connecting directly to the database"
+      ],
+      "answer": 2,
+      "explanation": "A WebSocket connection is established through an HTTP request carrying the 'Upgrade: websocket' header.",
+      "n": 230,
+      "id": "web-230"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which of the following Cache-Control directives is used specifically to control caching behavior on shared caches (like CDNs) while ignoring local browser caches?",
+      "options": [
+        "max-age",
+        "s-maxage",
+        "no-cache",
+        "must-revalidate"
+      ],
+      "answer": 1,
+      "explanation": "s-maxage controls caching only on shared caches (like CDNs) and ignores local browser caches.",
+      "n": 231,
+      "id": "web-231"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What role does the Border Gateway Protocol (BGP) play in large-scale web architecture?",
+      "options": [
+        "It encrypts traffic between the CDN and the origin server",
+        "It balances load between internal application containers",
+        "It determines the most efficient routing paths for data packets across the core internet",
+        "It translates domain names into IP addresses"
+      ],
+      "answer": 2,
+      "explanation": "BGP determines the most efficient routing paths for packets across the core internet.",
+      "n": 232,
+      "id": "web-232"
+    },
+    {
+      "topic": "HTML",
+      "q": "When using the `<picture>` element, how does the browser decide which `<source>` to use?",
+      "options": [
+        "It downloads all sources and picks the highest resolution",
+        "It uses the first `<source>` whose `media` attribute matches the current viewport conditions",
+        "It uses JavaScript to calculate the optimal image size",
+        "It relies on the server to push the correct image via HTTP/2"
+      ],
+      "answer": 1,
+      "explanation": "The <picture> element uses the first <source> whose media attribute matches the current viewport.",
+      "n": 233,
+      "id": "web-233"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the exact difference in execution timing between `<script async>` and `<script defer>`?",
+      "options": [
+        "`async` executes immediately blocking the parser; `defer` executes in parallel",
+        "Both execute after the DOMContentLoaded event fires",
+        "`async` executes as soon as it downloads regardless of parsing; `defer` executes strictly after HTML parsing is complete but before DOMContentLoaded",
+        "`defer` runs before the CSSOM is built; `async` runs after"
+      ],
+      "answer": 2,
+      "explanation": "async executes as soon as it downloads; defer executes after HTML parsing but before DOMContentLoaded.",
+      "n": 234,
+      "id": "web-234"
+    },
+    {
+      "topic": "HTML",
+      "q": "According to HTML5 content models, which of the following is strictly invalid markup?",
+      "options": [
+        "Wrapping a `<h1>` inside an `<a>` tag",
+        "Placing a `<button>` inside an `<a>` tag",
+        "Nesting a `<section>` inside an `<article>`",
+        "Using a `<div>` inside a `<li>`"
+      ],
+      "answer": 1,
+      "explanation": "Placing a <button> inside an <a> is invalid because interactive content cannot nest.",
+      "n": 235,
+      "id": "web-235"
+    },
+    {
+      "topic": "HTML",
+      "q": "How does the browser handle an element with `aria-hidden='true'` but without `display: none`?",
+      "options": [
+        "It hides the element visually but keeps it in the accessibility tree",
+        "It removes it from the accessibility tree but keeps it visually rendered",
+        "It completely removes it from the DOM",
+        "It forces the element to be read by screen readers first"
+      ],
+      "answer": 1,
+      "explanation": "aria-hidden='true' removes the element from the accessibility tree but keeps it visually rendered.",
+      "n": 236,
+      "id": "web-236"
+    },
+    {
+      "topic": "HTML",
+      "q": "What is the purpose of the `ping` attribute on an `<a>` tag?",
+      "options": [
+        "To check if the target URL is active before navigating",
+        "To send a synchronous POST request to a specified URL for tracking purposes when the link is clicked",
+        "To asynchronously send a small POST request to specified URLs for analytics without blocking navigation",
+        "To execute a ping network diagnostic command"
+      ],
+      "answer": 2,
+      "explanation": "The ping attribute asynchronously sends a small POST to given URLs for analytics without blocking navigation.",
+      "n": 237,
+      "id": "web-237"
+    },
+    {
+      "topic": "CSS",
+      "q": "Which of the following CSS selectors has the highest specificity?",
+      "options": [
+        "#nav .active:hover",
+        "div#header .logo",
+        "ul > li:nth-child(2) a.active",
+        "html body #wrapper .box span"
+      ],
+      "answer": 1,
+      "explanation": "div#header .logo has the highest specificity because it combines an ID, a class and an element.",
+      "n": 238,
+      "id": "web-238"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which of the following properties will NOT establish a new Block Formatting Context (BFC)?",
+      "options": [
+        "overflow: hidden",
+        "display: flex",
+        "float: left",
+        "position: relative"
+      ],
+      "answer": 3,
+      "explanation": "position: relative does not establish a new Block Formatting Context (unlike float, absolute/fixed, flex/grid, overflow).",
+      "n": 239,
+      "id": "web-239"
+    },
+    {
+      "topic": "CSS",
+      "q": "Under which condition will vertical margins NOT collapse?",
+      "options": [
+        "Between adjacent block-level sibling elements",
+        "Between a parent and its first child element",
+        "Between elements that are absolutely positioned or floated",
+        "Between empty blocks with no padding or borders"
+      ],
+      "answer": 2,
+      "explanation": "Vertical margins do not collapse for floated or absolutely positioned elements (they are out of normal flow).",
+      "n": 240,
+      "id": "web-240"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the practical difference between `visibility: hidden` and `display: none` regarding the accessibility tree?",
+      "options": [
+        "`visibility: hidden` removes the element from the accessibility tree; `display: none` keeps it",
+        "Both remove the element from the accessibility tree entirely",
+        "`display: none` removes the element from the accessibility tree; `visibility: hidden` keeps it but marks it unavailable",
+        "Neither affects the accessibility tree"
+      ],
+      "answer": 1,
+      "explanation": "Both visibility: hidden and display: none remove the element from the accessibility tree.",
+      "n": 241,
+      "id": "web-241"
+    },
+    {
+      "topic": "HTML",
+      "q": "When setting `font-size: 1.5em` on a nested child element, how is the final computed size determined?",
+      "options": [
+        "It is 1.5 times the font size of the root `<html>` element",
+        "It is 1.5 times the computed font size of its direct parent",
+        "It strictly equals 15px",
+        "It adapts to the viewport width"
+      ],
+      "answer": 1,
+      "explanation": "An em is relative to the direct parent's computed font-size, so nesting multiplies the size.",
+      "n": 242,
+      "id": "web-242"
+    },
+    {
+      "topic": "CSS",
+      "q": "In CSS Grid, what is the key difference between `auto-fill` and `auto-fit` in the `minmax()` function?",
+      "options": [
+        "`auto-fill` collapses empty tracks; `auto-fit` creates empty tracks to fill the space",
+        "`auto-fit` collapses empty tracks to size 0; `auto-fill` keeps empty tracks occupying space",
+        "There is no difference; they are aliases",
+        "`auto-fit` only works in flexbox; `auto-fill` only works in grid"
+      ],
+      "answer": 1,
+      "explanation": "auto-fit collapses empty tracks to zero, while auto-fill keeps empty tracks occupying space.",
+      "n": 243,
+      "id": "web-243"
+    },
+    {
+      "topic": "HTML",
+      "q": "What performance benefit does the CSS `contain` property provide?",
+      "options": [
+        "It automatically minifies the CSS file",
+        "It limits the scope of browser layout, style, and paint calculations to a specific DOM subtree",
+        "It restricts JavaScript from modifying the element",
+        "It compresses background images"
+      ],
+      "answer": 1,
+      "explanation": "The contain property limits the scope of layout, style and paint work to a subtree, improving performance.",
+      "n": 244,
+      "id": "web-244"
+    },
+    {
+      "topic": "CSS",
+      "q": "How does the CSS `clamp(MIN, VAL, MAX)` function resolve its value?",
+      "options": [
+        "It adds MIN and MAX and divides by VAL",
+        "It uses VAL unless it's smaller than MIN or larger than MAX, in which case it uses the respective boundary",
+        "It ignores VAL and only toggles between MIN and MAX based on screen size",
+        "It randomizes a value between MIN and MAX"
+      ],
+      "answer": 1,
+      "explanation": "clamp(MIN, VAL, MAX) returns VAL, but never below MIN or above MAX.",
+      "n": 245,
+      "id": "web-245"
+    },
+    {
+      "topic": "CSS",
+      "q": "Which mechanism does the CSS Houdini Paint API enable?",
+      "options": [
+        "Writing JavaScript functions that the browser's rendering engine can invoke directly to draw backgrounds, borders, or content",
+        "A native way to compile SASS in the browser",
+        "A protocol to fetch images faster using WebSockets",
+        "A method to bypass the DOM entirely for 3D graphics"
+      ],
+      "answer": 0,
+      "explanation": "The CSS Houdini Paint API lets JavaScript functions draw backgrounds, borders and content in the rendering engine.",
+      "n": 246,
+      "id": "web-246"
+    },
+    {
+      "topic": "CSS",
+      "q": "What is the purpose of CSS Feature Queries (`@supports`)?",
+      "options": [
+        "To check if the user has a premium subscription",
+        "To detect if a specific CSS property/value pair is supported by the user's browser before applying a block of styles",
+        "To query the server for different stylesheets based on device type",
+        "To validate HTML structure"
+      ],
+      "answer": 1,
+      "explanation": "@supports detects whether a CSS property/value pair is supported before applying a block of styles.",
+      "n": 247,
+      "id": "web-247"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is the result of evaluating `[] == ![]` in JavaScript due to type coercion?",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "TypeError",
+        "undefined"
+      ],
+      "answer": 0,
+      "explanation": "[] == ![] evaluates to true because abstract equality coercion converts both sides to empty strings/0.",
+      "n": 248,
+      "id": "web-248"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "During the Event Loop, in what order are Macrotasks (e.g., `setTimeout`) and Microtasks (e.g., `Promise.then`) processed?",
+      "options": [
+        "Macrotasks are processed until empty, then one Microtask is processed",
+        "One Macrotask is processed, then the entire Microtask queue is emptied before moving to the next Macrotask",
+        "They are processed interchangeably based on execution time",
+        "Microtasks are only processed when the browser is idle"
+      ],
+      "answer": 1,
+      "explanation": "The event loop runs one macrotask, then empties the entire microtask queue before the next macrotask.",
+      "n": 249,
+      "id": "web-249"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What happens when accessing a variable declared with `let` or `const` before its initialization line?",
+      "options": [
+        "It returns undefined due to hoisting",
+        "It throws a ReferenceError because it resides in the Temporal Dead Zone (TDZ)",
+        "It assigns a null value",
+        "It skips the block execution silently"
+      ],
+      "answer": 1,
+      "explanation": "Accessing a let/const variable before its declaration throws a ReferenceError due to the Temporal Dead Zone.",
+      "n": 250,
+      "id": "web-250"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "How does the `this` context behave inside a JavaScript Arrow Function?",
+      "options": [
+        "It dynamically binds to the object calling the function",
+        "It strictly points to the global object (window)",
+        "It is lexically bound, inheriting `this` from its enclosing execution context",
+        "It throws an error if 'strict mode' is enabled"
+      ],
+      "answer": 2,
+      "explanation": "Arrow functions bind this lexically, inheriting it from the enclosing execution context.",
+      "n": 251,
+      "id": "web-251"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "In JavaScript garbage collection, how does the 'Mark-and-Sweep' algorithm determine if an object should be collected?",
+      "options": [
+        "It counts the number of references; if zero, it's collected",
+        "It checks if the object is reachable by traversing roots (like global variables); unreachable objects are swept",
+        "It randomly deletes objects that haven't been used in 5 minutes",
+        "It only deletes objects explicitly set to null by the developer"
+      ],
+      "answer": 1,
+      "explanation": "Mark-and-sweep collects objects that are unreachable from the roots; reachable objects are kept.",
+      "n": 252,
+      "id": "web-252"
+    },
+    {
+      "topic": "HTML",
+      "q": "What is the primary advantage of using a `WeakMap` over a standard `Map` in JavaScript?",
+      "options": [
+        "WeakMaps are iterable, allowing easier looping",
+        "Keys in a WeakMap are weakly referenced, allowing them to be garbage collected if there are no other references to the object",
+        "WeakMaps can store primitive values as keys",
+        "WeakMaps execute significantly faster for large datasets"
+      ],
+      "answer": 1,
+      "explanation": "WeakMap keys are weakly referenced, so they can be garbage collected when no other references remain.",
+      "n": 253,
+      "id": "web-253"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What does the JavaScript Proxy API allow a developer to do?",
+      "options": [
+        "Create an encrypted tunnel to a backend server",
+        "Intercept and redefine fundamental operations for an object (e.g. property lookup, assignment, enumeration)",
+        "Bypass CORS restrictions in the browser",
+        "Simulate multithreading in a single-threaded environment"
+      ],
+      "answer": 1,
+      "explanation": "The Proxy API intercepts and redefines fundamental object operations (get, set, has, etc.).",
+      "n": 254,
+      "id": "web-254"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Which of the following correctly describes 'Currying' in JavaScript?",
+      "options": [
+        "Combining multiple arrays into a single array",
+        "Transforming a function that takes multiple arguments into a sequence of functions that each take a single argument",
+        "Using try/catch blocks to handle asynchronous errors",
+        "Encrypting user inputs before sending them to the server"
+      ],
+      "answer": 1,
+      "explanation": "Currying transforms a multi-argument function into a sequence of single-argument functions.",
+      "n": 255,
+      "id": "web-255"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "In a generator function (`function*`), what does the `yield*` expression do?",
+      "options": [
+        "It yields a random number",
+        "It permanently stops the generator execution",
+        "It delegates the iteration control to another generator or iterable object",
+        "It forces the generator to run synchronously"
+      ],
+      "answer": 2,
+      "explanation": "yield* delegates iteration control to another generator or iterable.",
+      "n": 256,
+      "id": "web-256"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is a 'Closure' practically used for in advanced JavaScript patterns?",
+      "options": [
+        "To force garbage collection of large arrays",
+        "To create private variables and encapsulate state that persists across function calls",
+        "To bypass strict mode limitations",
+        "To deep clone an object instantly"
+      ],
+      "answer": 1,
+      "explanation": "Closures are used to create private variables and encapsulate state that persists across calls.",
+      "n": 257,
+      "id": "web-257"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In React's Fiber architecture, what does the 'Reconciliation' phase do compared to the 'Commit' phase?",
+      "options": [
+        "Reconciliation updates the actual DOM; Commit determines what changed",
+        "Reconciliation renders the UI asynchronously; Commit handles state updates",
+        "Reconciliation determines what changes need to be made by comparing virtual DOM trees; Commit applies those changes synchronously to the DOM",
+        "Reconciliation only runs on the server; Commit runs on the client"
+      ],
+      "answer": 2,
+      "explanation": "Reconciliation compares virtual DOM trees to find changes; the commit phase applies them synchronously to the real DOM.",
+      "n": 258,
+      "id": "web-258"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "How does Vue 3's Composition API implement reactivity internally?",
+      "options": [
+        "By using getters and setters via `Object.defineProperty`",
+        "By polling the state every 16ms",
+        "By utilizing JavaScript `Proxy` objects to intercept property access and mutations",
+        "By completely recreating the DOM on every state change"
+      ],
+      "answer": 2,
+      "explanation": "Vue 3's reactivity uses JavaScript Proxy objects to intercept property access and mutation.",
+      "n": 259,
+      "id": "web-259"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is the required signature for a custom Redux middleware function?",
+      "options": [
+        "`store => next => action`",
+        "`(state, action) => next`",
+        "`action => state => dispatch`",
+        "`dispatch => payload => reducer`"
+      ],
+      "answer": 0,
+      "explanation": "A Redux middleware has the signature store => next => action.",
+      "n": 260,
+      "id": "web-260"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What causes a 'Hydration Mismatch' error in SSR frameworks like Next.js or Nuxt?",
+      "options": [
+        "When the server crashes before rendering the page",
+        "When the HTML generated on the server does not perfectly match the DOM tree expected by the client-side JavaScript upon initial load",
+        "When the CSS fails to load",
+        "When an API endpoint times out during data fetching"
+      ],
+      "answer": 1,
+      "explanation": "A hydration mismatch occurs when server-rendered HTML does not match the DOM the client expects on initial load.",
+      "n": 261,
+      "id": "web-261"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Which technique prevents unnecessary re-renders in a React application using the Context API when a single value deeply nested in the context object changes?",
+      "options": [
+        "Wrapping all components in `React.memo`",
+        "Splitting the context into multiple smaller contexts, or selecting specific state slices using a tool like Zustand/Redux",
+        "Using `useEffect` to block re-renders manually",
+        "Using inline arrow functions in context providers"
+      ],
+      "answer": 1,
+      "explanation": "Splitting context into smaller contexts (or selecting slices) prevents unrelated consumers from re-rendering.",
+      "n": 262,
+      "id": "web-262"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In REST API design, an operation is considered 'idempotent' if:",
+      "options": [
+        "It can be executed securely over HTTP without TLS",
+        "Making multiple identical requests has the same effect on the server state as making a single request",
+        "It uses caching to return responses under 100ms",
+        "It only returns JSON formats"
+      ],
+      "answer": 1,
+      "explanation": "An operation is idempotent if making the same request multiple times has the same effect as one request.",
+      "n": 263,
+      "id": "web-263"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "According to the CAP theorem, a distributed database system can guarantee at most two out of three characteristics. What does the 'P' stand for?",
+      "options": [
+        "Performance",
+        "Persistence",
+        "Partition Tolerance",
+        "Proxy Availability"
+      ],
+      "answer": 2,
+      "explanation": "In CAP, P stands for Partition Tolerance: the system keeps working despite network partitions.",
+      "n": 264,
+      "id": "web-264"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which load balancing algorithm directs a new request to the server with the fewest active connections?",
+      "options": [
+        "Round Robin",
+        "IP Hash",
+        "Least Connections",
+        "Weighted Round Robin"
+      ],
+      "answer": 2,
+      "explanation": "The least connections algorithm routes a new request to the server with the fewest active connections.",
+      "n": 265,
+      "id": "web-265"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the concept of 'Stale-While-Revalidate' in HTTP caching and CDNs?",
+      "options": [
+        "The cache immediately deletes expired content and forces the user to wait for a fresh fetch",
+        "The cache serves stale content to the user instantly while asynchronously fetching fresh content from the origin server in the background",
+        "The cache refuses to serve content until the origin server approves it",
+        "It prevents any caching of sensitive data"
+      ],
+      "answer": 1,
+      "explanation": "Stale-while-revalidate serves stale content immediately while fetching fresh content in the background.",
+      "n": 266,
+      "id": "web-266"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Which mechanism is commonly used for Inter-Process Communication (IPC) in backend systems?",
+      "options": [
+        "Message Brokers (e.g., RabbitMQ, Kafka)",
+        "LocalStorage",
+        "CSS Variables",
+        "Service Workers"
+      ],
+      "answer": 0,
+      "explanation": "Message brokers (e.g. RabbitMQ, Kafka) are commonly used for inter-process communication.",
+      "n": 267,
+      "id": "web-267"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Since Node.js is single-threaded, how does it efficiently handle CPU-intensive tasks without blocking the main event loop?",
+      "options": [
+        "By using the `setTimeout` function to delay execution",
+        "By offloading the work to the `worker_threads` module to execute JavaScript in parallel threads",
+        "By relying on the frontend browser to do the computation",
+        "By automatically converting the code to WebAssembly"
+      ],
+      "answer": 1,
+      "explanation": "Node.js offloads CPU-intensive work to worker_threads to avoid blocking the main event loop.",
+      "n": 268,
+      "id": "web-268"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Which underlying library provides Node.js with its event-driven, non-blocking I/O model?",
+      "options": [
+        "V8",
+        "Express",
+        "libuv",
+        "Nodemon"
+      ],
+      "answer": 2,
+      "explanation": "libuv provides Node.js's event-driven, non-blocking I/O model.",
+      "n": 269,
+      "id": "web-269"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is 'Backpressure' in the context of Node.js Streams?",
+      "options": [
+        "The buildup of unhandled promise rejections",
+        "A scenario where data is being read from a source faster than it can be written to a destination, requiring flow control",
+        "The CPU throttling itself to prevent overheating",
+        "A database connection pool running out of available sockets"
+      ],
+      "answer": 1,
+      "explanation": "Backpressure is when data is produced faster than it can be consumed, requiring flow control.",
+      "n": 270,
+      "id": "web-270"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "How can you effectively identify memory leaks in a running Node.js production application?",
+      "options": [
+        "By reading the standard `console.log` output",
+        "By taking and analyzing heap snapshots using tools like Chrome DevTools or the `v8` module",
+        "By checking the size of the `node_modules` folder",
+        "By measuring network latency"
+      ],
+      "answer": 1,
+      "explanation": "Heap snapshots (via Chrome DevTools or the v8 module) help identify memory leaks in Node.js.",
+      "n": 271,
+      "id": "web-271"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is the primary benefit of using a 'Connection Pool' when a server connects to a database?",
+      "options": [
+        "It encrypts the database queries",
+        "It prevents SQL injection automatically",
+        "It reuses active database connections instead of opening a new TCP connection for every query, reducing latency and overhead",
+        "It replicates the database across multiple regions"
+      ],
+      "answer": 2,
+      "explanation": "A connection pool reuses active database connections, reducing latency and connection overhead.",
+      "n": 272,
+      "id": "web-272"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "For a database table queried primarily by ranges (e.g., `WHERE age BETWEEN 20 AND 30`), which index structure is most efficient?",
+      "options": [
+        "Hash Index",
+        "B-Tree Index",
+        "Bitmap Index",
+        "Reverse Key Index"
+      ],
+      "answer": 1,
+      "explanation": "A B-Tree index is efficient for range queries such as BETWEEN on a sorted key.",
+      "n": 273,
+      "id": "web-273"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "In the context of database ACID properties, what mechanism is typically used by RDBMS (like PostgreSQL) to ensure 'Durability' in case of a crash?",
+      "options": [
+        "Write-Ahead Logging (WAL)",
+        "In-memory caching",
+        "Asynchronous replication",
+        "Query minification"
+      ],
+      "answer": 0,
+      "explanation": "Write-Ahead Logging (WAL) writes changes to a log before the data files, ensuring durability after a crash.",
+      "n": 274,
+      "id": "web-274"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is the primary difference between Database Sharding and Database Partitioning?",
+      "options": [
+        "Partitioning divides data vertically; Sharding divides it horizontally",
+        "Sharding splits a large table across multiple physical database servers; Partitioning divides a table into smaller parts within the same database instance",
+        "Sharding is only used in NoSQL; Partitioning is only used in SQL",
+        "They are completely synonymous terms"
+      ],
+      "answer": 1,
+      "explanation": "Sharding splits a table across multiple physical servers, while partitioning divides it within one database instance.",
+      "n": 275,
+      "id": "web-275"
+    },
+    {
+      "topic": "HTML",
+      "q": "In MongoDB's Aggregation Pipeline, which stage should ideally be placed first to maximize performance?",
+      "options": [
+        "$sort (to organize data before filtering)",
+        "$match (to filter the document stream and reduce the pipeline workload early)",
+        "$group (to aggregate data immediately)",
+        "$project (to rename fields)"
+      ],
+      "answer": 1,
+      "explanation": "$match should be placed first in a MongoDB aggregation pipeline to filter documents early and reduce workload.",
+      "n": 276,
+      "id": "web-276"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which Redis data structure allows you to estimate the number of unique elements (e.g., unique daily visitors) with extremely low memory usage and a standard error of ~0.81%?",
+      "options": [
+        "Hashes",
+        "Sorted Sets",
+        "HyperLogLog",
+        "Lists"
+      ],
+      "answer": 2,
+      "explanation": "Redis HyperLogLog estimates the number of unique elements with very low memory (about 0.81% error).",
+      "n": 277,
+      "id": "web-277"
+    },
+    {
+      "topic": "Web Security",
+      "q": "To strictly mitigate Cross-Site Scripting (XSS), how should a Content Security Policy (CSP) be configured regarding inline scripts?",
+      "options": [
+        "Use `unsafe-inline` with a warning",
+        "Disallow inline scripts entirely, or use cryptographic nonces/hashes for approved inline scripts",
+        "Rely solely on the browser's XSS auditor feature",
+        "Place inline scripts only in the `<head>`"
+      ],
+      "answer": 1,
+      "explanation": "A strict CSP disallows inline scripts or uses nonces/hashes for approved inline scripts to mitigate XSS.",
+      "n": 278,
+      "id": "web-278"
+    },
+    {
+      "topic": "HTML",
+      "q": "Which Cookie attribute provides robust defense against Cross-Site Request Forgery (CSRF) by preventing the browser from sending cookies along with cross-site requests?",
+      "options": [
+        "HttpOnly",
+        "Secure",
+        "SameSite (Set to Lax or Strict)",
+        "Max-Age"
+      ],
+      "answer": 2,
+      "explanation": "The SameSite cookie attribute prevents the browser from sending cookies on cross-site requests, defending against CSRF.",
+      "n": 279,
+      "id": "web-279"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "In a Server-Side Request Forgery (SSRF) attack, what is the attacker primarily exploiting?",
+      "options": [
+        "The user's local browser storage",
+        "The server's ability to make HTTP requests to internal or restricted network resources that are otherwise inaccessible from the outside",
+        "A poorly configured database index",
+        "A vulnerable frontend framework"
+      ],
+      "answer": 1,
+      "explanation": "SSRF exploits the server's ability to make requests to internal or restricted resources unreachable from outside.",
+      "n": 280,
+      "id": "web-280"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is a critical security vulnerability related to JSON Web Tokens (JWT) if the backend library is poorly configured?",
+      "options": [
+        "Accepting tokens with the 'alg: none' header, effectively bypassing signature verification",
+        "Using Base64 encoding instead of Base64Url",
+        "Including the user's ID in the payload",
+        "Setting a short expiration time"
+      ],
+      "answer": 0,
+      "explanation": "A poorly configured JWT library may accept tokens with 'alg: none', bypassing signature verification.",
+      "n": 281,
+      "id": "web-281"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Which HTTP header is considered the modern replacement for `X-Frame-Options` to prevent Clickjacking attacks?",
+      "options": [
+        "Strict-Transport-Security",
+        "Content-Security-Policy with the `frame-ancestors` directive",
+        "Cross-Origin-Resource-Policy",
+        "Access-Control-Allow-Origin"
+      ],
+      "answer": 1,
+      "explanation": "CSP's frame-ancestors directive is the modern replacement for X-Frame-Options against clickjacking.",
+      "n": 282,
+      "id": "web-282"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which Core Web Vital measures the visual stability of a page by calculating unexpected layout shifts?",
+      "options": [
+        "Largest Contentful Paint (LCP)",
+        "First Input Delay (FID)",
+        "Cumulative Layout Shift (CLS)",
+        "Time to Interactive (TTI)"
+      ],
+      "answer": 2,
+      "explanation": "Cumulative Layout Shift (CLS) measures visual stability by scoring unexpected layout shifts.",
+      "n": 283,
+      "id": "web-283"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is the modern, recommended approach to replace deprecated HTTP/2 Server Push for preloading critical resources?",
+      "options": [
+        "Using HTTP 103 Early Hints",
+        "Using `<iframe src='resource'>`",
+        "Inlining all images as Base64",
+        "Relying strictly on browser caching mechanisms"
+      ],
+      "answer": 0,
+      "explanation": "HTTP 103 Early Hints is the modern replacement for HTTP/2 Server Push for preloading critical resources.",
+      "n": 284,
+      "id": "web-284"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which of the following scenarios is the primary cause of a poor Cumulative Layout Shift (CLS) score?",
+      "options": [
+        "Minified JavaScript bundles",
+        "Images or embedded iframes loaded without explicit `width` and `height` attributes",
+        "Using custom web fonts",
+        "Heavy CSS animations on the `transform` property"
+      ],
+      "answer": 1,
+      "explanation": "Images or iframes without explicit width/height attributes are a primary cause of poor CLS.",
+      "n": 285,
+      "id": "web-285"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is the explicit difference between `<link rel='prefetch'>` and `<link rel='preload'>`?",
+      "options": [
+        "Prefetch is for critical resources needed on the current page; Preload is for low-priority resources",
+        "Preload tells the browser to fetch a resource needed immediately for the current route; Prefetch asks the browser to fetch a resource that might be needed for a future navigation during idle time",
+        "They are identical; Prefetch is just older syntax",
+        "Preload only works for fonts; Prefetch works for everything"
+      ],
+      "answer": 1,
+      "explanation": "preload fetches a resource needed immediately for the current route; prefetch fetches one possibly needed for a future navigation during idle time.",
+      "n": 286,
+      "id": "web-286"
+    },
+    {
+      "topic": "CSS",
+      "q": "To optimize the Critical Rendering Path, what is the best practice regarding blocking CSS?",
+      "options": [
+        "Load all CSS asynchronously using JavaScript",
+        "Extract and inline 'critical CSS' (required for above-the-fold content) into the `<head>`, and load the rest asynchronously",
+        "Remove all CSS and rely on browser defaults until load completes",
+        "Put all `<link rel='stylesheet'>` tags at the bottom of the `<body>`"
+      ],
+      "answer": 1,
+      "explanation": "To optimise the critical rendering path, inline critical above-the-fold CSS and load the rest asynchronously.",
+      "n": 287,
+      "id": "web-287"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In the context of E2E testing, what is a 'Flaky Test'?",
+      "options": [
+        "A test that runs too fast and misses assertions",
+        "A test that passes or fails unpredictably without any changes to the code or environment",
+        "A test written for an API that doesn't exist yet",
+        "A test that explicitly checks CSS colors"
+      ],
+      "answer": 1,
+      "explanation": "A flaky test passes or fails unpredictably without code or environment changes.",
+      "n": 288,
+      "id": "web-288"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the primary goal of 'Mutation Testing'?",
+      "options": [
+        "To test if data mutates properly in the database",
+        "To modify the source code automatically to fix bugs",
+        "To evaluate the quality of a test suite by introducing small bugs (mutants) into the code and ensuring the tests fail",
+        "To test the performance of JavaScript arrays"
+      ],
+      "answer": 2,
+      "explanation": "Mutation testing evaluates test-suite quality by injecting small bugs and checking that tests fail.",
+      "n": 289,
+      "id": "web-289"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In testing frameworks, what is the precise difference between a 'Stub' and a 'Mock'?",
+      "options": [
+        "Stubs throw errors; Mocks return static data",
+        "Stubs provide predetermined answers to function calls; Mocks are used to verify behavioral expectations (e.g., asserting a function was called with specific arguments)",
+        "Mocks are only used in unit testing; Stubs are only used in E2E",
+        "There is no difference in modern testing"
+      ],
+      "answer": 1,
+      "explanation": "Stubs return predetermined answers; mocks verify behavioural expectations such as whether a function was called.",
+      "n": 290,
+      "id": "web-290"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "When analyzing a CPU Flame Chart in Chrome DevTools, what does the width of a block represent?",
+      "options": [
+        "The amount of memory consumed by the function",
+        "The time taken by the function and its children to execute",
+        "The size of the JavaScript file",
+        "The network latency"
+      ],
+      "answer": 1,
+      "explanation": "In a CPU flame chart, a block's width represents the time taken by the function and its children.",
+      "n": 291,
+      "id": "web-291"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is a 'Headless Browser' (e.g., Puppeteer/Playwright headless mode)?",
+      "options": [
+        "A browser execution environment that runs without a graphical user interface, used for fast automated testing and scraping",
+        "A browser designed exclusively for visually impaired users",
+        "A browser that cannot execute JavaScript",
+        "A browser plugin that blocks ads"
+      ],
+      "answer": 0,
+      "explanation": "A headless browser runs without a graphical user interface, used for fast automated testing and scraping.",
+      "n": 292,
+      "id": "web-292"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In deployment strategies, how does a 'Canary Release' differ from a 'Blue/Green Deployment'?",
+      "options": [
+        "Canary replaces the old version entirely at once; Blue/Green keeps both running indefinitely",
+        "Blue/Green shifts 100% of traffic to a new, fully provisioned environment instantly; Canary gradually shifts a small percentage of traffic to the new version to monitor for errors before full rollout",
+        "Canary is for frontend; Blue/Green is for backend databases",
+        "They are identical methodologies with different names"
+      ],
+      "answer": 1,
+      "explanation": "Blue/green shifts 100% of traffic to a new environment at once; canary gradually shifts a small percentage to monitor for errors.",
+      "n": 293,
+      "id": "web-293"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In Kubernetes, what is the difference between a Liveness Probe and a Readiness Probe?",
+      "options": [
+        "Liveness checks if the pod should be restarted; Readiness checks if the pod is ready to accept network traffic",
+        "Readiness checks if the pod should be restarted; Liveness checks if it can accept traffic",
+        "Liveness checks memory usage; Readiness checks CPU usage",
+        "There is no functional difference"
+      ],
+      "answer": 0,
+      "explanation": "A liveness probe checks whether a pod should be restarted; a readiness probe checks whether it can accept traffic.",
+      "n": 294,
+      "id": "web-294"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is a primary challenge associated with Serverless Architecture (e.g., AWS Lambda), and how is it typically mitigated?",
+      "options": [
+        "'Cold Starts' causing latency on initial invocations; mitigated using Provisioned Concurrency",
+        "Database fragmentation; mitigated by using SQL instead of NoSQL",
+        "Inability to run JavaScript; mitigated by using Python",
+        "Overheating servers; mitigated by limiting deployments"
+      ],
+      "answer": 0,
+      "explanation": "Serverless suffers 'cold starts' on initial invocation, mitigated with provisioned concurrency.",
+      "n": 295,
+      "id": "web-295"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "How do Docker layer caches optimize the image build process?",
+      "options": [
+        "By automatically compressing the final image into a zip file",
+        "By executing instructions top-to-bottom and reusing cached layers for unchanged instructions, avoiding redundant downloads and builds",
+        "By storing the image on a CDN",
+        "By converting the image to WebAssembly"
+      ],
+      "answer": 1,
+      "explanation": "Docker layer caching reuses unchanged layers, avoiding redundant downloads and rebuilds.",
+      "n": 296,
+      "id": "web-296"
+    },
+    {
+      "topic": "HTML",
+      "q": "In Infrastructure as Code (IaC) tools like Terraform, why is state management (e.g., `terraform.tfstate`) critically important?",
+      "options": [
+        "It holds the HTML templates for the website deployment",
+        "It maps real-world provisioned cloud resources to the declarative configuration, enabling the tool to know what to create, update, or destroy",
+        "It contains the backend application code",
+        "It is used to run automated unit tests before deployment"
+      ],
+      "answer": 1,
+      "explanation": "terraform.tfstate maps real provisioned resources to the declarative configuration so Terraform knows what to change.",
+      "n": 297,
+      "id": "web-297"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the 'N+1 Problem' in GraphQL, and what pattern is commonly used to resolve it?",
+      "options": [
+        "A memory leak caused by querying arrays; resolved by garbage collection",
+        "A performance issue where a query fetches a list of N items, and then makes N separate database queries to fetch a related field; resolved using the DataLoader pattern to batch and cache requests",
+        "An error caused by recursive nesting; resolved by limiting query depth",
+        "A routing issue; resolved by REST APIs"
+      ],
+      "answer": 1,
+      "explanation": "The N+1 problem in GraphQL (N extra queries for a related field) is resolved with the DataLoader batching/caching pattern.",
+      "n": 298,
+      "id": "web-298"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "How do Webhooks fundamentally differ from traditional API Polling?",
+      "options": [
+        "Polling is event-driven; Webhooks require constant client requests",
+        "Polling uses WebSockets; Webhooks use FTP",
+        "Webhooks are server-driven, sending HTTP POST requests to a client when an event occurs; Polling requires the client to repeatedly request the server for updates",
+        "Webhooks are strictly for internal networks; Polling is public"
+      ],
+      "answer": 2,
+      "explanation": "Webhooks are server-driven pushes on events, whereas polling requires the client to repeatedly ask for updates.",
+      "n": 299,
+      "id": "web-299"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which API rate-limiting algorithm allows for temporary bursts of traffic while strictly enforcing a steady average rate?",
+      "options": [
+        "Fixed Window Counter",
+        "Token Bucket",
+        "Sliding Window Log",
+        "Strict Round Robin"
+      ],
+      "answer": 1,
+      "explanation": "The token bucket algorithm allows temporary bursts while enforcing a steady average rate.",
+      "n": 300,
+      "id": "web-300"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Why might an architecture choose gRPC with Protocol Buffers over REST with JSON for microservice communication?",
+      "options": [
+        "JSON is strongly typed; Protocol Buffers are not",
+        "gRPC uses HTTP/1.1 making it more compatible with old browsers",
+        "Protocol Buffers serialize data into a highly compact binary format and gRPC uses HTTP/2 multiplexing, resulting in significantly lower latency and higher throughput",
+        "REST requires a paid license; gRPC is open source"
+      ],
+      "answer": 2,
+      "explanation": "gRPC with Protocol Buffers is chosen for compact binary serialisation and HTTP/2 multiplexing, giving lower latency and higher throughput.",
+      "n": 301,
+      "id": "web-301"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "In RESTful API design, what does the HATEOAS constraint mandate?",
+      "options": [
+        "That APIs must be built using Node.js",
+        "That the API responses include hypermedia links allowing clients to discover available actions dynamically without hardcoding endpoints",
+        "That all data must be encrypted with AES-256",
+        "That all requests must use the POST method"
+      ],
+      "answer": 1,
+      "explanation": "HATEOAS requires API responses to include hypermedia links so clients can discover available actions dynamically.",
+      "n": 302,
+      "id": "web-302"
+    },
+    {
+      "topic": "Frontend Frameworks & Libraries",
+      "q": "In React, why should every rendered list item have a stable, unique `key` prop rather than using the array index when items can be reordered or deleted?",
+      "options": [
+        "Keys are required by the browser DOM specification",
+        "React uses keys during reconciliation to match elements across renders and avoid state/DOM mismatches",
+        "Array indexes cause JavaScript syntax errors in JSX",
+        "Keys automatically persist state to localStorage"
+      ],
+      "answer": 1,
+      "explanation": "React's diffing algorithm identifies moved, inserted, or removed siblings by their `key`. Using array indexes on mutable lists can bind old component state to the wrong item.",
+      "n": 303,
+      "id": "web-303"
+    },
+    {
+      "topic": "Frontend Frameworks & Libraries",
+      "q": "In Next.js App Router, what is the key difference between Server Components and Client Components (`'use client'`)?",
+      "options": [
+        "Server Components cannot fetch data",
+        "Server Components execute only on the server and ship zero component JS to the browser, whereas Client Components hydrate in the browser for interactivity",
+        "Client Components cannot use React hooks",
+        "Server Components run inside Web Workers on the client"
+      ],
+      "answer": 1,
+      "explanation": "React Server Components (RSC) render on the server without sending their JS bundle to the client, while Client Components (`'use client'`) enable browser APIs, `useState`, `useEffect`, and event handlers.",
+      "n": 304,
+      "id": "web-304"
+    },
+    {
+      "topic": "Frontend Frameworks & Libraries",
+      "q": "What is the purpose of `useEffect`'s cleanup function in React?",
+      "options": [
+        "To clear browser cookies on every render",
+        "To unsubscribe from listeners, abort fetches, or clear timers before the effect re-runs or the component unmounts",
+        "To convert state updates into synchronous DOM writes",
+        "To compile TypeScript types at runtime"
+      ],
+      "answer": 1,
+      "explanation": "Returning a cleanup function from `useEffect` prevents memory leaks and stale callbacks by tearing down timers, WebSockets, or subscriptions on unmount or dependency change.",
+      "n": 305,
+      "id": "web-305"
+    },
+    {
+      "topic": "Frontend Frameworks & Libraries",
+      "q": "Which Next.js rendering strategy generates HTML at build time and updates it in the background after a configurable revalidation interval?",
+      "options": [
+        "Client-Side Rendering (CSR)",
+        "Incremental Static Regeneration (ISR)",
+        "Pure WebSocket Streaming",
+        "No-Cache Dynamic SSR"
+      ],
+      "answer": 1,
+      "explanation": "ISR combines static speed with freshness by serving cached static HTML and regenerating pages in the background once the `revalidate` window expires.",
+      "n": 306,
+      "id": "web-306"
+    },
+    {
+      "topic": "Frontend Frameworks & Libraries",
+      "q": "In React state management, why must state updates on objects or arrays be immutable (e.g., `[...items, newItem]`) rather than mutating in place (`items.push(...)`)?",
+      "options": [
+        "JavaScript arrays do not have a push method in strict mode",
+        "React compares state references with `Object.is`; mutating the same reference fails to trigger a re-render",
+        "Immutable updates encrypt the state in memory",
+        "Spread syntax compiles faster in CSS"
+      ],
+      "answer": 1,
+      "explanation": "React relies on shallow reference equality (`Object.is(prev, next)`) to detect state changes; mutating an existing array/object keeps the same reference so React skips re-rendering.",
+      "n": 307,
+      "id": "web-307"
+    },
+    {
+      "topic": "CSS",
+      "q": "In CSS Flexbox, which property aligns flex items along the Cross Axis (perpendicular to `flex-direction`)?",
+      "options": [
+        "justify-content",
+        "align-items",
+        "flex-wrap",
+        "order"
+      ],
+      "answer": 1,
+      "explanation": "`justify-content` distributes items along the main axis, whereas `align-items` aligns them along the cross axis.",
+      "n": 308,
+      "id": "web-308"
+    },
+    {
+      "topic": "CSS",
+      "q": "In CSS Grid, what does `grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))` accomplish?",
+      "options": [
+        "Fixes the grid to always have 260 columns",
+        "Creates a responsive multi-column grid that automatically wraps and stretches cards (min 260px) without media queries",
+        "Hides overflow columns on mobile screens",
+        "Forces all grid rows to 1px height"
+      ],
+      "answer": 1,
+      "explanation": "Combining `repeat(auto-fit, minmax(260px, 1fr))` automatically packs as many ≥260px columns as fit and distributes remaining space evenly.",
+      "n": 309,
+      "id": "web-309"
+    },
+    {
+      "topic": "CSS",
+      "q": "Which CSS specificity rule wins when targeting the exact same element?",
+      "options": [
+        "Element selector `p`",
+        "Class selector `.card`",
+        "ID selector `#hero`",
+        "Universal selector `*`"
+      ],
+      "answer": 2,
+      "explanation": "Specificity hierarchy from lowest to highest among these is: universal `*` (0,0,0) < element `p` (0,0,1) < class `.card` (0,1,0) < ID `#hero` (1,0,0) < inline styles.",
+      "n": 310,
+      "id": "web-310"
+    },
+    {
+      "topic": "CSS",
+      "q": "What is the main benefit of setting `box-sizing: border-box` globally in CSS?",
+      "options": [
+        "It disables margins on all elements",
+        "Declared `width` and `height` include padding and border instead of expanding the box outward",
+        "It automatically centers every element",
+        "It converts inline elements into grid containers"
+      ],
+      "answer": 1,
+      "explanation": "With `border-box`, adding padding or borders shrinks the inner content area rather than making the total rendered width exceed the specified `width`.",
+      "n": 311,
+      "id": "web-311"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "In the JavaScript Event Loop, which queue has higher priority after the current call stack clears?",
+      "options": [
+        "Macrotask queue (`setTimeout`, `setInterval`)",
+        "Microtask queue (`Promise.then`, `queueMicrotask`)",
+        "Animation frame queue (`requestAnimationFrame`)",
+        "Web Worker message queue"
+      ],
+      "answer": 1,
+      "explanation": "After each task finishes and the call stack empties, the JS runtime drains the entire microtask queue (resolved Promises) before picking the next macrotask (`setTimeout`).",
+      "n": 312,
+      "id": "web-312"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is a JavaScript Closure?",
+      "options": [
+        "A syntax error when braces are missing",
+        "A function bundled with references to its surrounding lexical environment, remembering outer variables after the outer function returns",
+        "A mechanism that closes all open HTTP sockets",
+        "A built-in class for private static arrays"
+      ],
+      "answer": 1,
+      "explanation": "Closures allow inner functions to retain access to variables in their enclosing lexical scope even after the outer function has finished executing.",
+      "n": 313,
+      "id": "web-313"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "Which method creates a shallow copy of an array or transforms every element into a new array of the same length?",
+      "options": [
+        "Array.prototype.forEach()",
+        "Array.prototype.map()",
+        "Array.prototype.splice()",
+        "Array.prototype.sort()"
+      ],
+      "answer": 1,
+      "explanation": "`map()` returns a new array containing the results of calling a callback on every element without mutating the original array, whereas `forEach()` returns `undefined`.",
+      "n": 314,
+      "id": "web-314"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What is the difference between `Promise.all()` and `Promise.allSettled()`?",
+      "options": [
+        "`Promise.all` runs sequentially while `allSettled` runs in parallel",
+        "`Promise.all` rejects immediately on the first rejection, while `allSettled` waits for all promises and reports each status",
+        "`Promise.allSettled` cancels pending fetches automatically",
+        "There is no difference"
+      ],
+      "answer": 1,
+      "explanation": "`Promise.all` short-circuits and rejects as soon as any promise fails; `Promise.allSettled` always resolves once every promise completes with `{status: 'fulfilled' | 'rejected'}`.",
+      "n": 315,
+      "id": "web-315"
+    },
+    {
+      "topic": "Web APIs & Integration",
+      "q": "What makes an HTTP method 'Idempotent' in REST API design?",
+      "options": [
+        "It always returns a 404 error",
+        "Making the same identical request multiple times produces the same server state as making it once",
+        "It can only send XML payloads",
+        "It bypasses TLS encryption"
+      ],
+      "answer": 1,
+      "explanation": "GET, PUT, and DELETE are idempotent: repeating a PUT/DELETE leaves the resource in the same final state, whereas POST is generally non-idempotent (creates multiple resources).",
+      "n": 316,
+      "id": "web-316"
+    },
+    {
+      "topic": "Web APIs & Integration",
+      "q": "Which HTTP status code indicates that a client's request succeeded and created a new resource on the server?",
+      "options": [
+        "200 OK",
+        "201 Created",
+        "204 No Content",
+        "304 Not Modified"
+      ],
+      "answer": 1,
+      "explanation": "201 Created specifically signals that a request (typically POST) succeeded and resulted in one or more new resources being created, often accompanied by a `Location` header.",
+      "n": 317,
+      "id": "web-317"
+    },
+    {
+      "topic": "Web APIs & Integration",
+      "q": "What problem does GraphQL primarily solve compared to fixed-endpoint REST APIs?",
+      "options": [
+        "GraphQL eliminates the need for databases",
+        "Clients can request the exact fields they need in a single query, avoiding over-fetching and under-fetching",
+        "GraphQL runs natively without HTTP",
+        "GraphQL automatically encrypts passwords on the client"
+      ],
+      "answer": 1,
+      "explanation": "GraphQL lets the client specify its response shape against a typed schema, preventing bloated payloads (over-fetching) and waterfall multi-endpoint roundtrips (under-fetching).",
+      "n": 318,
+      "id": "web-318"
+    },
+    {
+      "topic": "Web APIs & Integration",
+      "q": "When should you choose WebSockets over standard HTTP polling for a web feature?",
+      "options": [
+        "For static blog articles that update once a week",
+        "For low-latency bidirectional real-time communication like live chat, collaborative editing, or stock tickers",
+        "For serving large static PNG images",
+        "For SEO sitemaps"
+      ],
+      "answer": 1,
+      "explanation": "WebSockets keep a persistent full-duplex TCP connection open, enabling the server and client to push messages instantly without repeated HTTP header overhead.",
+      "n": 319,
+      "id": "web-319"
+    },
+    {
+      "topic": "Web Security",
+      "q": "Why does a browser send an HTTP `OPTIONS` preflight request before certain cross-origin API calls?",
+      "options": [
+        "To compress images before upload",
+        "To verify via CORS headers whether the target server permits the non-simple cross-origin method, headers, or content type",
+        "To renew the user's TLS certificate",
+        "To downgrade HTTPS to HTTP"
+      ],
+      "answer": 1,
+      "explanation": "For cross-origin requests with custom headers (like `Authorization`), JSON `Content-Type`, or methods like PUT/DELETE, browsers send a CORS `OPTIONS` preflight to check `Access-Control-Allow-*` headers.",
+      "n": 320,
+      "id": "web-320"
+    },
+    {
+      "topic": "Web Security",
+      "q": "Which combination of cookie attributes best protects a session token cookie from both XSS theft and CSRF attacks?",
+      "options": [
+        "`HttpOnly; Secure; SameSite=Lax` (or `Strict`)",
+        "`Public; Domain=*; Path=/`",
+        "`Expires=Session; Max-Age=0`",
+        "Storing the token in `localStorage` instead of cookies"
+      ],
+      "answer": 0,
+      "explanation": "`HttpOnly` blocks JS (`document.cookie`) from reading the cookie (mitigating XSS theft), `Secure` requires HTTPS, and `SameSite=Lax/Strict` blocks cross-site CSRF submissions.",
+      "n": 321,
+      "id": "web-321"
+    },
+    {
+      "topic": "Web Security",
+      "q": "What is the primary purpose of a Content Security Policy (CSP) HTTP header?",
+      "options": [
+        "To speed up CSS animations",
+        "To restrict which origins can load scripts, styles, images, and frames, strongly mitigating Cross-Site Scripting (XSS)",
+        "To compress HTML responses with Brotli",
+        "To redirect 404 pages to the homepage"
+      ],
+      "answer": 1,
+      "explanation": "CSP declares allow-listed sources (e.g., `script-src 'self'`) and blocks inline scripts or unauthorized external domains, preventing injected malicious scripts from executing.",
+      "n": 322,
+      "id": "web-322"
+    },
+    {
+      "topic": "Web Security",
+      "q": "What distinguishes Stored XSS from Reflected XSS?",
+      "options": [
+        "Stored XSS is saved persistently in the server database and served to future victims, while Reflected XSS comes directly from the current request URL/parameters",
+        "Reflected XSS only affects CSS files",
+        "Stored XSS cannot steal cookies",
+        "Reflected XSS requires physical access to the server"
+      ],
+      "answer": 0,
+      "explanation": "In Stored XSS, malicious payload persists (e.g., in a comment or profile) and executes for every viewer; in Reflected XSS, the payload is bounced back immediately in the HTTP response to a crafted link.",
+      "n": 323,
+      "id": "web-323"
+    },
+    {
+      "topic": "Web Security",
+      "q": "In OAuth 2.0 + OIDC authentication for single-page or public web clients, why is PKCE (Proof Key for Code Exchange) recommended?",
+      "options": [
+        "To replace HTTPS certificates",
+        "To prevent authorization code interception attacks without embedding a static client secret in browser code",
+        "To store passwords in plain text",
+        "To bypass user consent screens"
+      ],
+      "answer": 1,
+      "explanation": "PKCE binds the authorization code to a dynamically generated cryptographic `code_verifier`/`code_challenge`, preventing stolen codes from being exchanged by an attacker.",
+      "n": 324,
+      "id": "web-324"
+    },
+    {
+      "topic": "Web Performance & Optimization",
+      "q": "Which Google Core Web Vital measures how quickly the largest visible image or text block in the viewport finishes rendering?",
+      "options": [
+        "CLS (Cumulative Layout Shift)",
+        "LCP (Largest Contentful Paint)",
+        "INP (Interaction to Next Paint)",
+        "TTFB (Time to First Byte)"
+      ],
+      "answer": 1,
+      "explanation": "LCP tracks loading performance by measuring when the largest above-the-fold visual element renders (target <= 2.5s), whereas CLS measures visual stability and INP measures responsiveness.",
+      "n": 325,
+      "id": "web-325"
+    },
+    {
+      "topic": "Web Performance & Optimization",
+      "q": "How do you prevent Cumulative Layout Shift (CLS) caused by images or async banners loading late?",
+      "options": [
+        "Load all images inside `eval()`",
+        "Specify explicit `width` and `height` (or CSS `aspect-ratio`) so the browser reserves layout space before the asset loads",
+        "Disable browser caching",
+        "Use larger uncompressed BMP files"
+      ],
+      "answer": 1,
+      "explanation": "Reserving exact aspect-ratio dimensions prevents surrounding text and buttons from jumping downward once an image finishes downloading.",
+      "n": 326,
+      "id": "web-326"
+    },
+    {
+      "topic": "Web Performance & Optimization",
+      "q": "What is the purpose of Code Splitting (dynamic `import()`) in modern frontend bundles?",
+      "options": [
+        "To combine every page and third-party library into one massive JS file",
+        "To split JavaScript into smaller chunks loaded on demand, reducing initial page-load parse and execution time",
+        "To convert CSS into inline SVGs",
+        "To disable browser devtools"
+      ],
+      "answer": 1,
+      "explanation": "Dynamic imports allow routes and heavy widgets (e.g., charts, rich editors) to load lazily only when needed, shrinking initial bundle size and speeding up Time to Interactive.",
+      "n": 327,
+      "id": "web-327"
+    },
+    {
+      "topic": "Web Performance & Optimization",
+      "q": "Which HTTP caching header tells browsers and CDNs that a fingerprinted static asset (e.g., `app.8f2a9c.js`) never changes and should be cached for a year without revalidation?",
+      "options": [
+        "`Cache-Control: no-store`",
+        "`Cache-Control: public, max-age=31536000, immutable`",
+        "`Pragma: no-cache`",
+        "`Cache-Control: max-age=0, must-revalidate`"
+      ],
+      "answer": 1,
+      "explanation": "Content-hashed filenames change whenever content changes, so `max-age=31536000, immutable` lets browsers skip conditional revalidation requests completely.",
+      "n": 328,
+      "id": "web-328"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What is the role of Semantic HTML tags such as `<main>`, `<nav>`, `<article>`, and `<button>`?",
+      "options": [
+        "They make JavaScript execute twice as fast",
+        "They convey structural meaning to screen readers, search engines, and browsers, improving accessibility and SEO",
+        "They are required for CSS Grid to work",
+        "They automatically connect to a SQL database"
+      ],
+      "answer": 1,
+      "explanation": "Semantic elements provide native keyboard behavior (`<button>` vs clickable `<div>`) and landmark roles for assistive technologies and crawlers.",
+      "n": 329,
+      "id": "web-329"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "Which attribute ensures an interactive custom icon button with no visible text label is announced properly by screen readers?",
+      "options": [
+        "`data-icon`",
+        "`aria-label`",
+        "`tabindex='-1'`",
+        "`placeholder`"
+      ],
+      "answer": 1,
+      "explanation": "`aria-label` provides an accessible name for assistive technologies when no visible text label exists inside the control.",
+      "n": 330,
+      "id": "web-330"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "What happens during the browser's Critical Rendering Path right before Layout (Reflow) and Paint?",
+      "options": [
+        "The browser constructs the DOM and CSSOM trees and combines them into the Render Tree",
+        "The server compiles TypeScript",
+        "The database builds a B+ tree",
+        "LocalStorage is cleared"
+      ],
+      "answer": 0,
+      "explanation": "The browser parses HTML into the DOM, parses CSS into the CSSOM, merges visible nodes into the Render Tree, then calculates geometry (Layout) and draws pixels (Paint).",
+      "n": 331,
+      "id": "web-331"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "Why should CPU-heavy synchronous computations be avoided inside a single-threaded Node.js/Express request handler?",
+      "options": [
+        "Node.js cannot execute arithmetic",
+        "It blocks the Event Loop, stalling all other concurrent incoming requests until the computation finishes",
+        "It automatically deletes environment variables",
+        "It converts HTTP into FTP"
+      ],
+      "answer": 1,
+      "explanation": "Node.js runs JS on a single main event loop thread; blocking CPU tasks freeze concurrent I/O and should be offloaded to Worker Threads or background job queues.",
+      "n": 332,
+      "id": "web-332"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "What is the primary difference between Authentication and Authorization in a web backend?",
+      "options": [
+        "Authentication verifies who the user is; Authorization verifies what actions or resources the user is permitted to access",
+        "Authorization happens before login; Authentication happens after logout",
+        "Authentication uses SQL while Authorization only uses CSS",
+        "They are identical terms"
+      ],
+      "answer": 0,
+      "explanation": "Authentication (AuthN, e.g., verifying credentials/JWT) establishes identity; Authorization (AuthZ, e.g., RBAC/ownership checks) enforces permissions.",
+      "n": 333,
+      "id": "web-333"
+    },
+    {
+      "topic": "Backend & Databases",
+      "q": "In JWT (JSON Web Token) authentication, which part of the token verifies that its payload has not been tampered with?",
+      "options": [
+        "The Base64 header alone",
+        "The cryptographic Signature computed over the header and payload using the secret/private key",
+        "The browser's URL bar",
+        "The `exp` claim alone"
+      ],
+      "answer": 1,
+      "explanation": "Note that JWT headers and payloads are Base64Url-encoded (readable by anyone), not encrypted; the Signature guarantees integrity and authenticity.",
+      "n": 334,
+      "id": "web-334"
+    },
+    {
+      "topic": "Web Testing & Debugging",
+      "q": "What is the main focus of End-to-End (E2E) testing tools like Playwright or Cypress compared to unit tests?",
+      "options": [
+        "Testing isolated pure utility functions without a DOM",
+        "Simulating real user journeys in an actual browser across UI, API calls, routing, and persistence",
+        "Checking TypeScript syntax only",
+        "Measuring CPU clock frequency"
+      ],
+      "answer": 1,
+      "explanation": "E2E tests automate a real browser to click, fill forms, navigate, and assert end-to-end behavior across the full frontend-to-backend stack.",
+      "n": 335,
+      "id": "web-335"
+    },
+    {
+      "topic": "Web Testing & Debugging",
+      "q": "In TypeScript, what is the key difference between `unknown` and `any`?",
+      "options": [
+        "`unknown` disables all type checking; `any` is strict",
+        "`unknown` requires type narrowing/checking before performing operations on the value, whereas `any` opts out of type safety completely",
+        "`any` cannot be used in React props",
+        "`unknown` only represents numbers"
+      ],
+      "answer": 1,
+      "explanation": "Both accept any value, but `unknown` is type-safe: TypeScript forces you to validate or narrow the type before accessing properties or calling methods.",
+      "n": 336,
+      "id": "web-336"
+    },
+    {
+      "topic": "Deployment & Hosting",
+      "q": "What is the benefit of deploying static assets and edge-cached responses via a CDN (Content Delivery Network)?",
+      "options": [
+        "It stores user passwords in plain text",
+        "It serves cached content from geographically nearby edge nodes, reducing network latency and origin server load",
+        "It replaces DNS resolution with MAC addresses",
+        "It removes the need for HTML"
+      ],
+      "answer": 1,
+      "explanation": "CDNs cache content at distributed edge Points of Presence (PoPs) close to end users, cutting round-trip time and shielding origin servers from traffic spikes.",
+      "n": 337,
+      "id": "web-337"
+    },
+    {
+      "topic": "Deployment & Hosting",
+      "q": "Why should secret API keys (like database passwords or Stripe secret keys) never carry a `NEXT_PUBLIC_` prefix in Next.js?",
+      "options": [
+        "`NEXT_PUBLIC_` variables are deleted at build time",
+        "`NEXT_PUBLIC_` variables are inlined into the client JavaScript bundle, exposing secrets to anyone inspecting browser source code",
+        "`NEXT_PUBLIC_` variables only work in CSS files",
+        "They cause 500 errors on localhost"
+      ],
+      "answer": 1,
+      "explanation": "Only non-sensitive public configuration should use `NEXT_PUBLIC_`; server secrets must stay in server-only environment variables accessed exclusively in server code.",
+      "n": 338,
+      "id": "web-338"
+    },
+    {
+      "topic": "HTML",
+      "q": "What is the security risk of using `target='_blank'` on external links without `rel='noopener noreferrer'` (in older browsers) or why is `rel='noopener'` good practice?",
+      "options": [
+        "It breaks CSS hover states",
+        "It prevents the newly opened page from accessing `window.opener` to redirect the originating tab (reverse tabnabbing)",
+        "It blocks HTTPS redirects",
+        "It disables form submission"
+      ],
+      "answer": 1,
+      "explanation": "Setting `rel='noopener'` ensures the external tab cannot manipulate `window.opener.location` on the parent tab (modern browsers now imply `noopener`, though keeping it explicit is good practice).",
+      "n": 339,
+      "id": "web-339"
+    },
+    {
+      "topic": "JavaScript",
+      "q": "What does the Nullish Coalescing operator (`a ?? b`) do differently from logical OR (`a || b`)?",
+      "options": [
+        "`??` falls back to `b` only when `a` is `null` or `undefined`, preserving valid falsy values like `0`, `''`, or `false`",
+        "`??` treats `0` as missing and returns `b`",
+        "`||` throws an error on strings",
+        "They behave identically in all cases"
+      ],
+      "answer": 0,
+      "explanation": "`0 || 10` evaluates to `10` because `0` is falsy, whereas `0 ?? 10` evaluates to `0` because `0` is neither `null` nor `undefined`.",
+      "n": 340,
+      "id": "web-340"
+    },
+    {
+      "topic": "Web Fundamentals",
+      "q": "How does HTTP/2 improve web page loading compared to HTTP/1.1?",
+      "options": [
+        "It removes encryption entirely",
+        "It supports multiplexing multiple concurrent streams over a single TCP connection, eliminating HTTP/1.1 head-of-line blocking",
+        "It stores the entire website inside cookies",
+        "It restricts responses to plain ASCII text"
+      ],
+      "answer": 1,
+      "explanation": "HTTP/2 multiplexes parallel request/response streams over one TCP connection and compresses headers (HPACK), avoiding HTTP/1.1's 6-connection-per-domain bottleneck.",
+      "n": 341,
+      "id": "web-341"
+    },
+    {
+      "topic": "Web APIs & Integration",
+      "q": "In REST API design, what is the difference between `PUT` and `PATCH` when updating a resource?",
+      "options": [
+        "`PUT` replaces the entire resource representation; `PATCH` applies a partial update to specific fields",
+        "`PATCH` deletes the resource before recreating it; `PUT` is read-only",
+        "`PUT` cannot accept JSON bodies",
+        "`PATCH` is always cached by CDNs"
+      ],
+      "answer": 0,
+      "explanation": "`PUT` sends a complete replacement payload for the target resource, while `PATCH` sends only the fields or instructions describing the partial change.",
+      "n": 342,
+      "id": "web-342"
+    }
+  ],
+  "cards": [],
+  "prompts": []
+}

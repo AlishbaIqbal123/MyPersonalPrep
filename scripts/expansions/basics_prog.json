@@ -1,0 +1,142 @@
+[
+  {
+    "topic": "Programming Fundamentals",
+    "q": "What are the 4 core pillars of Object-Oriented Programming (OOP)?",
+    "options": ["Loops, Arrays, Pointers, Structs", "Encapsulation, Abstraction, Inheritance, Polymorphism", "HTML, CSS, JS, SQL", "Compiling, Linking, Loading, Debugging"],
+    "answer": 1,
+    "explanation": "The four foundational OOP pillars are Encapsulation (bundling & hiding state), Abstraction (exposing essential behavior), Inheritance (reusing/extending), and Polymorphism (same interface, many forms)."
+  },
+  {
+    "topic": "Data Types & Variables",
+    "q": "What is the difference between Local Scope and Global Scope for a variable?",
+    "options": ["Local variables exist only inside the function/block where declared; Global variables are accessible throughout the module/program", "Global variables run faster on CPU caches", "Local variables persist after the program exits", "There is no difference"],
+    "answer": 0,
+    "explanation": "Limiting variables to local scope avoids accidental side effects and naming collisions across functions."
+  },
+  {
+    "topic": "Operators & Expressions",
+    "q": "In JavaScript, what is the difference between `==` (loose equality) and `===` (strict equality)?",
+    "options": ["`==` performs automatic type coercion before comparing (so `'5' == 5` is true); `===` checks BOTH value and type strictly (`'5' === 5` is false)", "`===` assigns values", "`==` only compares numbers", "They behave identically"],
+    "answer": 0,
+    "explanation": "Always prefer strict `===` in JavaScript/TypeScript to avoid surprising coercion bugs like `'' == 0`."
+  },
+  {
+    "topic": "Control Structures",
+    "q": "What is the difference between `break` and `continue` inside a `for` loop?",
+    "options": ["`break` exits the entire loop immediately; `continue` skips the rest of the current iteration and jumps to the next iteration", "`continue` exits the whole program", "`break` restarts the loop from i=0", "They are synonyms"],
+    "answer": 0,
+    "explanation": "`break` terminates the loop early, while `continue` advances immediately to the next loop step."
+  },
+  {
+    "topic": "Control Structures",
+    "q": "What will this loop print?\n`for (int i = 1; i <= 4; i++) { if (i == 3) continue; printf(\"%d \", i); }`",
+    "options": ["1 2", "1 2 4", "1 2 3 4", "3"],
+    "answer": 1,
+    "explanation": "`continue` skips printing `3` and proceeds to `i = 4`, printing `1 2 4`."
+  },
+  {
+    "topic": "Arrays & Collections",
+    "q": "If an array `nums` has `6` elements, what are its valid index bounds in C++, Java, and Python (non-negative)?",
+    "options": ["1 to 6", "0 to 5", "0 to 6", "1 to 5"],
+    "answer": 1,
+    "explanation": "Zero-based indexing starts at `0` and ends at `length - 1` (`0` through `5`)."
+  },
+  {
+    "topic": "Object-Oriented Programming (OOP)",
+    "q": "What is the difference between a `Class` and an `Object`?",
+    "options": ["A Class is the blueprint/template defining attributes and methods; an Object is a concrete runtime instance created from that blueprint", "An Object is written at compile time; a Class runs at runtime", "A Class can only have numbers", "They are identical"],
+    "answer": 0,
+    "explanation": "Like an architectural house blueprint (Class) vs actual built houses (`house1`, `house2` Objects) with their own colors and addresses."
+  },
+  {
+    "topic": "Object-Oriented Programming (OOP)",
+    "q": "What is a Constructor in OOP?",
+    "options": ["A method that deletes files on disk", "A special method called automatically when an object is instantiated to initialize its state", "A loop that builds arrays", "A static global variable"],
+    "answer": 1,
+    "explanation": "Constructors share the class name (in C++/Java, or `__init__` in Python) and initialize object fields upon creation."
+  },
+  {
+    "topic": "Object-Oriented Programming (OOP)",
+    "q": "In OOP access modifiers, what does `protected` allow that `private` forbids?",
+    "options": ["Access from anywhere in the entire program", "Access from derived subclasses (child classes) while still hiding from unrelated external code", "Disabling inheritance completely", "Writing SQL queries"],
+    "answer": 1,
+    "explanation": "`private` restricts access strictly to the defining class; `protected` opens access to subclasses as well."
+  },
+  {
+    "topic": "Functions / Methods",
+    "q": "What is the difference between a Function's `Parameter` and an `Argument`?",
+    "options": ["A parameter is the variable name in the function definition; an argument is the actual value passed when calling the function", "Parameters are only integers", "Arguments cannot be variables", "They mean the exact opposite"],
+    "answer": 0,
+    "explanation": "In `def add(a, b):`, `a` and `b` are parameters; in `add(3, 5)`, `3` and `5` are arguments."
+  },
+  {
+    "topic": "Functions / Methods",
+    "q": "What does a `void` return type mean in C/C++/Java?",
+    "options": ["The function returns `0`", "The function performs an action (e.g., printing) and returns NO value to the caller", "The function takes no CPU time", "The function has syntax errors"],
+    "answer": 1,
+    "explanation": "`void` explicitly declares that a function does not return a value."
+  },
+  {
+    "topic": "Strings & Text Processing",
+    "q": "What marks the end of a C-style string (`char s[] = \"Hi\";`) in memory?",
+    "options": ["A space character `' '`", "A null terminator character `'\\0'` (ASCII 0)", "A newline `'\\n'`", "The length integer stored at index 0"],
+    "answer": 1,
+    "explanation": "C strings are null-terminated char arrays (`'H'`, `'i'`, `'\\0'`), taking `length + 1` bytes."
+  },
+  {
+    "topic": "Memory Management Concepts",
+    "q": "In C/C++, what is a Pointer?",
+    "options": ["A variable that stores the memory address of another variable", "A GUI mouse cursor only", "A constant string literal", "A compiler warning"],
+    "answer": 0,
+    "explanation": "A pointer holds a memory address (`&x` gets the address, `*ptr` dereferences the value stored there)."
+  },
+  {
+    "topic": "Memory Management Concepts",
+    "q": "What is a 'Memory Leak'?",
+    "options": ["Physical RAM falling out of the motherboard", "Dynamically allocated heap memory that is no longer referenced/needed yet never freed, causing growing memory consumption", "Saving a file to SSD", "Using local stack variables inside a loop"],
+    "answer": 1,
+    "explanation": "In manual languages (`malloc`/`new` without `free`/`delete`) or unclosed global caches/listeners, lost references prevent memory from being reclaimed."
+  },
+  {
+    "topic": "Exception & Error Handling",
+    "q": "Why do programs use `try / catch` (or `try / except`) blocks?",
+    "options": ["To speed up arithmetic loops", "To handle runtime errors gracefully (like missing files or network drops) without crashing the entire application", "To replace `if/else` for normal numbers", "To encrypt source files"],
+    "answer": 1,
+    "explanation": "Exception handling separates normal execution from error-recovery logic so unexpected runtime faults can be caught, logged, and handled safely."
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "q": "What is the difference between a Constant (`const` / `final`) and a regular Variable?",
+    "options": ["A constant's binding/value cannot be reassigned after initialization", "A constant is deleted after 1 line", "A variable cannot hold integers", "Constants only work in HTML"],
+    "answer": 0,
+    "explanation": "Declaring values like `PI` or config URLs as `const`/`final` prevents accidental reassignment bugs."
+  },
+  {
+    "topic": "Software Development Practices",
+    "q": "What is the purpose of Unit Testing individual functions early during development?",
+    "options": ["To make deployments slower", "To verify small pieces of logic work as expected (including edge cases) and catch regressions instantly when code changes", "To replace Git commits", "To design UI color palettes"],
+    "answer": 1,
+    "explanation": "Fast unit tests act as an automated safety net whenever developers refactor or add features."
+  },
+  {
+    "topic": "Software Development Practices",
+    "q": "In Git, what does `git commit` do compared to `git push`?",
+    "options": ["`git commit` saves a snapshot in your LOCAL repository history; `git push` uploads your local commits to a REMOTE repository like GitHub", "`git commit` sends code directly to production servers", "`git push` deletes local branches", "They are identical"],
+    "answer": 0,
+    "explanation": "Git is distributed: `git add` stages changes, `git commit` records them locally, and `git push` syncs them to the remote origin."
+  },
+  {
+    "topic": "Arrays & Collections",
+    "q": "In Python, what does negative indexing `my_list[-1]` return?",
+    "options": ["An IndexError always", "The very last element of `my_list`", "The first element minus 1", "A reversed copy of the list"],
+    "answer": 1,
+    "explanation": "Python supports negative indexing from the end: `-1` is the last element, `-2` is second-to-last."
+  },
+  {
+    "topic": "Debugging, Testing & Optimization",
+    "q": "What is a 'Breakpoint' in an IDE debugger (VS Code / IntelliJ / PyCharm)?",
+    "options": ["A syntax error that breaks compilation", "A marker that pauses program execution at a chosen line so you can inspect variable values and step line-by-line", "A way to crash infinite loops permanently", "A CSS media query width"],
+    "answer": 1,
+    "explanation": "Breakpoints let you freeze execution mid-run and examine call stacks and live state instead of guessing with dozens of `print` statements."
+  }
+]

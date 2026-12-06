@@ -1,0 +1,142 @@
+[
+  {
+    "topic": "Security Fundamentals & Principles",
+    "q": "Which part of the CIA Triad is violated when an unauthorized hacker reads confidential customer salary records from a leaked backup?",
+    "options": ["Confidentiality", "Integrity", "Availability", "Non-repudiation"],
+    "answer": 0,
+    "explanation": "Confidentiality protects sensitive data from unauthorized disclosure/viewing; Integrity protects against tampering; Availability ensures uptime."
+  },
+  {
+    "topic": "Security Fundamentals & Principles",
+    "q": "A DDoS attack floods an e-commerce site with fake traffic until genuine shoppers cannot load the checkout page. Which CIA Triad pillar is primarily attacked?",
+    "options": ["Confidentiality", "Integrity", "Availability", "Authentication"],
+    "answer": 2,
+    "explanation": "Denial-of-Service attacks degrade Availability by exhausting bandwidth, CPU, or connection limits so legitimate users cannot access the service."
+  },
+  {
+    "topic": "Malware & Attack Techniques",
+    "q": "You receive an urgent email from `support@paypa1-verify.com` claiming your account will be suspended unless you click a link and enter your password. What attack is this?",
+    "options": ["SQL Injection", "Phishing", "Buffer Overflow", "ARP Spoofing"],
+    "answer": 1,
+    "explanation": "Phishing uses deceptive emails/messages impersonating trusted brands to trick victims into revealing credentials or installing malware."
+  },
+  {
+    "topic": "Malware & Attack Techniques",
+    "q": "How do Vishing and Smishing differ from standard Email Phishing?",
+    "options": ["Vishing uses voice phone calls and Smishing uses SMS/text messages", "Both only target Wi-Fi routers", "Vishing is a Linux antivirus", "Smishing encrypts hard drives"],
+    "answer": 0,
+    "explanation": "Voice phishing = Vishing; SMS phishing = Smishing; Email phishing = standard phishing."
+  },
+  {
+    "topic": "Malware & Attack Techniques",
+    "q": "What is a Trojan Horse in cybersecurity?",
+    "options": ["Self-replicating network malware", "Malicious software disguised inside an apparently useful or legitimate program (like a free cracked game or PDF utility)", "A hardware firewall appliance", "An encrypted USB stick"],
+    "answer": 1,
+    "explanation": "Like the Greek myth, a Trojan tricks the user into installing it voluntarily by pretending to be legitimate software."
+  },
+  {
+    "topic": "Malware & Attack Techniques",
+    "q": "What does 'Spyware / Keylogger' malware specifically do?",
+    "options": ["Speeds up internet downloads", "Secretly records keystrokes, screenshots, or browsing activity and sends them to an attacker", "Repairs corrupted system DLLs", "Blocks pop-up ads"],
+    "answer": 1,
+    "explanation": "Keyloggers capture typed passwords, banking PINs, and messages covertly in the background."
+  },
+  {
+    "topic": "Authentication & Access Control",
+    "q": "Why is a long Passphrase (e.g., 16+ characters with random words) much stronger than an 8-character password with one symbol (`P@ssw0rd`)?",
+    "options": ["Each extra character multiplies brute-force search space exponentially, while common substitutions (`@` for `a`) are guessed instantly by cracking dictionaries", "Short passwords cannot be hashed", "Websites reject 8-character passwords", "Passphrases bypass TLS"],
+    "answer": 0,
+    "explanation": "Length dominates entropy: 16 random/passphrase characters take millennia to brute force, whereas `P@ssw0rd` is in every wordlist."
+  },
+  {
+    "topic": "Authentication & Access Control",
+    "q": "Why should you NEVER reuse the same password across your university portal, email, and shopping sites?",
+    "options": ["Browsers charge extra RAM", "If one minor site gets breached, attackers run Credential Stuffing to unlock your email and bank accounts automatically", "Passwords expire faster when reused", "HTTPS blocks reused passwords"],
+    "answer": 1,
+    "explanation": "A unique password per site (managed via a password manager) contains any breach to that single service."
+  },
+  {
+    "topic": "Authentication & Access Control",
+    "q": "What is the main advantage of Authenticator Apps (TOTP) or Hardware Keys over SMS-based 2FA codes?",
+    "options": ["SMS can be intercepted via SIM-swapping or SS7 attacks, whereas authenticator apps/FIDO2 keys stay bound to your physical device", "SMS codes never expire", "Authenticator apps require zero battery", "SMS is unencrypted only on Tuesdays"],
+    "answer": 0,
+    "explanation": "SIM-swap social engineering lets attackers hijack SMS OTPs; app-based TOTP and FIDO2 passkeys eliminate carrier risks."
+  },
+  {
+    "topic": "Security Fundamentals & Principles",
+    "q": "What is 'Social Engineering' in cybersecurity?",
+    "options": ["Building social media UI components", "Manipulating human psychology (urgency, authority, trust, fear) to bypass technical security controls and obtain secrets or access", "Configuring Linux file permissions", "Hashing database columns"],
+    "answer": 1,
+    "explanation": "Instead of hacking software directly, social engineers hack people—via pretexting, phishing, tailgating, or fake IT support calls."
+  },
+  {
+    "topic": "Malware & Attack Techniques",
+    "q": "What does the '3-2-1 Backup Rule' recommend to protect critical data from ransomware and hardware failure?",
+    "options": ["3 copies of data, on 2 different media types, with 1 copy stored offsite/offline (immutable)", "3 passwords, 2 firewalls, 1 antivirus", "Backing up every 3 years", "Saving 3 copies in the same Desktop folder"],
+    "answer": 0,
+    "explanation": "Keeping at least one air-gapped/immutable offsite copy prevents ransomware or fire/theft from wiping both live data and backups."
+  },
+  {
+    "topic": "Network Security",
+    "q": "How do you recognize a secure encrypted website connection in a modern web browser?",
+    "options": ["`http://` prefix and bright flashing banners", "`https://` with a valid trusted TLS certificate matching the exact legitimate domain name", "Any site ending in `.com`", "Disabling browser warnings"],
+    "answer": 1,
+    "explanation": "Always verify BOTH HTTPS encryption AND the exact spelling of the domain name (since phishing sites can also obtain free HTTPS certificates!)."
+  },
+  {
+    "topic": "Cryptography Basics",
+    "q": "Why is Base64 (`dXNlcjoxMjM=`) NOT a security encryption method?",
+    "options": ["Base64 uses too big a key", "Base64 is purely reversible data encoding with NO secret key—anyone can decode it in 1 second", "Base64 only works on images", "Base64 crashes browsers"],
+    "answer": 1,
+    "explanation": "Never confuse Encoding (Base64/URL-encoding for transport), Hashing (SHA-256/Argon2 one-way fingerprint), and Encryption (AES/RSA confidentiality with keys)."
+  },
+  {
+    "topic": "Operating System Security",
+    "q": "Why is installing OS and software security patches promptly one of the highest-ROI security practices?",
+    "options": ["Patches add new desktop wallpapers", "Most real-world breaches exploit known, already-patched vulnerabilities (CVEs) on unpatched systems", "Patches disable firewalls", "Patches compress RAM"],
+    "answer": 1,
+    "explanation": "Once a CVE patch is released, attackers reverse-engineer the fix to build automated exploits against unpatched targets within days."
+  },
+  {
+    "topic": "Operating System Security",
+    "q": "Why shouldn't you use an Administrator / `root` account for everyday web browsing and email?",
+    "options": ["Admin accounts cannot open PDFs", "If you accidentally run malware or hit a browser exploit, running as Admin gives the malware full system control immediately", "Standard accounts have faster Wi-Fi", "Admin accounts disable HTTPS"],
+    "answer": 1,
+    "explanation": "Using a standard non-admin user account applies Least Privilege and limits malware blast radius."
+  },
+  {
+    "topic": "Wireless & Mobile Security",
+    "q": "Why should you disable Bluetooth/Wi-Fi auto-connect and avoid entering banking credentials over unknown free public Wi-Fi without HTTPS/VPN?",
+    "options": ["Public Wi-Fi drains battery instantly", "Attackers on shared unencrypted networks or Evil Twin hotspots can sniff unencrypted traffic or serve spoofed captive portals", "Banking websites block Wi-Fi", "Bluetooth deletes SIM cards"],
+    "answer": 1,
+    "explanation": "Open public networks are trivial to spoof or sniff; prefer cellular data or VPN + verified HTTPS."
+  },
+  {
+    "topic": "Web Application Security",
+    "q": "What is a 'Brute-Force Attack' on a login form, and what simple control stops it?",
+    "options": ["Trying thousands of password guesses systematically; stopped by rate limiting, exponential backoff, CAPTCHA/MFA, and account throttling", "Injecting SQL `DROP TABLE`", "Stealing laptop hardware", "Inspecting CSS files"],
+    "answer": 0,
+    "explanation": "Rate-limiting failed attempts per IP/account plus MFA makes online brute-forcing impractical."
+  },
+  {
+    "topic": "Security Monitoring & Auditing",
+    "q": "Why are Security Audit Logs (who logged in, what files/records changed, and when) critical even when preventive firewalls are active?",
+    "options": ["They make CPUs run faster", "Logs provide forensic visibility to detect breaches early, trace attacker actions, and prove compliance", "They replace backups", "They block phishing emails"],
+    "answer": 1,
+    "explanation": "Prevention eventually fails somewhere; centralized tamper-resistant logs enable detection and incident investigation."
+  },
+  {
+    "topic": "Secure Software Development",
+    "q": "Why is 'Never Trust Client-Side Validation Alone' a golden rule of web security?",
+    "options": ["JavaScript validation can be bypassed trivially via curl, Postman, or browser DevTools—so the backend server must always re-validate inputs and permissions", "Browsers don't support `<input required>`", "Server validation makes CSS prettier", "Client validation causes SQL injection"],
+    "answer": 0,
+    "explanation": "Client-side validation improves UX, while server-side validation enforces actual security boundaries."
+  },
+  {
+    "topic": "Cyber Laws & Ethics",
+    "q": "What is 'Responsible Disclosure' when a security researcher accidentally spots a bug on a company's website?",
+    "options": ["Publishing user passwords on social media immediately", "Privately reporting the minimal reproducible issue to the company's security team/bug bounty program without exfiltrating data or demanding ransom", "Selling the bug to criminals", "Deleting the company's database to prove it works"],
+    "answer": 1,
+    "explanation": "Responsible (coordinated) disclosure protects users while giving the organization time to patch safely."
+  }
+]

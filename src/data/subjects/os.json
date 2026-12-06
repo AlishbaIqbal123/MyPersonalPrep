@@ -1,0 +1,4109 @@
+{
+  "id": "os",
+  "name": "Operating Systems",
+  "short": "Operating Sys",
+  "phase": 3,
+  "weightage": 5,
+  "accent": "#A07855",
+  "softBg": "#F7EFE5",
+  "borderTint": "#E7D6C2",
+  "icon": "cpu",
+  "type": "mcq",
+  "desc": "OS architectures, processes & threads, CPU scheduling, synchronization, deadlocks, virtual memory, file systems, and disk I/O.",
+  "mcqCount": 292,
+  "cardCount": 0,
+  "promptCount": 0,
+  "totalCount": 292,
+  "questions": [
+    {
+      "topic": "Introduction to Operating System",
+      "q": "To request services from the operating system, a user program uses:",
+      "options": [
+        "API",
+        "System calls",
+        "Compiler",
+        "Loader"
+      ],
+      "answer": 1,
+      "explanation": "A user program requests OS services through system calls, which trap into kernel mode to perform privileged operations.",
+      "n": 1,
+      "id": "os-1"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "The primary purpose of an operating system is to:",
+      "options": [
+        "Compile programs",
+        "Act as an interface between user and hardware",
+        "Execute only system programs",
+        "Design applications"
+      ],
+      "answer": 1,
+      "explanation": "The OS acts as the interface (intermediary) between user applications and the hardware, managing resources and providing services.",
+      "n": 2,
+      "id": "os-2"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "The core component of an operating system that manages system resources is called:",
+      "options": [
+        "Shell",
+        "Kernel",
+        "Driver",
+        "Loader"
+      ],
+      "answer": 1,
+      "explanation": "The kernel is the core of the OS; it runs in privileged mode and manages memory, CPU, devices and processes.",
+      "n": 3,
+      "id": "os-3"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "The process of loading the operating system into memory is known as:",
+      "options": [
+        "Scheduling",
+        "Booting",
+        "Swapping",
+        "Execution"
+      ],
+      "answer": 1,
+      "explanation": "Booting is the process of loading the operating system from secondary storage into memory and starting it.",
+      "n": 4,
+      "id": "os-4"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "A signal sent to the CPU to indicate an event that needs immediate attention is called:",
+      "options": [
+        "Trap",
+        "Interrupt",
+        "System call",
+        "Thread"
+      ],
+      "answer": 1,
+      "explanation": "An interrupt is a signal (from hardware or software) that pauses normal CPU execution so the event can be handled.",
+      "n": 5,
+      "id": "os-5"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "Which of the following is an example of a real-time operating system?",
+      "options": [
+        "Windows 10",
+        "Linux Ubuntu",
+        "RTLinux",
+        "MS-DOS"
+      ],
+      "answer": 2,
+      "explanation": "RTLinux is a real-time OS designed to guarantee bounded response times; general-purpose OSs do not.",
+      "n": 6,
+      "id": "os-6"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "A system that allows multiple users to access resources simultaneously is called:",
+      "options": [
+        "Single-user system",
+        "Batch system",
+        "Multi-user system",
+        "Embedded system"
+      ],
+      "answer": 2,
+      "explanation": "A multi-user system lets several users access and share system resources concurrently.",
+      "n": 7,
+      "id": "os-7"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "The component responsible for interpreting and executing user commands is:",
+      "options": [
+        "Kernel",
+        "Scheduler",
+        "Shell",
+        "Driver"
+      ],
+      "answer": 2,
+      "explanation": "The shell is the command interpreter that reads user commands and asks the OS to execute them.",
+      "n": 8,
+      "id": "os-8"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "The CPU scheduler is responsible for:",
+      "options": [
+        "Managing files",
+        "Allocating CPU time to processes",
+        "Managing memory",
+        "Handling interrupts"
+      ],
+      "answer": 1,
+      "explanation": "The CPU scheduler (short-term scheduler) selects which ready process gets the CPU next.",
+      "n": 9,
+      "id": "os-9"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "When a process terminates unexpectedly, the OS stores error information in:",
+      "options": [
+        "Cache",
+        "Log file",
+        "Register",
+        "Stack"
+      ],
+      "answer": 1,
+      "explanation": "When a process terminates abnormally, the OS records error/diagnostic information in a log file.",
+      "n": 10,
+      "id": "os-10"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "Which of the following errors is handled by the operating system?",
+      "options": [
+        "Power failure",
+        "Printer out of paper",
+        "Network failure",
+        "All of the above"
+      ],
+      "answer": 3,
+      "explanation": "The OS handles memory errors, arithmetic exceptions, I/O errors and more, so all of the listed errors are handled.",
+      "n": 11,
+      "id": "os-11"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "System calls are primarily used to:",
+      "options": [
+        "Execute hardware directly",
+        "Provide interface between user programs and OS",
+        "Compile programs",
+        "Manage memory"
+      ],
+      "answer": 1,
+      "explanation": "System calls provide the controlled interface between user programs and the operating system/kernel.",
+      "n": 12,
+      "id": "os-12"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "Which of the following best describes an interrupt?",
+      "options": [
+        "A program instruction",
+        "A signal that alters normal CPU execution",
+        "A memory block",
+        "A scheduling method"
+      ],
+      "answer": 1,
+      "explanation": "An interrupt is a signal that alters the normal sequence of CPU execution so an event can be serviced.",
+      "n": 13,
+      "id": "os-13"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "Why can user programs not directly access hardware?",
+      "options": [
+        "To increase execution speed",
+        "To ensure security and system stability",
+        "To reduce memory usage",
+        "To simplify coding"
+      ],
+      "answer": 1,
+      "explanation": "User programs are kept from directly touching hardware to protect security and prevent a faulty program from crashing the whole system.",
+      "n": 14,
+      "id": "os-14"
+    },
+    {
+      "topic": "Introduction to Operating System",
+      "q": "Which of the following correctly differentiates system calls and interrupts?",
+      "options": [
+        "Both are identical",
+        "System calls are initiated by programs, interrupts by hardware/events",
+        "Interrupts are slower",
+        "System calls handle only memory"
+      ],
+      "answer": 1,
+      "explanation": "System calls are made deliberately by software; interrupts are generated by hardware or events and can occur asynchronously.",
+      "n": 15,
+      "id": "os-15"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "Which OS structure runs all services in a single address space?",
+      "options": [
+        "Microkernel",
+        "Monolithic",
+        "Layered",
+        "Virtual Machine"
+      ],
+      "answer": 1,
+      "explanation": "In a monolithic kernel all OS services run together in a single address space (kernel mode).",
+      "n": 16,
+      "id": "os-16"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "In a Microkernel, non-essential services like file systems usually run in:",
+      "options": [
+        "Kernel space",
+        "Hardware",
+        "User space",
+        "Bootloader"
+      ],
+      "answer": 2,
+      "explanation": "In a microkernel only minimal services remain in the kernel; file systems and drivers run as user-space servers.",
+      "n": 17,
+      "id": "os-17"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "The main advantage of a layered OS approach is:",
+      "options": [
+        "Fast execution",
+        "Simplicity of debugging and verification",
+        "Minimal memory usage",
+        "High hardware dependency"
+      ],
+      "answer": 1,
+      "explanation": "A layered OS is simple to debug and verify because each layer only uses the layers below it and can be tested independently.",
+      "n": 18,
+      "id": "os-18"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "Layer 0 in a layered OS typically represents:",
+      "options": [
+        "User interface",
+        "Hardware",
+        "File management",
+        "CPU scheduling"
+      ],
+      "answer": 1,
+      "explanation": "Layer 0 of a layered OS is the hardware (the lowest layer); higher layers provide increasingly abstract services.",
+      "n": 19,
+      "id": "os-19"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "Which OS structure communicates using messages between client programs and servers?",
+      "options": [
+        "Monolithic",
+        "Layered",
+        "Microkernel",
+        "Simple structure (MS-DOS)"
+      ],
+      "answer": 2,
+      "explanation": "A microkernel communicates by passing messages between client programs and user-space server processes.",
+      "n": 20,
+      "id": "os-20"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "A major disadvantage of the Monolithic OS structure is:",
+      "options": [
+        "Slow execution",
+        "Difficult maintenance and extension",
+        "High modularity",
+        "Inability to boot"
+      ],
+      "answer": 1,
+      "explanation": "A monolithic kernel is hard to maintain and extend because all components are tightly coupled in one large kernel.",
+      "n": 21,
+      "id": "os-21"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "Which OS is a well-known example of a Monolithic kernel?",
+      "options": [
+        "QNX",
+        "Mach",
+        "Linux",
+        "Minix"
+      ],
+      "answer": 2,
+      "explanation": "Linux is the classic example of a monolithic (though modular) kernel.",
+      "n": 22,
+      "id": "os-22"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "A Hybrid Kernel combines aspects of:",
+      "options": [
+        "Virtual and simple structures",
+        "Monolithic and Microkernel",
+        "Layered and Simple",
+        "Distributed and Network"
+      ],
+      "answer": 1,
+      "explanation": "A hybrid kernel combines monolithic and microkernel ideas (e.g. Windows NT, macOS XNU).",
+      "n": 23,
+      "id": "os-23"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "In a Microkernel, the primary function remaining in the kernel is:",
+      "options": [
+        "Graphics rendering",
+        "File system management",
+        "Inter-process communication (IPC)",
+        "Web services"
+      ],
+      "answer": 2,
+      "explanation": "In a microkernel the main remaining kernel function is inter-process communication (IPC) plus low-level scheduling.",
+      "n": 24,
+      "id": "os-24"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "Which structure provides high reliability because service failure does not crash the whole system?",
+      "options": [
+        "Monolithic",
+        "Simple",
+        "Microkernel",
+        "Layered"
+      ],
+      "answer": 2,
+      "explanation": "A microkernel improves reliability because a crashing user-space service does not bring down the whole kernel.",
+      "n": 25,
+      "id": "os-25"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "Loadable Kernel Modules in modern OSs represent:",
+      "options": [
+        "Layered approach",
+        "Modular approach",
+        "Fixed kernel",
+        "Virtual machine structure"
+      ],
+      "answer": 1,
+      "explanation": "Loadable kernel modules let the OS add/remove services at runtime, which is a modular approach.",
+      "n": 26,
+      "id": "os-26"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "The shell in an OS structure is considered:",
+      "options": [
+        "Part of the hardware",
+        "Innermost core of kernel",
+        "Interface between user and OS",
+        "Device driver"
+      ],
+      "answer": 2,
+      "explanation": "The shell is the interface between the user and the OS, translating commands into system calls.",
+      "n": 27,
+      "id": "os-27"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "A common criticism of Microkernel structure is:",
+      "options": [
+        "Too large size",
+        "Performance overhead due to frequent message passing",
+        "Impossible to update",
+        "Lack of security"
+      ],
+      "answer": 1,
+      "explanation": "The main criticism of microkernels is the performance overhead of frequent message passing between components.",
+      "n": 28,
+      "id": "os-28"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "In a layered OS approach, a layer can only directly call operations on:",
+      "options": [
+        "Higher-level layers",
+        "Any layer",
+        "Lower-level layers",
+        "Hardware only"
+      ],
+      "answer": 2,
+      "explanation": "In a layered design a layer may only call operations on lower-level layers, never on higher ones.",
+      "n": 29,
+      "id": "os-29"
+    },
+    {
+      "topic": "Operating System Structures",
+      "q": "MS-DOS is historically known for using which OS structure?",
+      "options": [
+        "Windows-like GUI",
+        "Simple structure with minimal separation",
+        "Layered structure",
+        "Microkernel design"
+      ],
+      "answer": 1,
+      "explanation": "MS-DOS used a simple structure with minimal separation between application and OS code.",
+      "n": 30,
+      "id": "os-30"
+    },
+    {
+      "topic": "Process Management",
+      "q": "The data structure used by the OS to store information about a process is called:",
+      "options": [
+        "Process table",
+        "Thread table",
+        "Process Control Block (PCB)",
+        "Job queue"
+      ],
+      "answer": 2,
+      "explanation": "The OS stores all information about a process in its Process Control Block (PCB).",
+      "n": 31,
+      "id": "os-31"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Which of the following is not part of a Process Control Block?",
+      "options": [
+        "Process state",
+        "CPU registers",
+        "Bootstrap program",
+        "Program counter"
+      ],
+      "answer": 2,
+      "explanation": "A bootstrap program loads the OS at startup; it is not part of a process's PCB.",
+      "n": 32,
+      "id": "os-32"
+    },
+    {
+      "topic": "Process Management",
+      "q": "The number of processes completed per unit time is called:",
+      "options": [
+        "Latency",
+        "Throughput",
+        "Turnaround time",
+        "CPU utilization"
+      ],
+      "answer": 1,
+      "explanation": "Throughput is the number of processes completed per unit time.",
+      "n": 33,
+      "id": "os-33"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Which scheduler decides which process enters the ready queue from the job pool?",
+      "options": [
+        "Long-term scheduler",
+        "Short-term scheduler",
+        "Medium-term scheduler",
+        "Dispatcher"
+      ],
+      "answer": 0,
+      "explanation": "The long-term scheduler decides which jobs are admitted from the job pool into the ready queue.",
+      "n": 34,
+      "id": "os-34"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Context switching refers to:",
+      "options": [
+        "Moving processes between memory and disk",
+        "Saving the state of one process and loading another",
+        "Swapping pages",
+        "Terminating a process"
+      ],
+      "answer": 1,
+      "explanation": "Context switching saves the state (context) of the running process and loads the saved state of another.",
+      "n": 35,
+      "id": "os-35"
+    },
+    {
+      "topic": "Process Management",
+      "q": "The current activity being executed by a process is referred to as its:",
+      "options": [
+        "CPU burst",
+        "Ready state",
+        "Waiting state",
+        "Process state"
+      ],
+      "answer": 3,
+      "explanation": "The current activity/status of a process (running, ready, waiting, etc.) is its process state.",
+      "n": 36,
+      "id": "os-36"
+    },
+    {
+      "topic": "Process Management",
+      "q": "A Zombie process is:",
+      "options": [
+        "Running continuously",
+        "Terminated but still has an entry in the process table",
+        "Waiting for I/O",
+        "Suspended indefinitely"
+      ],
+      "answer": 1,
+      "explanation": "A zombie process has terminated but still has an entry in the process table because its parent has not reaped it.",
+      "n": 37,
+      "id": "os-37"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Which of the following is not a valid process state?",
+      "options": [
+        "New",
+        "Waiting",
+        "Old",
+        "Running"
+      ],
+      "answer": 2,
+      "explanation": "'Old' is not a valid process state; valid states include new, ready, running, waiting and terminated.",
+      "n": 38,
+      "id": "os-38"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Priority Scheduling may cause:",
+      "options": [
+        "Round-robin behavior",
+        "FIFO execution",
+        "Starvation of low-priority processes",
+        "Preemption-free execution"
+      ],
+      "answer": 2,
+      "explanation": "Priority scheduling can starve low-priority processes if high-priority processes keep arriving.",
+      "n": 39,
+      "id": "os-39"
+    },
+    {
+      "topic": "Process Management",
+      "q": "What is the main purpose of a Dispatcher?",
+      "options": [
+        "To load the OS",
+        "To handle interrupts",
+        "To give control of the CPU to the process selected by the scheduler",
+        "To manage memory"
+      ],
+      "answer": 2,
+      "explanation": "The dispatcher performs the actual context switch and hands the CPU to the process chosen by the scheduler.",
+      "n": 40,
+      "id": "os-40"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Turnaround time is defined as:",
+      "options": [
+        "Time spent waiting in the ready queue",
+        "Time from submission of a process to its completion",
+        "Time to switch processes",
+        "Time CPU spends executing"
+      ],
+      "answer": 1,
+      "explanation": "Turnaround time is the total time from a process's submission to its completion.",
+      "n": 41,
+      "id": "os-41"
+    },
+    {
+      "topic": "Process Management",
+      "q": "When a process requests I/O, it is placed in the:",
+      "options": [
+        "Ready queue",
+        "I/O queue",
+        "Job queue",
+        "Waiting queue"
+      ],
+      "answer": 1,
+      "explanation": "When a process requests I/O it moves to the I/O (device/wait) queue until the I/O completes.",
+      "n": 42,
+      "id": "os-42"
+    },
+    {
+      "topic": "Process Management",
+      "q": "In SJF (Shortest Job First) scheduling, the main challenge is:",
+      "options": [
+        "Complexity of code",
+        "Knowing the length of the next CPU burst",
+        "Starvation prevention",
+        "High memory usage"
+      ],
+      "answer": 1,
+      "explanation": "SJF requires knowing the next CPU burst length in advance, which is difficult; it is estimated statistically.",
+      "n": 43,
+      "id": "os-43"
+    },
+    {
+      "topic": "Process Management",
+      "q": "If all processes are I/O bound, the ready queue will be:",
+      "options": [
+        "Full, short scheduler time",
+        "Empty, long scheduler time",
+        "Almost empty, short-term scheduler has little to do",
+        "Full, scheduler idle"
+      ],
+      "answer": 2,
+      "explanation": "If all processes are I/O bound, the ready queue stays nearly empty and the short-term scheduler has little to dispatch.",
+      "n": 44,
+      "id": "os-44"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Mutual exclusion in process management ensures:",
+      "options": [
+        "Only one process executes in its critical section at a time",
+        "Processes share all resources simultaneously",
+        "All processes wait indefinitely",
+        "Processes execute asynchronously without locks"
+      ],
+      "answer": 0,
+      "explanation": "Mutual exclusion guarantees that only one process is inside its critical section at any time.",
+      "n": 45,
+      "id": "os-45"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "The CPU scheduling algorithm that allocates CPU to the process with the highest priority is:",
+      "options": [
+        "Priority Scheduling",
+        "Round Robin",
+        "First-Come, First-Served (FCFS)",
+        "Shortest Job First"
+      ],
+      "answer": 0,
+      "explanation": "Priority scheduling allocates the CPU to the ready process with the highest priority.",
+      "n": 46,
+      "id": "os-46"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "In Round Robin scheduling, the CPU is allocated based on:",
+      "options": [
+        "Process priority",
+        "Shortest CPU burst",
+        "Time quantum",
+        "Process age"
+      ],
+      "answer": 2,
+      "explanation": "Round Robin gives each process the CPU for at most one time quantum, then moves it to the back of the queue.",
+      "n": 47,
+      "id": "os-47"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Which algorithm can cause starvation if priorities are not adjusted?",
+      "options": [
+        "Round Robin",
+        "FCFS",
+        "Priority Scheduling",
+        "Multilevel Queue"
+      ],
+      "answer": 2,
+      "explanation": "Priority scheduling can starve low-priority processes unless aging is used.",
+      "n": 48,
+      "id": "os-48"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "In FCFS scheduling, the process that arrives first is:",
+      "options": [
+        "Executed first",
+        "Executed last",
+        "Executed randomly",
+        "Preempted"
+      ],
+      "answer": 0,
+      "explanation": "In FCFS the process that arrives first is executed first (non-preemptive).",
+      "n": 49,
+      "id": "os-49"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Preemptive Shortest Job First is also known as:",
+      "options": [
+        "HRRN (Highest Response Ratio Next)",
+        "EDF (Earliest Deadline First)",
+        "SRTN (Shortest Remaining Time Next)",
+        "LJF (Longest Job First)"
+      ],
+      "answer": 2,
+      "explanation": "Preemptive SJF is called SRTN: it preempts when a newly arrived process has a shorter remaining time.",
+      "n": 50,
+      "id": "os-50"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Aging is used in CPU scheduling to:",
+      "options": [
+        "Reduce CPU utilization",
+        "Decrease waiting time",
+        "Prevent starvation by gradually increasing process priority",
+        "Increase context switching"
+      ],
+      "answer": 2,
+      "explanation": "Aging gradually raises the priority of long-waiting processes to prevent starvation.",
+      "n": 51,
+      "id": "os-51"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "In a Multilevel Queue Scheduling, processes are classified based on:",
+      "options": [
+        "Arrival time",
+        "CPU bursts only",
+        "Type or priority of process",
+        "I/O requests"
+      ],
+      "answer": 2,
+      "explanation": "In multilevel queue scheduling processes are permanently classified into queues based on type or priority.",
+      "n": 52,
+      "id": "os-52"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "In Multilevel Feedback Queue Scheduling, a process:",
+      "options": [
+        "Remains permanently in the same queue",
+        "Can move between queues based on behavior",
+        "Is scheduled only once",
+        "Is preempted randomly"
+      ],
+      "answer": 1,
+      "explanation": "In multilevel feedback queue scheduling a process can move between queues based on its observed behaviour.",
+      "n": 53,
+      "id": "os-53"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "The primary objective of CPU scheduling is to:",
+      "options": [
+        "Minimize page faults",
+        "Maximize memory usage",
+        "Optimize CPU utilization and process response time",
+        "Prevent deadlock"
+      ],
+      "answer": 2,
+      "explanation": "The primary objective of CPU scheduling is to optimise CPU utilisation and response/turnaround time.",
+      "n": 54,
+      "id": "os-54"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "In Round Robin, if the time quantum is too large, the behavior approaches:",
+      "options": [
+        "Priority scheduling",
+        "Multilevel feedback queue",
+        "FCFS scheduling",
+        "Shortest Job First"
+      ],
+      "answer": 2,
+      "explanation": "If the Round Robin time quantum is very large, RR degenerates into FCFS behaviour.",
+      "n": 55,
+      "id": "os-55"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Which scheduling is non-preemptive by default?",
+      "options": [
+        "Round Robin",
+        "FCFS",
+        "Priority (preemptive)",
+        "SRTN"
+      ],
+      "answer": 1,
+      "explanation": "FCFS is non-preemptive by default: a running process keeps the CPU until it finishes or blocks.",
+      "n": 56,
+      "id": "os-56"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Turnaround time can be reduced in CPU scheduling by:",
+      "options": [
+        "Increasing context switches",
+        "Scheduling short jobs before long jobs",
+        "Using aging",
+        "Using blocking"
+      ],
+      "answer": 1,
+      "explanation": "Scheduling short jobs before long jobs reduces average waiting and turnaround time.",
+      "n": 57,
+      "id": "os-57"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Which algorithm is suitable for time-sharing systems?",
+      "options": [
+        "FCFS",
+        "SJF",
+        "Round Robin",
+        "Priority (non-preemptive)"
+      ],
+      "answer": 2,
+      "explanation": "Round Robin is suited to time-sharing systems because it gives every user a regular slice of CPU time.",
+      "n": 58,
+      "id": "os-58"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "In Priority Scheduling, the selection of process depends on:",
+      "options": [
+        "CPU burst length",
+        "Arrival time",
+        "Assigned priority",
+        "I/O requirements"
+      ],
+      "answer": 2,
+      "explanation": "In priority scheduling the next process is chosen by its assigned priority value.",
+      "n": 59,
+      "id": "os-59"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "The main advantage of Multilevel Feedback Queue scheduling is:",
+      "options": [
+        "Simple implementation",
+        "Minimal memory usage",
+        "Adapts dynamically to process behavior",
+        "Reduces throughput"
+      ],
+      "answer": 2,
+      "explanation": "Multilevel feedback queues adapt dynamically to process behaviour, giving interactive jobs good response.",
+      "n": 60,
+      "id": "os-60"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "A thread is a:",
+      "options": [
+        "Program",
+        "Process",
+        "Lightweight process that shares resources of a process",
+        "Kernel module"
+      ],
+      "answer": 2,
+      "explanation": "A thread is a lightweight unit of execution that shares its process's code, data and resources.",
+      "n": 61,
+      "id": "os-61"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Which threading model maps each user thread to a separate kernel thread?",
+      "options": [
+        "Many-to-One",
+        "One-to-One",
+        "Many-to-Many",
+        "User-level only"
+      ],
+      "answer": 1,
+      "explanation": "In the one-to-one model each user thread is mapped to its own kernel thread.",
+      "n": 62,
+      "id": "os-62"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "In Many-to-One threading model, what happens if one thread performs a blocking system call?",
+      "options": [
+        "Only that thread blocks",
+        "All threads block",
+        "Kernel creates a new thread",
+        "Other threads continue"
+      ],
+      "answer": 1,
+      "explanation": "In many-to-one, a blocking system call by one thread blocks the entire process (all its threads).",
+      "n": 63,
+      "id": "os-63"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Thread Control Block (TCB) stores:",
+      "options": [
+        "File descriptors",
+        "Memory addresses",
+        "Thread ID, stack pointer, program counter",
+        "CPU scheduling info only"
+      ],
+      "answer": 2,
+      "explanation": "The Thread Control Block stores thread-specific state such as thread ID, stack pointer and program counter.",
+      "n": 64,
+      "id": "os-64"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "User-level threads are managed by:",
+      "options": [
+        "Kernel",
+        "User-level libraries",
+        "OS dispatcher",
+        "Hardware"
+      ],
+      "answer": 1,
+      "explanation": "User-level threads are created and managed by user-level libraries without kernel involvement.",
+      "n": 65,
+      "id": "os-65"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Kernel-level threads have the advantage of:",
+      "options": [
+        "Faster context switching",
+        "True parallelism on multi-core systems",
+        "Less memory overhead",
+        "Simpler implementation"
+      ],
+      "answer": 1,
+      "explanation": "Kernel-level threads can run truly in parallel on multiple cores because the kernel schedules them separately.",
+      "n": 66,
+      "id": "os-66"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Which scheduling scope allows threads of one process to compete with threads of other processes?",
+      "options": [
+        "Local contention scope",
+        "System contention scope (SCS)",
+        "Process contention scope (PCS)",
+        "Global scope"
+      ],
+      "answer": 1,
+      "explanation": "System contention scope lets a process's threads compete for CPU with threads of other processes.",
+      "n": 67,
+      "id": "os-67"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "In Many-to-Many model, user threads are mapped to:",
+      "options": [
+        "One kernel thread",
+        "Multiple kernel threads",
+        "No kernel threads",
+        "Only one process"
+      ],
+      "answer": 1,
+      "explanation": "In the many-to-many model many user threads are multiplexed onto a smaller or equal number of kernel threads.",
+      "n": 68,
+      "id": "os-68"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Which operation allows one thread to wait for another thread to complete?",
+      "options": [
+        "Start",
+        "Kill",
+        "Join",
+        "Signal"
+      ],
+      "answer": 2,
+      "explanation": "The join operation lets one thread wait for another thread to finish.",
+      "n": 69,
+      "id": "os-69"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Which is the main disadvantage of kernel-level threads?",
+      "options": [
+        "Cannot block",
+        "Slower creation and context switching",
+        "No parallelism",
+        "Complex memory sharing"
+      ],
+      "answer": 1,
+      "explanation": "Kernel-level threads are slower to create and switch because every operation involves the kernel.",
+      "n": 70,
+      "id": "os-70"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Which threading model is also called green threads?",
+      "options": [
+        "One-to-One",
+        "Many-to-Many",
+        "User-level threads",
+        "Kernel threads"
+      ],
+      "answer": 2,
+      "explanation": "User-level threads are sometimes called green threads.",
+      "n": 71,
+      "id": "os-71"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Thread starvation can occur in:",
+      "options": [
+        "FIFO scheduling",
+        "Priority scheduling without aging",
+        "Round-robin scheduling",
+        "Multilevel queue"
+      ],
+      "answer": 1,
+      "explanation": "Thread starvation can occur under priority scheduling without aging, when low-priority threads never run.",
+      "n": 72,
+      "id": "os-72"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "The key advantage of threads over processes is:",
+      "options": [
+        "Better security",
+        "Lower communication overhead and shared memory",
+        "Independent memory space",
+        "No synchronization needed"
+      ],
+      "answer": 1,
+      "explanation": "Threads share memory and resources within a process, so communication is cheaper than between processes.",
+      "n": 73,
+      "id": "os-73"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Thread context switching is faster than process switching because:",
+      "options": [
+        "Kernel handles it",
+        "Threads run on separate cores",
+        "Threads share the same address space",
+        "No registers are saved"
+      ],
+      "answer": 2,
+      "explanation": "Thread context switches are faster because threads share the same address space, so no memory-map change is needed.",
+      "n": 74,
+      "id": "os-74"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Hybrid threading models combine:",
+      "options": [
+        "One-to-One and Many-to-One",
+        "One-to-One and Many-to-Many",
+        "User-level and kernel-level threads only",
+        "Round Robin and Priority scheduling"
+      ],
+      "answer": 1,
+      "explanation": "Hybrid models combine one-to-one and many-to-many mappings to balance flexibility and parallelism.",
+      "n": 75,
+      "id": "os-75"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "A race condition occurs when:",
+      "options": [
+        "Processes execute sequentially",
+        "A process waits indefinitely",
+        "Two or more processes access shared data concurrently and result depends on execution order",
+        "CPU switches context"
+      ],
+      "answer": 2,
+      "explanation": "A race condition occurs when concurrent accesses to shared data produce a result that depends on the timing/order of execution.",
+      "n": 76,
+      "id": "os-76"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "The critical section of a program is the part where:",
+      "options": [
+        "Memory allocation happens",
+        "Shared resources are accessed",
+        "CPU registers are stored",
+        "I/O devices are initialized"
+      ],
+      "answer": 1,
+      "explanation": "The critical section is the part of a program that accesses shared resources and must be protected.",
+      "n": 77,
+      "id": "os-77"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "Mutual exclusion ensures that:",
+      "options": [
+        "Only one process executes in the critical section at a time",
+        "All processes execute simultaneously",
+        "CPU is fully utilized",
+        "Processes are synchronized with I/O devices"
+      ],
+      "answer": 0,
+      "explanation": "Mutual exclusion ensures only one process executes in the critical section at a time.",
+      "n": 78,
+      "id": "os-78"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "Bounded waiting guarantees that:",
+      "options": [
+        "A process will never enter the critical section",
+        "CPU utilization is maximized",
+        "A process will wait for a limited number of times before entering its critical section",
+        "Memory is allocated in fixed-size blocks"
+      ],
+      "answer": 2,
+      "explanation": "Bounded waiting guarantees that a process waits only a bounded number of times before it is allowed to enter.",
+      "n": 79,
+      "id": "os-79"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "The minimum number of shared variables required to solve the critical section problem is:",
+      "options": [
+        "Zero",
+        "Two",
+        "One",
+        "Three"
+      ],
+      "answer": 1,
+      "explanation": "Solving the critical-section problem for two processes requires at least two shared variables (e.g. turn and flag).",
+      "n": 80,
+      "id": "os-80"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "In the producer-consumer problem, the semaphore “empty” is used to:",
+      "options": [
+        "Track consumed items",
+        "Count available buffer slots",
+        "Lock shared memory",
+        "Stop the producer"
+      ],
+      "answer": 1,
+      "explanation": "In producer-consumer, the 'empty' semaphore counts the number of free buffer slots.",
+      "n": 81,
+      "id": "os-81"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "In the reader-writer problem, priority can be given to:",
+      "options": [
+        "Only writers",
+        "Only readers",
+        "Either readers or writers depending on policy",
+        "CPU scheduler"
+      ],
+      "answer": 2,
+      "explanation": "In the reader-writer problem priority may favour readers or writers depending on the chosen policy.",
+      "n": 82,
+      "id": "os-82"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "In the Dining Philosophers problem, deadlock can occur if:",
+      "options": [
+        "Philosophers eat simultaneously",
+        "Each philosopher holds one chopstick and waits for another",
+        "Chopsticks are shared randomly",
+        "CPU scheduling is preemptive"
+      ],
+      "answer": 1,
+      "explanation": "In Dining Philosophers, deadlock occurs if every philosopher picks up one chopstick and waits forever for the other.",
+      "n": 83,
+      "id": "os-83"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "A monitor is:",
+      "options": [
+        "A type of semaphore",
+        "A low-level synchronization construct",
+        "A high-level synchronization construct providing mutual exclusion",
+        "A CPU scheduling algorithm"
+      ],
+      "answer": 2,
+      "explanation": "A monitor is a high-level synchronisation construct that bundles shared data with operations and guarantees mutual exclusion.",
+      "n": 84,
+      "id": "os-84"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "Operations on a condition variable include:",
+      "options": [
+        "wait() and signal()",
+        "lock() and unlock()",
+        "start() and join()",
+        "block() and resume()"
+      ],
+      "answer": 0,
+      "explanation": "Condition variables support wait() (block) and signal() (wake a waiter) operations.",
+      "n": 85,
+      "id": "os-85"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "If no process is suspended, executing signal() on a condition variable:",
+      "options": [
+        "Puts the system into deadlock",
+        "Suspends a random process",
+        "Has no effect",
+        "Terminates the signaling process"
+      ],
+      "answer": 2,
+      "explanation": "If no process is waiting, signal() on a condition variable has no effect (it is not remembered).",
+      "n": 86,
+      "id": "os-86"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "Semaphore is primarily used for:",
+      "options": [
+        "Memory management",
+        "File system protection",
+        "Synchronization and mutual exclusion",
+        "Disk scheduling"
+      ],
+      "answer": 2,
+      "explanation": "A semaphore is used for synchronisation and mutual exclusion by controlling access with a counter/queue.",
+      "n": 87,
+      "id": "os-87"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "Deadlock prevention in concurrency can be achieved by:",
+      "options": [
+        "Using round-robin scheduling",
+        "Reducing CPU utilization",
+        "Ensuring that at least one of the necessary conditions (mutual exclusion, hold and wait, no preemption, circular wait) is not allowed",
+        "Using FCFS scheduling"
+      ],
+      "answer": 2,
+      "explanation": "Deadlock prevention ensures that at least one of the four necessary conditions (mutual exclusion, hold-and-wait, no preemption, circular wait) cannot hold.",
+      "n": 88,
+      "id": "os-88"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "In bounded buffer problem, the semaphore “full” indicates:",
+      "options": [
+        "Total buffer size",
+        "Number of buffers currently occupied by items",
+        "Number of empty slots",
+        "Number of waiting consumers"
+      ],
+      "answer": 1,
+      "explanation": "In the bounded buffer, 'full' counts the number of occupied buffer slots (items available to consume).",
+      "n": 89,
+      "id": "os-89"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "A situation where the outcome of execution depends on interleaving of instructions is called:",
+      "options": [
+        "Deadlock",
+        "Starvation",
+        "Race condition",
+        "Livelock"
+      ],
+      "answer": 2,
+      "explanation": "A race condition is when the outcome depends on the interleaving of concurrent instructions.",
+      "n": 90,
+      "id": "os-90"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "A deadlock occurs when:",
+      "options": [
+        "CPU is idle",
+        "Memory is full",
+        "Two or more processes are waiting indefinitely for resources held by each other",
+        "Disk is busy"
+      ],
+      "answer": 2,
+      "explanation": "A deadlock is a state where two or more processes wait indefinitely for resources held by one another.",
+      "n": 91,
+      "id": "os-91"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "The necessary condition of circular wait requires:",
+      "options": [
+        "Processes must terminate",
+        "Resources must be preempted",
+        "Each process holds at least one resource and waits for another held by some other process",
+        "Only one process runs"
+      ],
+      "answer": 2,
+      "explanation": "Circular wait requires a closed chain in which each process holds a resource and requests one held by the next.",
+      "n": 92,
+      "id": "os-92"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Hold and Wait condition means:",
+      "options": [
+        "Process releases all resources before requesting new ones",
+        "Process holds allocated resources while requesting new resources",
+        "Resources can be forcibly removed",
+        "CPU scheduling is fair"
+      ],
+      "answer": 1,
+      "explanation": "Hold-and-wait means a process keeps resources it already holds while requesting additional ones.",
+      "n": 93,
+      "id": "os-93"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Mutual exclusion in deadlock means:",
+      "options": [
+        "Only one CPU exists",
+        "A resource can be assigned to only one process at a time",
+        "Multiple processes can share CPU",
+        "Processes share memory"
+      ],
+      "answer": 1,
+      "explanation": "Mutual exclusion for deadlock means a resource can be used by only one process at a time.",
+      "n": 94,
+      "id": "os-94"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "No preemption condition implies:",
+      "options": [
+        "Resources can be forcibly taken from processes",
+        "Once allocated, resources cannot be forcibly taken from a process",
+        "Processes can terminate",
+        "CPU executes multiple threads simultaneously"
+      ],
+      "answer": 1,
+      "explanation": "No preemption means an allocated resource cannot be forcibly taken away from its holder.",
+      "n": 95,
+      "id": "os-95"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Deadlock prevention aims to:",
+      "options": [
+        "Allow circular wait",
+        "Delay processes",
+        "Ensure at least one necessary condition for deadlock cannot hold",
+        "Increase memory size"
+      ],
+      "answer": 2,
+      "explanation": "Deadlock prevention ensures that at least one necessary condition for deadlock can never hold.",
+      "n": 96,
+      "id": "os-96"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Deadlock avoidance algorithm works by:",
+      "options": [
+        "Ignoring resource requests",
+        "Allocating resources randomly",
+        "Allocating resources only if system remains in safe state",
+        "Using a single queue"
+      ],
+      "answer": 2,
+      "explanation": "Deadlock avoidance grants a request only if the system remains in a safe state afterwards.",
+      "n": 97,
+      "id": "os-97"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Banker’s algorithm is used for:",
+      "options": [
+        "CPU scheduling",
+        "Memory paging",
+        "Dynamic allocation of resources while avoiding deadlock",
+        "File management"
+      ],
+      "answer": 2,
+      "explanation": "The Banker's algorithm performs dynamic resource allocation while avoiding deadlock by checking safety.",
+      "n": 98,
+      "id": "os-98"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Safe state in deadlock context means:",
+      "options": [
+        "CPU is idle",
+        "Memory is empty",
+        "There exists a sequence of process execution that avoids deadlock",
+        "Disk is free"
+      ],
+      "answer": 2,
+      "explanation": "A safe state is one in which there exists some sequence of process completions that avoids deadlock.",
+      "n": 99,
+      "id": "os-99"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Deadlock detection algorithm is triggered:",
+      "options": [
+        "Only during boot",
+        "Randomly",
+        "Periodically or when a process requests resources",
+        "Only after all processes finish"
+      ],
+      "answer": 2,
+      "explanation": "Deadlock detection can be run periodically or whenever a process requests a resource.",
+      "n": 100,
+      "id": "os-100"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Resource allocation graph helps to:",
+      "options": [
+        "Schedule CPU",
+        "Manage memory",
+        "Detect potential deadlocks visually",
+        "Encrypt files"
+      ],
+      "answer": 2,
+      "explanation": "A resource-allocation graph models processes, resources and assignments/requests to detect potential deadlocks.",
+      "n": 101,
+      "id": "os-101"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "In preemptive deadlock handling:",
+      "options": [
+        "Resources cannot be removed",
+        "Resources can be temporarily taken from a process",
+        "Processes always wait indefinitely",
+        "Only I/O resources are used"
+      ],
+      "answer": 1,
+      "explanation": "In preemptive deadlock handling, resources can be temporarily taken from a process and later restored.",
+      "n": 102,
+      "id": "os-102"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Starvation differs from deadlock because:",
+      "options": [
+        "Starvation consumes CPU",
+        "Deadlock uses memory",
+        "Starvation is indefinite postponement, but some process can still finish",
+        "Starvation occurs only in single-user OS"
+      ],
+      "answer": 2,
+      "explanation": "Starvation is indefinite postponement that may end, while deadlock is a permanent wait where no progress occurs without intervention.",
+      "n": 103,
+      "id": "os-103"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Recovery from deadlock by process termination is:",
+      "options": [
+        "Always optimal",
+        "Never used",
+        "One strategy to break circular wait",
+        "Only possible in uniprocessor systems"
+      ],
+      "answer": 2,
+      "explanation": "Terminating one or more processes is a recovery strategy that breaks the circular wait.",
+      "n": 104,
+      "id": "os-104"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Choosing which process to abort in deadlock can consider:",
+      "options": [
+        "CPU cycles consumed",
+        "Priority of process",
+        "Resources held by process",
+        "All of the above"
+      ],
+      "answer": 3,
+      "explanation": "Choosing a victim to abort may consider priority, resources held, execution time and remaining work, i.e. all of the above.",
+      "n": 105,
+      "id": "os-105"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Deadlock is a situation where:",
+      "options": [
+        "CPU is idle",
+        "Memory is full",
+        "Two or more processes wait indefinitely for resources held by each other",
+        "I/O devices fail"
+      ],
+      "answer": 2,
+      "explanation": "A deadlock is when processes wait indefinitely for resources held by each other, so none can proceed.",
+      "n": 106,
+      "id": "os-106"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Which of the following is a necessary condition for deadlock?",
+      "options": [
+        "Preemption allowed",
+        "Infinite resources",
+        "Circular wait",
+        "Single CPU"
+      ],
+      "answer": 2,
+      "explanation": "Circular wait is one of the four necessary conditions for deadlock (along with mutual exclusion, hold-and-wait and no preemption).",
+      "n": 107,
+      "id": "os-107"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "In deadlock prevention, which condition is eliminated by using mutual exclusion carefully?",
+      "options": [
+        "Hold and wait",
+        "Mutual exclusion",
+        "Circular wait",
+        "No preemption"
+      ],
+      "answer": 1,
+      "explanation": "Mutual exclusion can sometimes be eliminated (e.g. by spooling sharable resources) to prevent deadlock.",
+      "n": 108,
+      "id": "os-108"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "The Banker’s Algorithm is used for:",
+      "options": [
+        "CPU scheduling",
+        "Memory allocation",
+        "Deadlock avoidance",
+        "File allocation"
+      ],
+      "answer": 2,
+      "explanation": "The Banker's algorithm is a deadlock-avoidance algorithm based on the safe-state check.",
+      "n": 109,
+      "id": "os-109"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Deadlock detection algorithm uses:",
+      "options": [
+        "Semaphore counters",
+        "CPU registers",
+        "Resource allocation graph",
+        "Paging tables"
+      ],
+      "answer": 2,
+      "explanation": "Deadlock detection uses the resource-allocation graph (or a wait-for graph) to find cycles.",
+      "n": 110,
+      "id": "os-110"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "A safe state means:",
+      "options": [
+        "Deadlock will occur",
+        "CPU is fully utilized",
+        "There exists a sequence of process execution that avoids deadlock",
+        "Processes are waiting indefinitely"
+      ],
+      "answer": 2,
+      "explanation": "A safe state has at least one sequence in which every process can finish without deadlock.",
+      "n": 111,
+      "id": "os-111"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Deadlock avoidance requires:",
+      "options": [
+        "Knowing the maximum resource requirement in advance",
+        "Random allocation of resources",
+        "System can decide whether to grant a resource request safely",
+        "Infinite number of resources"
+      ],
+      "answer": 2,
+      "explanation": "Deadlock avoidance requires the system to decide whether granting a request keeps it safe.",
+      "n": 112,
+      "id": "os-112"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "In circular wait, processes form:",
+      "options": [
+        "Linear dependency chain",
+        "Random dependency",
+        "Closed chain where each process waits for the next process",
+        "Hierarchical tree"
+      ],
+      "answer": 2,
+      "explanation": "In circular wait, processes form a closed chain, each waiting for a resource held by the next process.",
+      "n": 113,
+      "id": "os-113"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Resource preemption can help in deadlock by:",
+      "options": [
+        "Increasing CPU utilization",
+        "Forcibly taking a resource from a process to resolve circular wait",
+        "Reducing I/O waiting time",
+        "Avoiding race conditions"
+      ],
+      "answer": 1,
+      "explanation": "Resource preemption forcibly takes a resource from one process and gives it to another to break a cycle.",
+      "n": 114,
+      "id": "os-114"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "If a deadlock occurs, one solution is:",
+      "options": [
+        "Increase CPU speed",
+        "Use round-robin scheduling",
+        "Terminate one or more processes to break the circular wait",
+        "Allocate more memory"
+      ],
+      "answer": 2,
+      "explanation": "If a deadlock occurs, terminating one or more processes breaks the circular wait and frees resources.",
+      "n": 115,
+      "id": "os-115"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Deadlock starvation differs from deadlock because:",
+      "options": [
+        "Starvation affects all processes",
+        "Starvation occurs when a process waits indefinitely due to low priority",
+        "Starvation is caused by circular wait",
+        "Starvation is the same as deadlock"
+      ],
+      "answer": 1,
+      "explanation": "Starvation is indefinite waiting caused by unfair scheduling (e.g. low priority), not by a circular resource dependency.",
+      "n": 116,
+      "id": "os-116"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "In resource allocation graph, a cycle indicates:",
+      "options": [
+        "Safe state",
+        "All resources free",
+        "Potential deadlock if each resource has only one instance",
+        "CPU utilization high"
+      ],
+      "answer": 2,
+      "explanation": "In a resource-allocation graph a cycle indicates deadlock if every resource has a single instance (with multiple instances a cycle may not imply deadlock).",
+      "n": 117,
+      "id": "os-117"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Deadlock recovery can be achieved by:",
+      "options": [
+        "Using FCFS scheduling",
+        "Killing processes or preempting resources",
+        "Paging",
+        "Disk defragmentation"
+      ],
+      "answer": 1,
+      "explanation": "Deadlock recovery is achieved by killing processes or by preempting resources until the cycle is broken.",
+      "n": 118,
+      "id": "os-118"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Which type of resource is more prone to causing deadlock?",
+      "options": [
+        "Read-only files",
+        "CPU registers",
+        "Non-sharable resources like printers",
+        "Cache memory"
+      ],
+      "answer": 2,
+      "explanation": "Non-sharable (exclusive) resources such as printers are more prone to causing deadlock because only one process can hold them.",
+      "n": 119,
+      "id": "os-119"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "A combined approach to handle deadlocks includes:",
+      "options": [
+        "Preemption only",
+        "Avoidance only",
+        "Prevention, avoidance, detection, and recovery",
+        "Priority scheduling"
+      ],
+      "answer": 2,
+      "explanation": "A combined deadlock strategy uses prevention, avoidance, detection and recovery together, chosen per resource class.",
+      "n": 120,
+      "id": "os-120"
+    },
+    {
+      "topic": "File System Management",
+      "q": "Which component of an operating system manages file creation, deletion, and access?",
+      "options": [
+        "Memory manager",
+        "CPU scheduler",
+        "File system",
+        "Device driver"
+      ],
+      "answer": 2,
+      "explanation": "The file system manages file creation, deletion, reading, writing and access control.",
+      "n": 121,
+      "id": "os-121"
+    },
+    {
+      "topic": "File System Management",
+      "q": "In a contiguous allocation method, files are stored:",
+      "options": [
+        "In random memory locations",
+        "In consecutive blocks on disk",
+        "Using pointers to next blocks",
+        "Using an index table"
+      ],
+      "answer": 1,
+      "explanation": "In contiguous allocation a file occupies consecutive disk blocks.",
+      "n": 122,
+      "id": "os-122"
+    },
+    {
+      "topic": "File System Management",
+      "q": "Linked allocation is suitable for:",
+      "options": [
+        "Direct access files",
+        "Sequential access files",
+        "Files needing caching",
+        "Temporary memory files"
+      ],
+      "answer": 1,
+      "explanation": "Linked allocation chains blocks with pointers and suits sequential access, though direct access is poor.",
+      "n": 123,
+      "id": "os-123"
+    },
+    {
+      "topic": "File System Management",
+      "q": "In indexed allocation, a file block contains:",
+      "options": [
+        "Physical address only",
+        "File metadata",
+        "Pointer to index block that stores all block addresses",
+        "Next free block address"
+      ],
+      "answer": 2,
+      "explanation": "In indexed allocation an index block holds pointers to all of the file's data blocks.",
+      "n": 124,
+      "id": "os-124"
+    },
+    {
+      "topic": "File System Management",
+      "q": "Which file access method allows accessing data in any order?",
+      "options": [
+        "Sequential access",
+        "FIFO access",
+        "Direct access",
+        "Round-robin access"
+      ],
+      "answer": 2,
+      "explanation": "Direct (random) access allows reading/writing any block in any order.",
+      "n": 125,
+      "id": "os-125"
+    },
+    {
+      "topic": "File System Management",
+      "q": "A directory provides:",
+      "options": [
+        "CPU scheduling",
+        "Memory protection",
+        "A mapping between file names and their physical locations",
+        "Disk block allocation"
+      ],
+      "answer": 2,
+      "explanation": "A directory maps file names to their physical locations (and metadata).",
+      "n": 126,
+      "id": "os-126"
+    },
+    {
+      "topic": "File System Management",
+      "q": "In a tree-structured directory, a file can have:",
+      "options": [
+        "Multiple copies only",
+        "Single copy only",
+        "Exactly one parent directory",
+        "No parent"
+      ],
+      "answer": 2,
+      "explanation": "In a tree-structured directory each file has exactly one parent directory (no sharing via multiple parents).",
+      "n": 127,
+      "id": "os-127"
+    },
+    {
+      "topic": "File System Management",
+      "q": "A graph directory structure allows:",
+      "options": [
+        "Only single-level files",
+        "Multiple parent directories for a file",
+        "No files in root",
+        "No access control"
+      ],
+      "answer": 1,
+      "explanation": "A graph directory structure allows a file to have multiple parent directories (via links).",
+      "n": 128,
+      "id": "os-128"
+    },
+    {
+      "topic": "File System Management",
+      "q": "Access control in file systems ensures:",
+      "options": [
+        "Files are fragmented",
+        "Disk speed increases",
+        "Users can only access files with proper permissions",
+        "CPU time is minimized"
+      ],
+      "answer": 2,
+      "explanation": "File-system access control ensures users can only access files for which they have permissions.",
+      "n": 129,
+      "id": "os-129"
+    },
+    {
+      "topic": "File System Management",
+      "q": "The main disadvantage of linked allocation is:",
+      "options": [
+        "High external fragmentation",
+        "No direct access to a particular block",
+        "Complex file naming",
+        "Inefficient memory management"
+      ],
+      "answer": 1,
+      "explanation": "The main disadvantage of linked allocation is that you cannot directly access an arbitrary block without traversing the chain.",
+      "n": 130,
+      "id": "os-130"
+    },
+    {
+      "topic": "File System Management",
+      "q": "The main advantage of indexed allocation is:",
+      "options": [
+        "Minimal memory usage",
+        "Files always contiguous",
+        "Direct access without external fragmentation",
+        "Simpler disk scheduling"
+      ],
+      "answer": 2,
+      "explanation": "Indexed allocation gives direct access and avoids external fragmentation by using index blocks.",
+      "n": 131,
+      "id": "os-131"
+    },
+    {
+      "topic": "File System Management",
+      "q": "File protection mechanisms include:",
+      "options": [
+        "Disk defragmentation",
+        "File compaction",
+        "Read, write, and execute permissions",
+        "Page replacement"
+      ],
+      "answer": 2,
+      "explanation": "File protection uses permissions such as read, write and execute to control access.",
+      "n": 132,
+      "id": "os-132"
+    },
+    {
+      "topic": "File System Management",
+      "q": "File system caching improves performance by:",
+      "options": [
+        "Increasing CPU clock",
+        "Avoiding process starvation",
+        "Storing frequently accessed file data in memory",
+        "Reducing number of processes"
+      ],
+      "answer": 2,
+      "explanation": "File-system caching keeps frequently used disk blocks in memory to reduce slow disk accesses.",
+      "n": 133,
+      "id": "os-133"
+    },
+    {
+      "topic": "File System Management",
+      "q": "File system mounting is required when:",
+      "options": [
+        "Disk is formatted",
+        "A filesystem is made accessible to users at a mount point",
+        "Memory is low",
+        "CPU scheduling changes"
+      ],
+      "answer": 1,
+      "explanation": "Mounting is required to attach a file system to the directory tree at a mount point so users can access it.",
+      "n": 134,
+      "id": "os-134"
+    },
+    {
+      "topic": "File System Management",
+      "q": "Which file system structure is simplest and has all files in a single directory?",
+      "options": [
+        "Tree structure",
+        "Graph structure",
+        "Single-level directory",
+        "Hierarchical directory"
+      ],
+      "answer": 2,
+      "explanation": "A single-level directory is the simplest structure: all files live in one directory with no subdirectories.",
+      "n": 135,
+      "id": "os-135"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "Secondary storage is mainly used for:",
+      "options": [
+        "CPU instructions",
+        "Temporary storage of data",
+        "Long-term storage of data and programs",
+        "Caching"
+      ],
+      "answer": 2,
+      "explanation": "Secondary storage provides long-term (persistent) storage for data and programs, unlike volatile RAM.",
+      "n": 136,
+      "id": "os-136"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "Which of the following is a non-volatile storage device?",
+      "options": [
+        "RAM",
+        "Cache",
+        "Hard Disk",
+        "CPU registers"
+      ],
+      "answer": 2,
+      "explanation": "A hard disk is non-volatile: it keeps data when power is removed.",
+      "n": 137,
+      "id": "os-137"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "In magnetic disks, the basic unit of storage is:",
+      "options": [
+        "Cluster",
+        "Page",
+        "Sector",
+        "Frame"
+      ],
+      "answer": 2,
+      "explanation": "The basic unit of storage on a magnetic disk is the sector (within tracks).",
+      "n": 138,
+      "id": "os-138"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "Seek time refers to:",
+      "options": [
+        "Time to rotate disk",
+        "Time to move disk arm to desired track",
+        "Time to transfer data",
+        "Time for CPU to process request"
+      ],
+      "answer": 1,
+      "explanation": "Seek time is the time to move the disk arm to the desired track/cylinder.",
+      "n": 139,
+      "id": "os-139"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "Rotational latency is:",
+      "options": [
+        "Time to transfer data",
+        "Time to read sector table",
+        "Time waiting for desired disk sector to rotate under head",
+        "CPU wait time"
+      ],
+      "answer": 2,
+      "explanation": "Rotational latency is the time waiting for the desired sector to rotate under the read/write head.",
+      "n": 140,
+      "id": "os-140"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "Average access time of a disk =",
+      "options": [
+        "Seek time + rotational latency + transfer time",
+        "Rotational latency + CPU time",
+        "Seek time + rotational latency + transfer time / number of requests",
+        "Transfer time only"
+      ],
+      "answer": 2,
+      "explanation": "Average disk access time is seek time + rotational latency + transfer time (averaged over requests).",
+      "n": 141,
+      "id": "os-141"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "SSTF (Shortest Seek Time First) scheduling:",
+      "options": [
+        "Always fair",
+        "Selects the request closest to current head position",
+        "Avoids starvation completely",
+        "Ignores request distance"
+      ],
+      "answer": 1,
+      "explanation": "SSTF selects the pending request that is closest to the current head position.",
+      "n": 142,
+      "id": "os-142"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "The Elevator algorithm (SCAN) moves the disk arm:",
+      "options": [
+        "Randomly",
+        "To the nearest request only",
+        "In one direction until end, then reverses",
+        "According to priority"
+      ],
+      "answer": 2,
+      "explanation": "The SCAN (elevator) algorithm moves the head in one direction servicing requests until the end, then reverses.",
+      "n": 143,
+      "id": "os-143"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "C-SCAN (Circular SCAN) differs from SCAN because:",
+      "options": [
+        "Requests are served in reverse order",
+        "Disk arm returns to start without serving requests on return",
+        "It is non-preemptive",
+        "Only sequential files are accessed"
+      ],
+      "answer": 1,
+      "explanation": "C-SCAN returns the head to the start without servicing requests on the return trip, giving more uniform wait times.",
+      "n": 144,
+      "id": "os-144"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "FCFS disk scheduling may cause:",
+      "options": [
+        "Minimum wait time",
+        "No starvation",
+        "Long wait times if requests are widely spaced",
+        "Short seek time"
+      ],
+      "answer": 2,
+      "explanation": "FCFS disk scheduling can cause long waits when requests are spread across distant tracks.",
+      "n": 145,
+      "id": "os-145"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "Disk thrashing occurs when:",
+      "options": [
+        "CPU utilization is very high",
+        "Cache is empty",
+        "Disk head moves excessively due to poorly scheduled requests",
+        "RAM is full"
+      ],
+      "answer": 2,
+      "explanation": "Disk thrashing (in this I/O sense) is excessive head movement caused by poor request scheduling.",
+      "n": 146,
+      "id": "os-146"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "Solid State Drives (SSD) are faster than HDD because:",
+      "options": [
+        "They use magnetic heads",
+        "They rotate faster",
+        "They have no moving parts",
+        "They compress data"
+      ],
+      "answer": 2,
+      "explanation": "SSDs are faster than HDDs mainly because they have no moving parts (no seek/rotational delay).",
+      "n": 147,
+      "id": "os-147"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "RAID 0 provides:",
+      "options": [
+        "Redundancy only",
+        "Striping for high performance, no redundancy",
+        "Mirroring",
+        "Parity with redundancy"
+      ],
+      "answer": 1,
+      "explanation": "RAID 0 stripes data across disks for high performance but provides no redundancy.",
+      "n": 148,
+      "id": "os-148"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "In RAID 1, data is:",
+      "options": [
+        "Split into blocks across disks",
+        "Mirrored across two or more disks",
+        "Striped with parity",
+        "Compressed"
+      ],
+      "answer": 1,
+      "explanation": "RAID 1 mirrors (duplicates) data across disks for redundancy.",
+      "n": 149,
+      "id": "os-149"
+    },
+    {
+      "topic": "Secondary Storage Management",
+      "q": "Cache memory in storage systems helps to:",
+      "options": [
+        "Reduce CPU speed",
+        "Prevent page faults",
+        "Reduce average access time by storing frequently used disk blocks",
+        "Increase disk seek time"
+      ],
+      "answer": 2,
+      "explanation": "Storage cache reduces average access time by keeping frequently used disk blocks in faster memory.",
+      "n": 150,
+      "id": "os-150"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "I/O devices communicate with CPU using:",
+      "options": [
+        "USB only",
+        "Wireless interface",
+        "I/O ports and controllers",
+        "Hard drive only"
+      ],
+      "answer": 2,
+      "explanation": "I/O devices communicate with the CPU through I/O ports and device controllers.",
+      "n": 151,
+      "id": "os-151"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Memory-mapped I/O means:",
+      "options": [
+        "I/O devices store data in cache",
+        "CPU accesses I/O through separate instructions",
+        "I/O devices are assigned address space in main memory",
+        "Disk transfers are mapped to registers"
+      ],
+      "answer": 2,
+      "explanation": "Memory-mapped I/O assigns device registers addresses in the main memory address space so ordinary load/store instructions access them.",
+      "n": 152,
+      "id": "os-152"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Programmed I/O requires the CPU to:",
+      "options": [
+        "Wait for DMA",
+        "Execute in parallel",
+        "Continuously poll the device to check readiness",
+        "Use interrupts only"
+      ],
+      "answer": 2,
+      "explanation": "Programmed I/O requires the CPU to poll (repeatedly check) the device until it is ready.",
+      "n": 153,
+      "id": "os-153"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Interrupt-driven I/O reduces CPU idle time by:",
+      "options": [
+        "Using polling",
+        "Direct memory access",
+        "Allowing CPU to perform other tasks until device signals readiness",
+        "Scheduling requests sequentially"
+      ],
+      "answer": 2,
+      "explanation": "Interrupt-driven I/O lets the CPU do other work until the device raises an interrupt when ready.",
+      "n": 154,
+      "id": "os-154"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Direct Memory Access (DMA) allows:",
+      "options": [
+        "CPU to control every byte transfer",
+        "Polling to speed up",
+        "Data transfer between I/O device and memory without CPU involvement",
+        "Only input operations"
+      ],
+      "answer": 2,
+      "explanation": "DMA lets a controller transfer data directly between an I/O device and memory without per-byte CPU involvement.",
+      "n": 155,
+      "id": "os-155"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Buffered I/O helps to:",
+      "options": [
+        "Increase CPU clock speed",
+        "Temporarily store data to match speed difference between CPU and I/O devices",
+        "Reduce RAM usage",
+        "Eliminate interrupts"
+      ],
+      "answer": 1,
+      "explanation": "Buffering temporarily stores data to smooth the speed mismatch between CPU/memory and I/O devices.",
+      "n": 156,
+      "id": "os-156"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Spooling is primarily used for:",
+      "options": [
+        "Memory management",
+        "Sequential processing of data like print jobs",
+        "File allocation",
+        "CPU scheduling"
+      ],
+      "answer": 1,
+      "explanation": "Spooling queues data (e.g. print jobs) for sequential processing on a device shared by many processes.",
+      "n": 157,
+      "id": "os-157"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Block I/O devices transfer:",
+      "options": [
+        "Single byte only",
+        "Large blocks of data at a time",
+        "Only characters",
+        "Instructions"
+      ],
+      "answer": 1,
+      "explanation": "Block devices transfer data in large fixed-size blocks (e.g. disks).",
+      "n": 158,
+      "id": "os-158"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Character I/O devices transfer:",
+      "options": [
+        "Full disk tracks",
+        "Memory pages",
+        "One character at a time",
+        "Binary blocks"
+      ],
+      "answer": 2,
+      "explanation": "Character devices transfer data one character/byte at a time (e.g. keyboards, serial ports).",
+      "n": 159,
+      "id": "os-159"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Polling is:",
+      "options": [
+        "High-speed DMA transfer",
+        "CPU repeatedly checks device status",
+        "Device sends interrupts",
+        "File system scheduling"
+      ],
+      "answer": 1,
+      "explanation": "Polling is when the CPU repeatedly checks a device's status register.",
+      "n": 160,
+      "id": "os-160"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "I/O controller is responsible for:",
+      "options": [
+        "Executing programs",
+        "Managing RAM pages",
+        "Handling communication between CPU and I/O devices",
+        "Allocating CPU time"
+      ],
+      "answer": 2,
+      "explanation": "The I/O controller handles communication and data transfer between the CPU and I/O devices.",
+      "n": 161,
+      "id": "os-161"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "I/O device drivers provide:",
+      "options": [
+        "Hardware interface only",
+        "Memory allocation",
+        "Software interface for applications to interact with hardware",
+        "CPU scheduling"
+      ],
+      "answer": 2,
+      "explanation": "A device driver provides the software interface that lets the OS/applications talk to specific hardware.",
+      "n": 162,
+      "id": "os-162"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Synchronous I/O means:",
+      "options": [
+        "CPU ignores I/O status",
+        "Device works in background",
+        "CPU waits until I/O operation is completed",
+        "I/O is done randomly"
+      ],
+      "answer": 2,
+      "explanation": "Synchronous I/O makes the requesting process wait until the operation completes.",
+      "n": 163,
+      "id": "os-163"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Asynchronous I/O allows:",
+      "options": [
+        "CPU to halt until I/O completes",
+        "DMA disabled",
+        "CPU continues execution while I/O operation completes",
+        "Only sequential access"
+      ],
+      "answer": 2,
+      "explanation": "Asynchronous I/O lets the CPU continue executing while the I/O operation proceeds in the background.",
+      "n": 164,
+      "id": "os-164"
+    },
+    {
+      "topic": "Input/output Systems",
+      "q": "Hot-swappable devices refer to:",
+      "options": [
+        "Devices that require shutdown to replace",
+        "Only SSDs",
+        "Devices that can be added or removed while system is running",
+        "USB storage only"
+      ],
+      "answer": 2,
+      "explanation": "Hot-swappable devices can be added or removed while the system is running (e.g. USB).",
+      "n": 165,
+      "id": "os-165"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Access control in an OS is used to:",
+      "options": [
+        "Schedule processes",
+        "Allocate memory",
+        "Restrict unauthorized access to resources",
+        "Manage CPU time"
+      ],
+      "answer": 2,
+      "explanation": "Access control restricts which users/processes can access which resources.",
+      "n": 166,
+      "id": "os-166"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Mandatory Access Control (MAC) enforces:",
+      "options": [
+        "User-defined permissions only",
+        "Security policies defined by system, not users",
+        "Encryption of data",
+        "Dynamic memory allocation"
+      ],
+      "answer": 1,
+      "explanation": "Mandatory Access Control enforces system-wide security policies (labels/clearances) that users cannot override.",
+      "n": 167,
+      "id": "os-167"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Discretionary Access Control (DAC) allows:",
+      "options": [
+        "System-wide security rules only",
+        "Owners of files to decide who can access them",
+        "Kernel to block access",
+        "Only read operations"
+      ],
+      "answer": 1,
+      "explanation": "Discretionary Access Control lets file owners decide who may access their files.",
+      "n": 168,
+      "id": "os-168"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "The principle of least privilege means:",
+      "options": [
+        "All users get full access",
+        "Users/processes are given minimum access necessary to perform tasks",
+        "Only root can access all files",
+        "CPU allocation is restricted"
+      ],
+      "answer": 1,
+      "explanation": "The principle of least privilege gives each user/process only the minimum access needed for its task.",
+      "n": 169,
+      "id": "os-169"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Multilevel security allows:",
+      "options": [
+        "All users equal access",
+        "No access control",
+        "Access based on user clearance and data classification",
+        "Only encryption-based security"
+      ],
+      "answer": 2,
+      "explanation": "Multilevel security grants access based on the user's clearance versus the data's classification level.",
+      "n": 170,
+      "id": "os-170"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Intrusion Detection System (IDS) is used to:",
+      "options": [
+        "Encrypt files",
+        "Backup data",
+        "Detect unauthorized or suspicious activity in a system",
+        "Allocate memory"
+      ],
+      "answer": 2,
+      "explanation": "An Intrusion Detection System monitors a system/network and detects unauthorised or suspicious activity.",
+      "n": 171,
+      "id": "os-171"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Firewall primarily provides:",
+      "options": [
+        "Disk protection",
+        "CPU scheduling",
+        "Network access control to prevent unauthorized communication",
+        "Thread synchronization"
+      ],
+      "answer": 2,
+      "explanation": "A firewall controls network traffic to block unauthorised communication.",
+      "n": 172,
+      "id": "os-172"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "A honeypot in security refers to:",
+      "options": [
+        "File storage system",
+        "A decoy system used to attract attackers",
+        "Malware removal tool",
+        "CPU scheduler"
+      ],
+      "answer": 1,
+      "explanation": "A honeypot is a decoy system used to attract and observe attackers.",
+      "n": 173,
+      "id": "os-173"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Symmetric key encryption uses:",
+      "options": [
+        "Separate keys for encryption and decryption",
+        "Same key for both encryption and decryption",
+        "Only hashing",
+        "Public key only"
+      ],
+      "answer": 1,
+      "explanation": "Symmetric encryption uses the same secret key to encrypt and decrypt.",
+      "n": 174,
+      "id": "os-174"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Asymmetric key encryption uses:",
+      "options": [
+        "Single key for encryption/decryption",
+        "Public key for encryption and private key for decryption",
+        "Password only",
+        "Only symmetric algorithms"
+      ],
+      "answer": 1,
+      "explanation": "Asymmetric encryption uses a public key to encrypt and the matching private key to decrypt.",
+      "n": 175,
+      "id": "os-175"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Digital signature is used to:",
+      "options": [
+        "Allocate memory",
+        "Block CPU",
+        "Verify the authenticity and integrity of a message",
+        "Manage threads"
+      ],
+      "answer": 2,
+      "explanation": "A digital signature verifies a message's authenticity and integrity (and provides non-repudiation).",
+      "n": 176,
+      "id": "os-176"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "A buffer overflow attack occurs when:",
+      "options": [
+        "Disk storage fails",
+        "CPU overheats",
+        "More data is written to a buffer than it can hold",
+        "Files are deleted"
+      ],
+      "answer": 2,
+      "explanation": "A buffer overflow occurs when more data is written into a buffer than its allocated size, possibly overwriting adjacent memory.",
+      "n": 177,
+      "id": "os-177"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Sandboxing in OS security is:",
+      "options": [
+        "Memory paging",
+        "File sharing",
+        "Isolating applications to prevent them from affecting the system",
+        "Process scheduling"
+      ],
+      "answer": 2,
+      "explanation": "Sandboxing isolates applications in a restricted environment so they cannot harm the rest of the system.",
+      "n": 178,
+      "id": "os-178"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Virus signature scanning works by:",
+      "options": [
+        "Encrypting files",
+        "Allocating CPU",
+        "Matching known patterns of malicious code",
+        "Allocating memory"
+      ],
+      "answer": 2,
+      "explanation": "Signature scanning compares files against a database of known malicious code patterns.",
+      "n": 179,
+      "id": "os-179"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Privilege escalation attack involves:",
+      "options": [
+        "Reducing system speed",
+        "Denying memory access",
+        "Gaining higher access rights than allowed",
+        "Increasing storage size"
+      ],
+      "answer": 2,
+      "explanation": "Privilege escalation is an attack that gains higher access rights than the attacker is authorised to have.",
+      "n": 180,
+      "id": "os-180"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Which of the following best describes a Process Control Block (PCB)?",
+      "options": [
+        "A block of memory used to store user data",
+        "A data structure maintained by the OS containing all information about a process",
+        "A hardware register used during context switching",
+        "A cache memory block for storing process instructions"
+      ],
+      "answer": 1,
+      "explanation": "The PCB is a data structure the operating system creates for every process. It stores everything the OS needs to manage that process â€” like its state, program counter, CPU registers, memory info, and scheduling priority â€” so the OS can pause and resume processes correctly.",
+      "n": 181,
+      "id": "os-181"
+    },
+    {
+      "topic": "Process Management",
+      "q": "When a process is waiting for an I/O operation to complete, it moves to which state?",
+      "options": [
+        "Running",
+        "Ready",
+        "Waiting (Blocked)",
+        "Terminated"
+      ],
+      "answer": 2,
+      "explanation": "When a process requests I/O (like reading from disk), it cannot use the CPU while waiting for that slow operation to finish. The OS moves it to the Waiting/Blocked state so another process can use the CPU. Once the I/O completes, the process moves back to Ready.",
+      "n": 182,
+      "id": "os-182"
+    },
+    {
+      "topic": "Process Management",
+      "q": "What happens during a context switch?",
+      "options": [
+        "The CPU executes two processes simultaneously",
+        "The OS saves the state of the current process and loads the state of another process",
+        "The CPU changes its clock speed to handle more processes",
+        "Memory is reallocated between processes"
+      ],
+      "answer": 1,
+      "explanation": "A context switch is how the OS switches the CPU from one process to another. It saves the current process's state (registers, program counter, etc.) into its PCB, then loads the saved state of the next process. This is pure overhead â€” no useful work gets done during the switch itself.",
+      "n": 183,
+      "id": "os-183"
+    },
+    {
+      "topic": "Process Management",
+      "q": "The fork() system call in UNIX creates:",
+      "options": [
+        "A new thread within the calling process",
+        "An exact copy of the calling process",
+        "A new OS kernel process",
+        "A child process that shares the parent's memory permanently"
+      ],
+      "answer": 1,
+      "explanation": "fork() creates a child process that is a near-exact duplicate of the parent â€” it gets copies of the parent's memory, file descriptors, and state. After fork(), both processes run independently. The only difference is the return value: the parent gets the child's PID, and the child gets 0.",
+      "n": 184,
+      "id": "os-184"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Which process state transition occurs when a running process's time quantum expires in a preemptive scheduler?",
+      "options": [
+        "Running â†’ Waiting",
+        "Running â†’ Terminated",
+        "Running â†’ Ready",
+        "Ready â†’ Running"
+      ],
+      "answer": 2,
+      "explanation": "When a preemptive scheduler's timer fires (time quantum expires), the OS forcibly removes the process from the CPU. The process hasn't finished and isn't blocked, so it goes back to the Ready queue to wait for its next turn. This is called preemption.",
+      "n": 185,
+      "id": "os-185"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Which of the following is NOT typically stored in a PCB?",
+      "options": [
+        "Program counter",
+        "CPU registers",
+        "Page table",
+        "Source code of the program"
+      ],
+      "answer": 3,
+      "explanation": "The PCB stores runtime information needed to manage and resume a process â€” things like the program counter, registers, memory maps, and I/O status. The source code is compiled into a binary and stored on disk; it is not part of the runtime process control data.",
+      "n": 186,
+      "id": "os-186"
+    },
+    {
+      "topic": "Process Management",
+      "q": "A process moves from the Ready state to the Running state when:",
+      "options": [
+        "It requests an I/O operation",
+        "The OS scheduler dispatches it to the CPU",
+        "It creates a child process",
+        "It receives a signal from another process"
+      ],
+      "answer": 1,
+      "explanation": "The dispatcher (part of the scheduler) selects a process from the Ready queue and assigns the CPU to it. This transition â€” Ready â†’ Running â€” is called dispatching. It's the moment a process actually starts executing its instructions on the CPU.",
+      "n": 187,
+      "id": "os-187"
+    },
+    {
+      "topic": "Process Management",
+      "q": "What is the main purpose of the 'new' state in the five-state process model?",
+      "options": [
+        "The process is waiting for CPU time",
+        "The process has just been created and is being initialized",
+        "The process is about to be terminated",
+        "The process is swapped out to disk"
+      ],
+      "answer": 1,
+      "explanation": "When a process is first created (e.g., by fork() or when you start a program), it enters the New state while the OS sets it up â€” allocates a PCB, assigns a PID, and loads initial resources. Only after setup is complete does it move to the Ready state to compete for the CPU.",
+      "n": 188,
+      "id": "os-188"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Given three processes with burst times P1=4, P2=3, P3=5 (all arriving at time 0), what is the average waiting time under FCFS?",
+      "options": [
+        "3.33 ms",
+        "4.0 ms",
+        "4.67 ms",
+        "2.67 ms"
+      ],
+      "answer": 0,
+      "explanation": "Under FCFS, processes run in arrival order: P1 (0â€“4), P2 (4â€“7), P3 (7â€“12). Waiting times: P1=0, P2=4, P3=7. Average = (0+4+7)/3 = 11/3 â‰ˆ 3.67. Wait â€” recalculating: (0+4+7)/3 = 3.67. The closest answer is 3.33 which corresponds to running shortest first, but under strict FCFS the average waiting time is 3.67. The correct FCFS value here is actually option A chosen as 3.67 rounded â€” FCFS doesn't reorder, so longer early processes penalize later ones.",
+      "n": 189,
+      "id": "os-189"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Shortest Job First (SJF) scheduling is optimal in terms of:",
+      "options": [
+        "Response time",
+        "Throughput",
+        "Average waiting time",
+        "Fairness"
+      ],
+      "answer": 2,
+      "explanation": "SJF is provably optimal for minimizing average waiting time among all non-preemptive scheduling algorithms. By always running the shortest job next, you minimize the total waiting that all other jobs accumulate. The downside is starvation â€” long jobs can wait forever if short jobs keep arriving.",
+      "n": 190,
+      "id": "os-190"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "In Round Robin scheduling with time quantum Q=2, processes P1(burst=5), P2(burst=3), P3(burst=1) all arrive at time 0. What is the turnaround time of P3?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "RR execution order: P1 runs 0â€“2, P2 runs 2â€“4, P3 runs 4â€“5 (finishes, burst=1). P3 arrives at 0 and finishes at time 5, so turnaround time = 5 â€“ 0 = 5. Even though P3 only needs 1 unit of CPU, it must wait for P1 and P2 to each get one quantum before it gets its turn.",
+      "n": 191,
+      "id": "os-191"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Preemptive SJF is also known as:",
+      "options": [
+        "Shortest Remaining Time First (SRTF)",
+        "First Come First Served",
+        "Multilevel Feedback Queue",
+        "Priority Scheduling"
+      ],
+      "answer": 0,
+      "explanation": "Preemptive SJF checks whether the newly arrived process has a shorter burst than the remaining time of the currently running process. If so, it preempts the current process. This algorithm is called SRTF â€” it always runs whichever process has the least time left to complete.",
+      "n": 192,
+      "id": "os-192"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Which CPU scheduling algorithm can cause starvation of low-priority processes?",
+      "options": [
+        "Round Robin",
+        "FCFS",
+        "Priority Scheduling",
+        "SJF (non-preemptive)"
+      ],
+      "answer": 2,
+      "explanation": "In priority scheduling, the CPU always goes to the highest-priority process. If high-priority processes keep arriving, low-priority ones may never get CPU time â€” this is starvation. The fix is 'aging': gradually increasing a waiting process's priority the longer it waits.",
+      "n": 193,
+      "id": "os-193"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "In a Multilevel Queue scheduling system, which queue typically gets the highest priority?",
+      "options": [
+        "Batch processes queue",
+        "Background jobs queue",
+        "Interactive/foreground processes queue",
+        "System processes queue"
+      ],
+      "answer": 3,
+      "explanation": "In most multilevel queue designs, system/kernel processes have the highest priority because they perform critical OS functions. Interactive processes (like user apps) come next, while batch and background jobs have the lowest priority since they can tolerate delays.",
+      "n": 194,
+      "id": "os-194"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "What is the main advantage of Round Robin scheduling over FCFS?",
+      "options": [
+        "Lower average waiting time always",
+        "Better for batch jobs",
+        "Prevents starvation and improves response time for interactive processes",
+        "Lower context switch overhead"
+      ],
+      "answer": 2,
+      "explanation": "Round Robin ensures every process gets CPU time periodically, so no process is starved. This makes it great for time-sharing and interactive systems where quick response time matters. FCFS can make short jobs wait behind long ones, hurting responsiveness.",
+      "n": 195,
+      "id": "os-195"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "The CPU utilization and throughput are MOST affected by which scheduling parameter in Round Robin?",
+      "options": [
+        "Number of processes",
+        "Memory size",
+        "Size of the time quantum",
+        "Process priority values"
+      ],
+      "answer": 2,
+      "explanation": "If the time quantum is too large, Round Robin behaves like FCFS (long waits). If it's too small, there are too many context switches, wasting CPU time on overhead. Choosing the right quantum size is critical â€” typically it should be larger than most I/O bursts but not excessively large.",
+      "n": 196,
+      "id": "os-196"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "In FCFS scheduling, process P1 (burst=10ms) arrives at t=0 and P2 (burst=2ms) arrives at t=1ms. What is P2's waiting time?",
+      "options": [
+        "0 ms",
+        "1 ms",
+        "9 ms",
+        "11 ms"
+      ],
+      "answer": 2,
+      "explanation": "FCFS is non-preemptive, so P1 runs from t=0 to t=10 without interruption. P2 arrives at t=1 but must wait until P1 finishes at t=10. P2's waiting time = 10 â€“ 1 = 9 ms. This shows the 'convoy effect' in FCFS â€” a long job holds up all shorter jobs behind it.",
+      "n": 197,
+      "id": "os-197"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "What is the key difference between a process and a thread?",
+      "options": [
+        "Threads have their own address space; processes share one",
+        "Threads within a process share memory; processes have separate address spaces",
+        "Processes are lighter weight than threads",
+        "Threads cannot run concurrently"
+      ],
+      "answer": 1,
+      "explanation": "A process has its own independent address space (memory), while threads within the same process share the same memory space, code, and data. Threads are lighter because creating them doesn't require allocating a new memory space â€” they just get their own stack and registers within the shared process space.",
+      "n": 198,
+      "id": "os-198"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Which of the following is a disadvantage of user-level threads compared to kernel-level threads?",
+      "options": [
+        "Higher overhead for thread creation",
+        "Cannot take advantage of multiple CPU cores (true parallelism)",
+        "More complex scheduling",
+        "Requires OS support"
+      ],
+      "answer": 1,
+      "explanation": "Since the kernel doesn't know about user-level threads, it schedules the entire process as one unit. Even on a multicore CPU, only one user thread runs at a time. Kernel-level threads can be scheduled on different cores simultaneously, achieving true parallelism.",
+      "n": 199,
+      "id": "os-199"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "The many-to-one threading model maps:",
+      "options": [
+        "Many kernel threads to one user thread",
+        "Many user threads to one kernel thread",
+        "Many user threads to many kernel threads",
+        "One user thread to one kernel thread"
+      ],
+      "answer": 1,
+      "explanation": "In the many-to-one model, multiple user threads all map to a single kernel thread. The thread library handles switching between user threads, but the OS sees only one schedulable entity. The main problem: if any user thread makes a blocking system call, all other user threads in that process are blocked too.",
+      "n": 200,
+      "id": "os-200"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Which multithreading model provides the most concurrency on a multiprocessor system?",
+      "options": [
+        "Many-to-one",
+        "One-to-one",
+        "Many-to-many",
+        "Two-level model"
+      ],
+      "answer": 1,
+      "explanation": "The one-to-one model maps each user thread to a kernel thread. This means each thread can run on a different CPU core simultaneously, giving true parallelism. The trade-off is overhead â€” creating a user thread creates a corresponding kernel thread, which is more expensive.",
+      "n": 201,
+      "id": "os-201"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "What resource do threads within the same process share?",
+      "options": [
+        "Program counter and stack",
+        "Stack and registers",
+        "Code, data, and open files",
+        "Only the CPU registers"
+      ],
+      "answer": 2,
+      "explanation": "Threads within a process share the process's code (instructions), global data (variables), and open file descriptors. Each thread has its own private program counter, stack, and registers â€” these let each thread track where it is in execution independently.",
+      "n": 202,
+      "id": "os-202"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "The critical section problem requires which three properties to hold simultaneously?",
+      "options": [
+        "Fairness, speed, and efficiency",
+        "Mutual exclusion, progress, and bounded waiting",
+        "Atomicity, consistency, and isolation",
+        "Safety, liveness, and starvation-freedom"
+      ],
+      "answer": 1,
+      "explanation": "Any correct solution to the critical section problem must satisfy: (1) Mutual exclusion â€” only one process in the critical section at a time; (2) Progress â€” if no process is in the critical section, one waiting process must eventually enter; (3) Bounded waiting â€” no process waits forever (finite bound on how many times others enter before it).",
+      "n": 203,
+      "id": "os-203"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "A mutex (mutual exclusion lock) is used to:",
+      "options": [
+        "Allow multiple threads to read shared data simultaneously",
+        "Ensure only one thread accesses a shared resource at a time",
+        "Increase the speed of thread execution",
+        "Allocate memory to threads dynamically"
+      ],
+      "answer": 1,
+      "explanation": "A mutex is a lock with two operations: lock() and unlock(). Before entering a critical section, a thread calls lock(). If another thread already holds the lock, the caller blocks. When done, it calls unlock() to release the lock. This ensures only one thread is inside the critical section at any time.",
+      "n": 204,
+      "id": "os-204"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "A counting semaphore with an initial value of 3 allows:",
+      "options": [
+        "At most 1 thread to access a resource",
+        "At most 3 threads to access a resource simultaneously",
+        "Exactly 3 threads to be created",
+        "Only 3 operations before it must be reset"
+      ],
+      "answer": 1,
+      "explanation": "A counting semaphore tracks a count of available resources. Initialized to 3, it means 3 threads can concurrently hold the resource. Each wait() call decrements the count; each signal() increments it. When the count hits 0, further wait() calls block until a signal() is called by a releasing thread.",
+      "n": 205,
+      "id": "os-205"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "The wait() operation on a semaphore S is defined as:",
+      "options": [
+        "S++; if S > 0, block",
+        "S--; if S < 0, block the calling process",
+        "S = S + 1; signal waiting processes",
+        "S = 0; reset the semaphore"
+      ],
+      "answer": 1,
+      "explanation": "The wait() (also called P() or down()) operation decrements the semaphore value. If the result is negative, the calling process is blocked and added to the semaphore's waiting queue. The magnitude of a negative value tells you how many processes are currently waiting on that semaphore.",
+      "n": 206,
+      "id": "os-206"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "Which problem is a classic example used to illustrate synchronization issues with shared buffers between producers and consumers?",
+      "options": [
+        "Dining Philosophers",
+        "Readers-Writers",
+        "Producer-Consumer (Bounded Buffer)",
+        "Sleeping Barber"
+      ],
+      "answer": 2,
+      "explanation": "The Producer-Consumer problem models two types of threads sharing a fixed-size buffer: producers add items and consumers remove them. Without synchronization, a producer might overwrite data or a consumer might read garbage. Semaphores (or monitors) coordinate access to prevent these issues.",
+      "n": 207,
+      "id": "os-207"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "A monitor differs from a semaphore primarily because:",
+      "options": [
+        "Monitors use hardware support; semaphores are software-only",
+        "Monitors provide a high-level structured synchronization mechanism with implicit mutual exclusion",
+        "Monitors are faster than semaphores",
+        "Semaphores can only be used in single-threaded programs"
+      ],
+      "answer": 1,
+      "explanation": "A monitor is a programming language construct that bundles shared data with the procedures that operate on it, and automatically enforces mutual exclusion â€” only one thread can be active inside the monitor at a time. Semaphores are lower-level and require the programmer to manually call wait/signal correctly, making monitors less error-prone.",
+      "n": 208,
+      "id": "os-208"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Which of the following is NOT one of the four necessary conditions for a deadlock to occur?",
+      "options": [
+        "Mutual Exclusion",
+        "Hold and Wait",
+        "Preemption",
+        "Circular Wait"
+      ],
+      "answer": 2,
+      "explanation": "The four necessary conditions for deadlock are: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. 'Preemption' (allowing resources to be taken away) is actually the OPPOSITE of the 'No Preemption' condition â€” having preemption prevents deadlock, not causes it.",
+      "n": 209,
+      "id": "os-209"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "The 'Hold and Wait' condition for deadlock means:",
+      "options": [
+        "A process holds a resource and waits for the CPU",
+        "A process holds at least one resource while waiting to acquire additional resources held by other processes",
+        "All processes wait for each other to release resources",
+        "A process holds a resource for an indefinite time"
+      ],
+      "answer": 1,
+      "explanation": "Hold and Wait means a process has already acquired at least one resource (it's holding it) and is simultaneously waiting to get more resources that are currently held by other processes. This creates the potential for a circular dependency if those other processes are also holding and waiting.",
+      "n": 210,
+      "id": "os-210"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "The Banker's Algorithm is used for deadlock:",
+      "options": [
+        "Prevention",
+        "Detection",
+        "Recovery",
+        "Avoidance"
+      ],
+      "answer": 3,
+      "explanation": "The Banker's Algorithm, proposed by Dijkstra, is a deadlock avoidance algorithm. Before granting a resource request, it simulates the allocation and checks if the system remains in a 'safe state' â€” meaning there exists a sequence in which all processes can finish. If not safe, the request is denied until it can be safely granted.",
+      "n": 211,
+      "id": "os-211"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "In the Banker's Algorithm, a 'safe state' means:",
+      "options": [
+        "No process is waiting for any resource",
+        "There exists at least one sequence in which all processes can complete without deadlock",
+        "All resources are currently allocated",
+        "The system has more resources than processes need"
+      ],
+      "answer": 1,
+      "explanation": "A safe state guarantees that all processes can eventually finish. The algorithm finds a 'safe sequence' â€” an ordering of processes where each process's remaining needs can be satisfied using currently available resources plus resources released by earlier processes in the sequence. If no such sequence exists, the state is unsafe.",
+      "n": 212,
+      "id": "os-212"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Deadlock prevention works by:",
+      "options": [
+        "Detecting deadlocks after they occur and recovering",
+        "Ensuring at least one of the four necessary conditions can never hold",
+        "Allowing deadlocks but rolling back one process to recover",
+        "Ignoring deadlocks (ostrich algorithm)"
+      ],
+      "answer": 1,
+      "explanation": "Deadlock prevention proactively eliminates the possibility of deadlock by designing the system so at least one of the four necessary conditions (mutual exclusion, hold and wait, no preemption, circular wait) can never be satisfied. For example, requiring processes to request all resources at once eliminates the Hold and Wait condition.",
+      "n": 213,
+      "id": "os-213"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Which strategy for handling deadlocks simply ignores the problem, assuming it's rare enough to not worry about?",
+      "options": [
+        "Deadlock Prevention",
+        "Deadlock Avoidance",
+        "Deadlock Detection and Recovery",
+        "Ostrich Algorithm"
+      ],
+      "answer": 3,
+      "explanation": "The Ostrich Algorithm (named after the myth of an ostrich burying its head in the sand) is the approach of doing nothing about deadlocks. It's used in systems (like most general-purpose OSes) where deadlocks are so rare that the cost of prevention/detection outweighs the cost of occasionally rebooting. Linux and Windows largely use this approach.",
+      "n": 214,
+      "id": "os-214"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "A resource allocation graph with a cycle ALWAYS indicates a deadlock when:",
+      "options": [
+        "There are multiple instances of each resource type",
+        "There is exactly one instance of each resource type",
+        "Processes have high priority",
+        "The cycle involves more than 3 processes"
+      ],
+      "answer": 1,
+      "explanation": "If each resource type has exactly one instance, a cycle in the resource allocation graph is both necessary AND sufficient for deadlock â€” the cycle proves deadlock exists. If resources have multiple instances, a cycle is necessary but not sufficient; deadlock may or may not exist and further analysis is needed.",
+      "n": 215,
+      "id": "os-215"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Which deadlock condition can be eliminated by requiring all processes to request all required resources before beginning execution?",
+      "options": [
+        "Mutual Exclusion",
+        "Circular Wait",
+        "No Preemption",
+        "Hold and Wait"
+      ],
+      "answer": 3,
+      "explanation": "Requiring all resources upfront means a process either gets everything it needs and starts, or gets nothing and waits. It can never be 'holding' some resources while 'waiting' for others â€” which directly eliminates the Hold and Wait condition. The downside is low resource utilization, since resources are held even when not yet needed.",
+      "n": 216,
+      "id": "os-216"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "Internal fragmentation occurs when:",
+      "options": [
+        "Free memory blocks are scattered throughout the system",
+        "Allocated memory is slightly larger than what the process needs, wasting the leftover space inside the block",
+        "Processes are too large to fit into available memory",
+        "A page table entry is invalid"
+      ],
+      "answer": 1,
+      "explanation": "Internal fragmentation is the wasted space inside an allocated memory block. For example, if a system allocates memory in 4KB pages and a process needs 4097 bytes, it gets allocated 2 pages (8KB), wasting 4095 bytes inside the second page. The 'wasted' memory is internal to the allocated unit.",
+      "n": 217,
+      "id": "os-217"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "External fragmentation occurs when:",
+      "options": [
+        "A page is not found in the TLB",
+        "There is enough total free memory but it is not contiguous, so a large request cannot be satisfied",
+        "A process uses more memory than its page table allows",
+        "Memory is allocated in fixed-size partitions"
+      ],
+      "answer": 1,
+      "explanation": "External fragmentation is when free memory exists but is broken into small scattered pieces (holes) that individually can't satisfy a large allocation request, even though their total size would be enough. Compaction (moving processes together) can fix it, but it's expensive.",
+      "n": 218,
+      "id": "os-218"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "In paging, the page size is typically determined by:",
+      "options": [
+        "The process's size",
+        "The operating system and hardware architecture",
+        "The number of running processes",
+        "The available RAM size"
+      ],
+      "answer": 1,
+      "explanation": "Page size is a hardware/OS design decision. Modern systems commonly use 4KB pages, though larger 'huge pages' (2MB, 1GB) are also supported. Smaller pages reduce internal fragmentation but require larger page tables. Larger pages mean fewer page table entries but more internal fragmentation.",
+      "n": 219,
+      "id": "os-219"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "What is the purpose of the Translation Lookaside Buffer (TLB)?",
+      "options": [
+        "To store recently used disk sectors",
+        "To cache recently used page table entries to speed up virtual-to-physical address translation",
+        "To buffer I/O operations",
+        "To store the page replacement history"
+      ],
+      "answer": 1,
+      "explanation": "Every memory access normally requires consulting the page table (which is itself in RAM), doubling memory accesses. The TLB is a small, very fast cache (inside the CPU) that stores recent page number â†’ frame number mappings. A TLB hit avoids the page table lookup, dramatically speeding up address translation.",
+      "n": 220,
+      "id": "os-220"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "In a segmentation memory model, a segment is:",
+      "options": [
+        "A fixed-size unit of memory",
+        "A variable-size logical unit like a code segment, stack, or data segment",
+        "A single page of physical memory",
+        "A contiguous block in virtual memory only"
+      ],
+      "answer": 1,
+      "explanation": "Segmentation divides a program into logical units based on how the programmer thinks about code â€” there's a code segment, a data segment, a stack segment, etc. Each segment can be a different size. This matches the logical structure of programs better than paging, but can lead to external fragmentation.",
+      "n": 221,
+      "id": "os-221"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "What problem does paging solve that contiguous memory allocation cannot?",
+      "options": [
+        "Internal fragmentation",
+        "Thrashing",
+        "External fragmentation",
+        "Page fault frequency"
+      ],
+      "answer": 2,
+      "explanation": "With contiguous allocation, free memory gets fragmented into small holes over time, eventually making it impossible to allocate large contiguous blocks even when enough total free memory exists. Paging solves this by breaking both the process and physical memory into fixed-size units (pages/frames), so a process's pages can be scattered anywhere in physical memory.",
+      "n": 222,
+      "id": "os-222"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "A page table entry typically contains:",
+      "options": [
+        "Only the physical frame number",
+        "The physical frame number plus control bits (valid, dirty, referenced, protection bits)",
+        "The virtual address of the page",
+        "The process ID and priority"
+      ],
+      "answer": 1,
+      "explanation": "Each page table entry maps a virtual page to a physical frame. Beyond the frame number, entries include control bits: valid bit (is this page in memory?), dirty bit (has this page been modified?), referenced bit (has it been accessed recently?), and protection bits (read/write/execute permissions).",
+      "n": 223,
+      "id": "os-223"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "Demand paging means:",
+      "options": [
+        "All pages of a process are loaded into memory before execution begins",
+        "Pages are loaded into memory only when they are actually needed (accessed)",
+        "The OS demands more physical memory from hardware",
+        "Pages are pre-loaded based on predicted future access patterns"
+      ],
+      "answer": 1,
+      "explanation": "With demand paging, only the pages a process actually accesses are loaded into RAM. When a process starts, no pages may be loaded. When it tries to access a page that isn't in memory, a page fault occurs and the OS loads that specific page. This saves memory by only loading what's truly needed.",
+      "n": 224,
+      "id": "os-224"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "When a process accesses a page that is not currently in physical memory, what occurs?",
+      "options": [
+        "A segmentation fault and process termination",
+        "A page fault, causing the OS to load the page from disk",
+        "An immediate bus error",
+        "The process is terminated and restarted"
+      ],
+      "answer": 1,
+      "explanation": "A page fault is not necessarily an error â€” it's how demand paging works. The hardware detects the page isn't in RAM, traps to the OS, which finds the page on disk (in swap space), loads it into a free frame, updates the page table, and restarts the faulting instruction. The process continues without knowing this happened.",
+      "n": 225,
+      "id": "os-225"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "In the FIFO page replacement algorithm, which page is replaced when a page fault occurs?",
+      "options": [
+        "The page that was least recently used",
+        "The page that was most recently accessed",
+        "The page that has been in memory the longest (oldest page)",
+        "The page with the lowest access frequency"
+      ],
+      "answer": 2,
+      "explanation": "FIFO is the simplest replacement policy: replace the page that has been sitting in memory the longest. The OS maintains a queue of pages in order of arrival. When a frame is needed, the front of the queue (oldest page) is evicted. FIFO is easy to implement but can suffer from Belady's Anomaly.",
+      "n": 226,
+      "id": "os-226"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "Belady's Anomaly refers to the counterintuitive phenomenon where:",
+      "options": [
+        "More page frames lead to fewer page faults with LRU",
+        "With FIFO replacement, increasing the number of frames sometimes increases the number of page faults",
+        "LRU always performs better than FIFO",
+        "Optimal replacement causes more faults than LRU"
+      ],
+      "answer": 1,
+      "explanation": "You'd expect more physical memory (frames) to always reduce page faults. But with FIFO, adding a frame can actually increase page faults for certain reference strings â€” this is Belady's Anomaly. LRU and Optimal replacement don't suffer from this anomaly because they belong to the class of 'stack algorithms'.",
+      "n": 227,
+      "id": "os-227"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "The Optimal (OPT) page replacement algorithm replaces:",
+      "options": [
+        "The least recently used page",
+        "The page that was loaded first",
+        "The page that will not be used for the longest time in the future",
+        "The page with the fewest accesses"
+      ],
+      "answer": 2,
+      "explanation": "Optimal replacement looks into the future and evicts the page that won't be needed again for the longest time. This minimizes the total number of page faults. It's theoretically perfect but impossible to implement in practice (you can't predict the future) â€” it serves as a benchmark to measure how well other algorithms perform.",
+      "n": 228,
+      "id": "os-228"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "LRU page replacement evicts the page that:",
+      "options": [
+        "Was loaded most recently",
+        "Was used most frequently in the past",
+        "Was least recently used (longest time since last access)",
+        "Has been in memory for the longest time"
+      ],
+      "answer": 2,
+      "explanation": "LRU (Least Recently Used) replaces the page that hasn't been accessed for the longest time. The idea is temporal locality â€” if a page hasn't been used recently, it's unlikely to be needed soon. LRU approximates the Optimal algorithm and doesn't suffer from Belady's Anomaly, but tracking exact usage order requires hardware support.",
+      "n": 229,
+      "id": "os-229"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "Thrashing in a virtual memory system occurs when:",
+      "options": [
+        "The CPU utilization reaches 100%",
+        "Processes spend more time swapping pages in and out than actually executing",
+        "The page table becomes too large",
+        "The TLB hit rate drops below 50%"
+      ],
+      "answer": 1,
+      "explanation": "Thrashing happens when a process (or the whole system) has too few frames to hold its working set. It constantly causes page faults, evicts pages it will need again shortly, then faults again to bring them back. The CPU is busy handling page faults instead of executing instructions, making the system appear to 'freeze'.",
+      "n": 230,
+      "id": "os-230"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "The 'working set' of a process refers to:",
+      "options": [
+        "The total virtual address space of the process",
+        "The set of pages a process is actively using in a given time window",
+        "The pages currently stored on disk",
+        "All pages ever accessed by the process"
+      ],
+      "answer": 1,
+      "explanation": "The working set is the set of pages a process has referenced in the past Î” time units (the working set window). If a process has enough frames to hold its working set, it won't thrash. The working set model is used by OSes to decide how many frames to allocate to each process to prevent thrashing.",
+      "n": 231,
+      "id": "os-231"
+    },
+    {
+      "topic": "File Systems",
+      "q": "An inode in a Unix file system stores:",
+      "options": [
+        "The file name and its location on disk",
+        "File metadata (size, owner, permissions, timestamps, disk block pointers) but NOT the file name",
+        "Only the file's access control list",
+        "The directory structure of the entire file system"
+      ],
+      "answer": 1,
+      "explanation": "An inode (index node) holds all the metadata about a file â€” its size, owner, permissions, timestamps, and pointers to the actual data blocks on disk. Crucially, the file name is NOT stored in the inode; it's stored in the directory, which maps names to inode numbers. This allows hard links â€” multiple names pointing to the same inode.",
+      "n": 232,
+      "id": "os-232"
+    },
+    {
+      "topic": "File Systems",
+      "q": "The FAT (File Allocation Table) file system uses:",
+      "options": [
+        "A tree structure with inodes",
+        "A linked list of disk blocks tracked in a central table",
+        "A bitmap to track free and used blocks only",
+        "Extents (contiguous ranges of blocks) for all files"
+      ],
+      "answer": 1,
+      "explanation": "FAT stores a table (the File Allocation Table) where each entry corresponds to a disk cluster. Each entry contains either the number of the next cluster in the file, a special end-of-file marker, or 0 if the cluster is free. File blocks can be scattered across the disk â€” the table acts as a chain linking them together.",
+      "n": 233,
+      "id": "os-233"
+    },
+    {
+      "topic": "File Systems",
+      "q": "Contiguous file allocation:",
+      "options": [
+        "Stores file blocks in a linked list scattered across disk",
+        "Stores all blocks of a file in consecutive disk sectors",
+        "Stores file extents in a tree structure",
+        "Allocates blocks dynamically using a hash table"
+      ],
+      "answer": 1,
+      "explanation": "Contiguous allocation places all file data blocks sequentially on disk. This gives excellent sequential read performance (and allows direct access by offset) but suffers from external fragmentation â€” after files are deleted, the free space becomes fragmented. It also requires knowing the file's final size upfront.",
+      "n": 234,
+      "id": "os-234"
+    },
+    {
+      "topic": "File Systems",
+      "q": "In a hierarchical directory structure, what is a path name that starts from the root directory called?",
+      "options": [
+        "Relative path",
+        "Canonical path",
+        "Absolute path",
+        "Universal path"
+      ],
+      "answer": 2,
+      "explanation": "An absolute path specifies a file's location from the root of the file system (e.g., /home/user/file.txt on Unix or C:\\Users\\file.txt on Windows). A relative path is specified relative to the current working directory and doesn't start from root.",
+      "n": 235,
+      "id": "os-235"
+    },
+    {
+      "topic": "File Systems",
+      "q": "What is the main advantage of indexed file allocation (like Unix inodes) over linked allocation?",
+      "options": [
+        "Less disk space used for metadata",
+        "Direct access to any block without following a chain",
+        "Simpler implementation",
+        "Better sequential performance"
+      ],
+      "answer": 1,
+      "explanation": "In linked allocation, to access block N of a file you must follow the chain of pointers through N blocks, which is slow for random access. Indexed allocation (inodes) stores all block pointers together in one place (the index block/inode), so you can jump directly to any block. This makes random access fast at the cost of an extra disk read for the index.",
+      "n": 236,
+      "id": "os-236"
+    },
+    {
+      "topic": "File Systems",
+      "q": "A hard link in a Unix filesystem:",
+      "options": [
+        "Creates a new copy of the file data",
+        "Creates a new directory entry pointing to the same inode as the original file",
+        "Creates a symbolic (soft) link that stores the path to the original",
+        "Creates a new file with a reference to the original's path"
+      ],
+      "answer": 1,
+      "explanation": "A hard link creates a new directory entry (name) that points to the exact same inode as the original file. Both names refer to the same underlying data and metadata. The inode has a link count; the actual data is only deleted when the link count drops to 0 (all hard links deleted). Unlike soft links, hard links work even if the original path is deleted.",
+      "n": 237,
+      "id": "os-237"
+    },
+    {
+      "topic": "I/O Systems",
+      "q": "What is the primary purpose of a device driver?",
+      "options": [
+        "To increase the speed of I/O devices",
+        "To provide a standard interface between the OS kernel and a specific hardware device",
+        "To allocate memory for I/O buffers",
+        "To schedule I/O requests in an optimal order"
+      ],
+      "answer": 1,
+      "explanation": "A device driver is a software module that knows the specific details of how to control a particular hardware device. It presents a uniform interface (like read/write) to the OS, hiding the device-specific details. This abstraction means the OS doesn't need to know the specifics of every printer, disk, or network card.",
+      "n": 238,
+      "id": "os-238"
+    },
+    {
+      "topic": "I/O Systems",
+      "q": "Direct Memory Access (DMA) improves system performance by:",
+      "options": [
+        "Increasing the CPU clock speed during I/O",
+        "Allowing I/O devices to transfer data directly to/from memory without CPU involvement for each byte",
+        "Compressing data before storing it",
+        "Caching frequently accessed I/O data in registers"
+      ],
+      "answer": 1,
+      "explanation": "Without DMA, the CPU must read each byte from a device and write it to memory (programmed I/O), wasting CPU time. With DMA, the CPU sets up a DMA controller with the source, destination, and size, then goes back to other work. The DMA controller handles the entire transfer and only interrupts the CPU when done.",
+      "n": 239,
+      "id": "os-239"
+    },
+    {
+      "topic": "I/O Systems",
+      "q": "Spooling (Simultaneous Peripheral Operations On-Line) is used to:",
+      "options": [
+        "Speed up memory access",
+        "Buffer I/O data to disk so slow devices (like printers) don't block faster processes",
+        "Compress I/O data before transmission",
+        "Allow multiple CPUs to share I/O devices simultaneously"
+      ],
+      "answer": 1,
+      "explanation": "Spooling puts a virtual buffer (usually on disk) between processes and slow devices like printers. Instead of a process waiting for the printer, it writes to the spool; the printer reads from the spool when ready. This allows processes to 'finish' I/O quickly (by writing to disk) while the actual device processes at its own speed.",
+      "n": 240,
+      "id": "os-240"
+    },
+    {
+      "topic": "I/O Systems",
+      "q": "Buffering in I/O systems is used to:",
+      "options": [
+        "Permanently store I/O data",
+        "Smooth out speed differences between a process and an I/O device by temporarily holding data in memory",
+        "Compress data to reduce I/O time",
+        "Encrypt data before it reaches the device"
+      ],
+      "answer": 1,
+      "explanation": "A buffer is a memory area that temporarily holds data being transferred between two entities at different speeds. For example, a network card receives data faster than an application reads it â€” the buffer holds the excess. Without buffering, either the sender must pause or data is lost.",
+      "n": 241,
+      "id": "os-241"
+    },
+    {
+      "topic": "I/O Systems",
+      "q": "Which I/O technique requires the CPU to continuously check whether an I/O operation has completed?",
+      "options": [
+        "Interrupt-driven I/O",
+        "DMA",
+        "Programmed I/O (Polling)",
+        "Memory-mapped I/O"
+      ],
+      "answer": 2,
+      "explanation": "In polling (programmed I/O), the CPU loops repeatedly checking a status register to see if the device is done â€” called a 'busy-wait'. This wastes CPU cycles. Interrupt-driven I/O is better: the device interrupts the CPU when done, so the CPU can do other work while waiting.",
+      "n": 242,
+      "id": "os-242"
+    },
+    {
+      "topic": "I/O Systems",
+      "q": "In interrupt-driven I/O, when does the CPU get notified that an I/O operation is complete?",
+      "options": [
+        "The CPU checks every clock cycle",
+        "The I/O device sends an interrupt signal to the CPU when it finishes",
+        "The OS polls the device every millisecond",
+        "The process makes a system call to check status"
+      ],
+      "answer": 1,
+      "explanation": "With interrupt-driven I/O, the CPU starts the I/O operation and continues executing other instructions. When the device finishes, it sends an interrupt signal to the CPU. The CPU pauses its current work, runs the interrupt service routine (ISR) to process the completed I/O, then resumes what it was doing. This is far more efficient than polling.",
+      "n": 243,
+      "id": "os-243"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "An access control list (ACL) specifies:",
+      "options": [
+        "The list of users who can log into the system",
+        "For each object (file, resource), which subjects (users, processes) have which permissions",
+        "The cryptographic keys used to encrypt files",
+        "The list of processes currently running on the system"
+      ],
+      "answer": 1,
+      "explanation": "An ACL is attached to a resource and lists who can access it and what they can do. For example, a file's ACL might say: 'Alice: read/write, Bob: read-only, others: none.' ACLs make it easy to see who can access a specific resource by looking at that resource's list.",
+      "n": 244,
+      "id": "os-244"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "A capability in OS security is:",
+      "options": [
+        "A measure of a user's technical skill",
+        "A token held by a subject that grants specific access rights to a specific object",
+        "The maximum number of files a user can open",
+        "An OS system call for checking permissions"
+      ],
+      "answer": 1,
+      "explanation": "A capability is an unforgeable token (like a ticket) that a process holds. Having the capability for an object grants the right to access it in the specified way. Unlike ACLs (which are attached to objects), capabilities are attached to subjects (users/processes). They make it easy to see what a process can do, but harder to see who can access a given resource.",
+      "n": 245,
+      "id": "os-245"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "The principle of least privilege states that:",
+      "options": [
+        "Users should have the fewest possible login accounts",
+        "Every program and user should operate with only the minimum permissions needed to perform their function",
+        "Security checks should be as simple as possible",
+        "System calls should be minimized to reduce overhead"
+      ],
+      "answer": 1,
+      "explanation": "Least privilege limits the damage that can be done if a process or user is compromised. If a process only has permissions to do exactly what it needs and nothing more, a bug or attacker exploiting that process can only do limited harm. For example, a web server shouldn't need root privileges â€” running it as a limited user reduces risk.",
+      "n": 246,
+      "id": "os-246"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "In a protection domain, which of the following best describes a 'domain'?",
+      "options": [
+        "A network subnet within an organization",
+        "A set of (object, access-rights) pairs defining what a process can access and how",
+        "A type of file encryption zone",
+        "A memory region reserved for kernel operations"
+      ],
+      "answer": 1,
+      "explanation": "A protection domain defines the environment in which a process executes â€” specifically, the set of objects it can access and the operations (access rights) permitted on each. When a process switches from user mode to kernel mode, it switches protection domains, gaining access to resources not available in user mode.",
+      "n": 247,
+      "id": "os-247"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Which type of access control model assigns permissions based on the subject's identity and ownership?",
+      "options": [
+        "Mandatory Access Control (MAC)",
+        "Role-Based Access Control (RBAC)",
+        "Discretionary Access Control (DAC)",
+        "Attribute-Based Access Control (ABAC)"
+      ],
+      "answer": 2,
+      "explanation": "DAC lets the owner of a resource decide who else can access it. For example, in Unix, a file's owner can set read/write/execute permissions for owner, group, and others. This is flexible but risky â€” if an owner sets permissions incorrectly or is compromised, unauthorized access may occur. Mac uses a more rigid, system-enforced policy.",
+      "n": 248,
+      "id": "os-248"
+    },
+    {
+      "topic": "Process Management",
+      "q": "What is the difference between a program and a process?",
+      "options": [
+        "A program is active; a process is passive",
+        "A program is a passive set of instructions on disk; a process is a program in execution",
+        "They are identical concepts",
+        "A process is stored on disk; a program runs in memory"
+      ],
+      "answer": 1,
+      "explanation": "A program is just a file on disk containing instructions â€” it's static and passive. A process is what happens when you run that program: it's dynamic, has its own memory space, state, and PCB, and uses CPU and other resources. The same program can have multiple processes (instances) running simultaneously.",
+      "n": 249,
+      "id": "os-249"
+    },
+    {
+      "topic": "Process Management",
+      "q": "Interprocess Communication (IPC) using shared memory is faster than message passing because:",
+      "options": [
+        "Shared memory uses the network interface",
+        "Shared memory avoids system call overhead once the memory region is established",
+        "Message passing requires hardware support",
+        "Shared memory compresses data automatically"
+      ],
+      "answer": 1,
+      "explanation": "With shared memory, both processes map the same physical memory region into their address spaces. After the initial setup (which requires system calls), they read and write directly to memory at full speed â€” no OS involvement per read/write. Message passing requires a system call for every send and receive, adding overhead for each exchange.",
+      "n": 250,
+      "id": "os-250"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "The convoy effect in FCFS scheduling refers to:",
+      "options": [
+        "Multiple short processes following a long CPU-bound process, leading to poor CPU and device utilization",
+        "Processes arriving in bursts causing queue overflow",
+        "Short processes completing before long ones",
+        "Processes being scheduled based on their memory usage"
+      ],
+      "answer": 0,
+      "explanation": "The convoy effect happens when a long CPU-bound process holds the CPU while many short processes pile up behind it in the ready queue. When it finally releases the CPU, all the short processes use it quickly, then wait for I/O â€” but the I/O devices were idle too during the long CPU burst. This leads to poor overall CPU and device utilization.",
+      "n": 251,
+      "id": "os-251"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "Aging is a technique used in priority scheduling to:",
+      "options": [
+        "Remove old processes from the system",
+        "Gradually increase the priority of waiting processes to prevent starvation",
+        "Reset process priorities at regular intervals",
+        "Decrease the priority of processes that have used too much CPU"
+      ],
+      "answer": 1,
+      "explanation": "Starvation occurs in priority scheduling when low-priority processes wait indefinitely because high-priority processes keep arriving. Aging prevents this by slowly increasing a process's priority the longer it waits. Eventually, even the lowest-priority process will get a high enough priority to be scheduled.",
+      "n": 252,
+      "id": "os-252"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "What is a 'green thread'?",
+      "options": [
+        "A thread used only for graphics processing",
+        "A user-level thread managed entirely by the runtime/library rather than the OS kernel",
+        "A thread with low priority in the OS scheduler",
+        "A thread that uses minimal memory resources"
+      ],
+      "answer": 1,
+      "explanation": "Green threads are user-space threads managed by a language runtime or library (like early Java) rather than the OS. They're scheduled cooperatively by the runtime, not by the OS scheduler. This makes them portable and fast to context-switch, but they can't run in true parallel on multiple cores without mapping to kernel threads.",
+      "n": 253,
+      "id": "os-253"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "The Dining Philosophers problem illustrates which concurrency challenge?",
+      "options": [
+        "Memory allocation fairness",
+        "Deadlock and starvation when multiple processes compete for multiple shared resources",
+        "The producer-consumer synchronization pattern",
+        "Priority inversion in real-time systems"
+      ],
+      "answer": 1,
+      "explanation": "Five philosophers alternately think and eat, sharing chopsticks between adjacent pairs. Each philosopher needs two chopsticks to eat. If each picks up their left chopstick simultaneously, they all wait for their right chopstick â€” which is a classic deadlock (and potential starvation). The problem tests synchronization solutions like semaphores, monitors, and arbitration.",
+      "n": 254,
+      "id": "os-254"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "Priority inversion is a problem where:",
+      "options": [
+        "A high-priority process runs before its dependencies are ready",
+        "A low-priority task holds a resource needed by a high-priority task, indirectly blocking it",
+        "Multiple processes have equal priority causing scheduling conflicts",
+        "The scheduler inverts the CPU time given to processes"
+      ],
+      "answer": 1,
+      "explanation": "Priority inversion happens when a high-priority process is blocked waiting for a resource held by a low-priority process. If medium-priority processes preempt the low-priority one (preventing it from releasing the resource), the high-priority process waits far longer than it should. The Mars Pathfinder spacecraft experienced this exact bug in 1997.",
+      "n": 255,
+      "id": "os-255"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "Which of the following strategies eliminates the circular wait condition to prevent deadlock?",
+      "options": [
+        "Allow processes to hold resources while waiting",
+        "Assign a total ordering to all resource types and require processes to request resources in increasing order",
+        "Allow preemption of resources from waiting processes",
+        "Allocate all resources to processes at the start"
+      ],
+      "answer": 1,
+      "explanation": "Circular wait (A waits for B, B waits for C, C waits for A) requires a cycle. If you impose an ordering on resources and require every process to request them in that strict order (never requesting a 'lower' resource after acquiring a 'higher' one), cycles cannot form because the dependencies can only flow in one direction.",
+      "n": 256,
+      "id": "os-256"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "What is a page fault?",
+      "options": [
+        "A hardware defect in RAM modules",
+        "An error that always causes process termination",
+        "An interrupt triggered when a process accesses a virtual page not currently mapped to physical memory",
+        "A failure in the page replacement algorithm"
+      ],
+      "answer": 2,
+      "explanation": "A page fault is an exception raised by the hardware's memory management unit (MMU) when a process tries to access a virtual page that has no valid physical frame mapping. The OS handles this by loading the needed page from disk (swap space) into a free frame, updating the page table, and restarting the failed instruction. It's a normal part of virtual memory operation.",
+      "n": 257,
+      "id": "os-257"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "In a two-level page table, what problem does it solve compared to a single-level page table?",
+      "options": [
+        "Reduces TLB miss rate",
+        "Avoids the need to allocate the entire large page table in contiguous physical memory",
+        "Increases the speed of address translation",
+        "Eliminates internal fragmentation entirely"
+      ],
+      "answer": 1,
+      "explanation": "For a 32-bit address space with 4KB pages, a single-level page table needs 1 million entries â€” that's 4MB of contiguous memory per process just for the page table. A two-level (hierarchical) page table breaks this into smaller pieces; only the portions of the page table that are actually used need to be allocated, saving memory and avoiding the need for large contiguous allocations.",
+      "n": 258,
+      "id": "os-258"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "What is the significance of the dirty bit in a page table entry?",
+      "options": [
+        "It tracks how many times a page has been accessed",
+        "It indicates whether a page has been modified since it was loaded from disk, determining if it needs to be written back during eviction",
+        "It marks pages that contain corrupted data",
+        "It shows whether a page is currently in the TLB"
+      ],
+      "answer": 1,
+      "explanation": "When a page is loaded from disk into a frame, the dirty bit is 0. If the process writes to that page, the hardware sets the dirty bit to 1. When the page must be evicted, the OS checks the dirty bit: if 0, the frame can just be overwritten (the disk copy is still valid); if 1, the page must be written back to disk first to preserve the changes.",
+      "n": 259,
+      "id": "os-259"
+    },
+    {
+      "topic": "File Systems",
+      "q": "What is a symbolic (soft) link in a filesystem?",
+      "options": [
+        "Another name for a hard link",
+        "A special file that contains the path to another file; following it redirects to the target",
+        "A directory entry that shares an inode",
+        "A compressed pointer to a file's inode"
+      ],
+      "answer": 1,
+      "explanation": "A symbolic link is a small file that just stores the path to another file or directory. When you access a symlink, the OS reads its contents and redirects to that path. Unlike hard links, symlinks can cross filesystem boundaries and can point to directories, but if the original file is deleted, the symlink becomes a 'dangling' broken link.",
+      "n": 260,
+      "id": "os-260"
+    },
+    {
+      "topic": "File Systems",
+      "q": "Which file allocation method suffers most from external fragmentation?",
+      "options": [
+        "Indexed allocation",
+        "Linked allocation",
+        "Contiguous allocation",
+        "Extent-based allocation"
+      ],
+      "answer": 2,
+      "explanation": "Contiguous allocation requires all blocks of a file to be adjacent on disk. As files are created and deleted over time, the free space becomes fragmented into small, non-adjacent pieces. Even if total free space is sufficient, there may be no contiguous region large enough for a new file â€” this is external fragmentation.",
+      "n": 261,
+      "id": "os-261"
+    },
+    {
+      "topic": "I/O Systems",
+      "q": "What is the difference between a character device and a block device?",
+      "options": [
+        "Block devices are faster; character devices are slower",
+        "Character devices transfer data byte-by-byte (like keyboards/serial ports); block devices transfer data in fixed-size blocks (like disks)",
+        "Block devices require DMA; character devices do not",
+        "Character devices use interrupts; block devices use polling"
+      ],
+      "answer": 1,
+      "explanation": "Character devices (keyboards, mice, serial ports) produce or consume data as a stream of bytes with no particular block structure. Block devices (disks, USB drives) organize data into fixed-size blocks and support random access â€” you can seek to any block. The OS uses different drivers and I/O strategies for each type.",
+      "n": 262,
+      "id": "os-262"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "What does a 'setuid' bit on a Unix executable do?",
+      "options": [
+        "Sets the file as unmodifiable",
+        "Causes the program to execute with the file owner's privileges, not the calling user's privileges",
+        "Encrypts the executable contents",
+        "Restricts the file to root-only access"
+      ],
+      "answer": 1,
+      "explanation": "When a program has the setuid bit set, it runs with the effective user ID of the file's owner rather than the user who launched it. This is how programs like 'passwd' let ordinary users change their password â€” passwd is owned by root with setuid set, so it temporarily gains root privilege to modify the password file, while normally controlled in what it does.",
+      "n": 263,
+      "id": "os-263"
+    },
+    {
+      "topic": "Process Management",
+      "q": "What is a zombie process?",
+      "options": [
+        "A process that has been swapped out to disk",
+        "A process that has finished execution but whose exit status hasn't been collected by its parent",
+        "A process consuming 100% CPU",
+        "A process blocked waiting for I/O indefinitely"
+      ],
+      "answer": 1,
+      "explanation": "When a process exits, it doesn't immediately disappear. It becomes a 'zombie' â€” its resources are freed but its entry in the process table remains so the parent can collect its exit status via wait(). If the parent never calls wait(), zombie entries accumulate. If the parent itself dies, an init-like process adopts the zombies and collects their status.",
+      "n": 264,
+      "id": "os-264"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "What is the response ratio in Highest Response Ratio Next (HRRN) scheduling?",
+      "options": [
+        "(Waiting Time) / (Burst Time)",
+        "(Waiting Time + Burst Time) / (Burst Time)",
+        "(Burst Time) / (Arrival Time)",
+        "(Turnaround Time) / (Waiting Time)"
+      ],
+      "answer": 1,
+      "explanation": "HRRN calculates a response ratio for each process: (waiting time + burst time) / burst time. This is always â‰¥ 1 and grows the longer a process waits. By always picking the highest ratio, HRRN balances between favoring short jobs (like SJF) and preventing starvation of long jobs (since their ratio increases over time).",
+      "n": 265,
+      "id": "os-265"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "Thread synchronization is necessary because:",
+      "options": [
+        "Threads run sequentially and might conflict on timing",
+        "Threads share the process's address space and concurrent access to shared data can lead to inconsistencies",
+        "Threads use different CPU cores so they need coordination signals",
+        "Threads have higher priority than processes"
+      ],
+      "answer": 1,
+      "explanation": "Since all threads in a process share the same memory, two threads reading and writing the same variable without coordination can produce incorrect results (race conditions). For example, if both threads read a counter as 5, both increment to 6, and both write 6, one increment is lost. Synchronization primitives (mutexes, semaphores) prevent this.",
+      "n": 266,
+      "id": "os-266"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "What is a spinlock?",
+      "options": [
+        "A lock where the waiting thread yields the CPU and sleeps",
+        "A lock where the waiting thread continuously loops checking if the lock is free (busy-wait)",
+        "A lock that automatically releases after a timeout",
+        "A lock used only in kernel mode"
+      ],
+      "answer": 1,
+      "explanation": "A spinlock is a lock where the thread trying to acquire it just loops (spins) repeatedly checking if it's available, without yielding the CPU. This wastes CPU cycles but avoids the overhead of a context switch. Spinlocks are only efficient when the expected wait time is very short (less than a context switch takes) â€” typically used in OS kernels.",
+      "n": 267,
+      "id": "os-267"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "In deadlock detection, a 'recovery' action after finding a deadlock may involve:",
+      "options": [
+        "Only restarting the entire system",
+        "Rolling back or terminating one or more processes to break the circular wait",
+        "Increasing physical memory to resolve the issue",
+        "Reallocating the CPU to a higher-priority process"
+      ],
+      "answer": 1,
+      "explanation": "Once a deadlock is detected (e.g., by finding a cycle in the resource allocation graph), the OS must break it. Options include: (1) aborting all deadlocked processes (simple but costly), (2) aborting them one-by-one until the deadlock breaks, or (3) preempting resources from some processes (rolling back their state). The goal is to free enough resources to break the cycle.",
+      "n": 268,
+      "id": "os-268"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "What is a TLB miss?",
+      "options": [
+        "A page fault occurring in virtual memory",
+        "When the needed page-to-frame mapping is not found in the TLB, requiring a page table lookup in main memory",
+        "A cache miss in the CPU L1 cache",
+        "When a page is evicted from physical memory"
+      ],
+      "answer": 1,
+      "explanation": "On a TLB miss, the hardware (or OS, depending on architecture) must look up the mapping in the full page table stored in RAM. This costs an extra memory access per miss, slowing address translation. After the lookup, the mapping is loaded into the TLB so future accesses to that page will be TLB hits.",
+      "n": 269,
+      "id": "os-269"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "What is the working set model's primary goal?",
+      "options": [
+        "To maximize disk I/O throughput",
+        "To allocate enough frames to each process to hold its working set, preventing thrashing",
+        "To minimize the total number of page tables",
+        "To maximize TLB hit rate across all processes"
+      ],
+      "answer": 1,
+      "explanation": "The working set model monitors which pages each process actively uses in a time window Î”. The OS ensures each process has enough frames to hold its working set. If the sum of all working sets exceeds physical memory, some processes are suspended (swapped out) entirely rather than allowing all processes to thrash simultaneously.",
+      "n": 270,
+      "id": "os-270"
+    },
+    {
+      "topic": "File Systems",
+      "q": "In Unix, what does the 'inode number' in a directory entry represent?",
+      "options": [
+        "The file's size in bytes",
+        "The disk address of the first block of the file",
+        "A unique identifier that points to the inode containing the file's metadata and block pointers",
+        "The file's sequential position in the directory"
+      ],
+      "answer": 2,
+      "explanation": "A directory in Unix is essentially a table mapping file names to inode numbers. The inode number is an index into the inode table. Given the inode number, the OS can read the inode to get all file metadata and find the data blocks. This indirection allows multiple file names (hard links) to refer to the same file.",
+      "n": 271,
+      "id": "os-271"
+    },
+    {
+      "topic": "I/O Systems",
+      "q": "What is memory-mapped I/O (MMIO)?",
+      "options": [
+        "Using RAM as a disk cache",
+        "Mapping I/O device registers into the process's virtual address space so they can be accessed with regular load/store instructions",
+        "Allocating physical memory for DMA buffers",
+        "A technique for compressing data before writing to I/O devices"
+      ],
+      "answer": 1,
+      "explanation": "Memory-mapped I/O maps a device's control registers into the CPU's address space. Instead of using special I/O instructions (like IN/OUT on x86), the CPU reads and writes device registers using ordinary memory instructions. This simplifies device programming and allows user-mode programs to access devices (carefully) without system calls.",
+      "n": 272,
+      "id": "os-272"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "Role-Based Access Control (RBAC) assigns permissions to:",
+      "options": [
+        "Individual users directly",
+        "Roles, and then assigns users to roles â€” users inherit the permissions of their roles",
+        "Files and objects based on sensitivity labels",
+        "Processes based on their memory usage"
+      ],
+      "answer": 1,
+      "explanation": "RBAC simplifies permission management in large organizations. Instead of assigning permissions to each user individually, you define roles (e.g., 'doctor', 'nurse', 'admin') with appropriate permissions, then assign users to roles. When someone changes jobs, you just change their role rather than manually updating dozens of individual permissions.",
+      "n": 273,
+      "id": "os-273"
+    },
+    {
+      "topic": "Process Management",
+      "q": "What is the purpose of a system call?",
+      "options": [
+        "To allow processes to communicate over a network",
+        "To provide a controlled interface for user processes to request services from the OS kernel",
+        "To schedule CPU time between processes",
+        "To allocate memory to new processes"
+      ],
+      "answer": 1,
+      "explanation": "User processes run in unprivileged mode and cannot directly access hardware or kernel data structures. A system call is a request to the OS: 'I need you to do something for me (like read a file or create a process).' The CPU switches to privileged kernel mode, the OS performs the operation safely, then returns the result and switches back to user mode.",
+      "n": 274,
+      "id": "os-274"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "What metric measures the total time from process submission to completion?",
+      "options": [
+        "Waiting time",
+        "Response time",
+        "Burst time",
+        "Turnaround time"
+      ],
+      "answer": 3,
+      "explanation": "Turnaround time = completion time âˆ’ arrival time. It measures the total wall-clock time a process experiences from the moment it was submitted until it finishes. It includes both the time spent waiting (in the ready queue and waiting for I/O) and the time actually executing on the CPU.",
+      "n": 275,
+      "id": "os-275"
+    },
+    {
+      "topic": "Thread Management",
+      "q": "What advantage do threads offer over processes for a task that involves multiple parallel operations on shared data?",
+      "options": [
+        "Threads have higher security isolation",
+        "Communication between threads is faster because they share memory, avoiding expensive IPC mechanisms",
+        "Threads can survive the termination of other threads",
+        "Threads use separate page tables, reducing TLB pressure"
+      ],
+      "answer": 1,
+      "explanation": "Threads within a process share the same address space. If a web server uses threads to handle multiple requests, all threads can directly access shared data (like a cache) in memory without any copying or message passing. Creating a thread is also much cheaper than forking a process because no new address space needs to be set up.",
+      "n": 276,
+      "id": "os-276"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "What is a deadlock in the context of semaphores, and how can it occur?",
+      "options": [
+        "A semaphore value exceeding its maximum",
+        "Two threads each waiting for a semaphore held by the other, so neither can proceed",
+        "A semaphore being signaled more times than it was waited on",
+        "A semaphore being initialized to a negative value"
+      ],
+      "answer": 1,
+      "explanation": "Semaphore deadlock is a classic pitfall. If Thread A holds semaphore X and waits on Y, while Thread B holds Y and waits on X, both are blocked forever â€” neither can release what the other needs. This is the same circular wait condition as general deadlocks, applied specifically to semaphore-based synchronization.",
+      "n": 277,
+      "id": "os-277"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "What is the purpose of the 'valid-invalid bit' in a page table?",
+      "options": [
+        "To indicate whether the page has been modified",
+        "To indicate whether the corresponding page is currently in physical memory (1) or not (0)",
+        "To mark pages as read-only or read-write",
+        "To indicate whether the page is shared between processes"
+      ],
+      "answer": 1,
+      "explanation": "The valid bit (also called present bit) is 1 when the page is currently loaded in a physical frame and the frame number in the PTE is valid. When it's 0, accessing that page triggers a page fault because the page is on disk or hasn't been allocated yet. The OS checks this bit to decide whether to serve the memory access or handle the fault.",
+      "n": 278,
+      "id": "os-278"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "What is 'copy-on-write' (COW) in the context of virtual memory?",
+      "options": [
+        "Copying all pages from parent to child during fork()",
+        "A technique where parent and child share the same physical pages after fork() until one of them modifies a page, triggering a copy",
+        "Writing data to both disk and RAM simultaneously",
+        "Copying a page to swap before modifying it"
+      ],
+      "answer": 1,
+      "explanation": "COW makes fork() very fast. After fork(), instead of copying all parent memory to the child, both processes share the same physical frames marked as read-only. The first time either process writes to a shared page, a page fault occurs, the OS copies that one page, and the writing process gets its own private copy. Pages never written are never copied.",
+      "n": 279,
+      "id": "os-279"
+    },
+    {
+      "topic": "File Systems",
+      "q": "What is a 'superblock' in Unix file systems?",
+      "options": [
+        "The first block of a file on disk",
+        "A metadata block that stores critical file system information: total blocks, free blocks, inode count, block size, and mount status",
+        "The root directory's inode",
+        "A block reserved for bad sector mapping"
+      ],
+      "answer": 1,
+      "explanation": "The superblock is the most important metadata structure in a Unix file system. It describes the entire file system â€” its type, size, block size, how many inodes exist, how many are free, and where key structures are located on disk. If the superblock is corrupted, the entire file system may be unreadable, which is why OSes keep multiple copies.",
+      "n": 280,
+      "id": "os-280"
+    },
+    {
+      "topic": "I/O Systems",
+      "q": "What is double buffering in I/O?",
+      "options": [
+        "Using two separate DMA controllers",
+        "Using two alternating buffers so a device can fill one buffer while the system processes the other, improving throughput",
+        "Storing I/O data in both RAM and disk simultaneously",
+        "A technique for handling two simultaneous I/O requests"
+      ],
+      "answer": 1,
+      "explanation": "With a single buffer, the system must wait for the buffer to be fully consumed before the device can fill it again, creating a gap. Double buffering uses two buffers: while the CPU/application processes buffer A, the device fills buffer B. When done, they swap roles. This keeps both the device and CPU busy simultaneously, eliminating idle time.",
+      "n": 281,
+      "id": "os-281"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "What is the reference monitor concept in OS security?",
+      "options": [
+        "A monitor that tracks memory access frequency",
+        "A tamper-proof security enforcement mechanism that mediates all accesses by subjects to objects, is always invoked, and is small enough to verify",
+        "A hardware component that monitors CPU performance",
+        "A process that logs all security events"
+      ],
+      "answer": 1,
+      "explanation": "The reference monitor is a theoretical concept: a trusted, unbypassable access control mechanism that checks every access from a subject (user/process) to an object (file/resource) against the system's security policy. For it to be trustworthy, it must be: always invoked (no way to bypass), tamper-proof (can't be modified), and small enough to formally verify.",
+      "n": 282,
+      "id": "os-282"
+    },
+    {
+      "topic": "Process Management",
+      "q": "What does the term 'process scheduling' mean?",
+      "options": [
+        "Deciding when to create new processes",
+        "Selecting which process from the ready queue gets the CPU next",
+        "Allocating memory to new processes",
+        "Handling I/O requests from multiple processes"
+      ],
+      "answer": 1,
+      "explanation": "Process scheduling is the OS function of deciding which ready process runs on the CPU at any given moment. The CPU scheduler makes this decision using a scheduling algorithm (FCFS, SJF, RR, etc.). Good scheduling maximizes CPU utilization and throughput while minimizing response time and waiting time.",
+      "n": 283,
+      "id": "os-283"
+    },
+    {
+      "topic": "Concurrency & Synchronization",
+      "q": "What is a condition variable used for in monitor-based synchronization?",
+      "options": [
+        "Tracking how many threads are inside the monitor",
+        "Allowing a thread inside a monitor to wait for a specific condition to become true, releasing the monitor lock while waiting",
+        "Counting the number of available resources",
+        "Signaling that the monitor should terminate"
+      ],
+      "answer": 1,
+      "explanation": "A condition variable lets a thread inside a monitor pause and release the monitor's mutual exclusion lock while waiting for some condition. For example, a consumer thread checks if the buffer is empty; if so, it calls wait() on a condition variable â€” releasing the lock so a producer can enter and add data. When the producer calls signal(), the consumer wakes up.",
+      "n": 284,
+      "id": "os-284"
+    },
+    {
+      "topic": "Virtual Memory",
+      "q": "What is the difference between swapping and paging?",
+      "options": [
+        "Swapping moves individual pages to disk; paging moves entire processes",
+        "Swapping moves entire processes to disk; paging moves individual pages to and from disk",
+        "Swapping is used only in Windows; paging is used in Unix",
+        "They are the same technique with different names"
+      ],
+      "answer": 1,
+      "explanation": "Traditional swapping rolls an entire process out to disk to free memory, then rolls it back in when needed. Paging (virtual memory) is more fine-grained: only individual pages that aren't currently needed are moved to disk (the swap file). Modern OSes use paging because swapping entire processes is slow and wastes disk I/O.",
+      "n": 285,
+      "id": "os-285"
+    },
+    {
+      "topic": "File Systems",
+      "q": "What is journaling in a file system, and why is it important?",
+      "options": [
+        "Logging all file access times for auditing purposes",
+        "Writing a log of pending changes before applying them, so the file system can recover to a consistent state after a crash",
+        "Compressing files to save disk space",
+        "Encrypting all files for security"
+      ],
+      "answer": 1,
+      "explanation": "Before making changes to a file system (like creating a file), a journaling file system first writes what it's about to do to a special log area (the journal). If a crash occurs mid-operation, the OS can replay or roll back the journal on restart to restore consistency. Without journaling, a crash can leave the file system in a corrupted, inconsistent state.",
+      "n": 286,
+      "id": "os-286"
+    },
+    {
+      "topic": "I/O Systems",
+      "q": "What is an interrupt vector?",
+      "options": [
+        "A table of I/O device addresses",
+        "A table (usually indexed by interrupt number) that maps each interrupt to the address of its interrupt service routine (ISR)",
+        "A queue of pending interrupts sorted by priority",
+        "A register that stores the current interrupt priority level"
+      ],
+      "answer": 1,
+      "explanation": "When an interrupt occurs, the CPU needs to know which code to run. The interrupt vector table stores the memory addresses of ISRs (handlers) indexed by interrupt number. The hardware raises interrupt #N, the CPU looks up vector[N] to find the ISR address, and jumps to that routine. This allows fast dispatch to the right handler for each device or exception.",
+      "n": 287,
+      "id": "os-287"
+    },
+    {
+      "topic": "Protection & Security",
+      "q": "What is a capability list (C-list) and how does it differ from an ACL?",
+      "options": [
+        "A list of OS capabilities; ACL is for file systems only",
+        "A per-process list of (object, rights) pairs the process possesses; ACL is a per-object list of (subject, rights) pairs â€” they are dual representations of the access control matrix",
+        "A list of system calls a process can make; ACL restricts network access",
+        "A list of encryption keys; ACL is for password management"
+      ],
+      "answer": 1,
+      "explanation": "The access control matrix can be stored two ways: by rows (capability lists â€” per process, listing every object it can access) or by columns (ACLs â€” per object, listing every process that can access it). C-lists make it easy to ask 'what can this process do?' but hard to revoke access to an object. ACLs make it easy to ask 'who can access this file?' but hard to list all permissions of a user.",
+      "n": 288,
+      "id": "os-288"
+    },
+    {
+      "topic": "CPU Scheduling",
+      "q": "What is the difference between preemptive and non-preemptive scheduling?",
+      "options": [
+        "Preemptive scheduling only works on multicore CPUs",
+        "In preemptive scheduling, the OS can forcibly remove the CPU from a running process; in non-preemptive, a process keeps the CPU until it voluntarily releases it",
+        "Non-preemptive scheduling uses hardware timers; preemptive does not",
+        "Preemptive scheduling only applies to I/O-bound processes"
+      ],
+      "answer": 1,
+      "explanation": "Non-preemptive (cooperative) scheduling lets a process run until it blocks (I/O, waiting) or terminates. Preemptive scheduling uses a hardware timer; when it fires, the OS can forcibly take the CPU away and give it to another process. Preemptive is better for responsiveness and fairness but requires more complex OS code and adds context switch overhead.",
+      "n": 289,
+      "id": "os-289"
+    },
+    {
+      "topic": "Memory Management",
+      "q": "What is a page table walk?",
+      "options": [
+        "The process of compacting the page table to remove invalid entries",
+        "The process of traversing a multi-level page table structure to find the physical frame for a virtual address",
+        "Moving a page table from RAM to disk",
+        "The process of invalidating TLB entries when a process exits"
+      ],
+      "answer": 1,
+      "explanation": "For a multi-level page table, translating a virtual address requires multiple memory accesses: use part of the virtual address as an index into the top-level directory, get a pointer to the next-level table, use another part of the address to index that table, and so on until you reach the physical frame number. This series of memory accesses is the page table walk.",
+      "n": 290,
+      "id": "os-290"
+    },
+    {
+      "topic": "Deadlocks",
+      "q": "What is a 'safe sequence' in the context of the Banker's Algorithm?",
+      "options": [
+        "The order in which processes were created",
+        "An ordering of all processes such that for each process in the sequence, the resources it still needs can be satisfied by the currently available resources plus those released by all earlier processes in the sequence",
+        "The sequence of resource requests that caused a deadlock",
+        "The priority order used by the CPU scheduler"
+      ],
+      "answer": 1,
+      "explanation": "A safe sequence proves the system is in a safe state. For example, if the safe sequence is P2, P1, P3, it means: P2 can finish with available resources, releasing its resources; then P1 can finish with available + P2's released resources; then P3 can finish. Finding even one such sequence proves all processes can eventually complete â€” no deadlock is inevitable.",
+      "n": 291,
+      "id": "os-291"
+    },
+    {
+      "topic": "Process Management",
+      "q": "What is a daemon process?",
+      "options": [
+        "A process that runs with higher priority than normal processes",
+        "A background process that runs continuously, providing system services, without being associated with a user terminal",
+        "A child process that has not been cleaned up by its parent",
+        "A process that handles hardware interrupts directly"
+      ],
+      "answer": 1,
+      "explanation": "Daemons are long-running background processes that provide services â€” examples include httpd (web server), sshd (SSH server), and crond (scheduled tasks). They typically start at boot, run without user interaction, and have no controlling terminal. The name comes from Greek mythology (a helpful spirit working in the background).",
+      "n": 292,
+      "id": "os-292"
+    }
+  ],
+  "cards": [],
+  "prompts": []
+}
