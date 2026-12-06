@@ -31,9 +31,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen font-sans antialiased selection:bg-[#FCEEEB] selection:text-[#1C120E]">
+      <body className="min-h-screen overflow-x-clip font-sans antialiased selection:bg-[#FCEEEB] selection:text-[#1C120E]">
         <Navbar />
-        <main className="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+        <main className="mx-auto max-w-7xl px-3 pb-16 pt-5 sm:px-6 sm:pb-20 sm:pt-6 lg:px-8">
           {children}
         </main>
         <footer className="border-t border-[#D4C0B2] bg-[#FFFFFF]/90 py-9 text-center text-xs text-[#3D2D25]">

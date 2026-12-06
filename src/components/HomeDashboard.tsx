@@ -216,7 +216,7 @@ export function HomeDashboard({
           </div>
 
           {/* Bento Stats Grid */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:w-[390px] lg:grid-cols-2">
+          <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4 lg:w-[390px] lg:shrink-0 lg:grid-cols-2">
             <div className="rounded-2xl border border-[#D4C0B2] bg-[#FAF6F2] p-4">
               <div className="text-xs font-bold text-[#664F43]">
                 Study Pins

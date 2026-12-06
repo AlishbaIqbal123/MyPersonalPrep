@@ -408,7 +408,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
       {/* ==================== MCQ WORKSPACE ==================== */}
       {formatTab === "mcq" && (
         <div className="space-y-5">
-          <div className="pin-card sticky top-[76px] z-30 p-4 backdrop-blur-md">
+          <div className="pin-card p-3.5 backdrop-blur-md sm:p-4 md:sticky md:top-[84px] md:z-30">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="inline-flex rounded-full border border-[#D4C0B2] bg-[#FAF4EE] p-1">
@@ -425,7 +425,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                             )
                           : setMode(m)
                       }
-                      className={`rounded-full px-4 py-1.5 text-xs font-bold capitalize transition-all ${
+                      className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize transition-all sm:px-4 ${
                         mode === m
                           ? "bg-[#241610] text-white shadow-sm"
                           : "text-[#3D2D25] hover:text-[#1C120E]"
@@ -444,7 +444,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
 
               {mode !== "quiz" && (
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="relative min-w-[210px] flex-1 sm:flex-initial">
+                  <div className="relative w-full sm:w-auto sm:min-w-[210px] sm:flex-initial">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#664F43]" />
                     <input
                       type="text"
@@ -465,7 +465,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                       setVisibleCount(PAGE_SIZE);
                     }}
                     aria-label="Filter by topic"
-                    className="max-w-[220px] rounded-full border border-[#D4C0B2] bg-[#FAF6F2] px-3.5 py-1.5 text-xs font-bold text-[#1C120E] focus:border-[#6D3E29] focus:outline-none"
+                    className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] px-3.5 py-1.5 text-xs font-bold text-[#1C120E] focus:border-[#6D3E29] focus:outline-none sm:w-auto sm:max-w-[220px]"
                   >
                     <option value="all">All Topics ({mcqTopics.length})</option>
                     {mcqTopics.map((t) => (
@@ -710,7 +710,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                     const isPinned = pinnedIds.has(`mcq:${q.id}`);
 
                     return (
-                      <article key={q.id} className="pin-card p-5 sm:p-6">
+                      <article key={q.id} className="pin-card min-w-0 p-4 sm:p-6">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="rounded-full bg-[#F4EAE1] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#3B2820]">
@@ -840,22 +840,22 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
       {formatTab === "cards" && (
         <div className="space-y-5">
           <div className="pin-card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative min-w-[220px]">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#A68D7F]" />
+            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="relative w-full sm:w-auto sm:min-w-[220px]">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#664F43]" />
                 <input
                   type="text"
                   value={cardSearch}
                   onChange={(e) => setCardSearch(e.target.value)}
                   placeholder="Search workbook flashcards..."
-                  className="w-full rounded-full border border-[#EADBD0] bg-[#FBF6F1] py-1.5 pl-9 pr-3 text-xs text-[#3B2820] focus:border-[#C28273] focus:bg-[#FFFDFB] focus:outline-none"
+                  className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] py-1.5 pl-9 pr-3 text-xs font-medium text-[#1C120E] placeholder:text-[#664F43] focus:border-[#6D3E29] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
               <select
                 value={cardTopic}
                 onChange={(e) => setCardTopic(e.target.value)}
                 aria-label="Filter flashcards by topic"
-                className="max-w-[240px] rounded-full border border-[#EADBD0] bg-[#FBF6F1] px-3.5 py-1.5 text-xs font-medium text-[#3B2820]"
+                className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] px-3.5 py-1.5 text-xs font-bold text-[#1C120E] sm:w-auto sm:max-w-[240px]"
               >
                 <option value="all">All Chapters ({cardTopics.length})</option>
                 {cardTopics.map((t) => (
@@ -994,22 +994,22 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
       {formatTab === "open" && (
         <div className="space-y-5">
           <div className="pin-card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative min-w-[220px]">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#A68D7F]" />
+            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="relative w-full sm:w-auto sm:min-w-[220px]">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#664F43]" />
                 <input
                   type="text"
                   value={promptSearch}
                   onChange={(e) => setPromptSearch(e.target.value)}
                   placeholder="Search 112 Cyber Security prompts..."
-                  className="w-full rounded-full border border-[#EADBD0] bg-[#FBF6F1] py-1.5 pl-9 pr-3 text-xs text-[#3B2820] focus:border-[#C28273] focus:bg-[#FFFDFB] focus:outline-none"
+                  className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] py-1.5 pl-9 pr-3 text-xs font-medium text-[#1C120E] placeholder:text-[#664F43] focus:border-[#6D3E29] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
               <select
                 value={promptTopic}
                 onChange={(e) => setPromptTopic(e.target.value)}
                 aria-label="Filter open prompts by topic"
-                className="max-w-[260px] rounded-full border border-[#EADBD0] bg-[#FBF6F1] px-3.5 py-1.5 text-xs font-medium text-[#3B2820]"
+                className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] px-3.5 py-1.5 text-xs font-bold text-[#1C120E] sm:w-auto sm:max-w-[260px]"
               >
                 <option value="all">All Topics ({promptTopics.length})</option>
                 {promptTopics.map((t) => (

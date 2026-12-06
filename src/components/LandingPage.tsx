@@ -106,16 +106,16 @@ export function LandingPage({
   return (
     <div className="space-y-14 pb-8">
       {/* ==================== ACETERNITY GRID HERO ==================== */}
-      <GridHeroBackdrop className="p-7 sm:p-11 lg:p-14">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
+      <GridHeroBackdrop className="p-5 sm:p-10 lg:p-14">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
           {/* Left Editorial Pitch */}
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-4 py-1.5 text-xs font-bold text-[#3D2D25] shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-[#1F5132]" />
-              <span>100% Official HEC Annexure-A · Instant Static Delivery</span>
+          <div className="min-w-0 space-y-5 sm:space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-3.5 py-1.5 text-[11px] font-bold text-[#3D2D25] shadow-sm sm:px-4 sm:text-xs">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#1F5132]" />
+              <span>100% Official HEC Annexure-A · Offline &amp; Instant</span>
             </div>
 
-            <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#1C120E] sm:text-5xl lg:text-[3.55rem]">
+            <h1 className="font-display text-[2.05rem] font-bold leading-[1.08] tracking-tight text-[#1C120E] sm:text-5xl lg:text-[3.55rem]">
               Master HEC NSCT,{" "}
               <span className="italic text-[#A8564B]">ace every code round</span>{" "}
               &amp; ship with clarity.
@@ -171,9 +171,9 @@ export function LandingPage({
           </div>
 
           {/* Right Live Product Mockup Card */}
-          <div className="space-y-4">
-            <div className="overflow-hidden rounded-[24px] border border-[#3E2D25] bg-[#1B1411] p-5 text-[#FAF4EE] shadow-pin-hover">
-              <div className="flex items-center justify-between border-b border-[#3E2D25] pb-3">
+          <div className="min-w-0 space-y-4">
+            <div className="overflow-hidden rounded-[22px] border border-[#3E2D25] bg-[#1B1411] p-4 text-[#FAF4EE] shadow-pin-hover sm:rounded-[24px] sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3E2D25] pb-3">
                 <div className="flex items-center gap-2">
                   <Terminal className="h-4 w-4 text-[#F3C49B]" />
                   <span className="font-mono text-xs font-semibold text-[#F3C49B]">
@@ -210,7 +210,7 @@ print(add_task('Code'))   # ['Study', 'Code'] !`}</code>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
               <Link
                 href="/syllabus"
                 className="rounded-[20px] border border-[#D4C0B2] bg-[#FAF4EE] p-4 shadow-sm transition-all hover:border-[#B59580]"
@@ -314,7 +314,7 @@ print(add_task('Code'))   # ['Study', 'Code'] !`}</code>
               </p>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
               {manifest.slice(0, 5).map((s) => (
                 <Link
                   key={s.id}

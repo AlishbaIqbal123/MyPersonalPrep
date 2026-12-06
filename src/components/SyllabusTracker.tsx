@@ -76,12 +76,12 @@ export function SyllabusTracker({ syllabus }: { syllabus: SyllabusData }) {
                 {syllabus.circular.reference} · {syllabus.circular.date}
               </span>
             </div>
-            <h1 className="font-display text-3xl font-semibold text-[#3B2820] sm:text-4xl">
+            <h1 className="font-display text-3xl font-bold text-[#1C120E] sm:text-4xl">
               Official{" "}
-              <span className="italic text-[#7A4E3A]">HEC NSCT</span> Syllabus
+              <span className="italic text-[#6D3E29]">HEC NSCT</span> Syllabus
               &amp; Weightage
             </h1>
-            <p className="text-sm leading-relaxed text-[#785E52]">
+            <p className="text-sm leading-relaxed text-[#3D2D25]">
               {syllabus.circular.title}. Administered as a Computer-Based Test
               by <strong>{syllabus.circular.testingBody}</strong> (
               {syllabus.circular.cadence}) for {syllabus.circular.eligibility}.

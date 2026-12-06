@@ -397,7 +397,7 @@ export function MockExamWorkspace({ manifest, pools: initialPools }: Props) {
 
     return (
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
-        <div className="pin-card space-y-6 p-6 sm:p-8">
+        <div className="pin-card min-w-0 space-y-6 p-4 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4C0B2] pb-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-3 py-1 font-mono text-xs font-bold text-[#1C120E]">
@@ -518,7 +518,7 @@ export function MockExamWorkspace({ manifest, pools: initialPools }: Props) {
           </div>
         </div>
 
-        <aside className="pin-card h-fit space-y-4 p-5 lg:sticky lg:top-[88px]">
+        <aside className="pin-card h-fit space-y-4 p-4 sm:p-5 lg:sticky lg:top-[88px]">
           <div className="flex items-center justify-between">
             <h3 className="font-display text-lg font-bold text-[#1C120E]">
               Question Palette
@@ -528,7 +528,7 @@ export function MockExamWorkspace({ manifest, pools: initialPools }: Props) {
             </span>
           </div>
 
-          <div className="grid max-h-[340px] grid-cols-5 gap-1.5 overflow-y-auto pr-1">
+          <div className="grid max-h-[340px] grid-cols-5 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-10 lg:grid-cols-5">
             {examQuestions.map((item, idx) => {
               const isCur = idx === currentIdx;
               const isAns = answers[item.id] !== undefined;

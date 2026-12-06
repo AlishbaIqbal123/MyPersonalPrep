@@ -272,8 +272,8 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
         </div>
       </section>
 
-      {/* Sticky Toolbar */}
-      <div className="pin-card sticky top-[76px] z-30 space-y-3 p-4 backdrop-blur-md">
+      {/* Sticky Toolbar (sticky on md+ so small phones keep full viewport) */}
+      <div className="pin-card space-y-3 p-3.5 backdrop-blur-md sm:p-4 md:sticky md:top-[84px] md:z-30">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1 lg:max-w-md">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#664F43]" />
@@ -444,7 +444,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
               return (
                 <article
                   key={q.id}
-                  className={`pin-card flex flex-col justify-between p-5 sm:p-6 ${
+                  className={`pin-card flex min-w-0 flex-col justify-between p-4 sm:p-6 ${
                     isDone ? "border-[#8AB896] ring-1 ring-[#B5D2BC]" : ""
                   }`}
                 >
