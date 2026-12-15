@@ -32,6 +32,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen overflow-x-clip font-sans antialiased selection:bg-[#FCEEEB] selection:text-[#1C120E]">
+        {/* GPU-composited static dot-grid backdrop (prevents body background-attachment:fixed scroll jank) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 transform-gpu"
+          style={{
+            backgroundColor: "#f2eae3",
+            backgroundImage:
+              "radial-gradient(rgba(58, 34, 24, 0.085) 1px, transparent 1px), radial-gradient(at 15% 0%, rgba(255, 255, 255, 0.72) 0px, transparent 55%), radial-gradient(at 88% 8%, rgba(235, 212, 198, 0.45) 0px, transparent 50%)",
+            backgroundSize: "24px 24px, 100% 100%, 100% 100%",
+          }}
+        />
         <Navbar />
         <main className="mx-auto max-w-7xl px-3 pb-16 pt-5 sm:px-6 sm:pb-20 sm:pt-6 lg:px-8">
           {children}

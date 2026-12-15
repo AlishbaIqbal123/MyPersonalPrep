@@ -1,23 +1,8 @@
-const CACHE_NAME = "nsct-studio-offline-v1";
+const CACHE_NAME = "nsct-studio-offline-v2";
 
-const PRECACHE_URLS = [
+// Keep install precache minimal so initial load & navigation are never throttled.
+const CORE_SHELL_URLS = [
   "/",
-  "/boards",
-  "/interviews",
-  "/solutions",
-  "/mock-exam",
-  "/syllabus",
-  "/subjects/analytical",
-  "/subjects/networks",
-  "/subjects/dsa",
-  "/subjects/ai",
-  "/subjects/db",
-  "/subjects/web",
-  "/subjects/se",
-  "/subjects/prog",
-  "/subjects/os",
-  "/subjects/cyber",
-  "/data/mock-pools.json",
   "/icon.svg",
   "/manifest.webmanifest",
 ];
@@ -27,7 +12,7 @@ self.addEventListener("install", (event) => {
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       await Promise.allSettled(
-        PRECACHE_URLS.map((url) => cache.add(new Request(url, { cache: "reload" })))
+        CORE_SHELL_URLS.map((url) => cache.add(url))
       );
       await self.skipWaiting();
     })()
@@ -53,6 +38,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // Never intercept Next.js dev HMR sockets/streams
+  if (url.pathname.startsWith("/_next/webpack-hmr")) return;
+
   const isImmutableOrData =
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/data/") ||
@@ -77,26 +65,33 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Pages & Next.js RSC payloads: Network-first with instant cache fallback when offline
+  // Pages & RSC payloads: Stale-While-Revalidate for instant cached navigation
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      try {
-        const fresh = await fetch(req);
-        if (fresh.ok) cache.put(req, fresh.clone());
-        return fresh;
-      } catch {
-        const exact = await cache.match(req);
-        if (exact) return exact;
-        // Strip query params (e.g. /interviews?role=swe -> /interviews) when offline
-        const pathOnly = await cache.match(url.pathname);
-        if (pathOnly) return pathOnly;
-        if (req.mode === "navigate") {
-          const fallback = await cache.match("/");
-          if (fallback) return fallback;
-        }
-        return Response.error();
+      const cached =
+        (await cache.match(req)) || (await cache.match(url.pathname));
+
+      const networkPromise = fetch(req)
+        .then((fresh) => {
+          if (fresh.ok) cache.put(req, fresh.clone());
+          return fresh;
+        })
+        .catch(() => null);
+
+      if (cached) {
+        event.waitUntil(networkPromise);
+        return cached;
       }
+
+      const fresh = await networkPromise;
+      if (fresh) return fresh;
+
+      if (req.mode === "navigate") {
+        const fallback = await cache.match("/");
+        if (fallback) return fallback;
+      }
+      return Response.error();
     })()
   );
 });

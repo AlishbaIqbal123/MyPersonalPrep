@@ -177,8 +177,8 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
         </div>
       </section>
 
-      {/* Search & Filter Toolbar (sticky on md+ so small phones keep full viewport) */}
-      <div className="pin-card space-y-3 p-3.5 backdrop-blur-md sm:p-4 md:sticky md:top-[84px] md:z-30">
+      {/* Search & Filter Toolbar */}
+      <div className="pin-card space-y-3 bg-[#FFFFFF]/95 p-3.5 sm:p-4 md:sticky md:top-[84px] md:z-30">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 sm:max-w-md">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#664F43]" />

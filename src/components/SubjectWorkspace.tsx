@@ -408,7 +408,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
       {/* ==================== MCQ WORKSPACE ==================== */}
       {formatTab === "mcq" && (
         <div className="space-y-5">
-          <div className="pin-card p-3.5 backdrop-blur-md sm:p-4 md:sticky md:top-[84px] md:z-30">
+          <div className="pin-card bg-[#FFFFFF]/95 p-3.5 sm:p-4 md:sticky md:top-[84px] md:z-30">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="inline-flex rounded-full border border-[#D4C0B2] bg-[#FAF4EE] p-1">

@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 /**
  * Aceternity-inspired architectural grid + soft warm spotlight backdrop.
- * Uses pure CSS radial masks — zero animation runtime overhead.
+ * Pure CSS gradients with zero blur filter repaints on scroll.
  */
 export function GridHeroBackdrop({
   children,
@@ -32,14 +32,14 @@ export function GridHeroBackdrop({
             "radial-gradient(ellipse 85% 75% at 50% 20%, #000 45%, transparent 100%)",
         }}
       />
-      {/* Warm editorial top-left & bottom-right radial spotlight washes */}
+      {/* Warm editorial top-left & bottom-right spotlight gradients (no expensive SVG/CSS blur filter) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -top-28 h-80 w-80 rounded-full bg-[#F5DDD2]/70 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 right-8 h-72 w-72 rounded-full bg-[#EFE0D1]/75 blur-3xl"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(460px circle at 10% 8%, rgba(245, 221, 210, 0.55), transparent 70%), radial-gradient(420px circle at 88% 92%, rgba(239, 224, 209, 0.6), transparent 70%)",
+        }}
       />
       <div className="relative z-10">{children}</div>
     </section>
@@ -47,7 +47,7 @@ export function GridHeroBackdrop({
 }
 
 /**
- * Cursor-tracking subtle spotlight hover card (Aceternity Card Spotlight).
+ * Zero-re-render cursor spotlight card (updates CSS variables directly on DOM node).
  */
 export function SpotlightCard({
   children,
@@ -56,29 +56,28 @@ export function SpotlightCard({
   children: React.ReactNode;
   className?: string;
 }) {
-  const [pos, setPos] = useState({ x: 0, y: 0, active: false });
+  const cardRef = useRef<HTMLDivElement>(null);
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setPos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    });
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
   };
 
   return (
     <div
+      ref={cardRef}
       onMouseMove={handleMove}
-      onMouseLeave={() => setPos((p) => ({ ...p, active: false }))}
-      className={`group relative overflow-hidden rounded-[24px] border border-[#D4C0B2] bg-[#FFFFFF] shadow-pin transition-all duration-300 hover:border-[#B59580] hover:shadow-pin-hover ${className}`}
+      className={`group relative overflow-hidden rounded-[24px] border border-[#D4C0B2] bg-[#FFFFFF] shadow-pin transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#B59580] hover:shadow-pin-hover ${className}`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
         style={{
-          opacity: pos.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${pos.x}px ${pos.y}px, rgba(168, 86, 75, 0.09), transparent 70%)`,
+          background:
+            "radial-gradient(340px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(168, 86, 75, 0.09), transparent 70%)",
         }}
       />
       <div className="relative z-10 h-full">{children}</div>
