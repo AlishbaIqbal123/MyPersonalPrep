@@ -111,28 +111,17 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
   return (
     <div className="space-y-7">
       {/* Header Banner */}
-      <section className="pin-card relative overflow-hidden p-6 sm:p-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#FEF3DC] opacity-85 blur-3xl"
-        />
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E8C882] bg-[#FEF3DC] px-3.5 py-1 text-xs font-bold text-[#7A4407]">
-              <Compass className="h-3.5 w-3.5" />
-              <span>Real-World Engineering &amp; Interview Intuition</span>
-            </div>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-[#1C120E] sm:text-4xl">
-              Company Blogs, CS Papers &amp;{" "}
-              <span className="italic text-[#A8564B]">
-                Problem → Solution Playbooks
-              </span>
+      <section className="pin-card p-6 sm:p-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-2.5">
+            <h1 className="ts-title text-3xl text-[#15171A] sm:text-4xl">
+              Engineering Case Studies, CS Papers &amp; Playbooks
             </h1>
-            <p className="text-sm leading-relaxed text-[#3D2D25]">
-              Learn <strong>why</strong> engineering teams picked each
-              architecture—from Discord, Pinterest, Stripe, Figma, and Netflix
-              incidents to landmark systems papers and 24 interview
-              problem-solving recipes with concrete code.
+            <p className="text-sm leading-relaxed text-[#464A52] sm:text-base">
+              Examine why production teams chose each architecture — from
+              Discord, Stripe, Uber, and Cloudflare incidents to landmark
+              systems papers and 24 problem-solving playbooks with runnable
+              code.
             </p>
           </div>
 
@@ -151,7 +140,7 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                 ],
                 [
                   "playbook",
-                  `Problem → Solution (${data.problemPlaybooks.length})`,
+                  `Playbooks (${data.problemPlaybooks.length})`,
                   Wrench,
                 ],
               ] as const
@@ -163,10 +152,10 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                   setTab(id);
                   setSearch("");
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-bold transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
                   tab === id
-                    ? "border-[#241610] bg-[#241610] text-white shadow-sm"
-                    : "border-[#D4C0B2] bg-[#FAF4EE] text-[#3D2D25] hover:bg-[#EDE2D8] hover:text-[#1C120E]"
+                    ? "border-[#15171A] bg-[#15171A] text-white"
+                    : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:text-[#15171A]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -181,7 +170,7 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
       <div className="pin-card space-y-3 bg-[#FFFFFF]/95 p-3.5 sm:p-4 md:sticky md:top-[84px] md:z-30">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 sm:max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#664F43]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#575B64]" />
             <input
               type="text"
               value={search}
@@ -193,11 +182,11 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                   ? "Search papers (Dynamo, Spanner, Raft, Transformer)..."
                   : "Search problem prompts or solution patterns..."
               }
-              className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] py-2 pl-10 pr-4 text-xs font-medium text-[#1C120E] placeholder:text-[#664F43] focus:border-[#6D3E29] focus:bg-[#FFFFFF] focus:outline-none"
+              className="w-full rounded-full border border-[#DDD7CE] bg-[#F6F4F0] py-2 pl-10 pr-4 text-xs font-medium text-[#15171A] placeholder:text-[#575B64] focus:border-[#C2410C] focus:bg-[#FFFFFF] focus:outline-none"
             />
           </div>
 
-          <span className="text-xs font-bold text-[#3D2D25]">
+          <span className="text-xs font-bold text-[#464A52]">
             Showing{" "}
             {tab === "blogs"
               ? filteredBlogs.length
@@ -209,7 +198,7 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
         </div>
 
         {tab === "playbook" && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EDE2D8] pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5DFD5] pt-3">
             <div className="flex flex-wrap gap-1.5">
               {playbookDomains.map((d) => (
                 <button
@@ -218,8 +207,8 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                   onClick={() => setDomainFilter(d)}
                   className={`rounded-full border px-3 py-1 text-xs font-semibold ${
                     domainFilter === d
-                      ? "border-[#241610] bg-[#241610] text-white"
-                      : "border-[#D4C0B2] bg-[#FAF4EE] text-[#3D2D25] hover:bg-[#EDE2D8]"
+                      ? "border-[#15171A] bg-[#15171A] text-white"
+                      : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:bg-[#E5DFD5]"
                   }`}
                 >
                   {d}
@@ -234,8 +223,8 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                   onClick={() => setLevelFilter(lvl)}
                   className={`rounded-full border px-3 py-1 text-xs font-semibold ${
                     levelFilter === lvl
-                      ? "border-[#6D3E29] bg-[#6D3E29] text-white"
-                      : "border-[#D4C0B2] bg-[#FAF4EE] text-[#3D2D25] hover:bg-[#EDE2D8]"
+                      ? "border-[#C2410C] bg-[#C2410C] text-white"
+                      : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:bg-[#E5DFD5]"
                   }`}
                 >
                   {lvl === "All" ? "All Levels" : lvl}
@@ -255,18 +244,18 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
               <article
                 key={story.id}
                 className="pin-card min-w-0 overflow-hidden"
-                style={{ borderColor: "#D4C0B2" }}
+                style={{ borderColor: "#DDD7CE" }}
               >
                 <div
-                  className="border-b border-[#D4C0B2] p-5"
+                  className="border-b border-[#DDD7CE] p-5"
                   style={{ backgroundColor: story.softBg }}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-[#D4C0B2] bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#1C120E] shadow-sm">
+                      <span className="rounded-full border border-[#DDD7CE] bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#15171A] shadow-sm">
                         {story.company}
                       </span>
-                      <span className="rounded-full border border-[#D4C0B2] bg-[#FFFFFF]/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#3D2D25]">
+                      <span className="rounded-full border border-[#DDD7CE] bg-[#FFFFFF]/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#464A52]">
                         {story.domain}
                       </span>
                     </div>
@@ -282,8 +271,8 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                       }
                       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold ${
                         isPinned
-                          ? "border-[#241610] bg-[#241610] text-white"
-                          : "border-[#D4C0B2] bg-[#FFFFFF] text-[#3D2D25] hover:text-[#1C120E]"
+                          ? "border-[#15171A] bg-[#15171A] text-white"
+                          : "border-[#DDD7CE] bg-[#FFFFFF] text-[#464A52] hover:text-[#15171A]"
                       }`}
                     >
                       <Bookmark
@@ -292,13 +281,13 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                       <span>{isPinned ? "Pinned" : "Pin"}</span>
                     </button>
                   </div>
-                  <h2 className="mt-3 font-display text-2xl font-bold leading-snug text-[#1C120E]">
+                  <h2 className="mt-3 font-display text-2xl font-bold leading-snug text-[#15171A]">
                     <FormattedText text={story.title} />
                   </h2>
                 </div>
 
                 <div className="space-y-4 p-5 sm:p-6">
-                  <div className="rounded-2xl border border-[#E5B3AE] bg-[#FDECEB] p-4 text-xs leading-relaxed text-[#1C120E]">
+                  <div className="rounded-2xl border border-[#E5B3AE] bg-[#FDECEB] p-4 text-xs leading-relaxed text-[#15171A]">
                     <div className="mb-1.5 flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#8F2420]">
                       <AlertCircle className="h-3.5 w-3.5" />
                       <span>The Problem</span>
@@ -306,23 +295,23 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                     <p>
                       <FormattedText text={story.problem} />
                     </p>
-                    <p className="mt-2 text-[#3D2D25]">
-                      <strong className="text-[#1C120E]">
+                    <p className="mt-2 text-[#464A52]">
+                      <strong className="text-[#15171A]">
                         Why naive failed:{" "}
                       </strong>
                       <FormattedText text={story.whyNaiveFailed} />
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[#D4C0B2] bg-[#FAF4EE] p-4">
-                    <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6D3E29]">
+                  <div className="rounded-2xl border border-[#DDD7CE] bg-[#F6F4F0] p-4">
+                    <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C2410C]">
                       <Wrench className="h-3.5 w-3.5" />
                       <span>How They Solved It</span>
                     </div>
-                    <ol className="space-y-2 text-xs leading-relaxed text-[#1C120E]">
+                    <ol className="space-y-2 text-xs leading-relaxed text-[#15171A]">
                       {story.solutionSteps.map((step, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#D4C0B2] bg-[#FFFFFF] font-mono text-[10px] font-bold text-[#6D3E29]">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#DDD7CE] bg-[#FFFFFF] font-mono text-[10px] font-bold text-[#C2410C]">
                             {idx + 1}
                           </span>
                           <FormattedText text={step} />
@@ -331,15 +320,15 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                     </ol>
                   </div>
 
-                  <div className="rounded-2xl border border-[#B5D2BC] bg-[#EEF6F0] p-4 text-xs leading-relaxed text-[#1C120E]">
-                    <div className="mb-1.5 flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#1F5132]">
+                  <div className="rounded-2xl border border-[#B7E4C7] bg-[#ECFDF3] p-4 text-xs leading-relaxed text-[#15171A]">
+                    <div className="mb-1.5 flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#166534]">
                       <Lightbulb className="h-3.5 w-3.5" />
                       <span>Impact &amp; Interview Takeaway</span>
                     </div>
-                    <p className="font-medium text-[#1F5132]">
+                    <p className="font-medium text-[#166534]">
                       <FormattedText text={story.impact} />
                     </p>
-                    <p className="mt-1.5 font-semibold text-[#1C120E]">
+                    <p className="mt-1.5 font-semibold text-[#15171A]">
                       → <FormattedText text={story.interviewTakeaway} />
                     </p>
                   </div>
@@ -348,7 +337,7 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                     {story.tags.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#3D2D25]"
+                        className="rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#464A52]"
                       >
                         {t}
                       </span>
@@ -370,14 +359,14 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
               <article
                 key={paper.id}
                 className="pin-card min-w-0 overflow-hidden"
-                style={{ borderColor: "#D4C0B2" }}
+                style={{ borderColor: "#DDD7CE" }}
               >
                 <div
-                  className="border-b border-[#D4C0B2] p-5"
+                  className="border-b border-[#DDD7CE] p-5"
                   style={{ backgroundColor: paper.softBg }}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-[#D4C0B2] bg-[#FFFFFF] px-3 py-1 font-mono text-[11px] font-bold text-[#1C120E] shadow-sm">
+                    <span className="rounded-full border border-[#DDD7CE] bg-[#FFFFFF] px-3 py-1 font-mono text-[11px] font-bold text-[#15171A] shadow-sm">
                       {paper.authorsYear}
                     </span>
                     <button
@@ -392,8 +381,8 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                       }
                       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold ${
                         isPinned
-                          ? "border-[#241610] bg-[#241610] text-white"
-                          : "border-[#D4C0B2] bg-[#FFFFFF] text-[#3D2D25] hover:text-[#1C120E]"
+                          ? "border-[#15171A] bg-[#15171A] text-white"
+                          : "border-[#DDD7CE] bg-[#FFFFFF] text-[#464A52] hover:text-[#15171A]"
                       }`}
                     >
                       <Bookmark
@@ -402,7 +391,7 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                       <span>{isPinned ? "Pinned" : "Pin"}</span>
                     </button>
                   </div>
-                  <h2 className="mt-3 font-display text-2xl font-bold leading-snug text-[#1C120E]">
+                  <h2 className="mt-3 font-display text-2xl font-bold leading-snug text-[#15171A]">
                     <FormattedText text={paper.title} />
                   </h2>
                 </div>
@@ -412,29 +401,29 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#8F2420]">
                       Core Problem
                     </div>
-                    <p className="mt-1 text-sm leading-relaxed text-[#1C120E]">
+                    <p className="mt-1 text-sm leading-relaxed text-[#15171A]">
                       <FormattedText text={paper.coreProblem} />
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[#D4C0B2] bg-[#FAF4EE] p-4">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#6D3E29]">
+                  <div className="rounded-2xl border border-[#DDD7CE] bg-[#F6F4F0] p-4">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C]">
                       Key Breakthrough Idea
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#3D2D25]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#464A52]">
                       <FormattedText text={paper.breakthroughIdea} />
                     </p>
                   </div>
 
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#664F43]">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#575B64]">
                       Real Systems Built From This
                     </div>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {paper.realSystems.map((sys) => (
                         <span
                           key={sys}
-                          className="rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-3 py-1 text-xs font-bold text-[#1C120E]"
+                          className="rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-3 py-1 text-xs font-bold text-[#15171A]"
                         >
                           {sys}
                         </span>
@@ -442,8 +431,8 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-[#B5D2BC] bg-[#EEF6F0] p-3.5 text-xs text-[#1C120E]">
-                    <span className="font-bold text-[#1F5132]">
+                  <div className="rounded-2xl border border-[#B7E4C7] bg-[#ECFDF3] p-3.5 text-xs text-[#15171A]">
+                    <span className="font-bold text-[#166534]">
                       Interview Soundbite:{" "}
                     </span>
                     <span className="italic">
@@ -469,7 +458,7 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                     <span className="rounded-full border border-[#E5B3AE] bg-[#FCEEEB] px-3 py-0.5 text-[11px] font-bold text-[#8F2420]">
                       {pb.domain}
                     </span>
-                    <span className="rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-2.5 py-0.5 text-[11px] font-bold text-[#1C120E]">
+                    <span className="rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-2.5 py-0.5 text-[11px] font-bold text-[#15171A]">
                       {pb.level}
                     </span>
                   </div>
@@ -485,8 +474,8 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                     }
                     className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold ${
                       isPinned
-                        ? "border-[#241610] bg-[#241610] text-white"
-                        : "border-[#D4C0B2] bg-[#FAF4EE] text-[#3D2D25] hover:bg-[#EDE2D8]"
+                        ? "border-[#15171A] bg-[#15171A] text-white"
+                        : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:bg-[#E5DFD5]"
                     }`}
                   >
                     <Bookmark
@@ -500,24 +489,24 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
                   <div className="text-[11px] font-bold uppercase tracking-wider text-[#8F2420]">
                     When You Hear This Problem
                   </div>
-                  <h2 className="mt-1 font-display text-xl font-bold leading-snug text-[#1C120E]">
+                  <h2 className="mt-1 font-display text-xl font-bold leading-snug text-[#15171A]">
                     <FormattedText text={pb.problemPrompt} />
                   </h2>
-                  <p className="mt-1.5 text-xs text-[#3D2D25]">
-                    <strong className="text-[#1C120E]">Bottleneck: </strong>
+                  <p className="mt-1.5 text-xs text-[#464A52]">
+                    <strong className="text-[#15171A]">Bottleneck: </strong>
                     <FormattedText text={pb.bottleneck} />
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#B5D2BC] bg-[#EEF6F0] p-4">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#1F5132]">
+                <div className="rounded-2xl border border-[#B7E4C7] bg-[#ECFDF3] p-4">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#166534]">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>Deploy: {pb.solutionPattern}</span>
                   </div>
-                  <ol className="mt-2.5 space-y-2 text-xs leading-relaxed text-[#1C120E]">
+                  <ol className="mt-2.5 space-y-2 text-xs leading-relaxed text-[#15171A]">
                     {pb.howToBuild.map((step, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#B5D2BC] bg-white font-mono text-[10px] font-bold text-[#1F5132]">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#B7E4C7] bg-white font-mono text-[10px] font-bold text-[#166534]">
                           {idx + 1}
                         </span>
                         <FormattedText text={step} />
@@ -528,10 +517,10 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
 
                 {pb.codeExample && <CodeSnippetBlock snippet={pb.codeExample} />}
 
-                <div className="flex items-start gap-2.5 rounded-2xl border border-[#E2B59D] bg-[#FDF1EA] p-3.5 text-xs text-[#3D2D25]">
+                <div className="flex items-start gap-2.5 rounded-2xl border border-[#E2B59D] bg-[#FDF1EA] p-3.5 text-xs text-[#464A52]">
                   <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A3D20]" />
                   <div>
-                    <strong className="text-[#1C120E]">Trade-offs: </strong>
+                    <strong className="text-[#15171A]">Trade-offs: </strong>
                     <FormattedText text={pb.tradeoffs} />
                   </div>
                 </div>

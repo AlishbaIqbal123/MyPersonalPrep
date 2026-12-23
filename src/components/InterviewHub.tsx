@@ -167,40 +167,30 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
           className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#FCEEEB] opacity-85 blur-3xl"
         />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E5B3AE] bg-[#FCEEEB] px-3.5 py-1 text-xs font-bold text-[#8F2420]">
-              <Briefcase className="h-3.5 w-3.5" />
-              <span>Career Prep Studio · 8 IT Graduate Tracks</span>
-            </div>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-[#1C120E] sm:text-4xl">
-              Role-Based{" "}
-              <span className="italic text-[#A8564B]">Interview Questions</span>
+          <div className="max-w-2xl space-y-2.5">
+            <h1 className="ts-title text-3xl text-[#15171A] sm:text-4xl">
+              Role-Based Interview Questions
             </h1>
-            <p className="text-sm leading-relaxed text-[#3D2D25]">
-              Pick your target job track below to drill curated technical, system
-              design, coding scenario, and behavioral questions—with inline code
-              snippets, formatted model answers, interviewer checklists, and
-              follow-up probes.
+            <p className="text-sm leading-relaxed text-[#464A52] sm:text-base">
+              Select a graduate IT role below to practice technical, system
+              design, coding scenario, and behavioral questions with inline code
+              snippets, model answers, checklists, and follow-ups.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <div className="rounded-2xl border border-[#B5D2BC] bg-[#EEF6F0] px-4 py-3">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#1F5132]">
-                Practiced
-              </div>
-              <div className="font-display text-2xl font-bold text-[#1C120E]">
+            <div className="rounded-lg border border-[#B7E4C7] bg-[#ECFDF3] px-4 py-3">
+              <div className="text-xs text-[#166534]">Practiced</div>
+              <div className="font-mono text-2xl font-semibold text-[#15171A]">
                 {practicedTotal}{" "}
-                <span className="text-sm font-semibold text-[#3D2D25]">
+                <span className="text-sm font-normal text-[#464A52]">
                   / {data.questions.length}
                 </span>
               </div>
             </div>
-            <div className="rounded-2xl border border-[#D4C0B2] bg-[#FAF4EE] px-4 py-3">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#664F43]">
-                Saved Pins
-              </div>
-              <div className="font-display text-2xl font-bold text-[#1C120E]">
+            <div className="rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] px-4 py-3">
+              <div className="text-xs text-[#575B64]">Saved Pins</div>
+              <div className="font-mono text-2xl font-semibold text-[#15171A]">
                 {pinnedIds.size}
               </div>
             </div>
@@ -211,7 +201,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
       {/* Role Selector Moodboard */}
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display text-xl font-bold text-[#1C120E]">
+          <h2 className="font-display text-xl font-bold text-[#15171A]">
             Choose a Target Role
           </h2>
           <button
@@ -219,8 +209,8 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
             onClick={() => setSelectedRole("all")}
             className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               selectedRole === "all"
-                ? "border-[#241610] bg-[#241610] text-white"
-                : "border-[#D4C0B2] bg-[#FFFFFF] text-[#3D2D25] hover:bg-[#F7F1EC] hover:text-[#1C120E]"
+                ? "border-[#15171A] bg-[#15171A] text-white"
+                : "border-[#DDD7CE] bg-[#FFFFFF] text-[#464A52] hover:bg-[#F6F4F0] hover:text-[#15171A]"
             }`}
           >
             All Roles ({data.questions.length})
@@ -238,13 +228,13 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                 onClick={() => setSelectedRole(active ? "all" : role.id)}
                 className={`flex flex-col justify-between rounded-[22px] border p-4 text-left transition-all ${
                   active
-                    ? "border-[#241610] bg-[#FFFFFF] shadow-pin-hover ring-2 ring-[#241610]"
-                    : "border-[#D4C0B2] bg-[#FFFFFF] shadow-pin hover:-translate-y-0.5 hover:border-[#B59580] hover:shadow-pin-hover"
+                    ? "border-[#15171A] bg-[#FFFFFF] shadow-pin-hover ring-2 ring-[#15171A]"
+                    : "border-[#DDD7CE] bg-[#FFFFFF] shadow-pin hover:-translate-y-0.5 hover:border-[#BDB5A8] hover:shadow-pin-hover"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <span
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4C0B2]"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDD7CE]"
                     style={{
                       backgroundColor: role.softBg,
                       color: role.accent,
@@ -253,16 +243,16 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                     <SubjectIcon name={role.icon} className="h-5 w-5" />
                   </span>
                   <span
-                    className="rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#1C120E]"
+                    className="rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#15171A]"
                   >
                     {done}/{role.count}
                   </span>
                 </div>
                 <div className="mt-3">
-                  <div className="text-sm font-bold text-[#1C120E]">
+                  <div className="text-sm font-bold text-[#15171A]">
                     {role.title}
                   </div>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#3D2D25]">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#464A52]">
                     {role.tagline}
                   </p>
                 </div>
@@ -276,13 +266,13 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
       <div className="pin-card space-y-3 bg-[#FFFFFF]/95 p-3.5 sm:p-4 md:sticky md:top-[84px] md:z-30">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1 lg:max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#664F43]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#575B64]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search interview questions, topics, or keywords..."
-              className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] py-2 pl-10 pr-4 text-xs font-medium text-[#1C120E] placeholder:text-[#664F43] focus:border-[#6D3E29] focus:bg-[#FFFFFF] focus:outline-none"
+              className="w-full rounded-full border border-[#DDD7CE] bg-[#F6F4F0] py-2 pl-10 pr-4 text-xs font-medium text-[#15171A] placeholder:text-[#575B64] focus:border-[#C2410C] focus:bg-[#FFFFFF] focus:outline-none"
             />
           </div>
 
@@ -292,8 +282,8 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
               onClick={() => setFlashMode((f) => !f)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all ${
                 flashMode
-                  ? "border-[#6D3E29] bg-[#6D3E29] text-white shadow-sm"
-                  : "border-[#D4C0B2] bg-[#FAF4EE] text-[#1C120E] hover:bg-[#EDE2D8]"
+                  ? "border-[#C2410C] bg-[#C2410C] text-white shadow-sm"
+                  : "border-[#DDD7CE] bg-[#F6F4F0] text-[#15171A] hover:bg-[#E5DFD5]"
               }`}
             >
               {flashMode ? (
@@ -311,8 +301,8 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
               onClick={() => setWithCodeOnly((c) => !c)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 withCodeOnly
-                  ? "border-[#241610] bg-[#241610] text-white"
-                  : "border-[#D4C0B2] bg-[#FAF4EE] text-[#3D2D25] hover:bg-[#EDE2D8] hover:text-[#1C120E]"
+                  ? "border-[#15171A] bg-[#15171A] text-white"
+                  : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:bg-[#E5DFD5] hover:text-[#15171A]"
               }`}
             >
               <Code2 className="h-3.5 w-3.5" />
@@ -324,8 +314,8 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
               onClick={() => setSavedOnly((s) => !s)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 savedOnly
-                  ? "border-[#241610] bg-[#241610] text-white"
-                  : "border-[#D4C0B2] bg-[#FAF4EE] text-[#3D2D25] hover:bg-[#EDE2D8] hover:text-[#1C120E]"
+                  ? "border-[#15171A] bg-[#15171A] text-white"
+                  : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:bg-[#E5DFD5] hover:text-[#15171A]"
               }`}
             >
               <Bookmark className="h-3.5 w-3.5" />
@@ -334,7 +324,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EDE2D8] pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5DFD5] pt-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {CATEGORIES.map((cat) => (
               <button
@@ -343,8 +333,8 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                 onClick={() => setCategory(cat)}
                 className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                   category === cat
-                    ? "border-[#241610] bg-[#241610] text-white"
-                    : "border-[#D4C0B2] bg-[#FAF4EE] text-[#3D2D25] hover:bg-[#EDE2D8] hover:text-[#1C120E]"
+                    ? "border-[#15171A] bg-[#15171A] text-white"
+                    : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:bg-[#E5DFD5] hover:text-[#15171A]"
                 }`}
               >
                 {cat}
@@ -360,14 +350,14 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                 onClick={() => setDifficulty(diff)}
                 className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                   difficulty === diff
-                    ? "border-[#6D3E29] bg-[#6D3E29] text-white"
-                    : "border-[#D4C0B2] bg-[#FAF4EE] text-[#3D2D25] hover:bg-[#EDE2D8] hover:text-[#1C120E]"
+                    ? "border-[#C2410C] bg-[#C2410C] text-white"
+                    : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:bg-[#E5DFD5] hover:text-[#15171A]"
                 }`}
               >
                 {diff === "All" ? "All Levels" : diff}
               </button>
             ))}
-            <span className="ml-2 text-xs font-bold text-[#3D2D25]">
+            <span className="ml-2 text-xs font-bold text-[#464A52]">
               Showing {visibleQuestions.length} of {filteredQuestions.length}
             </span>
           </div>
@@ -379,7 +369,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
           className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3.5 shadow-sm"
           style={{
             backgroundColor: activeRole.softBg,
-            borderColor: "#B59580",
+            borderColor: "#BDB5A8",
           }}
         >
           <div className="flex items-center gap-2.5">
@@ -388,17 +378,17 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
               className="h-5 w-5"
               style={{ color: activeRole.accent }}
             />
-            <span className="text-sm font-bold text-[#1C120E]">
+            <span className="text-sm font-bold text-[#15171A]">
               {activeRole.title} Track
             </span>
-            <span className="hidden text-xs font-medium text-[#3D2D25] sm:inline">
+            <span className="hidden text-xs font-medium text-[#464A52] sm:inline">
               — {activeRole.tagline}
             </span>
           </div>
           <button
             type="button"
             onClick={() => setSelectedRole("all")}
-            className="rounded-full border border-[#D4C0B2] bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#1C120E] shadow-sm hover:bg-[#FAF4EE]"
+            className="rounded-full border border-[#DDD7CE] bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#15171A] shadow-sm hover:bg-[#F6F4F0]"
           >
             Show All Roles
           </button>
@@ -408,7 +398,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
       {/* CSS Grid (Replaces CSS Multi-Column Masonry so <pre> blocks never clip and layout paints instantaneously) */}
       {filteredQuestions.length === 0 ? (
         <div className="pin-card p-10 text-center">
-          <p className="font-display text-xl font-bold text-[#1C120E]">
+          <p className="font-display text-xl font-bold text-[#15171A]">
             No interview questions matched your filters
           </p>
           <button
@@ -421,7 +411,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
               setWithCodeOnly(false);
               setSearch("");
             }}
-            className="mt-3 rounded-full border border-[#B59580] bg-[#FAF4EE] px-4 py-2 text-xs font-bold text-[#1C120E] hover:bg-[#EDE2D8]"
+            className="mt-3 rounded-full border border-[#BDB5A8] bg-[#F6F4F0] px-4 py-2 text-xs font-bold text-[#15171A] hover:bg-[#E5DFD5]"
           >
             Reset Filters
           </button>
@@ -445,7 +435,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                 <article
                   key={q.id}
                   className={`pin-card flex min-w-0 flex-col justify-between p-4 sm:p-6 ${
-                    isDone ? "border-[#8AB896] ring-1 ring-[#B5D2BC]" : ""
+                    isDone ? "border-[#8AB896] ring-1 ring-[#B7E4C7]" : ""
                   }`}
                 >
                   <div>
@@ -457,13 +447,13 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                             style={{
                               backgroundColor: role.softBg,
                               borderColor: role.borderTint,
-                              color: "#1C120E",
+                              color: "#15171A",
                             }}
                           >
                             {role.shortTitle}
                           </span>
                         )}
-                        <span className="rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-2.5 py-0.5 text-[11px] font-bold text-[#1C120E]">
+                        <span className="rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-2.5 py-0.5 text-[11px] font-bold text-[#15171A]">
                           {q.category}
                         </span>
                         <span
@@ -482,7 +472,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                           className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors ${
                             isPinned
                               ? "border-[#E5B3AE] bg-[#FCEEEB] text-[#8F2420]"
-                              : "border-[#D4C0B2] bg-[#FAF4EE] text-[#3D2D25] hover:bg-[#EDE2D8]"
+                              : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:bg-[#E5DFD5]"
                           }`}
                         >
                           <Bookmark
@@ -498,8 +488,8 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                           }
                           className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors ${
                             isDone
-                              ? "border-[#1F5132] bg-[#1F5132] text-white"
-                              : "border-[#D4C0B2] bg-[#FAF4EE] text-[#3D2D25] hover:bg-[#EDE2D8] hover:text-[#1C120E]"
+                              ? "border-[#166534] bg-[#166534] text-white"
+                              : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:bg-[#E5DFD5] hover:text-[#15171A]"
                           }`}
                         >
                           <Check className="h-3 w-3" />
@@ -508,10 +498,10 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                       </div>
                     </div>
 
-                    <div className="mt-3 text-[11px] font-bold uppercase tracking-wider text-[#664F43]">
+                    <div className="mt-3 text-[11px] font-bold uppercase tracking-wider text-[#575B64]">
                       {q.topic}
                     </div>
-                    <h3 className="mt-1 font-display text-xl font-bold leading-snug text-[#1C120E]">
+                    <h3 className="mt-1 font-display text-xl font-bold leading-snug text-[#15171A]">
                       <FormattedText text={q.question} />
                     </h3>
 
@@ -530,7 +520,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                         onClick={() =>
                           setRevealed((r) => ({ ...r, [q.id]: !r[q.id] }))
                         }
-                        className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#6D3E29] px-4 py-2 text-xs font-bold text-white hover:bg-[#512C1B]"
+                        className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#C2410C] px-4 py-2 text-xs font-bold text-white hover:bg-[#512C1B]"
                       >
                         {showAnswer ? (
                           <>
@@ -547,27 +537,27 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                     )}
 
                     {showAnswer && (
-                      <div className="mt-4 space-y-3.5 border-t border-[#D4C0B2] pt-4">
+                      <div className="mt-4 space-y-3.5 border-t border-[#DDD7CE] pt-4">
                         <FormattedText
                           text={q.answer}
                           block
-                          className="text-sm leading-relaxed text-[#3D2D25]"
+                          className="text-sm leading-relaxed text-[#464A52]"
                         />
 
                         {q.codeExample && (
                           <CodeSnippetBlock snippet={q.codeExample} />
                         )}
 
-                        <div className="rounded-2xl border border-[#B5D2BC] bg-[#EEF6F0] p-4">
-                          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#1F5132]">
+                        <div className="rounded-2xl border border-[#B7E4C7] bg-[#ECFDF3] p-4">
+                          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#166534]">
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             <span>What Interviewers Listen For</span>
                           </div>
-                          <ul className="mt-2.5 space-y-1.5 text-xs font-medium text-[#1C120E]">
+                          <ul className="mt-2.5 space-y-1.5 text-xs font-medium text-[#15171A]">
                             {q.keyPoints.map((kp, i) => (
                               <li key={i} className="flex items-start gap-2.5">
                                 <span
-                                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1F5132]"
+                                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#166534]"
                                   aria-hidden="true"
                                 />
                                 <FormattedText text={kp} className="leading-relaxed" />
@@ -576,10 +566,10 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                           </ul>
                         </div>
 
-                        <div className="flex items-start gap-2.5 rounded-2xl border border-[#E2B59D] bg-[#FDF1EA] p-3.5 text-xs text-[#3D2D25]">
+                        <div className="flex items-start gap-2.5 rounded-2xl border border-[#E2B59D] bg-[#FDF1EA] p-3.5 text-xs text-[#464A52]">
                           <MessageSquare className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A3D20]" />
                           <div>
-                            <span className="font-bold text-[#1C120E]">
+                            <span className="font-bold text-[#15171A]">
                               Likely Follow-Up:{" "}
                             </span>
                             <FormattedText text={q.followUp} />
@@ -589,13 +579,13 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
                     )}
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#EDE2D8] pt-3">
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#E5DFD5] pt-3">
                     {q.tags.map((t) => (
                       <span
                         key={t}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-2.5 py-0.5 text-[10px] font-semibold text-[#3D2D25]"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-2.5 py-0.5 text-[10px] font-semibold text-[#464A52]"
                       >
-                        <HelpCircle className="h-2.5 w-2.5 text-[#664F43]" />
+                        <HelpCircle className="h-2.5 w-2.5 text-[#575B64]" />
                         {t}
                       </span>
                     ))}
@@ -610,7 +600,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
               <button
                 type="button"
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                className="rounded-full bg-[#241610] px-6 py-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#3A241B]"
+                className="rounded-full bg-[#15171A] px-6 py-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#2C3038]"
               >
                 Load{" "}
                 {Math.min(PAGE_SIZE, filteredQuestions.length - visibleCount)}{" "}
@@ -619,7 +609,7 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
               <button
                 type="button"
                 onClick={() => setVisibleCount(filteredQuestions.length)}
-                className="rounded-full border border-[#B59580] bg-[#FFFFFF] px-5 py-3 text-xs font-bold text-[#1C120E] hover:bg-[#FAF4EE]"
+                className="rounded-full border border-[#BDB5A8] bg-[#FFFFFF] px-5 py-3 text-xs font-bold text-[#15171A] hover:bg-[#F6F4F0]"
               >
                 Show All ({filteredQuestions.length})
               </button>

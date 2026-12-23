@@ -268,156 +268,110 @@ export function Navbar() {
       {/* Top Edge Scroll Progress & Route Transition Bar */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-transparent"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-transparent"
       >
         <div
           ref={scrollBarRef}
-          className="h-full origin-left bg-gradient-to-r from-[#6D3E29] via-[#A8564B] to-[#D68A59] transition-opacity duration-200"
+          className="h-full origin-left bg-[#15171A] transition-opacity duration-200"
           style={{
             transform: "scaleX(0)",
-            opacity: navigating ? 0 : 0.85,
+            opacity: navigating ? 0 : 0.75,
           }}
         />
         {navigating && (
-          <div className="animate-route-bar absolute inset-0 bg-gradient-to-r from-[#A8564B] via-[#F3C49B] to-[#241610]" />
+          <div className="animate-route-bar absolute inset-0 bg-[#C2410C]" />
         )}
       </div>
 
-      {/* Floating Editorial Studio Navbar */}
-      <div className="sticky top-2.5 z-50 mx-auto max-w-7xl px-3 sm:top-3 sm:px-6 lg:px-8">
-        <header
-          className={`relative overflow-hidden rounded-2xl border transition-[box-shadow,border-color,background-color] duration-200 sm:rounded-full ${
-            scrolled
-              ? "border-[#B59580]/90 bg-[#FFFFFF]/95 shadow-[0_14px_38px_rgba(36,22,16,0.14)] backdrop-blur-md"
-              : "border-[#D4C0B2]/95 bg-[#FFFFFF]/90 shadow-[0_8px_28px_rgba(38,22,15,0.08)] backdrop-blur-md"
-          }`}
-        >
-          {/* Warm top highlight accent */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#A8564B]/55 to-transparent"
-          />
+      {/* Crisp Architectural Top Navigation */}
+      <header
+        className={`sticky top-0 z-50 border-b transition-colors duration-150 ${
+          scrolled
+            ? "border-[#DDD7CE] bg-[#FFFFFF]/95 backdrop-blur-md"
+            : "border-[#DDD7CE] bg-[#F6F4F0]/95 backdrop-blur-md"
+        }`}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
+          {/* Wordmark */}
+          <Link
+            href="/"
+            rel="home"
+            prefetch={true}
+            className="shrink-0 font-sans text-base font-semibold tracking-tight text-[#15171A] transition-colors hover:text-[#C2410C] sm:text-lg"
+          >
+            NSCT Studio
+          </Link>
 
-          <div className="flex items-center justify-between gap-2 px-3.5 py-2 sm:px-4">
-            {/* Brand */}
-            <Link
-              href="/"
-              prefetch={true}
-              className="group flex min-w-0 shrink-0 items-center gap-2.5"
+          {/* Desktop Navigation */}
+          <nav
+            ref={navContainerRef}
+            aria-label="Primary Navigation"
+            onMouseLeave={() => setHoveredHref(null)}
+            className="hidden items-center gap-1 lg:flex"
+          >
+            {NAV_ITEMS.map(({ href, label }) => {
+              const active = isRouteActive(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  prefetch={true}
+                  ref={(el) => {
+                    itemRefs.current[href] = el;
+                  }}
+                  onMouseEnter={() => setHoveredHref(href)}
+                  className={`relative px-3 py-1.5 text-[15px] font-medium transition-colors ${
+                    active
+                      ? "text-[#15171A]"
+                      : "text-[#464A52] hover:text-[#15171A]"
+                  }`}
+                >
+                  <span>{label}</span>
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3 -bottom-[13px] h-[2px] bg-[#15171A]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right Controls: Quick Jump + Primary Action + Mobile Trigger */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setCmdOpen(true)}
+              aria-label="Quick search navigation (Ctrl+K)"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#DDD7CE] bg-[#FFFFFF] px-2 text-xs font-medium text-[#464A52] transition-colors hover:border-[#15171A]/40 hover:text-[#15171A] sm:h-9 sm:px-3 sm:text-sm"
             >
-              <BrandLogo
-                size={34}
-                className="transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105"
-              />
-              <div className="flex items-center gap-2">
-                <span className="font-display text-xl font-bold italic tracking-tight text-[#1C120E] sm:text-2xl">
-                  nsct studio
-                </span>
-                <span className="hidden items-center gap-1 rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#3D2D25] xl:inline-flex">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#1F5132]" />
-                  <span>2.6k pins</span>
-                </span>
-              </div>
+              <Search className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Search</span>
+              <kbd className="hidden rounded border border-[#DDD7CE] bg-[#F6F4F0] px-1.5 py-[1px] font-mono text-[11px] text-[#575B64] xl:inline-block">
+                Ctrl K
+              </kbd>
+            </button>
+
+            <Link
+              href={
+                pathname.startsWith("/mock-exam") ? "/boards" : "/mock-exam"
+              }
+              prefetch={true}
+              className="inline-flex h-8 items-center rounded-full bg-[#15171A] px-3 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#2C3038] sm:h-9 sm:px-4 sm:text-sm"
+            >
+              <span>
+                {pathname.startsWith("/mock-exam") ? "Boards" : "Start Mock"}
+              </span>
             </Link>
 
-            {/* Desktop Interactive Sliding Pill Dock */}
-            <nav
-              ref={navContainerRef}
-              aria-label="Primary Navigation"
-              onMouseLeave={() => setHoveredHref(null)}
-              className="relative hidden items-center gap-0.5 rounded-full border border-[#E0CFC2] bg-[#FAF4EE] p-1 shadow-inner md:flex"
+            <button
+              type="button"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? "Close menu" : "Open navigation menu"}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDD7CE] bg-[#FFFFFF] text-[#15171A] transition-colors hover:bg-[#EDE9E2] sm:h-9 sm:w-9 lg:hidden"
             >
-              {/* Sliding Hover Preview Track */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-1 left-0 top-1 rounded-full transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{
-                  transform: `translate3d(${pillStyle.left}px, 0, 0)`,
-                  width: `${pillStyle.width}px`,
-                  opacity: pillStyle.opacity,
-                  backgroundColor:
-                    hoveredHref && hoveredHref !== activeHref
-                      ? "rgba(212, 192, 178, 0.45)"
-                      : "#241610",
-                }}
-              />
-
-              {NAV_ITEMS.map(({ href, label, shortLabel, icon: Icon }) => {
-                const active = isRouteActive(href);
-                const isHoverHighlight =
-                  hoveredHref === href || (!hoveredHref && active);
-                return (
-                  <Link
-                    key={href}
-                    href={href}
-                    prefetch={true}
-                    ref={(el) => {
-                      itemRefs.current[href] = el;
-                    }}
-                    onMouseEnter={() => setHoveredHref(href)}
-                    className={`relative z-10 inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors duration-200 lg:px-3.5 ${
-                      active && (!hoveredHref || hoveredHref === activeHref)
-                        ? "text-white"
-                        : active
-                        ? "bg-[#241610]/10 text-[#1C120E]"
-                        : isHoverHighlight
-                        ? "text-[#1C120E]"
-                        : "text-[#3D2D25] hover:text-[#1C120E]"
-                    }`}
-                  >
-                    <Icon
-                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                        active && (!hoveredHref || hoveredHref === activeHref)
-                          ? "text-[#F3C49B]"
-                          : active
-                          ? "text-[#A8564B]"
-                          : "text-[#664F43]"
-                      }`}
-                    />
-                    <span className="lg:hidden">{shortLabel}</span>
-                    <span className="hidden lg:inline">{label}</span>
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Right Controls: Quick Jump Cmd+K + Primary CTA + Mobile Menu */}
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-              <button
-                type="button"
-                onClick={() => setCmdOpen(true)}
-                aria-label="Quick search navigation (Ctrl+K)"
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-2.5 text-xs font-semibold text-[#3D2D25] transition-colors hover:border-[#B59580] hover:bg-[#EDE2D8] hover:text-[#1C120E] sm:px-3"
-              >
-                <Search className="h-3.5 w-3.5 text-[#6D3E29]" />
-                <span className="hidden sm:inline">Jump</span>
-                <kbd className="hidden rounded border border-[#D4C0B2] bg-white px-1.5 py-[1px] font-mono text-[10px] font-bold text-[#664F43] xl:inline-block">
-                  ⌘K
-                </kbd>
-              </button>
-
-              <Link
-                href={
-                  pathname.startsWith("/mock-exam") ? "/boards" : "/mock-exam"
-                }
-                prefetch={true}
-                className="group inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#241610] via-[#4A271B] to-[#9E4234] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:px-3.5 sm:text-xs"
-              >
-                <span>
-                  {pathname.startsWith("/mock-exam") ? "Boards" : "Start Mock"}
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-
-              <button
-                type="button"
-                onClick={() => setMobileOpen((o) => !o)}
-                aria-expanded={mobileOpen}
-                aria-label={
-                  mobileOpen ? "Close menu" : "Open navigation menu"
-                }
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D4C0B2] bg-[#FAF4EE] text-[#1C120E] transition-colors hover:bg-[#EDE2D8] md:hidden"
-              >
                 {mobileOpen ? (
                   <X className="h-4 w-4" />
                 ) : (
@@ -428,11 +382,11 @@ export function Navbar() {
           </div>
         </header>
 
-        {/* Mobile Drawer Panel (< 768px) */}
+        {/* Mobile Drawer Panel (< 1024px) */}
         {mobileOpen && (
           <nav
             aria-label="Mobile Navigation"
-            className="mt-2 rounded-2xl border border-[#D4C0B2] bg-[#FFFFFF] p-3 shadow-[0_18px_40px_rgba(38,22,15,0.16)] md:hidden"
+            className="border-b border-[#DDD7CE] bg-[#FFFFFF] px-4 py-4 lg:hidden"
           >
             <button
               type="button"
@@ -440,13 +394,13 @@ export function Navbar() {
                 setMobileOpen(false);
                 setCmdOpen(true);
               }}
-              className="mb-2.5 flex w-full items-center justify-between rounded-xl border border-[#D4C0B2] bg-[#FAF4EE] px-3.5 py-2.5 text-xs font-semibold text-[#3D2D25] hover:bg-[#EDE2D8]"
+              className="mb-3 flex w-full items-center justify-between rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] px-3.5 py-2.5 text-sm font-medium text-[#464A52] hover:text-[#15171A]"
             >
               <span className="inline-flex items-center gap-2">
-                <Search className="h-3.5 w-3.5 text-[#6D3E29]" />
+                <Search className="h-4 w-4 text-[#575B64]" />
                 <span>Search 10 boards, 8 interview roles...</span>
               </span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#664F43]" />
+              <ArrowRight className="h-4 w-4 text-[#575B64]" />
             </button>
 
             <div className="grid grid-cols-2 gap-2">
@@ -458,26 +412,26 @@ export function Navbar() {
                     href={href}
                     prefetch={true}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-start gap-2.5 rounded-xl border p-3 transition-colors ${
+                    className={`flex items-start gap-2.5 rounded-lg border p-3 transition-colors ${
                       active
-                        ? "border-[#241610] bg-[#241610] text-white shadow-sm"
-                        : "border-[#E3D3C7] bg-[#FAF6F2] text-[#1C120E] hover:border-[#B59580] hover:bg-[#FFFFFF]"
+                        ? "border-[#15171A] bg-[#15171A] text-white"
+                        : "border-[#DDD7CE] bg-[#F6F4F0] text-[#15171A] hover:border-[#15171A]/35 hover:bg-[#FFFFFF]"
                     }`}
                   >
                     <span
-                      className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                      className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${
                         active
-                          ? "bg-[#3A241B] text-[#F3C49B]"
-                          : "border border-[#D4C0B2] bg-white text-[#6D3E29]"
+                          ? "bg-[#272A30] text-[#FFFFFF]"
+                          : "border border-[#DDD7CE] bg-white text-[#464A52]"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-bold">{label}</div>
+                      <div className="truncate text-sm font-medium">{label}</div>
                       <div
-                        className={`truncate text-[10px] font-medium ${
-                          active ? "text-[#EADAD0]" : "text-[#664F43]"
+                        className={`truncate text-xs ${
+                          active ? "text-[#CBD0D8]" : "text-[#575B64]"
                         }`}
                       >
                         {sub}
@@ -489,12 +443,11 @@ export function Navbar() {
             </div>
           </nav>
         )}
-      </div>
 
       {/* Global Quick-Jump Spotlight Modal (Ctrl+K / Cmd+K) */}
       {cmdOpen && (
         <div
-          className="fixed inset-0 z-[70] flex items-start justify-center bg-[#1C120E]/45 p-4 pt-16 backdrop-blur-[2px] sm:pt-24"
+          className="fixed inset-0 z-[70] flex items-start justify-center bg-[#15171A]/45 p-4 pt-16 backdrop-blur-[2px] sm:pt-24"
           onClick={() => setCmdOpen(false)}
         >
           <div
@@ -502,10 +455,10 @@ export function Navbar() {
             aria-modal="true"
             aria-label="Quick Jump Navigation"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-[24px] border border-[#D4C0B2] bg-[#FFFFFF] shadow-[0_24px_64px_rgba(28,18,14,0.28)]"
+            className="w-full max-w-xl overflow-hidden rounded-xl border border-[#DDD7CE] bg-[#FFFFFF] shadow-xl"
           >
-            <div className="flex items-center gap-3 border-b border-[#EDE2D8] px-4 py-3.5">
-              <Terminal className="h-4 w-4 shrink-0 text-[#A8564B]" />
+            <div className="flex items-center gap-3 border-b border-[#E5DFD5] px-4 py-3.5">
+              <Terminal className="h-4 w-4 shrink-0 text-[#C2410C]" />
               <input
                 ref={searchInputRef}
                 type="text"
@@ -529,12 +482,12 @@ export function Navbar() {
                   }
                 }}
                 placeholder="Jump to a subject, interview role, mock exam, or case study..."
-                className="w-full bg-transparent text-sm font-medium text-[#1C120E] placeholder:text-[#664F43] focus:outline-none"
+                className="w-full bg-transparent text-sm font-medium text-[#15171A] placeholder:text-[#575B64] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setCmdOpen(false)}
-                className="rounded-lg border border-[#D4C0B2] bg-[#FAF4EE] px-2 py-1 font-mono text-[10px] font-bold text-[#3D2D25] hover:bg-[#EDE2D8]"
+                className="rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] px-2 py-1 font-mono text-[10px] font-bold text-[#464A52] hover:bg-[#E5DFD5]"
               >
                 ESC
               </button>
@@ -542,7 +495,7 @@ export function Navbar() {
 
             <div className="max-h-[360px] overflow-y-auto p-2">
               {filteredJump.length === 0 ? (
-                <div className="py-10 text-center text-xs font-medium text-[#664F43]">
+                <div className="py-10 text-center text-xs font-medium text-[#575B64]">
                   No boards or tracks matched &ldquo;{cmdQuery}&rdquo;.
                 </div>
               ) : (
@@ -556,15 +509,15 @@ export function Navbar() {
                       onClick={() => navigateTo(item.href)}
                       className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                         selected
-                          ? "bg-[#241610] text-white"
-                          : "text-[#1C120E] hover:bg-[#FAF4EE]"
+                          ? "bg-[#15171A] text-white"
+                          : "text-[#15171A] hover:bg-[#F6F4F0]"
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <span
                             className={`text-[10px] font-bold uppercase tracking-wider ${
-                              selected ? "text-[#F3C49B]" : "text-[#664F43]"
+                              selected ? "text-[#F3C49B]" : "text-[#575B64]"
                             }`}
                           >
                             {item.group}
@@ -575,7 +528,7 @@ export function Navbar() {
                         </div>
                         <div
                           className={`truncate text-xs ${
-                            selected ? "text-[#EADAD0]" : "text-[#3D2D25]"
+                            selected ? "text-[#EADAD0]" : "text-[#464A52]"
                           }`}
                         >
                           {item.subtitle}
@@ -584,8 +537,8 @@ export function Navbar() {
                       <span
                         className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
                           selected
-                            ? "bg-[#3A241B] text-[#F3C49B]"
-                            : "border border-[#D4C0B2] bg-[#FAF4EE] text-[#1C120E]"
+                            ? "bg-[#2C3038] text-[#F3C49B]"
+                            : "border border-[#DDD7CE] bg-[#F6F4F0] text-[#15171A]"
                         }`}
                       >
                         {item.badge}
@@ -596,7 +549,7 @@ export function Navbar() {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#EDE2D8] bg-[#FAF6F2] px-4 py-2 text-[11px] font-medium text-[#664F43]">
+            <div className="flex items-center justify-between border-t border-[#E5DFD5] bg-[#F6F4F0] px-4 py-2 text-[11px] font-medium text-[#575B64]">
               <span>Use ↑ ↓ to navigate · Enter to open</span>
               <span>{filteredJump.length} destinations</span>
             </div>

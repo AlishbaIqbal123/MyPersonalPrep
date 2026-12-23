@@ -1,8 +1,9 @@
-const CACHE_NAME = "nsct-studio-offline-v2";
+const CACHE_NAME = "nsct-studio-offline-v3";
 
 // Keep install precache minimal so initial load & navigation are never throttled.
 const CORE_SHELL_URLS = [
   "/",
+  "/fonts/figtree.css",
   "/icon.svg",
   "/manifest.webmanifest",
 ];
