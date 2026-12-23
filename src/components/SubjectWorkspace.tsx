@@ -103,6 +103,9 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
 
   const [cardSearch, setCardSearch] = useState("");
   const [cardTopic, setCardTopic] = useState("all");
+  const [cardStatusFilter, setCardStatusFilter] = useState<
+    "all" | "unmastered" | "mastered" | "pinned"
+  >("all");
   const [orderedCards, setOrderedCards] = useState<FlashcardItem[]>(
     subject.cards
   );
@@ -262,13 +265,19 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
     const q = cardSearch.trim().toLowerCase();
     return orderedCards.filter((c) => {
       if (cardTopic !== "all" && c.topic !== cardTopic) return false;
+      const mastered = Boolean(cardMastery[c.id]);
+      if (cardStatusFilter === "unmastered" && mastered) return false;
+      if (cardStatusFilter === "mastered" && !mastered) return false;
+      if (cardStatusFilter === "pinned" && !pinnedIds.has(`card:${c.id}`))
+        return false;
       if (q) {
-        const hay = `${c.topic} ${c.prompt} ${c.answer}`.toLowerCase();
+        const hay =
+          `${c.topic} ${c.prompt} ${c.answer} ${c.note ?? ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [orderedCards, cardTopic, cardSearch]);
+  }, [orderedCards, cardTopic, cardStatusFilter, cardSearch, cardMastery, pinnedIds]);
 
   const promptTopics = useMemo(
     () => Array.from(new Set(subject.prompts.map((p) => p.topic))),
@@ -382,7 +391,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                   }`}
                 >
                   <Layers className="h-3.5 w-3.5" />
-                  <span>Workbook Flashcards ({subject.cardCount})</span>
+                  <span>Concept Flashcards ({subject.cardCount})</span>
                 </button>
               )}
 
@@ -836,145 +845,239 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
         </div>
       )}
 
-      {/* ==================== FLASHCARDS WORKSPACE (PROG) ==================== */}
+      {/* ==================== FLASHCARDS WORKSPACE ==================== */}
       {formatTab === "cards" && (
         <div className="space-y-5">
-          <div className="pin-card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
-              <div className="relative w-full sm:w-auto sm:min-w-[220px]">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#664F43]" />
-                <input
-                  type="text"
-                  value={cardSearch}
-                  onChange={(e) => setCardSearch(e.target.value)}
-                  placeholder="Search workbook flashcards..."
-                  className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] py-1.5 pl-9 pr-3 text-xs font-medium text-[#1C120E] placeholder:text-[#664F43] focus:border-[#6D3E29] focus:bg-[#FFFFFF] focus:outline-none"
-                />
+          <div className="pin-card space-y-3 p-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+                <div className="relative w-full sm:w-auto sm:min-w-[220px]">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#664F43]" />
+                  <input
+                    type="text"
+                    value={cardSearch}
+                    onChange={(e) => {
+                      setCardSearch(e.target.value);
+                      setCardLimit(30);
+                    }}
+                    placeholder="Search concept flashcards, answers, or notes..."
+                    className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] py-1.5 pl-9 pr-3 text-xs font-medium text-[#1C120E] placeholder:text-[#664F43] focus:border-[#6D3E29] focus:bg-[#FFFFFF] focus:outline-none"
+                  />
+                </div>
+                <select
+                  value={cardTopic}
+                  onChange={(e) => {
+                    setCardTopic(e.target.value);
+                    setCardLimit(30);
+                  }}
+                  aria-label="Filter flashcards by topic"
+                  className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] px-3.5 py-1.5 text-xs font-bold text-[#1C120E] sm:w-auto sm:max-w-[260px]"
+                >
+                  <option value="all">All Topics ({cardTopics.length})</option>
+                  {cardTopics.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+                <div className="inline-flex flex-wrap rounded-full border border-[#D4C0B2] bg-[#FAF4EE] p-0.5">
+                  {(
+                    [
+                      ["all", "All"],
+                      ["unmastered", "To Learn"],
+                      ["mastered", "Got It"],
+                      ["pinned", "Pinned"],
+                    ] as const
+                  ).map(([val, label]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => {
+                        setCardStatusFilter(val);
+                        setCardLimit(30);
+                      }}
+                      className={`rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
+                        cardStatusFilter === val
+                          ? "bg-[#241610] text-white"
+                          : "text-[#3D2D25] hover:text-[#1C120E]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
-              <select
-                value={cardTopic}
-                onChange={(e) => setCardTopic(e.target.value)}
-                aria-label="Filter flashcards by topic"
-                className="w-full rounded-full border border-[#D4C0B2] bg-[#FAF6F2] px-3.5 py-1.5 text-xs font-bold text-[#1C120E] sm:w-auto sm:max-w-[240px]"
-              >
-                <option value="all">All Chapters ({cardTopics.length})</option>
-                {cardTopics.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setOrderedCards((prev) => shuffleArray(prev))}
-                className="inline-flex items-center gap-1 rounded-full bg-[#F4EAE1] px-3.5 py-1.5 text-xs font-semibold text-[#3B2820] hover:bg-[#EADBC9]"
-              >
-                <Shuffle className="h-3.5 w-3.5" />
-                <span>Shuffle</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const anyHidden = filteredCards
-                    .slice(0, cardLimit)
-                    .some((c) => !revealedCards[c.id]);
-                  const next: Record<string, boolean> = { ...revealedCards };
-                  for (const c of filteredCards.slice(0, cardLimit)) {
-                    next[c.id] = anyHidden;
-                  }
-                  setRevealedCards(next);
-                }}
-                className="inline-flex items-center gap-1 rounded-full bg-[#7A4E3A] px-3.5 py-1.5 text-xs font-semibold text-[#FFFDFB] hover:bg-[#603B2A]"
-              >
-                <Eye className="h-3.5 w-3.5" />
-                <span>Toggle Reveal Visible</span>
-              </button>
-              <span className="text-xs font-semibold text-[#647D64]">
-                {Object.keys(cardMastery).length}/{subject.cardCount} Got It
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setOrderedCards((prev) => shuffleArray(prev))}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#F4EAE1] px-3.5 py-1.5 text-xs font-semibold text-[#3B2820] hover:bg-[#EADBC9]"
+                >
+                  <Shuffle className="h-3.5 w-3.5" />
+                  <span>Shuffle</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const anyHidden = filteredCards
+                      .slice(0, cardLimit)
+                      .some((c) => !revealedCards[c.id]);
+                    const next: Record<string, boolean> = { ...revealedCards };
+                    for (const c of filteredCards.slice(0, cardLimit)) {
+                      next[c.id] = anyHidden;
+                    }
+                    setRevealedCards(next);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#7A4E3A] px-3.5 py-1.5 text-xs font-semibold text-[#FFFDFB] hover:bg-[#603B2A]"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>Toggle Reveal Visible</span>
+                </button>
+                <span className="text-xs font-semibold text-[#1F5132]">
+                  {Object.keys(cardMastery).length}/{subject.cardCount} Got It
+                </span>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EADBD0] pt-2.5 text-xs text-[#664F43]">
+              <span>
+                Showing <strong className="text-[#1C120E]">{Math.min(cardLimit, filteredCards.length)}</strong> of{" "}
+                <strong className="text-[#1C120E]">{filteredCards.length}</strong> matching flashcards across{" "}
+                <strong className="text-[#1C120E]">{cardTopics.length}</strong> course topics
               </span>
+              {(cardSearch || cardTopic !== "all" || cardStatusFilter !== "all") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCardSearch("");
+                    setCardTopic("all");
+                    setCardStatusFilter("all");
+                    setCardLimit(30);
+                  }}
+                  className="font-semibold text-[#8F2420] hover:underline"
+                >
+                  Clear filters
+                </button>
+              )}
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredCards.slice(0, cardLimit).map((c) => {
-              const revealed = Boolean(revealedCards[c.id]);
-              const mastered = Boolean(cardMastery[c.id]);
-              return (
-                <article
-                  key={c.id}
-                  className={`pin-card flex flex-col justify-between p-5 ${
-                    mastered ? "border-[#CEDBC8] bg-[#EEF3EB]/55" : ""
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                        style={{
-                          backgroundColor: subject.softBg,
-                          color: subject.accent,
-                        }}
-                      >
-                        {c.topic}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setCardMastery(toggleCardMastery(subject.id, c.id))
-                        }
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                          mastered
-                            ? "bg-[#647D64] text-[#FFFDFB]"
-                            : "bg-[#F4EAE1] text-[#785E52] hover:text-[#3B2820]"
-                        }`}
-                      >
-                        <Check className="h-3 w-3" />
-                        <span>{mastered ? "Got it" : "Mark"}</span>
-                      </button>
+          {filteredCards.length === 0 ? (
+            <div className="pin-card p-10 text-center text-sm text-[#664F43]">
+              No flashcards match your current filters.
+            </div>
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredCards.slice(0, cardLimit).map((c) => {
+                const revealed = Boolean(revealedCards[c.id]);
+                const mastered = Boolean(cardMastery[c.id]);
+                const isPinned = pinnedIds.has(`card:${c.id}`);
+                return (
+                  <article
+                    key={c.id}
+                    className={`pin-card flex flex-col justify-between p-5 ${
+                      mastered ? "border-[#B5D2BC] bg-[#EEF6F0]/60" : ""
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span
+                          className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                          style={{
+                            backgroundColor: subject.softBg,
+                            color: subject.accent,
+                          }}
+                        >
+                          {c.topic}
+                        </span>
+                        <div className="flex shrink-0 items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleTogglePin("card", c.id, c.prompt)
+                            }
+                            aria-label={isPinned ? "Remove pin" : "Pin flashcard"}
+                            className={`rounded-full p-1 transition-colors ${
+                              isPinned
+                                ? "bg-[#F6E6E0] text-[#8F2420]"
+                                : "bg-[#FBF6F1] text-[#785E52] hover:bg-[#F4EAE1]"
+                            }`}
+                          >
+                            <Bookmark
+                              className={`h-3.5 w-3.5 ${
+                                isPinned ? "fill-current" : ""
+                              }`}
+                            />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCardMastery(toggleCardMastery(subject.id, c.id))
+                            }
+                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                              mastered
+                                ? "bg-[#1F5132] text-[#FFFDFB]"
+                                : "bg-[#F4EAE1] text-[#785E52] hover:text-[#3B2820]"
+                            }`}
+                          >
+                            <Check className="h-3 w-3" />
+                            <span>{mastered ? "Got it" : "Mark"}</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <FormattedText
+                        text={c.prompt}
+                        block
+                        className="mt-3 text-sm font-semibold leading-relaxed text-[#1C120E]"
+                      />
                     </div>
 
-                    <p className="mt-3 text-sm font-medium leading-relaxed text-[#3B2820]">
-                      {c.prompt}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 border-t border-[#EADBD0] pt-3">
-                    {revealed ? (
-                      <div className="space-y-2">
-                        <div className="rounded-xl bg-[#FBF6F1] px-3 py-2 font-mono text-xs font-semibold text-[#3B2820]">
-                          {c.answer}
+                    <div className="mt-4 border-t border-[#EADBD0] pt-3">
+                      {revealed ? (
+                        <div className="space-y-2.5">
+                          <div className="rounded-xl border border-[#DFC9BA] bg-[#FBF6F1] p-3">
+                            <FormattedText
+                              text={c.answer}
+                              block
+                              className="text-xs leading-relaxed text-[#1C120E]"
+                            />
+                          </div>
+                          {c.note && (
+                            <div className="flex items-start gap-2 rounded-xl border border-[#B5D2BC] bg-[#EEF6F0] px-3 py-2 text-[11px] leading-relaxed text-[#1F5132]">
+                              <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                              <FormattedText text={c.note} />
+                            </div>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setRevealedCards((p) => ({ ...p, [c.id]: false }))
+                            }
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#785E52] hover:text-[#3B2820]"
+                          >
+                            <EyeOff className="h-3.5 w-3.5" />
+                            <span>Hide answer</span>
+                          </button>
                         </div>
+                      ) : (
                         <button
                           type="button"
                           onClick={() =>
-                            setRevealedCards((p) => ({ ...p, [c.id]: false }))
+                            setRevealedCards((p) => ({ ...p, [c.id]: true }))
                           }
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#785E52] hover:text-[#3B2820]"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#F4EAE1] py-2 text-xs font-semibold text-[#3B2820] hover:bg-[#EADBC9]"
                         >
-                          <EyeOff className="h-3.5 w-3.5" />
-                          <span>Hide answer</span>
+                          <Eye className="h-3.5 w-3.5" />
+                          <span>Reveal Concept Answer</span>
                         </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setRevealedCards((p) => ({ ...p, [c.id]: true }))
-                        }
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#F4EAE1] py-2 text-xs font-semibold text-[#3B2820] hover:bg-[#EADBC9]"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>Reveal Answer</span>
-                      </button>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
 
           {cardLimit < filteredCards.length && (
             <div className="flex justify-center">

@@ -589,7 +589,7 @@ function SubjectBoardCard({
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <Link
               href={`/subjects/${subject.id}`}
               className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#241610] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#3A241B]"
@@ -597,11 +597,19 @@ function SubjectBoardCard({
               <span>Open Board</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
+            {subject.cardCount > 0 && (
+              <Link
+                href={`/subjects/${subject.id}?tab=cards`}
+                className="inline-flex items-center justify-center rounded-full border border-[#D4C0B2] bg-[#FFFFFF] px-3.5 py-2.5 text-xs font-bold text-[#1C120E] transition-colors hover:bg-[#FAF4EE]"
+              >
+                Flashcards
+              </Link>
+            )}
             <Link
               href={`/subjects/${subject.id}?mode=quiz`}
-              className="inline-flex items-center justify-center rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-4 py-2.5 text-xs font-bold text-[#1C120E] transition-colors hover:bg-[#EDE2D8]"
+              className="inline-flex items-center justify-center rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-3.5 py-2.5 text-xs font-bold text-[#1C120E] transition-colors hover:bg-[#EDE2D8]"
             >
-              Quick Quiz
+              Quiz
             </Link>
           </div>
         </div>

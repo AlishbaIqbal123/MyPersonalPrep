@@ -58,7 +58,7 @@ const MARQUEE_ITEMS = [
 const FAQ_ITEMS = [
   {
     q: "Does NSCT Studio cover 100% of the official HEC Annexure-A exam blueprint?",
-    a: "Yes. All 10 official HEC IT competency areas are mapped to exact exam weightages summing to 100% (20% Analytical, 70% Core Pillars, 10% OS & Cyber Security), with 2,598 verified MCQs, workbook flashcards, and scenario prompts.",
+    a: "Yes. All 10 official HEC IT competency areas are mapped to exact exam weightages summing to 100% (20% Analytical, 70% Core Pillars, 10% OS & Cyber Security), with 3,234 verified MCQs, full-course concept flashcards across every subject, and scenario prompts.",
   },
   {
     q: "How are diagrams, SQL schemas, and 'what does this code output' questions handled?",
@@ -308,9 +308,9 @@ print(add_task('Code'))   # ['Study', 'Code'] !`}</code>
                 Every PDF, Workbook, CSV &amp; Diagram Included
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#3D2D25]">
-                Study, Practice, or take Keyboard Quizzes across Analytical (20%),
+                Study, Practice, or take Keyboard Quizzes plus full-course Concept Flashcards across Analytical (20%),
                 Networks, DSA, AI/ML, DB, Web, SE (with embedded flowcharts &amp;
-                tables), Programming (469 OOP cards), OS, and Cyber Security.
+                tables), Programming (517 cards), OS, and Cyber Security.
               </p>
             </div>
 

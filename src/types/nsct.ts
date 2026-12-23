@@ -1,4 +1,4 @@
-export type SubjectType = "mcq" | "hybrid_cards" | "hybrid_open";
+export type SubjectType = "mcq" | "hybrid_cards" | "hybrid_open" | "hybrid_all";
 
 export interface CodeSnippet {
   language: string;

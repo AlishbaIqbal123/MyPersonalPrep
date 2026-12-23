@@ -74,14 +74,14 @@ interface JumpEntry {
 
 const QUICK_JUMP_ITEMS: JumpEntry[] = [
   { title: "Home Studio", subtitle: "Overview, live code preview & FAQ", badge: "Page", href: "/", group: "Pages" },
-  { title: "All 10 Study Boards", subtitle: "Browse 2,598 HEC competency items", badge: "100%", href: "/boards", group: "Pages" },
+  { title: "All 10 Study Boards", subtitle: "Browse 3,234 HEC MCQs, flashcards & prompts", badge: "100%", href: "/boards", group: "Pages" },
   { title: "Weighted CBT Mock Exam", subtitle: "100-Q official & 40-Q timed sprint", badge: "CBT", href: "/mock-exam", group: "Pages" },
   { title: "Role Interview Hub", subtitle: "196 Qs across 8 IT graduate tracks", badge: "196 Qs", href: "/interviews", group: "Pages" },
   { title: "Case Studies & CS Papers", subtitle: "12 company blogs, 8 papers & 24 playbooks", badge: "44 Cards", href: "/solutions", group: "Pages" },
   { title: "Official HEC Syllabus Tracker", subtitle: "149 subtopics circular checklist", badge: "149", href: "/syllabus", group: "Pages" },
 
   { title: "Analytical & Problem Solving", subtitle: "Logic, patterns, dry-run tracing & Big-O", badge: "20%", href: "/subjects/analytical", group: "HEC Boards" },
-  { title: "Programming (C++ / Java / Python)", subtitle: "90 MCQs + 469 OOP workbook cards", badge: "10%", href: "/subjects/prog", group: "HEC Boards" },
+  { title: "Programming (C++ / Java / Python)", subtitle: "90 MCQs + 517 C/C++/Java/Python & OOP cards", badge: "10%", href: "/subjects/prog", group: "HEC Boards" },
   { title: "Web Development", subtitle: "HTML, CSS Grid, JS Event Loop, React & Next.js", badge: "10%", href: "/subjects/web", group: "HEC Boards" },
   { title: "Data Structures & Algorithms", subtitle: "Trees, heaps, graphs, sorting & hashing", badge: "10%", href: "/subjects/dsa", group: "HEC Boards" },
   { title: "Database Systems", subtitle: "SQL, normalization, ACID, MVCC & indexing", badge: "10%", href: "/subjects/db", group: "HEC Boards" },
@@ -89,7 +89,7 @@ const QUICK_JUMP_ITEMS: JumpEntry[] = [
   { title: "AI / ML & Data Analytics", subtitle: "Search, neural nets, ML metrics & features", badge: "10%", href: "/subjects/ai", group: "HEC Boards" },
   { title: "Computer Networks & Cloud", subtitle: "OSI, subnetting, OSPF/BGP, TCP/DNS & K8s", badge: "10%", href: "/subjects/networks", group: "HEC Boards" },
   { title: "Operating Systems", subtitle: "Processes, scheduling, deadlocks & VM", badge: "5%", href: "/subjects/os", group: "HEC Boards" },
-  { title: "Cyber Security", subtitle: "80 MCQs + 112 open scenario prompts", badge: "5%", href: "/subjects/cyber", group: "HEC Boards" },
+  { title: "Cyber Security", subtitle: "80 MCQs + 64 flashcards + 112 open prompts", badge: "5%", href: "/subjects/cyber", group: "HEC Boards" },
 
   { title: "Software Engineer (SWE)", subtitle: "OOP, concurrency, caching & coding bugs", badge: "26 Qs", href: "/interviews?role=swe", group: "Interview Tracks" },
   { title: "Frontend Engineer", subtitle: "React hooks, event loop, DOM & CSS Grid", badge: "24 Qs", href: "/interviews?role=frontend", group: "Interview Tracks" },
