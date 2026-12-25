@@ -3,19 +3,19 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
-  --paper: #f6f4f0;
-  --surface: #ffffff;
-  --paper-soft: #ede9e2;
-  --line: #ddd7ce;
-  --line-strong: #bdb5a8;
-  --ink: #15171a;
-  --ink-secondary: #464a52;
-  --ink-muted: #6e737d;
-  --mark: #c2410c;
-  --mark-soft: #fff1eb;
-  --ok: #166534;
-  --ok-soft: #ecfdf3;
+  color-scheme: dark;
+  --paper: #09090b;
+  --surface: #111216;
+  --paper-soft: #181a20;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --ink: #f4f4f5;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #9ca3af;
+  --cyan: #22d3ee;
+  --amber: #f59e0b;
+  --emerald: #34d399;
+  --rose: #fb7185;
   --font-display: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -24,11 +24,18 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  background-color: #09090b;
 }
 
 body {
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: #09090b;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(34, 211, 238, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 35% at 88% 12%, rgba(245, 158, 11, 0.07), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  color: #f4f4f5;
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -40,28 +47,26 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #ede9e2;
+  background: #09090b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c5bdb0;
+  background: #27272a;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9f9688;
+  background: #3f3f46;
 }
 
-/* Taste Skill Figtree Title & Button Primitives */
 .ts-title {
   font-family: "Figtree", system-ui, sans-serif;
-  font-weight: 560;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
+/* Primary Luminous Studio CTA Button */
 .ts-button {
-  --ts-fill: var(--button-color, var(--ink, #15171a));
-  --ts-label: var(--button-text, #ffffff);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -71,63 +76,62 @@ body {
   box-sizing: border-box;
   min-block-size: 2.95rem;
   padding: 0.72rem 1.45rem;
-  appearance: none;
-  border: 0;
+  border: 1px solid rgba(34, 211, 238, 0.45);
   border-radius: 9999px;
-  color: var(--ts-label);
-  background: transparent;
+  color: #09090b;
+  background: linear-gradient(135deg, #22d3ee 0%, #67e8f9 100%);
   text-decoration: none;
   font-family: "Figtree", system-ui, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 590;
+  font-size: 0.92rem;
+  font-weight: 650;
   line-height: 1.25;
   cursor: pointer;
-  touch-action: manipulation;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
 }
 
-.ts-button::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-  inset: 0;
-  background: var(--ts-fill);
-  border-radius: inherit;
-  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+.ts-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 32px rgba(34, 211, 238, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  filter: brightness(1.04);
 }
 
-.ts-button::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-  inset: 0;
-  border: 1.5px solid var(--ts-fill);
-  border-radius: inherit;
-  transform: scale(0.95);
-  opacity: 0;
-  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease-out;
-}
-
-.ts-button:hover::before {
-  transform: scale(0.985);
-}
-
-.ts-button:hover::after {
-  transform: scale(1.03, 1.12);
-  opacity: 1;
-}
-
-.ts-button:active::before {
-  transform: scale(0.965);
+.ts-button:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .ts-button:focus-visible {
-  outline: 2px solid var(--mark);
+  outline: 2px solid #22d3ee;
   outline-offset: 3px;
 }
 
-/* Courier Landing Opening Grid */
+/* ==================== 3D FLIP FLASHCARD PRIMITIVES ==================== */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* ==================== LAYOUT GRIDS ==================== */
 .ts-courier {
   display: grid;
   gap: clamp(1.25rem, 2.4vw, 2.25rem);
@@ -139,21 +143,10 @@ body {
     "work other";
 }
 
-.ts-courier > .title {
-  grid-area: title;
-}
-.ts-courier > .context {
-  grid-area: context;
-}
-.ts-courier > .work {
-  grid-area: work;
-}
-.ts-courier > .other {
-  grid-area: other;
-}
-.ts-courier > .action {
-  grid-area: action;
-}
+.ts-courier > .title { grid-area: title; }
+.ts-courier > .context { grid-area: context; }
+.ts-courier > .work { grid-area: work; }
+.ts-courier > .other { grid-area: other; }
 
 @media (max-width: 960px) {
   .ts-courier {
@@ -162,12 +155,10 @@ body {
       "title"
       "context"
       "work"
-      "other"
-      "action";
+      "other";
   }
 }
 
-/* Courier Editorial Story Flow (pieces 2-8) */
 .ts-flow > section {
   display: grid;
   gap: clamp(1.25rem, 2.2vw, 2.5rem);
@@ -194,59 +185,29 @@ body {
   grid-template-areas: "context context context . work work" "action action action . work work";
 }
 
-.ts-flow .heading {
-  grid-area: heading;
-}
-.ts-flow .context {
-  grid-area: context;
-}
-.ts-flow .work {
-  grid-area: work;
-}
-.ts-flow .other {
-  grid-area: other;
-}
-.ts-flow .records {
-  grid-area: records;
-}
-.ts-flow .action {
-  grid-area: action;
-}
+.ts-flow .heading { grid-area: heading; }
+.ts-flow .context { grid-area: context; }
+.ts-flow .work { grid-area: work; }
+.ts-flow .other { grid-area: other; }
+.ts-flow .records { grid-area: records; }
+.ts-flow .action { grid-area: action; }
 
 @media (max-width: 860px) {
   .ts-flow > section {
     grid-template-columns: 1fr !important;
   }
-  .ts-flow > .piece-2 {
-    grid-template-areas: "heading" "context";
-  }
-  .ts-flow > .piece-3 {
-    grid-template-areas: "work" "heading" "action";
-  }
-  .ts-flow > .piece-4 {
-    grid-template-areas: "heading" "records";
-  }
-  .ts-flow > .piece-5 {
-    grid-template-areas: "work" "other" "context";
-  }
-  .ts-flow > .piece-6 {
-    grid-template-areas: "heading" "work" "other" "context";
-  }
-  .ts-flow > .piece-8 {
-    grid-template-areas: "work" "context" "action";
-  }
+  .ts-flow > .piece-2 { grid-template-areas: "heading" "context"; }
+  .ts-flow > .piece-3 { grid-template-areas: "work" "heading" "action"; }
+  .ts-flow > .piece-4 { grid-template-areas: "heading" "records"; }
+  .ts-flow > .piece-5 { grid-template-areas: "work" "other" "context"; }
+  .ts-flow > .piece-6 { grid-template-areas: "heading" "work" "other" "context"; }
+  .ts-flow > .piece-8 { grid-template-areas: "work" "context" "action"; }
 }
 
 @keyframes route-progress {
-  0% {
-    transform: scaleX(0.08);
-  }
-  50% {
-    transform: scaleX(0.65);
-  }
-  100% {
-    transform: scaleX(0.92);
-  }
+  0% { transform: scaleX(0.08); }
+  50% { transform: scaleX(0.65); }
+  100% { transform: scaleX(0.92); }
 }
 
 .animate-route-bar {
@@ -255,25 +216,17 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .ts-button::before,
-  .ts-button::after {
-    transition: none !important;
-  }
+  html { scroll-behavior: auto; }
+  .flip-card-inner { transition: none !important; }
+  .ts-button { transition: none !important; }
 }
 
 /* ==================== CONTINUOUS SCROLL-DRIVEN ANIMATIONS ==================== */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
     @keyframes scroll-progress-grow {
-      from {
-        transform: scaleX(0);
-      }
-      to {
-        transform: scaleX(1);
-      }
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
     }
 
     .scroll-progress-native {
@@ -286,8 +239,8 @@ body {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes scroll-rise-in {
       from {
-        opacity: 0.2;
-        transform: translate3d(0, 26px, 0) scale(0.985);
+        opacity: 0.18;
+        transform: translate3d(0, 28px, 0) scale(0.985);
       }
       to {
         opacity: 1;
@@ -297,8 +250,8 @@ body {
 
     @keyframes scroll-glide-left {
       from {
-        opacity: 0.25;
-        transform: translate3d(-22px, 10px, 0);
+        opacity: 0.22;
+        transform: translate3d(-24px, 12px, 0);
       }
       to {
         opacity: 1;
@@ -308,8 +261,8 @@ body {
 
     @keyframes scroll-glide-right {
       from {
-        opacity: 0.25;
-        transform: translate3d(22px, 10px, 0);
+        opacity: 0.22;
+        transform: translate3d(24px, 12px, 0);
       }
       to {
         opacity: 1;
@@ -319,8 +272,8 @@ body {
 
     @keyframes scroll-band-settle {
       from {
-        opacity: 0.4;
-        transform: scale(0.975);
+        opacity: 0.35;
+        transform: scale(0.97);
       }
       to {
         opacity: 1;
@@ -363,17 +316,27 @@ body {
 
 @layer utilities {
   .pin-card {
-    @apply rounded-xl border border-[#DDD7CE] bg-[#FFFFFF];
-    box-shadow: 0 1px 2px rgba(21, 23, 26, 0.04);
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    background-color: #111216;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 0.875rem;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 12px 32px rgba(0, 0, 0, 0.35);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
   }
   .pin-card-interactive {
     @apply pin-card;
-    transition: border-color 160ms ease, box-shadow 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .pin-card-interactive:hover {
-    @apply border-[#15171A]/35;
-    box-shadow: 0 8px 24px rgba(21, 23, 26, 0.07);
+    border-color: rgba(34, 211, 238, 0.4);
+    box-shadow:
+      0 1px 0 rgba(34, 211, 238, 0.14) inset,
+      0 16px 40px rgba(0, 0, 0, 0.55),
+      0 0 24px rgba(34, 211, 238, 0.08);
     transform: translateY(-2px);
   }
 }

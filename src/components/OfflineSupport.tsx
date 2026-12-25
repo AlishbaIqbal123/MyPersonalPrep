@@ -22,7 +22,7 @@ export function OfflineSupport() {
           setSwReady(true);
         })
         .catch(() => {
-          // Service worker registration failed silently
+          // ignore
         });
     }
 
@@ -33,19 +33,19 @@ export function OfflineSupport() {
   }, []);
 
   return (
-    <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold">
+    <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium">
       {!isOnline ? (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E8C882] bg-[#FEF3DC] px-3 py-1 text-[#7A4407]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-amber-300">
           <WifiOff className="h-3.5 w-3.5" />
           <span>Running Offline Mode</span>
         </span>
       ) : swReady ? (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B5D2BC] bg-[#EEF6F0] px-3 py-1 text-[#1F5132]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-emerald-300">
           <CheckCircle2 className="h-3.5 w-3.5" />
           <span>Offline Cache Active · Zero External Calls</span>
         </span>
       ) : (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4C0B2] bg-[#FAF4EE] px-3 py-1 text-[#3D2D25]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[#A1A1AA]">
           <HardDriveDownload className="h-3.5 w-3.5" />
           <span>100% Local Assets &amp; Fonts</span>
         </span>

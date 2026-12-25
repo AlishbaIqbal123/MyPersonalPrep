@@ -70,17 +70,17 @@ export function SyllabusTracker({ syllabus }: { syllabus: SyllabusData }) {
       <section className="pin-card p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-3xl space-y-2.5">
-            <div className="font-mono text-xs text-[#575B64]">
+            <div className="font-mono text-xs text-[#9CA3AF]">
               {syllabus.circular.reference} · {syllabus.circular.date}
             </div>
-            <h1 className="ts-title text-3xl text-[#15171A] sm:text-4xl">
+            <h1 className="ts-title text-3xl text-[#F4F4F5] sm:text-4xl">
               Official HEC NSCT Syllabus &amp; Weightage
             </h1>
-            <p className="text-sm leading-relaxed text-[#464A52] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
               {syllabus.circular.title}. Administered as a Computer-Based Test
-              by <strong className="text-[#15171A]">{syllabus.circular.testingBody}</strong> (
+              by <strong className="text-[#F4F4F5]">{syllabus.circular.testingBody}</strong> (
               {syllabus.circular.cadence}) for {syllabus.circular.eligibility}.
-              Participation is <strong className="text-[#15171A]">{syllabus.circular.fee}</strong>.
+              Participation is <strong className="text-[#F4F4F5]">{syllabus.circular.fee}</strong>.
             </p>
           </div>
 
@@ -88,7 +88,7 @@ export function SyllabusTracker({ syllabus }: { syllabus: SyllabusData }) {
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#15171A] px-4 py-2.5 text-xs font-medium text-[#FFFFFF] hover:bg-[#2C3038]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#15171A] px-4 py-2.5 text-xs font-medium text-[#FFFFFF] hover:bg-[#67E8F9]"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Export Progress JSON</span>
@@ -96,7 +96,7 @@ export function SyllabusTracker({ syllabus }: { syllabus: SyllabusData }) {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-4 py-2.5 text-xs font-medium text-[#15171A] hover:border-[#15171A]/35"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#181A20] px-4 py-2.5 text-xs font-medium text-[#F4F4F5] hover:border-[#22D3EE]/35"
             >
               <Upload className="h-3.5 w-3.5" />
               <span>Restore Backup</span>
@@ -112,20 +112,20 @@ export function SyllabusTracker({ syllabus }: { syllabus: SyllabusData }) {
         </div>
 
         {importMsg && (
-          <p className="mt-3 text-xs font-semibold text-[#166534]">
+          <p className="mt-3 text-xs font-semibold text-[#34D399]">
             {importMsg}
           </p>
         )}
 
         {/* Weightage Distribution Bar */}
         <div className="mt-6 space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#575B64]">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#9CA3AF]">
             <span>Official Annexure-A 100% Weightage Distribution</span>
-            <span className="text-[#166534]">
+            <span className="text-[#34D399]">
               {completedCount} / {totalTopics} subtopics checked off
             </span>
           </div>
-          <div className="flex h-4 w-full overflow-hidden rounded-full bg-[#EDE9E2]">
+          <div className="flex h-4 w-full overflow-hidden rounded-full bg-[#1F222A]">
             {syllabus.competencies.map((c) => (
               <div
                 key={c.subjectId}
@@ -142,33 +142,33 @@ export function SyllabusTracker({ syllabus }: { syllabus: SyllabusData }) {
 
         {/* Benefits + Part B Prompt Guide */}
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
-          <div className="rounded-2xl border border-[#CEDBC8] bg-[#EEF3EB]/70 p-4">
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#166534]">
+          <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#34D399]">
               <Award className="h-4 w-4" />
               <span>Official Qualifying Benefits</span>
             </div>
-            <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#575B64]">
+            <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#9CA3AF]">
               {syllabus.circular.benefits.map((b, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#166534]" />
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34D399]" />
                   <span>{b}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-xl border border-[#DDD7CE] bg-[#F6F4F0] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#15171A]">
+          <div className="rounded-xl border border-white/10 bg-[#181A20] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#F4F4F5]">
               <span className="inline-flex items-center gap-1.5">
-                <BookOpenCheck className="h-4 w-4 text-[#C2410C]" />
+                <BookOpenCheck className="h-4 w-4 text-[#22D3EE]" />
                 {syllabus.circular.partB.title}
               </span>
-              <span className="font-mono text-[#464A52]">
+              <span className="font-mono text-[#A1A1AA]">
                 {syllabus.circular.partB.duration} ·{" "}
                 {syllabus.circular.partB.wordTarget}
               </span>
             </div>
-            <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#464A52]">
+            <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#A1A1AA]">
               {syllabus.circular.partB.tips.map((t, i) => (
                 <li key={i} className="flex items-start gap-2.5">
                   <span
@@ -193,21 +193,21 @@ export function SyllabusTracker({ syllabus }: { syllabus: SyllabusData }) {
           return (
             <section key={comp.subjectId} className="pin-card overflow-hidden">
               <div
-                className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDE9E2] bg-[#F6F4F0] px-5 py-4"
+                className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#181A20] px-5 py-4"
                 style={{ borderTop: `3px solid ${comp.accent}` }}
               >
                 <div>
-                  <span className="font-mono text-xs font-medium text-[#464A52]">
+                  <span className="font-mono text-xs font-medium text-[#A1A1AA]">
                     {comp.weightage}% Exam Weight · {areaDone}/
                     {comp.topics.length} done
                   </span>
-                  <h2 className="ts-title text-xl text-[#15171A]">
+                  <h2 className="ts-title text-xl text-[#F4F4F5]">
                     {comp.name}
                   </h2>
                 </div>
                 <Link
                   href={`/subjects/${comp.subjectId}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-[#15171A] shadow-sm hover:bg-[#15171A] hover:text-[#FFFFFF]"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#111216] px-3.5 py-1.5 text-xs font-semibold text-[#F4F4F5] shadow-sm hover:bg-[#22D3EE] hover:text-[#09090B]"
                 >
                   <span>Practice</span>
                   <ArrowRight className="h-3 w-3" />
@@ -225,15 +225,15 @@ export function SyllabusTracker({ syllabus }: { syllabus: SyllabusData }) {
                       onClick={() => setChecked(toggleSyllabusTopic(key))}
                       className={`flex items-start gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
                         isChecked
-                          ? "border border-[#B7E4C7] bg-[#ECFDF3] font-semibold text-[#166534]"
-                          : "border border-transparent bg-[#F6F4F0] text-[#464A52] hover:bg-[#E5DFD5]"
+                          ? "border border-emerald-400/30 bg-emerald-500/10 font-semibold text-[#34D399]"
+                          : "border border-transparent bg-[#181A20] text-[#A1A1AA] hover:bg-[#262A34]"
                       }`}
                     >
                       <span
                         className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                           isChecked
-                            ? "border-[#166534] bg-[#166534] text-white"
-                            : "border-[#BDB5A8] bg-[#FFFFFF]"
+                            ? "border-[#166534] bg-emerald-500/25 text-white"
+                            : "border-white/20 bg-[#111216]"
                         }`}
                       >
                         {isChecked && <Check className="h-2.5 w-2.5" />}

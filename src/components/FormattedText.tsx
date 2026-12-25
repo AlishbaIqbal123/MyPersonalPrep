@@ -19,7 +19,7 @@ function renderInlineTokens(segment: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="mx-[1px] inline rounded-md border border-[#D4C0B2] bg-[#F1E6DD] px-1.5 py-[1px] font-mono text-[0.86em] font-semibold text-[#2E170E]"
+          className="mx-[1px] inline rounded border border-cyan-400/25 bg-cyan-400/10 px-1.5 py-[1px] font-mono text-[0.86em] font-medium text-[#67E8F9]"
         >
           {part.slice(1, -1)}
         </code>
@@ -27,7 +27,7 @@ function renderInlineTokens(segment: string): React.ReactNode[] {
     }
     if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
       return (
-        <strong key={idx} className="font-bold text-[#1C120E]">
+        <strong key={idx} className="font-semibold text-[#FFFFFF]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -50,7 +50,7 @@ function renderLine(line: string, boldLeadColon: boolean): React.ReactNode {
       const rest = line.slice(colonIdx + 1);
       return (
         <>
-          <strong className="font-bold text-[#1C120E]">{lead}</strong>
+          <strong className="font-semibold text-[#FFFFFF]">{lead}</strong>
           {renderInlineTokens(rest)}
         </>
       );
@@ -59,11 +59,6 @@ function renderLine(line: string, boldLeadColon: boolean): React.ReactNode {
   return renderInlineTokens(line);
 }
 
-/**
- * Safely renders inline markdown (`code` and **bold**) into structured React
- * elements without dangerouslySetInnerHTML, preventing literal backticks or
- * asterisks from leaking into the UI.
- */
 export function FormattedText({
   text,
   className = "",

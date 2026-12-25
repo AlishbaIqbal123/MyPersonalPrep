@@ -276,22 +276,22 @@ export function Navbar() {
       >
         <div
           ref={scrollBarRef}
-          className="scroll-progress-native h-full origin-left bg-[#15171A] transition-opacity duration-200"
+          className="scroll-progress-native h-full origin-left bg-gradient-to-r from-[#22D3EE] via-[#67E8F9] to-[#F59E0B] transition-opacity duration-200"
           style={{
-            opacity: navigating ? 0 : 0.8,
+            opacity: navigating ? 0 : 0.9,
           }}
         />
         {navigating && (
-          <div className="animate-route-bar absolute inset-0 bg-[#C2410C]" />
+          <div className="animate-route-bar absolute inset-0 bg-[#22D3EE]" />
         )}
       </div>
 
-      {/* Crisp Architectural Top Navigation */}
+      {/* Crisp Dark Obsidian Top Navigation */}
       <header
         className={`sticky top-0 z-50 border-b transition-colors duration-150 ${
           scrolled
-            ? "border-[#DDD7CE] bg-[#FFFFFF]/95 backdrop-blur-md"
-            : "border-[#DDD7CE] bg-[#F6F4F0]/95 backdrop-blur-md"
+            ? "border-white/15 bg-[#09090B]/95 backdrop-blur-md"
+            : "border-white/10 bg-[#09090B]/85 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
@@ -300,7 +300,7 @@ export function Navbar() {
             href="/"
             rel="home"
             prefetch={true}
-            className="shrink-0 font-sans text-base font-semibold tracking-tight text-[#15171A] transition-colors hover:text-[#C2410C] sm:text-lg"
+            className="shrink-0 font-sans text-base font-semibold tracking-tight text-[#FFFFFF] transition-colors hover:text-[#67E8F9] sm:text-lg"
           >
             NSCT Studio
           </Link>
@@ -325,15 +325,15 @@ export function Navbar() {
                   onMouseEnter={() => setHoveredHref(href)}
                   className={`relative px-3 py-1.5 text-[15px] font-medium transition-colors ${
                     active
-                      ? "text-[#15171A]"
-                      : "text-[#464A52] hover:text-[#15171A]"
+                      ? "text-[#FFFFFF]"
+                      : "text-[#A1A1AA] hover:text-[#FFFFFF]"
                   }`}
                 >
                   <span>{label}</span>
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 -bottom-[13px] h-[2px] bg-[#15171A]"
+                      className="absolute inset-x-3 -bottom-[13px] h-[2px] bg-[#22D3EE] shadow-[0_0_12px_rgba(34,211,238,0.8)]"
                     />
                   )}
                 </Link>
@@ -347,11 +347,11 @@ export function Navbar() {
               type="button"
               onClick={() => setCmdOpen(true)}
               aria-label="Quick search navigation (Ctrl+K)"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#DDD7CE] bg-[#FFFFFF] px-2 text-xs font-medium text-[#464A52] transition-colors hover:border-[#15171A]/40 hover:text-[#15171A] sm:h-9 sm:px-3 sm:text-sm"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/15 bg-[#111216] px-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-cyan-400/50 hover:text-[#FFFFFF] sm:h-9 sm:px-3 sm:text-sm"
             >
-              <Search className="h-3.5 w-3.5" />
+              <Search className="h-3.5 w-3.5 text-[#67E8F9]" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden rounded border border-[#DDD7CE] bg-[#F6F4F0] px-1.5 py-[1px] font-mono text-[11px] text-[#575B64] xl:inline-block">
+              <kbd className="hidden rounded border border-white/15 bg-[#181A20] px-1.5 py-[1px] font-mono text-[11px] text-[#9CA3AF] xl:inline-block">
                 Ctrl K
               </kbd>
             </button>
@@ -361,7 +361,7 @@ export function Navbar() {
                 pathname.startsWith("/mock-exam") ? "/boards" : "/mock-exam"
               }
               prefetch={true}
-              className="inline-flex h-8 items-center rounded-full bg-[#15171A] px-3 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#2C3038] sm:h-9 sm:px-4 sm:text-sm"
+              className="inline-flex h-8 items-center rounded-full bg-[#22D3EE] px-3 text-xs font-semibold text-[#09090B] transition-all hover:bg-[#67E8F9] hover:shadow-[0_0_18px_rgba(34,211,238,0.4)] sm:h-9 sm:px-4 sm:text-sm"
             >
               <span>
                 {pathname.startsWith("/mock-exam") ? "Boards" : "Start Mock"}
@@ -373,7 +373,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((o) => !o)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close menu" : "Open navigation menu"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDD7CE] bg-[#FFFFFF] text-[#15171A] transition-colors hover:bg-[#EDE9E2] sm:h-9 sm:w-9 lg:hidden"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#111216] text-[#F4F4F5] transition-colors hover:bg-[#181A20] sm:h-9 sm:w-9 lg:hidden"
             >
                 {mobileOpen ? (
                   <X className="h-4 w-4" />
@@ -389,7 +389,7 @@ export function Navbar() {
         {mobileOpen && (
           <nav
             aria-label="Mobile Navigation"
-            className="border-b border-[#DDD7CE] bg-[#FFFFFF] px-4 py-4 lg:hidden"
+            className="border-b border-white/10 bg-[#111216] px-4 py-4 lg:hidden"
           >
             <button
               type="button"
@@ -397,13 +397,13 @@ export function Navbar() {
                 setMobileOpen(false);
                 setCmdOpen(true);
               }}
-              className="mb-3 flex w-full items-center justify-between rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] px-3.5 py-2.5 text-sm font-medium text-[#464A52] hover:text-[#15171A]"
+              className="mb-3 flex w-full items-center justify-between rounded-lg border border-white/10 bg-[#181A20] px-3.5 py-2.5 text-sm font-medium text-[#A1A1AA] hover:text-[#F4F4F5]"
             >
               <span className="inline-flex items-center gap-2">
-                <Search className="h-4 w-4 text-[#575B64]" />
+                <Search className="h-4 w-4 text-[#9CA3AF]" />
                 <span>Search 10 boards, 8 interview roles...</span>
               </span>
-              <ArrowRight className="h-4 w-4 text-[#575B64]" />
+              <ArrowRight className="h-4 w-4 text-[#9CA3AF]" />
             </button>
 
             <div className="grid grid-cols-2 gap-2">
@@ -417,15 +417,15 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-start gap-2.5 rounded-lg border p-3 transition-colors ${
                       active
-                        ? "border-[#15171A] bg-[#15171A] text-white"
-                        : "border-[#DDD7CE] bg-[#F6F4F0] text-[#15171A] hover:border-[#15171A]/35 hover:bg-[#FFFFFF]"
+                        ? "border-[#22D3EE] bg-[#22D3EE] text-[#09090B]"
+                        : "border-white/10 bg-[#181A20] text-[#F4F4F5] hover:border-[#22D3EE]/35 hover:bg-[#111216]"
                     }`}
                   >
                     <span
                       className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${
                         active
                           ? "bg-[#272A30] text-[#FFFFFF]"
-                          : "border border-[#DDD7CE] bg-white text-[#464A52]"
+                          : "border border-white/10 bg-[#181A20] text-[#A1A1AA]"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
@@ -434,7 +434,7 @@ export function Navbar() {
                       <div className="truncate text-sm font-medium">{label}</div>
                       <div
                         className={`truncate text-xs ${
-                          active ? "text-[#CBD0D8]" : "text-[#575B64]"
+                          active ? "text-[#CBD0D8]" : "text-[#9CA3AF]"
                         }`}
                       >
                         {sub}
@@ -458,10 +458,10 @@ export function Navbar() {
             aria-modal="true"
             aria-label="Quick Jump Navigation"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-xl border border-[#DDD7CE] bg-[#FFFFFF] shadow-xl"
+            className="w-full max-w-xl overflow-hidden rounded-xl border border-white/10 bg-[#111216] shadow-xl"
           >
-            <div className="flex items-center gap-3 border-b border-[#E5DFD5] px-4 py-3.5">
-              <Terminal className="h-4 w-4 shrink-0 text-[#C2410C]" />
+            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
+              <Terminal className="h-4 w-4 shrink-0 text-[#22D3EE]" />
               <input
                 ref={searchInputRef}
                 type="text"
@@ -485,12 +485,12 @@ export function Navbar() {
                   }
                 }}
                 placeholder="Jump to a subject, interview role, mock exam, or case study..."
-                className="w-full bg-transparent text-sm font-medium text-[#15171A] placeholder:text-[#575B64] focus:outline-none"
+                className="w-full bg-transparent text-sm font-medium text-[#F4F4F5] placeholder:text-[#9CA3AF] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setCmdOpen(false)}
-                className="rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] px-2 py-1 font-mono text-[10px] font-bold text-[#464A52] hover:bg-[#E5DFD5]"
+                className="rounded-lg border border-white/10 bg-[#181A20] px-2 py-1 font-mono text-[10px] font-bold text-[#A1A1AA] hover:bg-[#262A34]"
               >
                 ESC
               </button>
@@ -498,7 +498,7 @@ export function Navbar() {
 
             <div className="max-h-[360px] overflow-y-auto p-2">
               {filteredJump.length === 0 ? (
-                <div className="py-10 text-center text-xs font-medium text-[#575B64]">
+                <div className="py-10 text-center text-xs font-medium text-[#9CA3AF]">
                   No boards or tracks matched &ldquo;{cmdQuery}&rdquo;.
                 </div>
               ) : (
@@ -512,15 +512,15 @@ export function Navbar() {
                       onClick={() => navigateTo(item.href)}
                       className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                         selected
-                          ? "bg-[#15171A] text-white"
-                          : "text-[#15171A] hover:bg-[#F6F4F0]"
+                          ? "bg-[#22D3EE] text-[#09090B]"
+                          : "text-[#F4F4F5] hover:bg-[#181A20]"
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <span
                             className={`text-[10px] font-bold uppercase tracking-wider ${
-                              selected ? "text-[#F3C49B]" : "text-[#575B64]"
+                              selected ? "text-[#F3C49B]" : "text-[#9CA3AF]"
                             }`}
                           >
                             {item.group}
@@ -531,7 +531,7 @@ export function Navbar() {
                         </div>
                         <div
                           className={`truncate text-xs ${
-                            selected ? "text-[#EADAD0]" : "text-[#464A52]"
+                            selected ? "text-[#EADAD0]" : "text-[#A1A1AA]"
                           }`}
                         >
                           {item.subtitle}
@@ -541,7 +541,7 @@ export function Navbar() {
                         className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
                           selected
                             ? "bg-[#2C3038] text-[#F3C49B]"
-                            : "border border-[#DDD7CE] bg-[#F6F4F0] text-[#15171A]"
+                            : "border border-white/10 bg-[#181A20] text-[#F4F4F5]"
                         }`}
                       >
                         {item.badge}
@@ -552,7 +552,7 @@ export function Navbar() {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#E5DFD5] bg-[#F6F4F0] px-4 py-2 text-[11px] font-medium text-[#575B64]">
+            <div className="flex items-center justify-between border-t border-white/10 bg-[#181A20] px-4 py-2 text-[11px] font-medium text-[#9CA3AF]">
               <span>Use ↑ ↓ to navigate · Enter to open</span>
               <span>{filteredJump.length} destinations</span>
             </div>

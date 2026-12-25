@@ -1,4 +1,4 @@
-const CACHE_NAME = "nsct-studio-offline-v3";
+const CACHE_NAME = "nsct-studio-offline-v4";
 
 // Keep install precache minimal so initial load & navigation are never throttled.
 const CORE_SHELL_URLS = [

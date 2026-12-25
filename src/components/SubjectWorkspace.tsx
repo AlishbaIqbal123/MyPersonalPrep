@@ -32,6 +32,7 @@ import type {
 import { SubjectIcon } from "@/components/SubjectIcon";
 import { CodeSnippetBlock } from "@/components/CodeSnippetBlock";
 import { FormattedText } from "@/components/FormattedText";
+import { ProgressRing } from "@/components/ProgressRing";
 import {
   getCardMastery,
   getMcqProgress,
@@ -318,38 +319,42 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
     <div className="space-y-6">
       {/* Subject Header Banner */}
       <section className="pin-card overflow-hidden">
-        <div className="border-b border-[#EDE9E2] bg-[#FFFFFF] p-6 sm:p-8">
+        <div className="border-b border-white/10 bg-[#111216] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/boards"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] px-3 py-1.5 text-xs font-medium text-[#464A52] transition-colors hover:border-[#15171A]/35 hover:text-[#15171A]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#181A20] px-3 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-[#22D3EE]/35 hover:text-[#F4F4F5]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>All Study Boards</span>
             </Link>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] px-3 py-1 font-mono text-xs font-medium text-[#15171A]">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-xs font-medium text-[#FBBF24]">
                 HEC Weight: {subject.weightage}%
               </span>
-              <span className="rounded-lg border border-[#B7E4C7] bg-[#ECFDF3] px-3 py-1 font-mono text-xs font-medium text-[#166534]">
-                {totalPct}% Mastered
-              </span>
+              <ProgressRing
+                value={totalPct}
+                size={46}
+                strokeWidth={4}
+                color="#22D3EE"
+                label={`${totalPct}% mastered`}
+              />
             </div>
           </div>
 
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-4">
               <span
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#DDD7CE] bg-[#F6F4F0]"
-                style={{ color: subject.accent }}
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#181A20]"
+                style={{ color: "#67E8F9" }}
               >
                 <SubjectIcon name={subject.icon} className="h-6 w-6" />
               </span>
               <div>
-                <h1 className="ts-title text-2xl text-[#15171A] sm:text-4xl">
+                <h1 className="ts-title text-2xl text-[#F4F4F5] sm:text-4xl">
                   {subject.name}
                 </h1>
-                <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#464A52]">
+                <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#A1A1AA]">
                   {subject.desc}
                 </p>
               </div>
@@ -363,8 +368,8 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                 onClick={() => setFormatTab("mcq")}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                   formatTab === "mcq"
-                    ? "bg-[#15171A] text-[#FFFFFF]"
-                    : "border border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:text-[#15171A]"
+                    ? "bg-[#22D3EE] text-[#09090B]"
+                    : "border border-white/10 bg-[#181A20] text-[#A1A1AA] hover:text-[#F4F4F5]"
                 }`}
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -377,8 +382,8 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                   onClick={() => setFormatTab("cards")}
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                     formatTab === "cards"
-                      ? "bg-[#15171A] text-[#FFFFFF]"
-                      : "border border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:text-[#15171A]"
+                      ? "bg-[#22D3EE] text-[#09090B]"
+                      : "border border-white/10 bg-[#181A20] text-[#A1A1AA] hover:text-[#F4F4F5]"
                   }`}
                 >
                   <Layers className="h-3.5 w-3.5" />
@@ -392,8 +397,8 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                   onClick={() => setFormatTab("open")}
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                     formatTab === "open"
-                      ? "bg-[#15171A] text-[#FFFFFF]"
-                      : "border border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:text-[#15171A]"
+                      ? "bg-[#22D3EE] text-[#09090B]"
+                      : "border border-white/10 bg-[#181A20] text-[#A1A1AA] hover:text-[#F4F4F5]"
                   }`}
                 >
                   <HelpCircle className="h-3.5 w-3.5" />
@@ -408,10 +413,10 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
       {/* ==================== MCQ WORKSPACE ==================== */}
       {formatTab === "mcq" && (
         <div className="space-y-5">
-          <div className="pin-card bg-[#FFFFFF]/95 p-3.5 sm:p-4 md:sticky md:top-[84px] md:z-30">
+          <div className="pin-card bg-[#111216]/95 p-3.5 sm:p-4 md:sticky md:top-[84px] md:z-30">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex rounded-full border border-[#DDD7CE] bg-[#F6F4F0] p-1">
+                <div className="inline-flex rounded-full border border-white/10 bg-[#181A20] p-1">
                   {(["study", "practice", "quiz"] as StudyMode[]).map((m) => (
                     <button
                       key={m}
@@ -427,8 +432,8 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                       }
                       className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize transition-all sm:px-4 ${
                         mode === m
-                          ? "bg-[#15171A] text-white shadow-sm"
-                          : "text-[#464A52] hover:text-[#15171A]"
+                          ? "bg-[#22D3EE] text-[#09090B] shadow-sm"
+                          : "text-[#A1A1AA] hover:text-[#F4F4F5]"
                       }`}
                     >
                       {m}
@@ -436,7 +441,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                   ))}
                 </div>
 
-                <div className="hidden items-center gap-1.5 rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-3 py-1.5 text-[11px] font-medium text-[#464A52] xl:inline-flex">
+                <div className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#181A20] px-3 py-1.5 text-[11px] font-medium text-[#A1A1AA] xl:inline-flex">
                   <Keyboard className="h-3.5 w-3.5" />
                   <span>S/P/Q modes · 1-4 answer · Space next</span>
                 </div>
@@ -445,7 +450,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
               {mode !== "quiz" && (
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="relative w-full sm:w-auto sm:min-w-[210px] sm:flex-initial">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#575B64]" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
                     <input
                       type="text"
                       value={search}
@@ -455,7 +460,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                       }}
                       aria-label="Search multiple choice questions"
                       placeholder="Search questions or options..."
-                      className="w-full rounded-full border border-[#DDD7CE] bg-[#F6F4F0] py-1.5 pl-9 pr-3 text-xs font-medium text-[#15171A] placeholder:text-[#575B64] focus:border-[#15171A] focus:bg-[#FFFFFF] focus:outline-none"
+                      className="w-full rounded-full border border-white/10 bg-[#181A20] py-1.5 pl-9 pr-3 text-xs font-medium text-[#F4F4F5] placeholder:text-[#9CA3AF] focus:border-[#22D3EE] focus:bg-[#111216] focus:outline-none"
                     />
                   </div>
 
@@ -466,7 +471,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                       setVisibleCount(PAGE_SIZE);
                     }}
                     aria-label="Filter by topic"
-                    className="w-full rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-3.5 py-1.5 text-xs font-bold text-[#15171A] focus:border-[#C2410C] focus:outline-none sm:w-auto sm:max-w-[220px]"
+                    className="w-full rounded-full border border-white/10 bg-[#181A20] px-3.5 py-1.5 text-xs font-bold text-[#F4F4F5] focus:border-[#22D3EE] focus:outline-none sm:w-auto sm:max-w-[220px]"
                   >
                     <option value="all">All Topics ({mcqTopics.length})</option>
                     {mcqTopics.map((t) => (
@@ -481,7 +486,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                     onClick={() =>
                       setOrderedQuestions((prev) => shuffleArray(prev))
                     }
-                    className="inline-flex items-center gap-1 rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-3 py-1.5 text-xs font-bold text-[#15171A] hover:bg-[#E5DFD5]"
+                    className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#181A20] px-3 py-1.5 text-xs font-bold text-[#F4F4F5] hover:bg-[#262A34]"
                   >
                     <Shuffle className="h-3.5 w-3.5" />
                     <span>Shuffle</span>
@@ -490,7 +495,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                   <button
                     type="button"
                     onClick={() => setMcqProgress(resetMcqProgress(subject.id))}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-3 py-1.5 text-xs font-bold text-[#464A52] hover:bg-[#FDECEB] hover:text-[#8F2420]"
+                    className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#181A20] px-3 py-1.5 text-xs font-bold text-[#A1A1AA] hover:bg-rose-500/10 hover:text-[#FB7185]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>Reset</span>
@@ -500,7 +505,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
             </div>
 
             {mode !== "quiz" && (
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5DFD5] pt-3">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
                 <div className="flex flex-wrap gap-1.5">
                   {(
                     [
@@ -520,7 +525,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                       className={`rounded-full border px-3 py-1 text-xs font-bold transition-colors ${
                         statusFilter === val
                           ? "border-[#C2410C] bg-[#C2410C] text-white"
-                          : "border-[#DDD7CE] bg-[#F6F4F0] text-[#464A52] hover:text-[#15171A]"
+                          : "border-white/10 bg-[#181A20] text-[#A1A1AA] hover:text-[#F4F4F5]"
                       }`}
                     >
                       {label}
@@ -528,8 +533,8 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                   ))}
                 </div>
 
-                <div className="flex items-center gap-3 text-xs font-bold text-[#464A52]">
-                  <span className="text-[#166534]">
+                <div className="flex items-center gap-3 text-xs font-bold text-[#A1A1AA]">
+                  <span className="text-[#34D399]">
                     Mastered: {masteredMcqCount}/{subject.mcqCount}
                   </span>
                   <span>
@@ -559,7 +564,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                   onExit={() => setMode("practice")}
                 />
               ) : quizList.length === 0 ? (
-                <p className="text-center text-sm text-[#575B64]">
+                <p className="text-center text-sm text-[#9CA3AF]">
                   No questions match the current filter to quiz.
                 </p>
               ) : (
@@ -571,31 +576,31 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                   return (
                     <div className="space-y-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-full bg-[#EDE9E2] px-3 py-1 text-xs font-semibold text-[#15171A]">
+                        <span className="rounded-full bg-[#1F222A] px-3 py-1 text-xs font-semibold text-[#F4F4F5]">
                           Question {quizIndex + 1} of {quizList.length}
                         </span>
                         <span
                           className="rounded-full px-3 py-1 text-xs font-semibold"
                           style={{
-                            backgroundColor: subject.softBg,
-                            color: subject.accent,
+                            backgroundColor: "#16181F",
+                            color: "#67E8F9",
                           }}
                         >
                           {q.topic}
                         </span>
-                        <span className="font-mono text-xs font-semibold text-[#166534]">
+                        <span className="font-mono text-xs font-semibold text-[#34D399]">
                           Score: {quizScore} / {Object.keys(quizAnswers).length}
                         </span>
                       </div>
 
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#EDE9E2]">
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#1F222A]">
                         <div
                           className="h-full rounded-full bg-[#15171A] transition-all duration-300"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
 
-                      <h2 className="whitespace-pre-line font-display text-2xl font-bold leading-snug text-[#15171A]">
+                      <h2 className="whitespace-pre-line font-display text-2xl font-bold leading-snug text-[#F4F4F5]">
                         <FormattedText text={q.q} />
                       </h2>
 
@@ -606,17 +611,17 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                           const isCorrect = i === q.answer;
                           const isChosen = chosen === i;
                           let cls =
-                            "border-[#DDD7CE] bg-[#F6F4F0] text-[#15171A] hover:border-[#BDB5A8] hover:bg-[#FFFFFF]";
+                            "border-white/10 bg-[#181A20] text-[#F4F4F5] hover:border-white/20 hover:bg-[#111216]";
                           if (answered) {
                             if (isCorrect) {
                               cls =
-                                "border-[#166534] bg-[#ECFDF3] font-bold text-[#15171A]";
+                                "border-[#166534] bg-emerald-500/10 font-bold text-[#F4F4F5]";
                             } else if (isChosen) {
                               cls =
-                                "border-[#8F2420] bg-[#FDECEB] text-[#15171A]";
+                                "border-[#8F2420] bg-rose-500/10 text-[#F4F4F5]";
                             } else {
                               cls =
-                                "border-[#DDD7CE] bg-[#F6F4F0]/70 opacity-75";
+                                "border-white/10 bg-[#181A20]/70 opacity-75";
                             }
                           }
                           return (
@@ -627,7 +632,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                               onClick={() => handleQuizSelect(i)}
                               className={`flex w-full items-start gap-3 rounded-2xl border p-4 text-left text-sm transition-all ${cls}`}
                             >
-                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#DDD7CE] bg-[#FFFFFF] font-mono text-xs font-bold text-[#15171A]">
+                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#111216] font-mono text-xs font-bold text-[#F4F4F5]">
                                 {LETTERS[i]}
                               </span>
                               <span className="flex-1 leading-relaxed">
@@ -639,14 +644,14 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                       </div>
 
                       {answered && (
-                        <div className="rounded-2xl border border-[#DDD7CE] bg-[#F6F4F0] p-4 text-sm">
-                          <div className="font-bold text-[#15171A]">
+                        <div className="rounded-2xl border border-white/10 bg-[#181A20] p-4 text-sm">
+                          <div className="font-bold text-[#F4F4F5]">
                             {chosen === q.answer ? (
-                              <span className="text-[#166534]">
+                              <span className="text-[#34D399]">
                                 Correct! Reasoning:
                               </span>
                             ) : (
-                              <span className="text-[#8F2420]">
+                              <span className="text-[#FB7185]">
                                 Correct answer is {LETTERS[q.answer]}. Reasoning:
                               </span>
                             )}
@@ -654,7 +659,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                           <FormattedText
                             text={q.explanation}
                             block
-                            className="mt-1.5 text-[#464A52]"
+                            className="mt-1.5 text-[#A1A1AA]"
                           />
                           {q.codeExample && (
                             <div className="mt-3">
@@ -665,7 +670,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                             <button
                               type="button"
                               onClick={handleQuizNext}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-[#15171A] px-5 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#2C3038]"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[#15171A] px-5 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#67E8F9]"
                             >
                               <span>
                                 {quizIndex + 1 >= quizList.length
@@ -688,7 +693,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
             <div className="space-y-4">
               {filteredMcqs.length === 0 ? (
                 <div className="pin-card p-10 text-center">
-                  <p className="font-display text-xl font-semibold text-[#15171A]">
+                  <p className="font-display text-xl font-semibold text-[#F4F4F5]">
                     No questions match your current filter
                   </p>
                   <button
@@ -698,7 +703,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                       setTopicFilter("all");
                       setStatusFilter("all");
                     }}
-                    className="mt-3 rounded-full bg-[#EDE9E2] px-4 py-2 text-xs font-semibold text-[#15171A] hover:bg-[#DDD7CE]"
+                    className="mt-3 rounded-full bg-[#1F222A] px-4 py-2 text-xs font-semibold text-[#F4F4F5] hover:bg-[#DDD7CE]"
                   >
                     Clear filters
                   </button>
@@ -714,10 +719,10 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                       <article key={q.id} className="pin-card min-w-0 p-4 sm:p-6">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-full bg-[#EDE9E2] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#15171A]">
+                            <span className="rounded-full bg-[#1F222A] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#F4F4F5]">
                               #{q.n}
                             </span>
-                            <span className="rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-3 py-0.5 text-xs font-medium text-[#15171A]">
+                            <span className="rounded-full border border-white/10 bg-[#181A20] px-3 py-0.5 text-xs font-medium text-[#F4F4F5]">
                               {q.topic}
                             </span>
                           </div>
@@ -727,8 +732,8 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                             onClick={() => handleTogglePin("mcq", q.id, q.q)}
                             className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                               isPinned
-                                ? "bg-[#F6E6E0] text-[#9A5E42]"
-                                : "bg-[#F6F4F0] text-[#575B64] hover:bg-[#EDE9E2]"
+                                ? "bg-amber-400/15 text-[#FBBF24]"
+                                : "bg-[#181A20] text-[#9CA3AF] hover:bg-[#1F222A]"
                             }`}
                           >
                             <Bookmark
@@ -738,7 +743,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                           </button>
                         </div>
 
-                        <h3 className="mt-3 whitespace-pre-line text-base font-bold leading-snug text-[#15171A]">
+                        <h3 className="mt-3 whitespace-pre-line text-base font-bold leading-snug text-[#F4F4F5]">
                           <FormattedText text={q.q} />
                         </h3>
 
@@ -754,21 +759,21 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                             const isChosen = rec?.chosen === idx;
 
                             let optStyle =
-                              "border-[#DDD7CE] bg-[#F6F4F0] text-[#15171A] hover:border-[#BDB5A8] hover:bg-[#FFFFFF]";
+                              "border-white/10 bg-[#181A20] text-[#F4F4F5] hover:border-white/20 hover:bg-[#111216]";
                             if (mode === "study") {
                               optStyle = isCorrect
-                                ? "border-[#166534] bg-[#ECFDF3] font-bold text-[#15171A]"
-                                : "border-[#DDD7CE] bg-[#F6F4F0]/75 text-[#464A52]";
+                                ? "border-[#166534] bg-emerald-500/10 font-bold text-[#F4F4F5]"
+                                : "border-white/10 bg-[#181A20]/75 text-[#A1A1AA]";
                             } else if (rec) {
                               if (isCorrect) {
                                 optStyle =
-                                  "border-[#166534] bg-[#ECFDF3] font-bold text-[#15171A]";
+                                  "border-[#166534] bg-emerald-500/10 font-bold text-[#F4F4F5]";
                               } else if (isChosen) {
                                 optStyle =
-                                  "border-[#8F2420] bg-[#FDECEB] text-[#15171A]";
+                                  "border-[#8F2420] bg-rose-500/10 text-[#F4F4F5]";
                               } else {
                                 optStyle =
-                                  "border-[#DDD7CE] bg-[#F6F4F0]/60 text-[#575B64]";
+                                  "border-white/10 bg-[#181A20]/60 text-[#9CA3AF]";
                               }
                             }
 
@@ -780,7 +785,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                                 onClick={() => handlePracticeSelect(q, idx)}
                                 className={`flex items-start gap-2.5 rounded-2xl border p-3.5 text-left text-sm transition-all ${optStyle}`}
                               >
-                                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#DDD7CE] bg-[#FFFFFF] font-mono text-[11px] font-bold text-[#15171A]">
+                                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#111216] font-mono text-[11px] font-bold text-[#F4F4F5]">
                                   {LETTERS[idx]}
                                 </span>
                                 <span className="flex-1 leading-relaxed">
@@ -792,15 +797,15 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                         </div>
 
                         {showExpl && (
-                          <div className="mt-4 rounded-2xl border border-[#B7E4C7] bg-[#ECFDF3] p-4 text-sm">
-                            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#166534]">
+                          <div className="mt-4 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-sm">
+                            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#34D399]">
                               <Lightbulb className="h-3.5 w-3.5" />
                               <span>Answer ({LETTERS[q.answer]}) &amp; Explanation</span>
                             </div>
                             <FormattedText
                               text={q.explanation}
                               block
-                              className="mt-1.5 text-[#15171A]"
+                              className="mt-1.5 text-[#F4F4F5]"
                             />
                             {q.codeExample && (
                               <div className="mt-3">
@@ -818,7 +823,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                       <button
                         type="button"
                         onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                        className="rounded-full bg-[#15171A] px-6 py-3 text-xs font-semibold text-[#FFFFFF] hover:bg-[#2C3038]"
+                        className="rounded-full bg-[#15171A] px-6 py-3 text-xs font-semibold text-[#FFFFFF] hover:bg-[#67E8F9]"
                       >
                         Load More ({filteredMcqs.length - visibleCount} remaining)
                       </button>
@@ -838,7 +843,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
                 <div className="relative w-full sm:w-auto sm:min-w-[220px]">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#575B64]" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
                   <input
                     type="text"
                     value={cardSearch}
@@ -848,7 +853,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                     }}
                     aria-label="Search concept flashcards"
                     placeholder="Search concept flashcards, answers, or notes..."
-                    className="w-full rounded-full border border-[#DDD7CE] bg-[#F6F4F0] py-2 pl-9 pr-3 text-xs font-medium text-[#15171A] placeholder:text-[#575B64] focus:border-[#15171A] focus:bg-[#FFFFFF] focus:outline-none"
+                    className="w-full rounded-full border border-white/10 bg-[#181A20] py-2 pl-9 pr-3 text-xs font-medium text-[#F4F4F5] placeholder:text-[#9CA3AF] focus:border-[#22D3EE] focus:bg-[#111216] focus:outline-none"
                   />
                 </div>
                 <select
@@ -858,7 +863,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                     setCardLimit(30);
                   }}
                   aria-label="Filter flashcards by topic"
-                  className="w-full rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-3.5 py-1.5 text-xs font-bold text-[#15171A] sm:w-auto sm:max-w-[260px]"
+                  className="w-full rounded-full border border-white/10 bg-[#181A20] px-3.5 py-1.5 text-xs font-bold text-[#F4F4F5] sm:w-auto sm:max-w-[260px]"
                 >
                   <option value="all">All Topics ({cardTopics.length})</option>
                   {cardTopics.map((t) => (
@@ -867,7 +872,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                     </option>
                   ))}
                 </select>
-                <div className="inline-flex flex-wrap rounded-full border border-[#DDD7CE] bg-[#F6F4F0] p-0.5">
+                <div className="inline-flex flex-wrap rounded-full border border-white/10 bg-[#181A20] p-0.5">
                   {(
                     [
                       ["all", "All"],
@@ -885,8 +890,8 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                       }}
                       className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                         cardStatusFilter === val
-                          ? "bg-[#15171A] text-white"
-                          : "text-[#464A52] hover:text-[#15171A]"
+                          ? "bg-[#22D3EE] text-[#09090B]"
+                          : "text-[#A1A1AA] hover:text-[#F4F4F5]"
                       }`}
                     >
                       {label}
@@ -899,7 +904,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                 <button
                   type="button"
                   onClick={() => setOrderedCards((prev) => shuffleArray(prev))}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#EDE9E2] px-3.5 py-1.5 text-xs font-semibold text-[#15171A] hover:bg-[#DDD7CE]"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#1F222A] px-3.5 py-1.5 text-xs font-semibold text-[#F4F4F5] hover:bg-[#DDD7CE]"
                 >
                   <Shuffle className="h-3.5 w-3.5" />
                   <span>Shuffle</span>
@@ -916,21 +921,21 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                     }
                     setRevealedCards(next);
                   }}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#15171A] px-3.5 py-1.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#2C3038]"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#15171A] px-3.5 py-1.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#67E8F9]"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   <span>Toggle Reveal Visible</span>
                 </button>
-                <span className="text-xs font-semibold text-[#166534]">
+                <span className="text-xs font-semibold text-[#34D399]">
                   {Object.keys(cardMastery).length}/{subject.cardCount} Got It
                 </span>
               </div>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EDE9E2] pt-2.5 text-xs text-[#575B64]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 text-xs text-[#9CA3AF]">
               <span>
-                Showing <strong className="text-[#15171A]">{Math.min(cardLimit, filteredCards.length)}</strong> of{" "}
-                <strong className="text-[#15171A]">{filteredCards.length}</strong> matching flashcards across{" "}
-                <strong className="text-[#15171A]">{cardTopics.length}</strong> course topics
+                Showing <strong className="text-[#F4F4F5]">{Math.min(cardLimit, filteredCards.length)}</strong> of{" "}
+                <strong className="text-[#F4F4F5]">{filteredCards.length}</strong> matching flashcards across{" "}
+                <strong className="text-[#F4F4F5]">{cardTopics.length}</strong> course topics
               </span>
               {(cardSearch || cardTopic !== "all" || cardStatusFilter !== "all") && (
                 <button
@@ -941,7 +946,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                     setCardStatusFilter("all");
                     setCardLimit(30);
                   }}
-                  className="font-semibold text-[#8F2420] hover:underline"
+                  className="font-semibold text-[#FB7185] hover:underline"
                 >
                   Clear filters
                 </button>
@@ -950,111 +955,156 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
           </div>
 
           {filteredCards.length === 0 ? (
-            <div className="pin-card p-10 text-center text-sm text-[#575B64]">
+            <div className="pin-card p-10 text-center text-sm text-[#9CA3AF]">
               No flashcards match your current filters.
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filteredCards.slice(0, cardLimit).map((c) => {
                 const revealed = Boolean(revealedCards[c.id]);
                 const mastered = Boolean(cardMastery[c.id]);
                 const isPinned = pinnedIds.has(`card:${c.id}`);
                 return (
-                  <article
-                    key={c.id}
-                    className={`pin-card flex flex-col justify-between p-5 ${
-                      mastered ? "border-[#B7E4C7] bg-[#ECFDF3]/60" : ""
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-2.5 py-0.5 text-xs font-medium text-[#15171A]">
-                          {c.topic}
-                        </span>
-                        <div className="flex shrink-0 items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleTogglePin("card", c.id, c.prompt)
-                            }
-                            aria-label={isPinned ? "Remove pin" : "Pin flashcard"}
-                            className={`rounded-full p-1 transition-colors ${
-                              isPinned
-                                ? "bg-[#F6E6E0] text-[#8F2420]"
-                                : "bg-[#F6F4F0] text-[#575B64] hover:bg-[#EDE9E2]"
-                            }`}
-                          >
-                            <Bookmark
-                              className={`h-3.5 w-3.5 ${
-                                isPinned ? "fill-current" : ""
-                              }`}
-                            />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setCardMastery(toggleCardMastery(subject.id, c.id))
-                            }
-                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                              mastered
-                                ? "bg-[#166534] text-[#FFFFFF]"
-                                : "bg-[#EDE9E2] text-[#575B64] hover:text-[#15171A]"
-                            }`}
-                          >
-                            <Check className="h-3 w-3" />
-                            <span>{mastered ? "Got it" : "Mark"}</span>
-                          </button>
-                        </div>
-                      </div>
-
-                      <FormattedText
-                        text={c.prompt}
-                        block
-                        className="mt-3 text-sm font-semibold leading-relaxed text-[#15171A]"
-                      />
-                    </div>
-
-                    <div className="mt-4 border-t border-[#EDE9E2] pt-3">
-                      {revealed ? (
-                        <div className="space-y-2.5">
-                          <div className="rounded-xl border border-[#DFC9BA] bg-[#F6F4F0] p-3">
-                            <FormattedText
-                              text={c.answer}
-                              block
-                              className="text-xs leading-relaxed text-[#15171A]"
-                            />
+                  <div key={c.id} className="flip-scene">
+                    <div
+                      className={`flip-card-inner ${
+                        revealed ? "is-flipped" : ""
+                      }`}
+                    >
+                      {/* Front Face */}
+                      <article
+                        onClick={() =>
+                          setRevealedCards((p) => ({ ...p, [c.id]: true }))
+                        }
+                        className={`flip-face pin-card absolute inset-0 flex cursor-pointer flex-col justify-between p-5 ${
+                          mastered
+                            ? "border-emerald-400/45 bg-[#0E1915]"
+                            : "hover:border-cyan-400/45"
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-0.5 text-[11px] font-medium text-[#67E8F9]">
+                              {c.topic}
+                            </span>
+                            <div
+                              className="flex shrink-0 items-center gap-1"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleTogglePin("card", c.id, c.prompt)
+                                }
+                                aria-label={
+                                  isPinned ? "Remove pin" : "Pin flashcard"
+                                }
+                                className={`rounded-full p-1 transition-colors ${
+                                  isPinned
+                                    ? "bg-amber-400/20 text-[#FBBF24]"
+                                    : "bg-[#181A20]/5 text-[#9CA3AF] hover:bg-[#181A20]/10 hover:text-[#FFFFFF]"
+                                }`}
+                              >
+                                <Bookmark
+                                  className={`h-3.5 w-3.5 ${
+                                    isPinned ? "fill-current" : ""
+                                  }`}
+                                />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setCardMastery(
+                                    toggleCardMastery(subject.id, c.id)
+                                  )
+                                }
+                                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                                  mastered
+                                    ? "bg-emerald-500/25 text-[#34D399]"
+                                    : "bg-[#181A20]/5 text-[#A1A1AA] hover:bg-[#181A20]/10 hover:text-[#FFFFFF]"
+                                }`}
+                              >
+                                <Check className="h-3 w-3" />
+                                <span>{mastered ? "Got it" : "Mark"}</span>
+                              </button>
+                            </div>
                           </div>
+
+                          <FormattedText
+                            text={c.prompt}
+                            block
+                            className="mt-3.5 text-sm font-medium leading-relaxed text-[#FFFFFF]"
+                          />
+                        </div>
+
+                        <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs text-[#67E8F9]">
+                          <span className="inline-flex items-center gap-1.5 font-medium">
+                            <Eye className="h-3.5 w-3.5" />
+                            <span>Click to flip</span>
+                          </span>
+                          <span className="font-mono text-[10px] text-[#9CA3AF]">
+                            Front
+                          </span>
+                        </div>
+                      </article>
+
+                      {/* Back Face */}
+                      <article
+                        onClick={() =>
+                          setRevealedCards((p) => ({ ...p, [c.id]: false }))
+                        }
+                        className="flip-face flip-face-back absolute inset-0 flex cursor-pointer flex-col justify-between rounded-[14px] border border-cyan-400/40 bg-[#0F1722] p-5 shadow-[0_0_24px_rgba(34,211,238,0.1)]"
+                      >
+                        <div className="space-y-2.5 overflow-y-auto pr-1">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="font-medium text-[#67E8F9]">
+                              {c.topic}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setCardMastery(
+                                  toggleCardMastery(subject.id, c.id)
+                                );
+                              }}
+                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium ${
+                                mastered
+                                  ? "bg-emerald-500/25 text-[#34D399]"
+                                  : "bg-[#181A20]/10 text-[#E4E4E7] hover:bg-emerald-500/20 hover:text-[#34D399]"
+                              }`}
+                            >
+                              <Check className="h-3 w-3" />
+                              <span>{mastered ? "Got it" : "Mark Got It"}</span>
+                            </button>
+                          </div>
+
+                          <FormattedText
+                            text={c.answer}
+                            block
+                            className="text-xs leading-relaxed text-[#F4F4F5]"
+                          />
+
                           {c.note && (
-                            <div className="flex items-start gap-2 rounded-xl border border-[#B7E4C7] bg-[#ECFDF3] px-3 py-2 text-[11px] leading-relaxed text-[#166534]">
-                              <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                            <div className="flex items-start gap-2 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-[11px] leading-relaxed text-[#FDE68A]">
+                              <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FBBF24]" />
                               <FormattedText text={c.note} />
                             </div>
                           )}
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setRevealedCards((p) => ({ ...p, [c.id]: false }))
-                            }
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#575B64] hover:text-[#15171A]"
-                          >
-                            <EyeOff className="h-3.5 w-3.5" />
-                            <span>Hide answer</span>
-                          </button>
                         </div>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setRevealedCards((p) => ({ ...p, [c.id]: true }))
-                          }
-                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#EDE9E2] py-2 text-xs font-semibold text-[#15171A] hover:bg-[#DDD7CE]"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          <span>Reveal Concept Answer</span>
-                        </button>
-                      )}
+
+                        <div className="mt-3 flex items-center justify-between border-t border-cyan-400/20 pt-2.5 text-xs text-[#9CA3AF]">
+                          <span className="inline-flex items-center gap-1 text-[#67E8F9]">
+                            <EyeOff className="h-3.5 w-3.5" />
+                            <span>Flip back</span>
+                          </span>
+                          <span className="font-mono text-[10px] text-[#9CA3AF]">
+                            Back
+                          </span>
+                        </div>
+                      </article>
                     </div>
-                  </article>
+                  </div>
                 );
               })}
             </div>
@@ -1065,7 +1115,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
               <button
                 type="button"
                 onClick={() => setCardLimit((n) => n + 30)}
-                className="rounded-full bg-[#15171A] px-6 py-3 text-xs font-semibold text-[#FFFFFF] hover:bg-[#2C3038]"
+                className="rounded-full bg-[#15171A] px-6 py-3 text-xs font-semibold text-[#FFFFFF] hover:bg-[#67E8F9]"
               >
                 Load More Cards ({filteredCards.length - cardLimit} remaining)
               </button>
@@ -1080,20 +1130,20 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
           <div className="pin-card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
               <div className="relative w-full sm:w-auto sm:min-w-[220px]">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#575B64]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
                 <input
                   type="text"
                   value={promptSearch}
                   onChange={(e) => setPromptSearch(e.target.value)}
                   placeholder="Search 112 Cyber Security prompts..."
-                  className="w-full rounded-full border border-[#DDD7CE] bg-[#F6F4F0] py-1.5 pl-9 pr-3 text-xs font-medium text-[#15171A] placeholder:text-[#575B64] focus:border-[#C2410C] focus:bg-[#FFFFFF] focus:outline-none"
+                  className="w-full rounded-full border border-white/10 bg-[#181A20] py-1.5 pl-9 pr-3 text-xs font-medium text-[#F4F4F5] placeholder:text-[#9CA3AF] focus:border-[#22D3EE] focus:bg-[#111216] focus:outline-none"
                 />
               </div>
               <select
                 value={promptTopic}
                 onChange={(e) => setPromptTopic(e.target.value)}
                 aria-label="Filter open prompts by topic"
-                className="w-full rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-3.5 py-1.5 text-xs font-bold text-[#15171A] sm:w-auto sm:max-w-[260px]"
+                className="w-full rounded-full border border-white/10 bg-[#181A20] px-3.5 py-1.5 text-xs font-bold text-[#F4F4F5] sm:w-auto sm:max-w-[260px]"
               >
                 <option value="all">All Topics ({promptTopics.length})</option>
                 {promptTopics.map((t) => (
@@ -1104,7 +1154,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
               </select>
             </div>
 
-            <span className="text-xs font-semibold text-[#166534]">
+            <span className="text-xs font-semibold text-[#34D399]">
               {Object.keys(promptMastery).length}/{subject.promptCount} Reviewed
             </span>
           </div>
@@ -1119,14 +1169,14 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                 <article key={p.id} className="pin-card p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#EDE9E2] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#15171A]">
+                      <span className="rounded-full bg-[#1F222A] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#F4F4F5]">
                         #{i + 1}
                       </span>
                       <span
                         className="rounded-full px-3 py-0.5 text-xs font-semibold"
                         style={{
-                          backgroundColor: subject.softBg,
-                          color: subject.accent,
+                          backgroundColor: "#16181F",
+                          color: "#67E8F9",
                         }}
                       >
                         {p.topic}
@@ -1139,8 +1189,8 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                         onClick={() => handleTogglePin("prompt", p.id, p.q)}
                         className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
                           isPinned
-                            ? "bg-[#F6E6E0] text-[#9A5E42]"
-                            : "bg-[#F6F4F0] text-[#575B64] hover:bg-[#EDE9E2]"
+                            ? "bg-amber-400/15 text-[#FBBF24]"
+                            : "bg-[#181A20] text-[#9CA3AF] hover:bg-[#1F222A]"
                         }`}
                       >
                         <Bookmark className={`h-3.5 w-3.5 ${isPinned ? "fill-current" : ""}`} />
@@ -1154,8 +1204,8 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                         }
                         className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
                           reviewed
-                            ? "bg-[#166534] text-[#FFFFFF]"
-                            : "bg-[#EDE9E2] text-[#575B64] hover:text-[#15171A]"
+                            ? "bg-emerald-500/25 text-[#FFFFFF]"
+                            : "bg-[#1F222A] text-[#9CA3AF] hover:text-[#F4F4F5]"
                         }`}
                       >
                         <Check className="h-3.5 w-3.5" />
@@ -1164,7 +1214,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                     </div>
                   </div>
 
-                  <h3 className="mt-3 text-base font-bold text-[#15171A]">
+                  <h3 className="mt-3 text-base font-bold text-[#F4F4F5]">
                     <FormattedText text={p.q} />
                   </h3>
 
@@ -1176,7 +1226,7 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                         [p.id]: !prev[p.id],
                       }))
                     }
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-4 py-2 text-xs font-bold text-[#15171A] hover:bg-[#E5DFD5]"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#181A20] px-4 py-2 text-xs font-bold text-[#F4F4F5] hover:bg-[#262A34]"
                   >
                     {expanded ? (
                       <>
@@ -1192,18 +1242,18 @@ export function SubjectWorkspace({ subject }: { subject: SubjectBundle }) {
                   </button>
 
                   {expanded && (
-                    <div className="mt-4 space-y-3 rounded-2xl border border-[#DDD7CE] bg-[#F6F4F0] p-4 text-sm">
+                    <div className="mt-4 space-y-3 rounded-2xl border border-white/10 bg-[#181A20] p-4 text-sm">
                       <FormattedText
                         text={p.answer}
                         block
-                        className="text-[#15171A]"
+                        className="text-[#F4F4F5]"
                       />
                       {p.keyPoints.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 pt-1">
                           {p.keyPoints.map((kp, idx) => (
                             <span
                               key={idx}
-                              className="rounded-full border border-[#DDD7CE] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#464A52]"
+                              className="rounded-full border border-white/10 bg-[#111216] px-3 py-1 text-xs font-semibold text-[#A1A1AA]"
                             >
                               <FormattedText text={kp} />
                             </span>
@@ -1250,13 +1300,13 @@ function QuizSummary({
         <Trophy className="h-8 w-8" />
       </div>
       <div>
-        <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#9A5E42]">
+        <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#FBBF24]">
           Quiz Complete · Grade {grade}
         </div>
-        <h2 className="mt-1 font-display text-3xl font-bold text-[#15171A]">
+        <h2 className="mt-1 font-display text-3xl font-bold text-[#F4F4F5]">
           {score} / {total} ({pct}%)
         </h2>
-        <p className="mt-1 text-sm text-[#575B64]">
+        <p className="mt-1 text-sm text-[#9CA3AF]">
           {wrongCount === 0
             ? "Flawless run! Every question mastered."
             : `${wrongCount} question${wrongCount === 1 ? "" : "s"} queued for review.`}
@@ -1267,7 +1317,7 @@ function QuizSummary({
         <button
           type="button"
           onClick={onRetry}
-          className="rounded-full bg-[#15171A] px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#2C3038]"
+          className="rounded-full bg-[#15171A] px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#67E8F9]"
         >
           Retry Full Quiz
         </button>
@@ -1284,7 +1334,7 @@ function QuizSummary({
         <button
           type="button"
           onClick={onExit}
-          className="rounded-full bg-[#EDE9E2] px-5 py-2.5 text-xs font-semibold text-[#15171A] hover:bg-[#DDD7CE]"
+          className="rounded-full bg-[#1F222A] px-5 py-2.5 text-xs font-semibold text-[#F4F4F5] hover:bg-[#DDD7CE]"
         >
           Back to Practice Mode
         </button>

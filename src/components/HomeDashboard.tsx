@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import type { InterviewRole, SubjectManifest } from "@/types/nsct";
 import { SubjectIcon } from "@/components/SubjectIcon";
+import { ProgressRing } from "@/components/ProgressRing";
 import {
   getCardMastery,
   getInterviewPracticed,
@@ -134,10 +135,10 @@ export function HomeDashboard({
       <section className="pin-card p-6 sm:p-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-3.5">
-            <h1 className="ts-title text-3xl text-[#15171A] sm:text-4xl">
+            <h1 className="ts-title text-3xl text-[#F4F4F5] sm:text-4xl">
               Study Boards
             </h1>
-            <p className="text-sm leading-relaxed text-[#464A52] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
               Pick any of the 10 official HEC Annexure-A subjects to study
               explained MCQs, review full-course concept flashcards, or start a
               weighted mock exam.
@@ -146,21 +147,21 @@ export function HomeDashboard({
             {/* Quick Search + Action Controls */}
             <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#575B64]" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   aria-label="Filter study boards and interview roles"
                   placeholder="Filter subjects or interview roles (e.g., SQL, React, SOC)..."
-                  className="w-full rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] py-2.5 pl-10 pr-9 text-sm text-[#15171A] placeholder:text-[#575B64] focus:border-[#15171A] focus:bg-[#FFFFFF] focus:outline-none"
+                  className="w-full rounded-lg border border-white/10 bg-[#181A20] py-2.5 pl-10 pr-9 text-sm text-[#F4F4F5] placeholder:text-[#9CA3AF] focus:border-[#22D3EE] focus:bg-[#111216] focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#575B64] hover:bg-[#EDE9E2] hover:text-[#15171A]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#9CA3AF] hover:bg-[#1F222A] hover:text-[#F4F4F5]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -179,24 +180,24 @@ export function HomeDashboard({
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <Link
                 href="/interviews"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] px-3 py-1.5 text-xs font-medium text-[#15171A] transition-colors hover:border-[#15171A]/35"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#181A20] px-3 py-1.5 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-[#22D3EE]/35"
               >
-                <Briefcase className="h-3.5 w-3.5 text-[#464A52]" />
+                <Briefcase className="h-3.5 w-3.5 text-[#A1A1AA]" />
                 <span>Role Interviews ({totalInterviewQuestions})</span>
               </Link>
               <Link
                 href="/syllabus"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] px-3 py-1.5 text-xs font-medium text-[#15171A] transition-colors hover:border-[#15171A]/35"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#181A20] px-3 py-1.5 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-[#22D3EE]/35"
               >
-                <FileText className="h-3.5 w-3.5 text-[#464A52]" />
+                <FileText className="h-3.5 w-3.5 text-[#A1A1AA]" />
                 <span>Official HEC Syllabus (149 Topics)</span>
               </Link>
               <button
                 type="button"
                 onClick={() => setShowPinsDrawer((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD7CE] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#15171A] transition-colors hover:border-[#15171A]/35"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#111216] px-3 py-1.5 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-[#22D3EE]/35"
               >
-                <Bookmark className="h-3.5 w-3.5 text-[#C2410C]" />
+                <Bookmark className="h-3.5 w-3.5 text-[#22D3EE]" />
                 <span>Saved Pins ({pins.length})</span>
               </button>
             </div>
@@ -204,39 +205,39 @@ export function HomeDashboard({
 
           {/* Clean Tabular Summary Metrics */}
           <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4 lg:w-[390px] lg:shrink-0 lg:grid-cols-2">
-            <div className="rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] p-3.5">
-              <div className="text-xs text-[#575B64]">Study Items</div>
-              <div className="mt-1 font-mono text-2xl font-semibold text-[#15171A]">
+            <div className="rounded-lg border border-white/10 bg-[#181A20] p-3.5">
+              <div className="text-xs text-[#9CA3AF]">Study Items</div>
+              <div className="mt-1 font-mono text-2xl font-semibold text-[#F4F4F5]">
                 {totals.totalStudyItems.toLocaleString()}
               </div>
-              <div className="mt-0.5 text-[11px] text-[#464A52]">
+              <div className="mt-0.5 text-[11px] text-[#A1A1AA]">
                 {totals.totalMcqs.toLocaleString()} MCQs · {totals.totalCards.toLocaleString()} Cards
               </div>
             </div>
-            <div className="rounded-lg border border-[#B7E4C7] bg-[#ECFDF3] p-3.5">
-              <div className="text-xs text-[#166534]">Mastered</div>
-              <div className="mt-1 font-mono text-2xl font-semibold text-[#15171A]">
+            <div className="rounded-lg border border-emerald-400/30 bg-emerald-500/10 p-3.5">
+              <div className="text-xs text-[#34D399]">Mastered</div>
+              <div className="mt-1 font-mono text-2xl font-semibold text-[#F4F4F5]">
                 {totals.totalMastered}
               </div>
-              <div className="mt-0.5 text-[11px] font-medium text-[#166534]">
+              <div className="mt-0.5 text-[11px] font-medium text-[#34D399]">
                 {totals.pct}% completed
               </div>
             </div>
-            <div className="rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] p-3.5">
-              <div className="text-xs text-[#575B64]">Exam Weight</div>
-              <div className="mt-1 font-mono text-2xl font-semibold text-[#15171A]">
+            <div className="rounded-lg border border-white/10 bg-[#181A20] p-3.5">
+              <div className="text-xs text-[#9CA3AF]">Exam Weight</div>
+              <div className="mt-1 font-mono text-2xl font-semibold text-[#F4F4F5]">
                 100%
               </div>
-              <div className="mt-0.5 text-[11px] text-[#464A52]">
+              <div className="mt-0.5 text-[11px] text-[#A1A1AA]">
                 All 10 HEC areas
               </div>
             </div>
-            <div className="rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] p-3.5">
-              <div className="text-xs text-[#575B64]">Interviews</div>
-              <div className="mt-1 font-mono text-2xl font-semibold text-[#15171A]">
+            <div className="rounded-lg border border-white/10 bg-[#181A20] p-3.5">
+              <div className="text-xs text-[#9CA3AF]">Interviews</div>
+              <div className="mt-1 font-mono text-2xl font-semibold text-[#F4F4F5]">
                 {totalInterviewQuestions}
               </div>
-              <div className="mt-0.5 text-[11px] text-[#464A52]">
+              <div className="mt-0.5 text-[11px] text-[#A1A1AA]">
                 {interviewsDone} practiced · 8 roles
               </div>
             </div>
@@ -247,26 +248,26 @@ export function HomeDashboard({
       {/* Saved Pins Drawer */}
       {showPinsDrawer && (
         <section className="pin-card p-6">
-          <div className="flex items-center justify-between gap-4 border-b border-[#EDE9E2] pb-4">
+          <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
             <div className="flex items-center gap-2">
               <Bookmark className="h-5 w-5 text-[#9E6B43]" />
-              <h2 className="font-display text-2xl font-semibold text-[#15171A]">
+              <h2 className="font-display text-2xl font-semibold text-[#F4F4F5]">
                 Your Saved Pins ({pins.length})
               </h2>
             </div>
             <button
               type="button"
               onClick={() => setShowPinsDrawer(false)}
-              className="rounded-full bg-[#EDE9E2] p-2 text-[#575B64] hover:bg-[#DDD7CE] hover:text-[#15171A]"
+              className="rounded-full bg-[#1F222A] p-2 text-[#9CA3AF] hover:bg-[#DDD7CE] hover:text-[#F4F4F5]"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {pins.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[#575B64]">
+            <p className="py-6 text-center text-sm text-[#9CA3AF]">
               No pinned questions yet. Tap the{" "}
-              <span className="font-semibold text-[#15171A]">Pin</span> icon on
+              <span className="font-semibold text-[#F4F4F5]">Pin</span> icon on
               any MCQ, flashcard, or interview card to save it here.
             </p>
           ) : (
@@ -274,11 +275,11 @@ export function HomeDashboard({
               {pins.map((pin) => (
                 <div
                   key={`${pin.kind}-${pin.id}`}
-                  className="flex flex-col justify-between rounded-2xl border border-[#EDE9E2] bg-[#F6F4F0] p-4"
+                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#181A20] p-4"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-semibold text-[#575B64]">
+                      <span className="rounded-full bg-[#111216] px-2.5 py-0.5 text-[11px] font-semibold text-[#9CA3AF]">
                         {pin.label}
                       </span>
                       <button
@@ -290,13 +291,13 @@ export function HomeDashboard({
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                    <p className="mt-2 line-clamp-2 text-sm font-medium text-[#15171A]">
+                    <p className="mt-2 line-clamp-2 text-sm font-medium text-[#F4F4F5]">
                       {pin.title}
                     </p>
                   </div>
                   <Link
                     href={pin.href}
-                    className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#15171A] hover:underline"
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#F4F4F5] hover:underline"
                   >
                     <span>Open board</span>
                     <ArrowRight className="h-3 w-3" />
@@ -312,10 +313,10 @@ export function HomeDashboard({
       {heroBoard.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="ts-title text-2xl text-[#15171A] sm:text-3xl">
+            <h2 className="ts-title text-2xl text-[#F4F4F5] sm:text-3xl">
               Highest Exam Weight (20%)
             </h2>
-            <span className="text-xs text-[#575B64]">
+            <span className="text-xs text-[#9CA3AF]">
               Single largest section on the HEC NSCT blueprint
             </span>
           </div>
@@ -337,10 +338,10 @@ export function HomeDashboard({
       {corePillars.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="ts-title text-2xl text-[#15171A] sm:text-3xl">
+            <h2 className="ts-title text-2xl text-[#F4F4F5] sm:text-3xl">
               Core Engineering Pillars (10% each)
             </h2>
-            <span className="text-xs text-[#575B64]">
+            <span className="text-xs text-[#9CA3AF]">
               {corePillars.length} boards · 70% combined exam weight
             </span>
           </div>
@@ -361,10 +362,10 @@ export function HomeDashboard({
       {specializedPillars.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="ts-title text-2xl text-[#15171A] sm:text-3xl">
+            <h2 className="ts-title text-2xl text-[#F4F4F5] sm:text-3xl">
               Systems &amp; Security (5% each)
             </h2>
-            <span className="text-xs text-[#575B64]">
+            <span className="text-xs text-[#9CA3AF]">
               10% combined weight · includes 112 open Cyber Security prompts
             </span>
           </div>
@@ -383,10 +384,10 @@ export function HomeDashboard({
 
       {filteredSubjects.length === 0 && filteredRoles.length === 0 && (
         <div className="pin-card p-10 text-center">
-          <p className="font-display text-xl font-semibold text-[#15171A]">
+          <p className="font-display text-xl font-semibold text-[#F4F4F5]">
             No boards matched &ldquo;{query}&rdquo;
           </p>
-          <p className="mt-1 text-sm text-[#575B64]">
+          <p className="mt-1 text-sm text-[#9CA3AF]">
             Try clearing the filter or searching inside an individual subject
             board.
           </p>
@@ -397,17 +398,17 @@ export function HomeDashboard({
       <section className="pin-card overflow-hidden p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E5B3AE] bg-[#FCEEEB] px-3 py-1 text-xs font-bold text-[#8F2420]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/30 bg-rose-500/10 px-3 py-1 text-xs font-bold text-[#FB7185]">
               <Compass className="h-3.5 w-3.5" />
               <span>Dedicated Career Prep Board</span>
             </div>
-            <h2 className="font-display text-2xl font-bold text-[#15171A] sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-[#F4F4F5] sm:text-3xl">
               Role-Based Technical &amp;{" "}
-              <span className="italic text-[#C2410C]">Behavioral Interviews</span>
+              <span className="italic text-[#22D3EE]">Behavioral Interviews</span>
             </h2>
-            <p className="text-sm text-[#464A52]">
+            <p className="text-sm text-[#A1A1AA]">
               Preparing for tech placements after the NSCT? Practice{" "}
-              <strong className="text-[#15171A]">
+              <strong className="text-[#F4F4F5]">
                 {totalInterviewQuestions} curated interview questions
               </strong>{" "}
               across 8 IT graduate roles with model answers, interviewer checklists,
@@ -429,19 +430,16 @@ export function HomeDashboard({
             <Link
               key={role.id}
               href={`/interviews?role=${role.id}`}
-              className="group flex items-center gap-3 rounded-2xl border border-[#EDE9E2] bg-[#F6F4F0] p-3.5 transition-all hover:-translate-y-0.5 hover:border-[#DFC9BA] hover:bg-[#FFFFFF] hover:shadow-sm"
+              className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-[#181A20] p-3.5 transition-all hover:-translate-y-0.5 hover:border-white/15 hover:bg-[#111216] hover:shadow-sm"
             >
-              <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                style={{ backgroundColor: role.softBg, color: role.accent }}
-              >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-[#67E8F9]">
                 <SubjectIcon name={role.icon} className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <div className="truncate text-sm font-bold text-[#15171A] group-hover:text-[#15171A]">
+                <div className="truncate text-sm font-bold text-[#F4F4F5] group-hover:text-[#F4F4F5]">
                   {role.shortTitle}
                 </div>
-                <div className="text-xs text-[#575B64]">
+                <div className="text-xs text-[#9CA3AF]">
                   {role.count} questions
                 </div>
               </div>
@@ -472,50 +470,50 @@ function SubjectBoardCard({
         featured ? "lg:flex-row lg:items-stretch" : ""
       }`}
     >
-      {/* Nude Pastel Moodboard Header */}
+      {/* Dark Obsidian Subject Header */}
       <div
-        className={`flex flex-col justify-between p-5 ${
-          featured ? "lg:w-[340px] lg:shrink-0 lg:p-7" : ""
+        className={`flex flex-col justify-between bg-[#16181F] p-5 ${
+          featured
+            ? "border-b border-white/10 lg:w-[340px] lg:shrink-0 lg:border-b-0 lg:border-r lg:p-7"
+            : "border-b border-white/10"
         }`}
-        style={{
-          backgroundColor: subject.softBg,
-          borderBottom: featured ? undefined : `1px solid ${subject.borderTint}`,
-          borderRight: featured ? `1px solid ${subject.borderTint}` : undefined,
-        }}
       >
         <div className="flex items-start justify-between gap-3">
-          <span
-            className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFFFFF] shadow-sm"
-            style={{ color: subject.accent }}
-          >
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-[#67E8F9]">
             <SubjectIcon name={subject.icon} className="h-5 w-5" />
           </span>
-          <span
-            className="rounded-full bg-[#FFFFFF]/90 px-3 py-1 font-mono text-xs font-semibold shadow-sm"
-            style={{ color: subject.accent }}
-          >
-            {subject.weightage}% Exam Weight
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-xs font-medium text-[#FBBF24]">
+              {subject.weightage}% Weight
+            </span>
+            <ProgressRing
+              value={pct}
+              size={42}
+              strokeWidth={4}
+              color="#22D3EE"
+              label={`${subject.short} ${pct}% mastered`}
+            />
+          </div>
         </div>
 
         <div className="mt-4">
-          <h3 className="font-display text-2xl font-bold leading-tight text-[#15171A]">
+          <h3 className="ts-title text-2xl leading-tight text-[#FFFFFF]">
             {subject.name}
           </h3>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {subject.mcqCount > 0 && (
-              <span className="rounded-full border border-[#DDD7CE] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-bold text-[#15171A]">
+              <span className="rounded-full border border-white/10 bg-[#111216] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#E4E4E7]">
                 {subject.mcqCount} MCQs
               </span>
             )}
             {subject.cardCount > 0 && (
-              <span className="rounded-full border border-[#DDD7CE] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-bold text-[#15171A]">
-                {subject.cardCount} Flashcards
+              <span className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#67E8F9]">
+                {subject.cardCount} 3D Cards
               </span>
             )}
             {subject.promptCount > 0 && (
-              <span className="rounded-full border border-[#DDD7CE] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-bold text-[#15171A]">
-                {subject.promptCount} Open Prompts
+              <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#FBBF24]">
+                {subject.promptCount} Prompts
               </span>
             )}
           </div>
@@ -524,21 +522,21 @@ function SubjectBoardCard({
 
       {/* Body & Actions */}
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-        <p className="text-sm leading-relaxed text-[#464A52]">{subject.desc}</p>
+        <p className="text-sm leading-relaxed text-[#A1A1AA]">{subject.desc}</p>
 
         <div className="mt-5 space-y-4">
           {/* Progress */}
           <div>
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-1 font-bold text-[#464A52]">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#166534]" />
+              <span className="inline-flex items-center gap-1 font-bold text-[#A1A1AA]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />
                 {mastered} / {total} mastered
               </span>
-              <span className="font-mono font-bold text-[#15171A]">
+              <span className="font-mono font-bold text-[#F4F4F5]">
                 {pct}%
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-[#EDE9E2]">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#1F222A]">
               <div
                 className="h-full rounded-full transition-all duration-500"
                 style={{
@@ -553,7 +551,7 @@ function SubjectBoardCard({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={`/subjects/${subject.id}`}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#15171A] px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#2C3038]"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#22D3EE] px-4 py-2.5 text-xs font-semibold text-[#09090B] transition-colors hover:bg-[#67E8F9]"
             >
               <span>Open Board</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -561,14 +559,14 @@ function SubjectBoardCard({
             {subject.cardCount > 0 && (
               <Link
                 href={`/subjects/${subject.id}?tab=cards`}
-                className="inline-flex items-center justify-center rounded-full border border-[#DDD7CE] bg-[#FFFFFF] px-3.5 py-2.5 text-xs font-medium text-[#15171A] transition-colors hover:border-[#15171A]/40"
+                className="inline-flex items-center justify-center rounded-full border border-white/10 bg-[#111216] px-3.5 py-2.5 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-[#22D3EE]/40"
               >
                 Flashcards
               </Link>
             )}
             <Link
               href={`/subjects/${subject.id}?mode=quiz`}
-              className="inline-flex items-center justify-center rounded-full border border-[#DDD7CE] bg-[#F6F4F0] px-3.5 py-2.5 text-xs font-medium text-[#464A52] transition-colors hover:text-[#15171A]"
+              className="inline-flex items-center justify-center rounded-full border border-white/10 bg-[#181A20] px-3.5 py-2.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:text-[#F4F4F5]"
             >
               Quiz
             </Link>
