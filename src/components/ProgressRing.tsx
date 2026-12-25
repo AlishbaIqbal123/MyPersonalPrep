@@ -13,8 +13,8 @@ export function ProgressRing({
   value,
   size = 56,
   strokeWidth = 5,
-  color = "#22D3EE",
-  trackColor = "rgba(255, 255, 255, 0.1)",
+  color = "#2F6F4E",
+  trackColor = "#E4DACD",
   label,
 }: ProgressRingProps) {
   const clamped = Math.min(100, Math.max(0, value));
@@ -57,7 +57,7 @@ export function ProgressRing({
           }}
         />
       </svg>
-      <span className="absolute font-mono text-[11px] font-semibold text-[#F4F4F5]">
+      <span className="absolute font-mono text-[11px] font-semibold text-[#1C1917]">
         {clamped}%
       </span>
     </div>

@@ -4,8 +4,8 @@
   "description": "100% offline HEC NSCT & tech career prep studio with all 10 boards, 196 role interviews, case studies, and timed weighted mocks.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#09090B",
-  "theme_color": "#09090B",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
   "icons": [
     {
       "src": "/icon.svg",

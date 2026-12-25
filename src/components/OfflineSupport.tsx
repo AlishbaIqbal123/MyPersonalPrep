@@ -35,17 +35,17 @@ export function OfflineSupport() {
   return (
     <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium">
       {!isOnline ? (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-amber-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-amber-900">
           <WifiOff className="h-3.5 w-3.5" />
           <span>Running Offline Mode</span>
         </span>
       ) : swReady ? (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-emerald-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B7D7C4] bg-[#EDF6F0] px-3 py-1 text-[#2F6F4E]">
           <CheckCircle2 className="h-3.5 w-3.5" />
           <span>Offline Cache Active · Zero External Calls</span>
         </span>
       ) : (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[#A1A1AA]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E4DACD] bg-[#F2EBE1] px-3 py-1 text-[#57534E]">
           <HardDriveDownload className="h-3.5 w-3.5" />
           <span>100% Local Assets &amp; Fonts</span>
         </span>

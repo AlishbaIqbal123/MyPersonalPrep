@@ -5,11 +5,12 @@ import "@fontsource/jetbrains-mono/600.css";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { OfflineSupport } from "@/components/OfflineSupport";
+import { FloatingStudyDecor } from "@/components/FloatingStudyDecor";
 
 export const metadata: Metadata = {
-  title: "NSCT Studio — Dark Obsidian HEC NSCT & Tech Career Prep",
+  title: "NSCT Studio — Aesthetic Offline HEC NSCT & Tech Career Prep",
   description:
-    "Offline dark developer study studio for the HEC National Skill Competency Test (NSCT), 3D concept flashcards, timed weighted mocks, IT interviews, and engineering case studies.",
+    "Sunlit offline study studio for the HEC National Skill Competency Test (NSCT), 3D concept flashcards, timed weighted mocks, IT interviews, and engineering case studies.",
   manifest: "/manifest.webmanifest",
 };
 
@@ -19,23 +20,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="stylesheet" href="/fonts/figtree.css" />
       </head>
-      <body className="min-h-screen overflow-x-clip bg-[#09090B] font-sans text-[#F4F4F5] antialiased selection:bg-[#22D3EE]/25 selection:text-[#67E8F9]">
+      <body className="min-h-screen overflow-x-clip bg-[#FAF7F2] font-sans text-[#1C1917] antialiased selection:bg-[#FFF1EB] selection:text-[#1C1917]">
+        <FloatingStudyDecor />
         <Navbar />
-        <main className="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+        <main className="mx-auto max-w-7xl px-4 pb-20 pt-5 sm:px-6 sm:pt-6 lg:px-8">
           {children}
         </main>
-        <footer className="border-t border-white/10 bg-[#0C0D10] py-10 text-xs text-[#A1A1AA]">
+        <footer className="border-t border-[#E4DACD] bg-[#FFFFFF] py-10 text-xs text-[#57534E]">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
             <div className="space-y-1">
-              <p className="ts-title text-sm font-semibold text-[#F4F4F5]">
+              <p className="ts-title text-sm font-semibold text-[#1C1917]">
                 NSCT Studio
               </p>
-              <p className="text-[#9CA3AF]">
-                10 HEC Annexure-A subjects · 2,017 MCQs · 1,105 concept flashcards · 196 role interviews · Stored locally in this browser.
+              <p className="text-[#6C665F]">
+                10 HEC Annexure-A subjects · 2,017 MCQs · 1,105 3D concept flashcards · 196 role interviews · Stored locally in this browser.
               </p>
             </div>
             <OfflineSupport />

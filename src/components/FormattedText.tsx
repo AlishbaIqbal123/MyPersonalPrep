@@ -19,7 +19,7 @@ function renderInlineTokens(segment: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="mx-[1px] inline rounded border border-cyan-400/25 bg-cyan-400/10 px-1.5 py-[1px] font-mono text-[0.86em] font-medium text-[#67E8F9]"
+          className="mx-[1px] inline rounded border border-[#E4DACD] bg-[#F2EBE1] px-1.5 py-[1px] font-mono text-[0.86em] font-medium text-[#9A3412]"
         >
           {part.slice(1, -1)}
         </code>
@@ -27,7 +27,7 @@ function renderInlineTokens(segment: string): React.ReactNode[] {
     }
     if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
       return (
-        <strong key={idx} className="font-semibold text-[#FFFFFF]">
+        <strong key={idx} className="font-semibold text-[#1C1917]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -50,7 +50,7 @@ function renderLine(line: string, boldLeadColon: boolean): React.ReactNode {
       const rest = line.slice(colonIdx + 1);
       return (
         <>
-          <strong className="font-semibold text-[#FFFFFF]">{lead}</strong>
+          <strong className="font-semibold text-[#1C1917]">{lead}</strong>
           {renderInlineTokens(rest)}
         </>
       );
