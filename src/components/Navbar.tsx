@@ -167,17 +167,21 @@ export function Navbar() {
     return () => document.removeEventListener("click", onDocClick, true);
   }, [pathname]);
 
-  // Smooth RAF-throttled scroll state + top reading progress hairline
+  // Smooth RAF-throttled scroll state (+ JS progress fallback when CSS scroll() timeline is unsupported)
   useEffect(() => {
     let rafId = 0;
+    const nativeScrollTimeline =
+      typeof CSS !== "undefined" &&
+      CSS.supports("animation-timeline", "scroll()");
+
     const updateScroll = () => {
       rafId = 0;
       const y = window.scrollY;
       setScrolled(y > 14);
-      const doc = document.documentElement;
-      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, y / maxScroll));
-      if (scrollBarRef.current) {
+      if (!nativeScrollTimeline && scrollBarRef.current) {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, y / maxScroll));
         scrollBarRef.current.style.transform = `scaleX(${ratio})`;
       }
     };
@@ -272,10 +276,9 @@ export function Navbar() {
       >
         <div
           ref={scrollBarRef}
-          className="h-full origin-left bg-[#15171A] transition-opacity duration-200"
+          className="scroll-progress-native h-full origin-left bg-[#15171A] transition-opacity duration-200"
           style={{
-            transform: "scaleX(0)",
-            opacity: navigating ? 0 : 0.75,
+            opacity: navigating ? 0 : 0.8,
           }}
         />
         {navigating && (

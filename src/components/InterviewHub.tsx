@@ -161,12 +161,8 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
   return (
     <div className="space-y-7">
       {/* Hero */}
-      <section className="pin-card relative overflow-hidden p-6 sm:p-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#FCEEEB] opacity-85 blur-3xl"
-        />
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <section className="pin-card p-6 sm:p-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-2.5">
             <h1 className="ts-title text-3xl text-[#15171A] sm:text-4xl">
               Role-Based Interview Questions
@@ -271,8 +267,9 @@ export function InterviewHub({ data }: { data: InterviewsData }) {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              aria-label="Search interview questions"
               placeholder="Search interview questions, topics, or keywords..."
-              className="w-full rounded-full border border-[#DDD7CE] bg-[#F6F4F0] py-2 pl-10 pr-4 text-xs font-medium text-[#15171A] placeholder:text-[#575B64] focus:border-[#C2410C] focus:bg-[#FFFFFF] focus:outline-none"
+              className="w-full rounded-full border border-[#DDD7CE] bg-[#F6F4F0] py-2 pl-10 pr-4 text-xs font-medium text-[#15171A] placeholder:text-[#575B64] focus:border-[#15171A] focus:bg-[#FFFFFF] focus:outline-none"
             />
           </div>
 

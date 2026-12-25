@@ -510,7 +510,7 @@ export function LandingPage({
 
         {/* 5. EXCEPTION — Code Tracing & Exam-Day Weight Scale */}
         <section className="piece-5 border-t border-[#DDD7CE] pt-12">
-          <div className="work overflow-hidden rounded-xl border border-[#272A30] bg-[#15171A] p-5 text-[#F6F4F0] sm:p-6">
+          <div className="work scroll-slide-right overflow-hidden rounded-xl border border-[#272A30] bg-[#15171A] p-5 text-[#F6F4F0] sm:p-6">
             <div className="flex items-center justify-between border-b border-[#272A30] pb-3 font-mono text-xs text-[#9FA5B0]">
               <span>code-trace-example.py</span>
               <span>Mutable default trap</span>
@@ -530,7 +530,7 @@ print(add_task("Code"))   # ['Study', 'Code']`}</code>
             </p>
           </div>
 
-          <div className="other rounded-xl border border-[#DDD7CE] bg-[#FFFFFF] p-5">
+          <div className="other scroll-slide-left rounded-xl border border-[#DDD7CE] bg-[#FFFFFF] p-5">
             <div className="text-xs font-medium text-[#575B64]">
               Exam weight distribution (100%)
             </div>
@@ -580,7 +580,7 @@ print(add_task("Code"))   # ['Study', 'Code']`}</code>
             Two timed and career tracks beyond subject study
           </h2>
 
-          <div className="work flex flex-col justify-between rounded-xl border border-[#DDD7CE] bg-[#FFFFFF] p-6">
+          <div className="work scroll-slide-left flex flex-col justify-between rounded-xl border border-[#DDD7CE] bg-[#FFFFFF] p-6">
             <div className="space-y-2">
               <div className="font-mono text-xs text-[#575B64]">
                 100 Qs · 90 min  /  40 Qs · 35 min
@@ -605,7 +605,7 @@ print(add_task("Code"))   # ['Study', 'Code']`}</code>
             </div>
           </div>
 
-          <div className="other flex flex-col justify-between rounded-xl border border-[#DDD7CE] bg-[#FFFFFF] p-6">
+          <div className="other scroll-slide-right flex flex-col justify-between rounded-xl border border-[#DDD7CE] bg-[#FFFFFF] p-6">
             <div className="space-y-2">
               <div className="font-mono text-xs text-[#575B64]">
                 {totalInterviewQuestions} Qs · {roles.length} IT roles · 44 engineering cases
@@ -643,7 +643,7 @@ print(add_task("Code"))   # ['Study', 'Code']`}</code>
         </section>
 
         {/* 7. CONSEQUENCE — Full-Width Local Progress & Storage Reality */}
-        <div className="-mx-4 bg-[#15171A] px-4 py-12 text-[#F6F4F0] sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="scroll-band -mx-4 bg-[#15171A] px-4 py-12 text-[#F6F4F0] sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
           <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
             <div className="grid grid-cols-3 gap-4 border-b border-[#272A30] pb-6 md:border-b-0 md:border-r md:pb-0 md:pr-8">
               <div>

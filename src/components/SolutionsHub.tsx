@@ -175,6 +175,7 @@ export function SolutionsHub({ data }: { data: SolutionsData }) {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              aria-label="Search engineering case studies, papers, and playbooks"
               placeholder={
                 tab === "blogs"
                   ? "Search companies, bottlenecks, or patterns (e.g., Stripe, Sharding)..."

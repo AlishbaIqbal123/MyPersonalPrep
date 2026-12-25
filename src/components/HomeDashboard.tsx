@@ -151,6 +151,7 @@ export function HomeDashboard({
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
+                  aria-label="Filter study boards and interview roles"
                   placeholder="Filter subjects or interview roles (e.g., SQL, React, SOC)..."
                   className="w-full rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] py-2.5 pl-10 pr-9 text-sm text-[#15171A] placeholder:text-[#575B64] focus:border-[#15171A] focus:bg-[#FFFFFF] focus:outline-none"
                 />
@@ -230,14 +231,12 @@ export function HomeDashboard({
                 All 10 HEC areas
               </div>
             </div>
-            <div className="rounded-2xl border border-[#E5B3AE] bg-[#FDECEB] p-4">
-              <div className="text-xs font-bold text-[#8F2420]">
-                Interviews
-              </div>
-              <div className="mt-1 font-display text-2xl font-bold text-[#15171A]">
+            <div className="rounded-lg border border-[#DDD7CE] bg-[#F6F4F0] p-3.5">
+              <div className="text-xs text-[#575B64]">Interviews</div>
+              <div className="mt-1 font-mono text-2xl font-semibold text-[#15171A]">
                 {totalInterviewQuestions}
               </div>
-              <div className="mt-0.5 text-[11px] font-bold text-[#8F2420]">
+              <div className="mt-0.5 text-[11px] text-[#464A52]">
                 {interviewsDone} practiced · 8 roles
               </div>
             </div>
@@ -313,15 +312,9 @@ export function HomeDashboard({
       {heroBoard.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#9E6B43]">
-                Phase 1 · Highest Exam Weight (20%)
-              </span>
-              <h2 className="font-display text-2xl font-semibold text-[#15171A] sm:text-3xl">
-                Top Priority{" "}
-                <span className="italic text-[#9E6B43]">Foundation</span>
-              </h2>
-            </div>
+            <h2 className="ts-title text-2xl text-[#15171A] sm:text-3xl">
+              Highest Exam Weight (20%)
+            </h2>
             <span className="text-xs text-[#575B64]">
               Single largest section on the HEC NSCT blueprint
             </span>
@@ -344,17 +337,11 @@ export function HomeDashboard({
       {corePillars.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#B37272]">
-                Phase 2 · Core Competency Pillars (10% Each · 70% Combined)
-              </span>
-              <h2 className="font-display text-2xl font-semibold text-[#15171A] sm:text-3xl">
-                Core Computer Science &amp;{" "}
-                <span className="italic text-[#9A5E42]">Engineering Boards</span>
-              </h2>
-            </div>
+            <h2 className="ts-title text-2xl text-[#15171A] sm:text-3xl">
+              Core Engineering Pillars (10% each)
+            </h2>
             <span className="text-xs text-[#575B64]">
-              {corePillars.length} boards · Full explanations &amp; active recall
+              {corePillars.length} boards · 70% combined exam weight
             </span>
           </div>
 
@@ -374,17 +361,11 @@ export function HomeDashboard({
       {specializedPillars.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#8E5158]">
-                Phase 3 · Specialized Systems &amp; Security (5% Each · 10% Combined)
-              </span>
-              <h2 className="font-display text-2xl font-semibold text-[#15171A] sm:text-3xl">
-                Systems &amp;{" "}
-                <span className="italic text-[#8E5158]">Security Mastery</span>
-              </h2>
-            </div>
+            <h2 className="ts-title text-2xl text-[#15171A] sm:text-3xl">
+              Systems &amp; Security (5% each)
+            </h2>
             <span className="text-xs text-[#575B64]">
-              Includes all 112 open-ended Cyber Security prompts + 60 MCQs
+              10% combined weight · includes 112 open Cyber Security prompts
             </span>
           </div>
 

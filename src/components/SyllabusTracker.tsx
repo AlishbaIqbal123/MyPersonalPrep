@@ -157,13 +157,13 @@ export function SyllabusTracker({ syllabus }: { syllabus: SyllabusData }) {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-[#E2B59D] bg-[#FDF1EA] p-4">
-            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#9A3D20]">
+          <div className="rounded-xl border border-[#DDD7CE] bg-[#F6F4F0] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#15171A]">
               <span className="inline-flex items-center gap-1.5">
-                <BookOpenCheck className="h-4 w-4" />
+                <BookOpenCheck className="h-4 w-4 text-[#C2410C]" />
                 {syllabus.circular.partB.title}
               </span>
-              <span className="font-mono">
+              <span className="font-mono text-[#464A52]">
                 {syllabus.circular.partB.duration} ·{" "}
                 {syllabus.circular.partB.wordTarget}
               </span>
@@ -193,18 +193,15 @@ export function SyllabusTracker({ syllabus }: { syllabus: SyllabusData }) {
           return (
             <section key={comp.subjectId} className="pin-card overflow-hidden">
               <div
-                className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDE9E2] px-5 py-4"
-                style={{ backgroundColor: comp.softBg }}
+                className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDE9E2] bg-[#F6F4F0] px-5 py-4"
+                style={{ borderTop: `3px solid ${comp.accent}` }}
               >
                 <div>
-                  <span
-                    className="font-mono text-xs font-bold"
-                    style={{ color: comp.accent }}
-                  >
+                  <span className="font-mono text-xs font-medium text-[#464A52]">
                     {comp.weightage}% Exam Weight · {areaDone}/
                     {comp.topics.length} done
                   </span>
-                  <h2 className="font-display text-xl font-semibold text-[#15171A]">
+                  <h2 className="ts-title text-xl text-[#15171A]">
                     {comp.name}
                   </h2>
                 </div>

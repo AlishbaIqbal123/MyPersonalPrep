@@ -207,27 +207,25 @@ export function MockExamWorkspace({ manifest, pools: initialPools }: Props) {
           {/* Official 100-Q Mock */}
           <div
             onClick={() => setPreset("official100")}
-            className={`pin-card cursor-pointer p-6 transition-all ${
+            className={`pin-card flex flex-col justify-between cursor-pointer p-6 transition-all ${
               preset === "official100"
                 ? "border-[#15171A] ring-2 ring-[#15171A]"
                 : "hover:border-[#BDB5A8]"
             }`}
           >
-            <div className="flex items-center justify-between">
-              <span className="rounded-full border border-[#E5B3AE] bg-[#FCEEEB] px-3 py-1 text-xs font-bold text-[#8F2420]">
-                Recommended
-              </span>
-              <span className="font-mono text-xs font-bold text-[#464A52]">
-                90 min
-              </span>
+            <div>
+              <div className="flex items-center justify-between text-xs text-[#575B64]">
+                <span className="font-medium text-[#C2410C]">Recommended</span>
+                <span className="font-mono text-[#15171A]">90 min · 100 Qs</span>
+              </div>
+              <h2 className="mt-3 ts-title text-2xl text-[#15171A]">
+                Official 100-Q Weighted Mock
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#464A52]">
+                Full 100-question CBT exam proportionally sampled across all 10
+                HEC competency areas.
+              </p>
             </div>
-            <h2 className="mt-4 font-display text-2xl font-bold text-[#15171A]">
-              Official 100-Q Weighted Mock
-            </h2>
-            <p className="mt-2 text-sm text-[#464A52]">
-              Full 100-question CBT exam proportionally sampled across all 10
-              HEC competency areas.
-            </p>
             <button
               type="button"
               disabled={!ready}
@@ -235,7 +233,7 @@ export function MockExamWorkspace({ manifest, pools: initialPools }: Props) {
                 e.stopPropagation();
                 startExam("official100");
               }}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#15171A] py-3 text-xs font-bold text-white transition-colors hover:bg-[#2C3038] disabled:opacity-60"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#15171A] py-3 text-sm font-medium text-white transition-colors hover:bg-[#2C3038] disabled:opacity-60"
             >
               {ready ? (
                 <Play className="h-3.5 w-3.5" />
@@ -251,27 +249,25 @@ export function MockExamWorkspace({ manifest, pools: initialPools }: Props) {
           {/* Sprint 40-Q Mock */}
           <div
             onClick={() => setPreset("sprint40")}
-            className={`pin-card cursor-pointer p-6 transition-all ${
+            className={`pin-card flex flex-col justify-between cursor-pointer p-6 transition-all ${
               preset === "sprint40"
-                ? "border-[#C2410C] ring-2 ring-[#C2410C]"
+                ? "border-[#15171A] ring-2 ring-[#15171A]"
                 : "hover:border-[#BDB5A8]"
             }`}
           >
-            <div className="flex items-center justify-between">
-              <span className="rounded-full border border-[#E8C882] bg-[#FEF3DC] px-3 py-1 text-xs font-bold text-[#7A4407]">
-                Quick Sprint
-              </span>
-              <span className="font-mono text-xs font-bold text-[#464A52]">
-                35 min
-              </span>
+            <div>
+              <div className="flex items-center justify-between text-xs text-[#575B64]">
+                <span>Quick Sprint</span>
+                <span className="font-mono text-[#15171A]">35 min · 40 Qs</span>
+              </div>
+              <h2 className="mt-3 ts-title text-2xl text-[#15171A]">
+                40-Q Weighted Sprint
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#464A52]">
+                Half-length weighted diagnostic (8 Analytical, 4 per 10%-pillar, 2
+                per 5%-pillar) for daily practice.
+              </p>
             </div>
-            <h2 className="mt-4 font-display text-2xl font-bold text-[#15171A]">
-              40-Q Weighted Sprint
-            </h2>
-            <p className="mt-2 text-sm text-[#464A52]">
-              Half-length weighted diagnostic (8 Analytical, 4 per 10%-pillar, 2
-              per 5%-pillar) ideal for daily practice.
-            </p>
             <button
               type="button"
               disabled={!ready}
@@ -279,7 +275,7 @@ export function MockExamWorkspace({ manifest, pools: initialPools }: Props) {
                 e.stopPropagation();
                 startExam("sprint40");
               }}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C2410C] py-3 text-xs font-bold text-white transition-colors hover:bg-[#512C1B] disabled:opacity-60"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#15171A] bg-[#FFFFFF] py-3 text-sm font-medium text-[#15171A] transition-colors hover:bg-[#15171A] hover:text-[#FFFFFF] disabled:opacity-60"
             >
               {ready ? (
                 <Play className="h-3.5 w-3.5" />
@@ -295,21 +291,17 @@ export function MockExamWorkspace({ manifest, pools: initialPools }: Props) {
           {/* Custom Mix */}
           <div
             onClick={() => setPreset("custom")}
-            className={`pin-card cursor-pointer p-6 transition-all ${
+            className={`pin-card flex flex-col justify-between cursor-pointer p-6 transition-all ${
               preset === "custom"
-                ? "border-[#166534] ring-2 ring-[#166534]"
+                ? "border-[#15171A] ring-2 ring-[#15171A]"
                 : "hover:border-[#BDB5A8]"
             }`}
           >
-            <div className="flex items-center justify-between">
-              <span className="rounded-full border border-[#B7E4C7] bg-[#ECFDF3] px-3 py-1 text-xs font-bold text-[#166534]">
-                Custom Builder
-              </span>
-              <span className="font-mono text-xs font-bold text-[#464A52]">
-                {customCount} Qs
-              </span>
+            <div className="flex items-center justify-between text-xs text-[#575B64]">
+              <span>Custom Builder</span>
+              <span className="font-mono text-[#15171A]">{customCount} Qs</span>
             </div>
-            <h2 className="mt-4 font-display text-2xl font-bold text-[#15171A]">
+            <h2 className="mt-3 ts-title text-2xl text-[#15171A]">
               Custom Subject Mix
             </h2>
             <div className="mt-3 flex flex-wrap gap-1.5">
